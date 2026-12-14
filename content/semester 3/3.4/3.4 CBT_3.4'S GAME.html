@@ -3352,6 +3352,88 @@ body.fx-reduced .cf, body.fx-reduced .g3d-vfx-layer { display: none !important; 
   }
   body.nite .modal::-webkit-scrollbar-thumb { background: rgba(244, 242, 236, 0.24); }
 }
+
+/* MR. CAPSULES Cloud Sync indicator & cards */
+#syncb { position: relative; }
+#syncb[data-cloud]::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #fffdf7;
+  background: #6b7280;
+  pointer-events: none;
+}
+#syncb[data-cloud="live"]::after { background: #16a34a; }
+#syncb[data-cloud="syncing"]::after { background: #d97706; }
+#syncb[data-cloud="error"]::after { background: #dc2626; }
+#syncb[data-cloud="guest"]::after,
+#syncb[data-cloud="offline"]::after { background: #6b7280; }
+.mrc-cloud-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(20, 21, 27, 0.16);
+  background: rgba(255, 253, 247, 0.72);
+  font-size: 12.5px;
+  line-height: 1.38;
+}
+body.nite .mrc-cloud-card {
+  border-color: rgba(244, 242, 236, 0.22);
+  background: rgba(34, 30, 64, 0.65);
+}
+.mrc-cloud-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 120px;
+}
+.mrc-cloud-card [data-a="mrcsync"] {
+  flex-shrink: 0;
+  padding: 6px 12px;
+}
+.mrc-cloud-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+.mrc-cloud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b7280;
+  flex-shrink: 0;
+}
+.mrc-cloud-card[data-cloud="live"] .mrc-cloud-dot { background: #16a34a; }
+.mrc-cloud-card[data-cloud="syncing"] .mrc-cloud-dot { background: #d97706; }
+.mrc-cloud-card[data-cloud="error"] .mrc-cloud-dot { background: #dc2626; }
+.mrc-cloud-sub {
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+.set-cloud-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(20, 21, 27, 0.16);
+}
+body.nite .set-cloud-wrap {
+  border-top-color: rgba(244, 242, 236, 0.2);
+}
+.set-cloud-wrap .mrc-cloud-card {
+  margin: 0;
+  padding: 8px 10px;
+}
 </style>
 </head>
 <body data-view="home" data-quality="balanced">
@@ -49518,6 +49600,152 @@ const CBT_B = [
     G3D.Atlas.setQuality(G.q);
   }
 
+  /* ---------- Mr. Capsules Cloud Save & Cross-Device Sync Bridge ---------- */
+  const MRC_CLOUD = (() => {
+    const initMeta = (typeof window !== 'undefined' && window.__MRC_CLOUD_META__) || {};
+    const hosted = Boolean(typeof window !== 'undefined' && (window.__MRC_HOST__ || (window.parent && window.parent !== window)));
+    const st = {
+      hosted,
+      state: initMeta.state || (hosted ? 'offline' : 'standalone'),
+      username: initMeta.username || '',
+      updatedAt: Number(initMeta.updatedAt) || 0,
+      message: initMeta.message || ''
+    };
+    const labelMap = {
+      live: () => 'Akun Mr. Capsules · Tersinkron',
+      syncing: () => 'Menyimpan ke Cloud...',
+      guest: () => 'Akun Tamu · Tersimpan Lokal',
+      offline: () => 'Offline · Tersimpan Lokal',
+      error: () => 'Sinkronisasi Tertunda',
+      standalone: () => 'Penyimpanan Lokal',
+      idle: () => 'Cloud Sync'
+    };
+    const subText = () => {
+      if (!st.hosted || st.state === 'standalone') return 'Buka lewat Mr. Capsules untuk auto-sync cloud, atau pakai QR di bawah.';
+      if (st.state === 'guest') return 'Masuk akun siswa Mr. Capsules agar progres tersinkron lintas perangkat.';
+      if (st.state === 'syncing') return 'Mengirim progres terbaru ke akun ' + (st.username || 'Anda') + '...';
+      if (st.state === 'live') {
+        const who = st.username ? ('Akun ' + st.username) : 'Akun aktif';
+        if (st.updatedAt > 0) {
+          const ts = new Date(st.updatedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+          return who + ' · Tersimpan ' + ts;
+        }
+        return who + ' · Auto-sync aktif';
+      }
+      return st.message || 'Progres aman di perangkat ini; akan disinkronkan saat online.';
+    };
+    const updateDom = () => {
+      const sb = $('#syncb');
+      if (sb) {
+        if (st.hosted && st.state !== 'standalone' && st.state !== 'idle') {
+          sb.dataset.cloud = st.state;
+          sb.title = (labelMap[st.state] ? labelMap[st.state]() : 'Cloud Sync') + (st.username ? ' (' + st.username + ')' : '');
+        } else {
+          delete sb.dataset.cloud;
+          sb.title = 'Pindah QR';
+        }
+      }
+      document.querySelectorAll('.mrc-cloud-card').forEach(el => {
+        el.dataset.cloud = st.state;
+        const t = el.querySelector('.mrc-cloud-title-txt');
+        const s = el.querySelector('.mrc-cloud-sub');
+        const b = el.querySelector('[data-a="mrcsync"]');
+        if (t) t.textContent = (labelMap[st.state] || labelMap.idle)();
+        if (s) s.textContent = subText();
+        if (b) b.disabled = (st.state === 'syncing' || st.state === 'guest' || st.state === 'standalone');
+      });
+    };
+    const cardHTML = (mode) => {
+      if (!st.hosted && mode === 'settings') return '';
+      const cls = mode === 'settings' ? '<div class="set-cloud-wrap">' : '';
+      const end = mode === 'settings' ? '</div>' : '';
+      const showBtn = st.hosted && st.state !== 'guest' && st.state !== 'standalone';
+      return cls +
+        '<div class="mrc-cloud-card" data-cloud="' + esc(st.state) + '">' +
+          '<div class="mrc-cloud-meta">' +
+            '<span class="mrc-cloud-title"><span class="mrc-cloud-dot" aria-hidden="true"></span><span class="mrc-cloud-title-txt">' + esc((labelMap[st.state] || labelMap.idle)()) + '</span></span>' +
+            '<span class="mrc-cloud-sub">' + esc(subText()) + '</span>' +
+          '</div>' +
+          (showBtn ? '<button type="button" class="btn sm" data-a="mrcsync"' + (st.state === 'syncing' ? ' disabled' : '') + '>Sync</button>' : '') +
+        '</div>' +
+      end;
+    };
+    const requestSync = () => {
+      if (!st.hosted || !window.parent || window.parent === window) {
+        showToast('Buka di Mr. Capsules untuk sinkronisasi cloud.');
+        return;
+      }
+      st.state = 'syncing';
+      updateDom();
+      try { window.parent.postMessage({ __mrcCloudReq: 1, op: 'sync' }, '*'); } catch (e) {}
+      showToast('Menyinkronkan progres cloud...');
+    };
+    const handleMessage = (e) => {
+      if (!window.parent || e.source !== window.parent) return;
+      const m = e.data;
+      if (!m || m.__mrcCloud !== 1) return;
+      if (m.type === 'status') {
+        st.hosted = true;
+        st.state = m.state || 'offline';
+        st.username = m.username || st.username || '';
+        st.updatedAt = Number(m.updatedAt) || st.updatedAt || 0;
+        st.message = m.message || '';
+        updateDom();
+      } else if (m.type === 'pull' && m.data && typeof m.data === 'object') {
+        const rawMain = m.data[KEY];
+        if (typeof rawMain === 'string') {
+          try {
+            const parsed = JSON.parse(rawMain);
+            if (parsed && typeof parsed === 'object' && parsed.v === 1) {
+              parsed.sk = (parsed.sk && typeof parsed.sk === 'object') ? parsed.sk : {};
+              parsed.wg = (parsed.wg && typeof parsed.wg === 'object') ? parsed.wg : {};
+              parsed.ex = Array.isArray(parsed.ex) ? parsed.ex : [];
+              const before = JSON.stringify(serializeLegacyG(G));
+              mergeG(parsed);
+              const after = JSON.stringify(serializeLegacyG(G));
+              if (after !== before) {
+                header();
+                syncStageProgress();
+                if (!PLAY_VIEWS.includes(V)) render();
+                const ov = $('#ov');
+                if (ov && ov.classList.contains('on') && ov.querySelector('.mrc-cloud-card') && typeof buildParts === 'function' && typeof syncRender === 'function') {
+                  if (SY && SY.tab === 'kirim') {
+                    buildParts().then(() => syncRender(true)).catch(() => syncRender(true));
+                  } else {
+                    syncRender(true);
+                  }
+                }
+                showToast('Progres terbaru disinkronkan dari cloud');
+              }
+            }
+          } catch (err) {}
+        }
+        const rawPrefs = m.data[PREFS_KEY];
+        if (typeof rawPrefs === 'string') {
+          try {
+            const p = JSON.parse(rawPrefs);
+            if (p && typeof p === 'object') {
+              if (typeof p.fx === 'boolean') G.fx = p.fx;
+              if (typeof p.q === 'string') G.q = normQuality(p.q);
+            }
+          } catch (err) {}
+        }
+        if (Number(m.updatedAt) > 0) st.updatedAt = Number(m.updatedAt);
+        updateDom();
+      }
+    };
+    if (typeof window !== 'undefined') {
+      window.addEventListener('message', handleMessage);
+    }
+    const ping = () => {
+      if (st.hosted && window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ __mrcCloudReq: 1, op: 'status' }, '*'); } catch (e) {}
+      }
+      updateDom();
+    };
+    return { state: st, updateDom, cardHTML, requestSync, ping };
+  })();
+
   /* ---------- Full-screen opaque cloud loading curtain ---------- */
   const CloudLoader = (() => {
     let seq = 0;
@@ -50168,6 +50396,7 @@ const CBT_B = [
       </div></div>
       <button type="button" class="btn sm set-name-btn" data-a="name">Ganti nama</button>`;
     }
+    html += MRC_CLOUD.cardHTML('settings');
     pop.innerHTML = html;
   }
 
@@ -52060,6 +52289,7 @@ const CBT_B = [
     }
     ov.innerHTML = `<div class="modal modal-sync pp framed wood-w1 pop" style="text-align:left">
       <div class="row" style="align-items:center;gap:8px"><h2 style="flex:1;margin:0">Pindah perangkat</h2><button type="button" class="ib" data-a="syclose" aria-label="Tutup">${ic('close', 'ic')}</button></div>
+      ${MRC_CLOUD.cardHTML('modal')}
       <div class="bk" style="margin:8px 0 12px"><button type="button" class="${t === 'kirim' ? 'on' : ''}" data-a="sytab" data-b="kirim">Buat QR (kirim)</button><button type="button" class="${t === 'terima' ? 'on' : ''}" data-a="sytab" data-b="terima">Pindai (terima)</button></div>
       ${body}
     </div>`;
@@ -52628,6 +52858,7 @@ const CBT_B = [
       case 'wf': WF = +b; SND.tap(); render(); return;
       case 'ampopen': ampOpen(); return;
       case 'sync': openSync(b); return;
+      case 'mrcsync': MRC_CLOUD.requestSync(); return;
       case 'sytab': stopCam(); stopAuto(); if (b === 'kirim') openSync('kirim'); else { SY.tab = 'terima'; SY.data = null; SY.msg = ''; syncRender(); } return;
       case 'camstart': startCam(); return;
       case 'camstop': stopCam(); syncRender(true); return;
@@ -53033,6 +53264,7 @@ const CBT_B = [
     }
     syncStageProgress();
     render();
+    MRC_CLOUD.ping();
     if (!G.name) askName();
     requestAnimationFrame(() => {
       requestAnimationFrame(() => CloudLoader.reveal(G.q === 'low' ? 30 : 120, bootSeq));
