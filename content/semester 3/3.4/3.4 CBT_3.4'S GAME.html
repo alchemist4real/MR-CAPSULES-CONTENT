@@ -660,6 +660,232 @@ body.no-webgl #cam-controls {
   .cam-hint, #cam-hint { display: inline-block; }
 }
 
+/* First-Person Open World Mode & HUD */
+#cam-controls {
+  max-width: calc(100vw - 20px);
+  flex-wrap: nowrap;
+}
+.cam-btn.cam-fp-btn,
+.cam-pill.cam-fp-btn {
+  border-left: 1px solid var(--bdr-subtle);
+  border-radius: 7px;
+  margin-left: 2px;
+  padding: 0 10px;
+  font-weight: 700;
+  background: var(--blue-tint);
+  color: var(--blue-deep);
+}
+body.nite .cam-btn.cam-fp-btn,
+body.nite .cam-pill.cam-fp-btn {
+  background: rgba(124, 192, 255, 0.16);
+  color: #ffe47a;
+}
+.cam-btn.cam-fp-btn.on,
+.cam-pill.cam-fp-btn.on {
+  background: linear-gradient(180deg, #ffe47a 0%, #ffd23f 100%);
+  color: #23203a;
+  box-shadow: inset 0 -1px 0 rgba(184, 139, 14, 0.45);
+}
+body.nite .cam-btn.cam-fp-btn.on,
+body.nite .cam-pill.cam-fp-btn.on {
+  background: linear-gradient(180deg, #ffe47a 0%, #ffd23f 100%);
+  color: #23203a;
+}
+body.fp-mode #cam-controls [data-a="camzoomin"],
+body.fp-mode #cam-controls [data-a="camzoomout"] {
+  display: none;
+}
+body.fp-mode #cam-controls .cam-rst {
+  border-left: 0;
+  border-right: 0;
+}
+body.fp-mode[data-view="home"] #pins,
+body.fp-mode[data-view="home"] .first-tip {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+body.fp-mode[data-view="home"] .first-tip { display: none !important; }
+
+#fp-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  display: none;
+}
+body.fp-mode[data-view="home"]:not(.no-webgl) #fp-hud {
+  display: block;
+}
+#fp-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 247, 227, 0.85);
+  box-shadow: 0 0 0 1.5px rgba(20, 21, 27, 0.45);
+  transition: transform 140ms var(--ease), border-color 140ms var(--ease), background 140ms var(--ease);
+}
+#fp-crosshair::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 247, 227, 0.92);
+  transform: translate(-50%, -50%);
+}
+#fp-crosshair.has-target {
+  transform: translate(-50%, -50%) scale(1.38);
+  border-color: #ffd23f;
+  background: rgba(255, 210, 63, 0.22);
+}
+#fp-crosshair.has-target::after {
+  background: #ffd23f;
+}
+#fp-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 162px;
+  transform: translateX(-50%) translateY(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 390px);
+  padding: 7px 9px 7px 10px;
+  border-radius: 14px;
+  background: var(--surf-bar);
+  border: 1px solid var(--bdr-strong);
+  backdrop-filter: blur(var(--blur-bar));
+  -webkit-backdrop-filter: blur(var(--blur-bar));
+  box-shadow: 0 3px 0 rgba(20, 21, 27, 0.16), 0 8px 20px rgba(35, 32, 58, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+#fp-prompt.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.fp-p-badge {
+  flex: 0 0 auto;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--fp-acc, #3A5FA8);
+}
+.fp-p-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fp-p-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--txt-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fp-p-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--txt-muted);
+  white-space: nowrap;
+}
+.fp-p-btn {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid #b88b0e;
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #ffe47a 0%, #ffd23f 100%);
+  color: #23203a;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fp-p-btn:active { transform: translateY(1px); }
+
+#fp-touch {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 164px;
+  padding: 0 max(14px, var(--safe-l)) 0 max(14px, var(--safe-r));
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+@media (pointer: coarse), (max-width: 899px) {
+  #fp-touch { display: flex; }
+}
+@media (max-width: 639px) {
+  #fp-prompt { bottom: 194px; }
+  #fp-touch { bottom: 196px; }
+}
+#fp-joy {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: rgba(255, 247, 227, 0.34);
+  border: 1.5px solid rgba(35, 32, 58, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: auto;
+  touch-action: none;
+}
+body.nite #fp-joy {
+  background: rgba(15, 22, 48, 0.45);
+  border-color: rgba(255, 210, 63, 0.36);
+}
+#fp-joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe47a 0%, #ffd23f 100%);
+  border: 1.5px solid #23203a;
+  box-shadow: 0 2px 6px rgba(20, 21, 27, 0.28);
+  pointer-events: none;
+}
+#fp-jump-btn {
+  appearance: none;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--surf-bar);
+  border: 1px solid var(--bdr-strong);
+  color: var(--txt-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  pointer-events: auto;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(20, 21, 27, 0.14);
+}
+#fp-jump-btn:active { transform: translateY(1px); }
+
 /* 5. APP SHELL & STRICT 1-LINE FLOATING TOP BAR (header.top) */
 #app {
   position: relative;
@@ -3440,7 +3666,8 @@ body.nite .set-cloud-wrap {
 <div id="stage3d"><canvas id="stage-canvas" aria-label="Peta diorama 3D 3.4's Game"></canvas></div>
 <div id="stage-scrim" aria-hidden="true"></div>
 <div id="pins" aria-label="Daftar pos kampung"></div>
-<div id="cam-controls" aria-label="Kontrol kamera 3D"><span class="cam-hint">Geser putar · Gulir zoom</span><button type="button" class="cam-btn" data-a="camzoomout" aria-label="Perkecil kamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></button><button type="button" class="cam-btn cam-rst" data-a="camreset" aria-label="Reset sudut kamera">Reset</button><button type="button" class="cam-btn" data-a="camzoomin" aria-label="Perbesar kamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+<div id="cam-controls" aria-label="Kontrol kamera 3D"><span class="cam-hint" id="cam-hint">Geser putar · Gulir zoom</span><button type="button" class="cam-btn" data-a="camzoomout" aria-label="Perkecil kamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></button><button type="button" class="cam-btn cam-rst" data-a="camreset" aria-label="Reset sudut kamera">Reset</button><button type="button" class="cam-btn" data-a="camzoomin" aria-label="Perbesar kamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><button type="button" class="cam-btn cam-fp-btn" id="cam-fp" data-a="camfp" aria-pressed="false" aria-label="Mode Jalan-Jalan First Person"><svg class="ic" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2.2 12s3.7-6.5 9.8-6.5S21.8 12 21.8 12s-3.7 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Jalan-Jalan</span></button></div>
+<div id="fp-hud" aria-hidden="true"><div id="fp-crosshair"></div><div id="fp-prompt"><span class="fp-p-badge" id="fp-p-badge">01</span><div class="fp-p-meta"><span class="fp-p-name" id="fp-p-name">Pos 01</span><span class="fp-p-sub" id="fp-p-sub">Ketuk atau tekan E untuk masuk</span></div><button type="button" class="fp-p-btn" data-a="fpenter">Masuk [E]</button></div><div id="fp-touch"><div id="fp-joy" role="application" aria-label="Stik jalan"><div id="fp-joy-knob"></div></div><button type="button" id="fp-jump-btn" data-a="fpjump">Lompat</button></div></div>
 <div id="app">
 <header class="top" role="banner"><button type="button" class="brand-btn" data-a="nav" data-b="home" aria-label="Ke beranda 3.4's Game"><span class="brand-mark">3.4's</span><span class="brand-txt">Game</span></button><span class="sp"></span><div class="stat-pill wal" aria-label="Koin"><img class="hud-ic g3d-img" data-g3d="coin" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><b id="hc">0</b></div><div class="stat-pill stk" id="stkb" data-tier="0" aria-label="Kentongan beruntun"><img class="hud-ic g3d-img" data-g3d="kentongan" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><b id="hs">0</b></div><button type="button" class="ib ib-snd" data-a="snd" id="sndb" aria-label="Efek suara nyala atau mati"></button><button type="button" class="ib" data-a="book" id="bookb" aria-label="Buka papan rumus"></button><button type="button" class="ib" data-a="sync" id="syncb" aria-label="Pindah perangkat lewat QR"></button><button type="button" class="ib" data-a="settings" id="setb" aria-label="Buka pengaturan" aria-expanded="false"></button></header>
 <div id="settings-pop" class="settings-pop" role="dialog" aria-label="Pengaturan" aria-hidden="true"></div>
@@ -40443,7 +40670,7 @@ const CBT_B = [
     }
     function setQuality(q) {
       if (disposed) return;
-      var norm = q === 'lite' ? 'low' : q;
+      var norm = q === 'lite' ? 'low' : ((q === 'medium' || q === 'med') ? 'balanced' : q);
       if (norm !== 'ultra' && norm !== 'balanced' && norm !== 'low') return;
       quality = norm;
       var isLow = norm === 'low';
@@ -44921,6 +45148,7 @@ const CBT_B = [
   QUALITY_CFG.lite = QUALITY_CFG.low;
   function normTier(q) {
     if (q === 'lite' || q === 'low') return 'low';
+    if (q === 'medium' || q === 'med') return 'balanced';
     if (q === 'ultra' || q === 'balanced') return q;
     return null;
   }
@@ -45257,6 +45485,25 @@ const CBT_B = [
     var pinHoverId = null;
     var effectiveHoverId = null;
 
+    // First-Person Open World state
+    var fpActive = false;
+    var fpPos = null;
+    var fpYaw = 0;
+    var fpPitch = -0.04;
+    var fpVelY = 0;
+    var fpOnGround = true;
+    var fpBobPhase = 0;
+    var fpKeys = { w: false, a: false, s: false, d: false, shift: false };
+    var fpJoyX = 0;
+    var fpJoyY = 0;
+    var fpPointerLocked = false;
+    var fpTargetId = null;
+    var fpLastTargetCheckMs = 0;
+    var fpHudBound = false;
+    var FP_EYE_H = 0.82;
+    var FP_RADIUS = 0.34;
+    var FP_FOV = 62;
+
     // Loop scheduling
     var rafId = 0;
     var lastNowMs = 0;
@@ -45323,6 +45570,239 @@ const CBT_B = [
         targetZ: 1.85 + dockBiasZ * 0.65,
         aspect: aspect
       };
+    }
+
+    function smoothstep01(e0, e1, x) {
+      var t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    function getWalkableGroundY(x, z) {
+      if (z <= -3.00) return 0.55;
+      if (z < -2.30) return lerp(0.25, 0.55, smoothstep01(-2.30, -3.00, z));
+      if (z <= 2.75) return 0.25;
+      if (z < 3.45) return lerp(0.00, 0.25, smoothstep01(3.45, 2.75, z));
+      return 0.00;
+    }
+
+    function resolveFpCollision(nx, nz) {
+      var x = clamp(nx, -13.05, 13.05);
+      var z = clamp(nz, -9.15, 9.15);
+      var plots = getPlots();
+      for (var i = 0; i < plots.length; i++) {
+        var p = plots[i];
+        var dx = x - p.x;
+        var dz = z - p.z;
+        var rot = p.rotY || 0;
+        var c = Math.cos(-rot);
+        var s = Math.sin(-rot);
+        var lx = dx * c - dz * s;
+        var lz = dx * s + dz * c;
+        var hw = (p.w || 2.6) * 0.5 + FP_RADIUS;
+        var hd = (p.d || 2.1) * 0.5 + FP_RADIUS;
+        if (Math.abs(lx) < hw && Math.abs(lz) < hd) {
+          var ox = hw - Math.abs(lx);
+          var oz = hd - Math.abs(lz);
+          var plx = 0;
+          var plz = 0;
+          if (ox < oz) {
+            plx = lx >= 0 ? ox : -ox;
+          } else {
+            plz = lz >= 0 ? oz : -oz;
+          }
+          var cb = Math.cos(rot);
+          var sb = Math.sin(rot);
+          x += plx * cb - plz * sb;
+          z += plx * sb + plz * cb;
+        }
+      }
+      // Keep clear of central pond at (-0.22, -5.55)
+      var pdx = x - (-0.22);
+      var pdz = z - (-5.55);
+      var phw = 1.18 + FP_RADIUS;
+      var phd = 1.10 + FP_RADIUS;
+      if (Math.abs(pdx) < phw && Math.abs(pdz) < phd) {
+        if ((phw - Math.abs(pdx)) < (phd - Math.abs(pdz))) {
+          x += pdx >= 0 ? (phw - Math.abs(pdx)) : -(phw - Math.abs(pdx));
+        } else {
+          z += pdz >= 0 ? (phd - Math.abs(pdz)) : -(phd - Math.abs(pdz));
+        }
+      }
+      return { x: clamp(x, -13.05, 13.05), z: clamp(z, -9.15, 9.15) };
+    }
+
+    function updateFpPromptUI(targetId) {
+      var cross = document.getElementById('fp-crosshair');
+      var promptEl = document.getElementById('fp-prompt');
+      if (cross) cross.classList.toggle('has-target', targetId !== null);
+      if (!promptEl) return;
+      if (targetId === null || !fpActive || mode !== 'home') {
+        promptEl.classList.remove('is-visible');
+        promptEl.removeAttribute('data-target-id');
+        return;
+      }
+      var plot = getPlotById(targetId);
+      if (!plot) {
+        promptEl.classList.remove('is-visible');
+        return;
+      }
+      var prevId = promptEl.getAttribute('data-target-id');
+      if (prevId !== String(targetId)) {
+        promptEl.setAttribute('data-target-id', String(targetId));
+        var badge = document.getElementById('fp-p-badge');
+        var nameEl = document.getElementById('fp-p-name');
+        var subEl = document.getElementById('fp-p-sub');
+        if (badge) {
+          badge.textContent = plot.id === 12 ? 'BT' : padTwo(plot.id);
+          badge.style.backgroundColor = plot.accent || '#3A5FA8';
+        }
+        if (nameEl) {
+          nameEl.textContent = (plot.id === 12 ? '' : 'Pos ' + padTwo(plot.id) + ' · ') + (plot.name || plot.short || '');
+        }
+        if (subEl) {
+          subEl.textContent = plot.sub || 'Ketuk atau tekan E untuk masuk';
+        }
+      }
+      promptEl.classList.add('is-visible');
+    }
+
+    function evaluateFpTarget() {
+      if (!fpActive || mode !== 'home' || !fpPos || !camera) {
+        if (fpTargetId !== null) {
+          fpTargetId = null;
+          updateFpPromptUI(null);
+        }
+        return;
+      }
+      var foundId = null;
+      if (webglOk && !contextLost && raycaster && hitMeshes.length) {
+        rayNdc.set(0, 0);
+        raycaster.setFromCamera(rayNdc, camera);
+        var hasGroup = false;
+        for (var hi = 0; hi < hitMeshes.length; hi++) {
+          if (hitMeshes[hi] && hitMeshes[hi].children && hitMeshes[hi].children.length > 0) { hasGroup = true; break; }
+        }
+        var hits = raycaster.intersectObjects(hitMeshes, hasGroup);
+        for (var i = 0; i < hits.length; i++) {
+          if (hits[i].distance <= 8.2) {
+            var hid = findBabId(hits[i].object);
+            if (hid !== null && buildingById[hid]) {
+              foundId = hid;
+              break;
+            }
+          }
+        }
+      }
+      if (foundId === null) {
+        var plots = getPlots();
+        var fwdX = -Math.sin(fpYaw);
+        var fwdZ = -Math.cos(fpYaw);
+        var bestScore = 999;
+        for (var j = 0; j < plots.length; j++) {
+          var p = plots[j];
+          var dx = p.x - fpPos.x;
+          var dz = p.z - fpPos.z;
+          var dist = Math.hypot(dx, dz);
+          if (dist < 3.6 && dist > 0.01) {
+            var dot = (dx * fwdX + dz * fwdZ) / dist;
+            if (dot > 0.25 && dist < bestScore) {
+              bestScore = dist;
+              foundId = p.id;
+            }
+          }
+        }
+      }
+      if (foundId !== fpTargetId) {
+        fpTargetId = foundId;
+        pointerHoverId = foundId;
+        syncHoverState();
+        updateFpPromptUI(foundId);
+      }
+    }
+
+    function syncFpUiState() {
+      if (document.body) {
+        document.body.classList.toggle('fp-mode', fpActive && mode === 'home');
+      }
+      var btn = document.getElementById('cam-fp');
+      if (btn) {
+        btn.classList.toggle('on', fpActive);
+        btn.setAttribute('aria-pressed', fpActive ? 'true' : 'false');
+        var lbl = btn.querySelector('span');
+        if (lbl) lbl.textContent = fpActive ? 'Kamera Peta' : 'Jalan-Jalan';
+      }
+      var hintEl = document.getElementById('cam-hint') || document.querySelector('#cam-controls .cam-hint');
+      if (hintEl) {
+        hintEl.classList.remove('seen', 'is-hidden');
+        hintEl.textContent = fpActive
+          ? 'WASD Jalan · Shift Lari · Spasi Lompat · Geser Lihat · L Kunci Mouse · E Masuk · Esc Keluar'
+          : 'Geser putar · Gulir zoom';
+      }
+      if (!fpActive || mode !== 'home') {
+        fpTargetId = null;
+        updateFpPromptUI(null);
+      }
+    }
+
+    function exitPointerLockSafe() {
+      try {
+        if (document.pointerLockElement && document.exitPointerLock) {
+          document.exitPointerLock();
+        }
+      } catch (_eLock) {}
+      fpPointerLocked = false;
+    }
+
+    function setFirstPerson(flag) {
+      var next = !!flag;
+      if (!webglOk || contextLost) next = false;
+      if (fpActive === next) {
+        syncFpUiState();
+        return fpActive;
+      }
+      fpActive = next;
+      if (fpActive) {
+        if (!fpPos && window.THREE) {
+          fpPos = new window.THREE.Vector3(0, getWalkableGroundY(0, 8.2) + FP_EYE_H, 8.2);
+        } else if (fpPos) {
+          fpPos.set(0, getWalkableGroundY(0, 8.2) + FP_EYE_H, 8.2);
+        }
+        fpYaw = 0;
+        fpPitch = -0.04;
+        fpVelY = 0;
+        fpOnGround = true;
+        fpBobPhase = 0;
+        fpJoyX = 0;
+        fpJoyY = 0;
+        fpKeys.w = fpKeys.a = fpKeys.s = fpKeys.d = fpKeys.shift = false;
+        setPinsContainerVisible(false);
+        if (camera) {
+          camera.near = 0.12;
+          camera.fov = FP_FOV;
+          camera.updateProjectionMatrix();
+        }
+      } else {
+        exitPointerLockSafe();
+        fpKeys.w = fpKeys.a = fpKeys.s = fpKeys.d = fpKeys.shift = false;
+        fpJoyX = 0;
+        fpJoyY = 0;
+        if (camera) {
+          camera.near = 0.4;
+          camera.fov = getHomeFov(viewW / Math.max(1, viewH));
+          camera.updateProjectionMatrix();
+        }
+      }
+      syncFpUiState();
+      updateCursor();
+      requestRender(4);
+      return fpActive;
+    }
+
+    function triggerFpJump() {
+      if (!fpActive || mode !== 'home' || !fpOnGround) return;
+      fpVelY = 3.55;
+      fpOnGround = false;
+      requestRender(4);
     }
 
     function computeDesiredCamera(t) {
@@ -45411,6 +45891,23 @@ const CBT_B = [
 
     function applyCameraTransform(shakeOffsetX) {
       if (!camera || !curTarget) return;
+      if (fpActive && mode === 'home' && fpPos) {
+        var bobY = 0;
+        if (fpOnGround && !isLowTier() && !G3D.prefersReducedMotion()) {
+          bobY = Math.sin(fpBobPhase) * 0.022;
+        }
+        var cosP = Math.cos(fpPitch);
+        var sinP = Math.sin(fpPitch);
+        var sinY = Math.sin(fpYaw);
+        var cosY = Math.cos(fpYaw);
+        camera.position.set(fpPos.x, fpPos.y + bobY, fpPos.z);
+        camera.lookAt(
+          fpPos.x - sinY * cosP,
+          fpPos.y + bobY + sinP,
+          fpPos.z - cosY * cosP
+        );
+        return;
+      }
       var cosP = Math.cos(curPitch);
       var sinP = Math.sin(curPitch);
       var sinY = Math.sin(curYaw);
@@ -45504,7 +46001,9 @@ const CBT_B = [
 
     function updateCursor() {
       if (!canvasEl) return;
-      if (isDragging) {
+      if (fpActive && mode === 'home') {
+        canvasEl.style.cursor = isDragging ? 'grabbing' : (effectiveHoverId !== null ? 'pointer' : 'crosshair');
+      } else if (isDragging) {
         canvasEl.style.cursor = 'grabbing';
       } else if (mode === 'home' && effectiveHoverId !== null) {
         canvasEl.style.cursor = 'pointer';
@@ -45780,7 +46279,7 @@ const CBT_B = [
         pinsVisibleCount = 0;
         return;
       }
-      if (mode !== 'home') {
+      if (mode !== 'home' || fpActive) {
         setPinsContainerVisible(false);
         return;
       }
@@ -46097,7 +46596,10 @@ const CBT_B = [
         }
 
         if (isDragging) {
-          if (isPanning && mode === 'home') {
+          if (fpActive && mode === 'home') {
+            fpYaw = fpYaw - dx * 0.0042;
+            fpPitch = clamp(fpPitch - dy * 0.0036, -1.15, 1.15);
+          } else if (isPanning && mode === 'home') {
             panByPixels(dx, dy);
           } else if (mode === 'home') {
             var home = computeHomeBase(viewW, viewH);
@@ -46157,7 +46659,7 @@ const CBT_B = [
       }
 
       if (wasPrimary && !isCancel && !hadMultiTouch && totalMove < DRAG_THRESHOLD_PX && primaryButton === 0 && mode === 'home') {
-        var clickedId = raycastBuildingAt(e.clientX, e.clientY);
+        var clickedId = fpActive && fpPointerLocked ? fpTargetId : raycastBuildingAt(e.clientX, e.clientY);
         if (clickedId !== null) {
           triggerSelectPos(clickedId);
         }
@@ -46208,6 +46710,113 @@ const CBT_B = [
       }
     }
 
+    function bindFpInputHandlers() {
+      if (fpHudBound) return;
+      fpHudBound = true;
+
+      document.addEventListener('pointerlockchange', function () {
+        fpPointerLocked = (document.pointerLockElement === canvasEl);
+      });
+      document.addEventListener('pointerlockerror', function () {
+        fpPointerLocked = false;
+      });
+      document.addEventListener('mousemove', function (e) {
+        if (!fpActive || mode !== 'home' || !fpPointerLocked) return;
+        fpYaw -= (e.movementX || 0) * 0.0026;
+        fpPitch = clamp(fpPitch - (e.movementY || 0) * 0.0022, -1.15, 1.15);
+        requestRender(3);
+      });
+
+      function onFpKey(e, isDown) {
+        if (!fpActive || mode !== 'home') return;
+        var ovEl = document.getElementById('ov');
+        if (ovEl && ovEl.classList.contains('on')) return;
+        var setEl = document.getElementById('settings-pop');
+        if (setEl && setEl.classList.contains('on')) return;
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        var k = (e.key || '').toLowerCase();
+        var handled = true;
+        if (k === 'w' || e.key === 'ArrowUp') fpKeys.w = isDown;
+        else if (k === 's' || e.key === 'ArrowDown') fpKeys.s = isDown;
+        else if (k === 'a' || e.key === 'ArrowLeft') fpKeys.a = isDown;
+        else if (k === 'd' || e.key === 'ArrowRight') fpKeys.d = isDown;
+        else if (k === 'shift') fpKeys.shift = isDown;
+        else if (isDown && (k === ' ' || e.code === 'Space')) {
+          triggerFpJump();
+        } else if (isDown && (k === 'e' || k === 'enter')) {
+          if (fpTargetId !== null) triggerSelectPos(fpTargetId);
+        } else if (isDown && k === 'l') {
+          if (canvasEl && canvasEl.requestPointerLock && !fpPointerLocked) {
+            try { canvasEl.requestPointerLock(); } catch (_eL) {}
+          } else if (fpPointerLocked) {
+            exitPointerLockSafe();
+          }
+        } else if (isDown && k === 'escape') {
+          if (fpPointerLocked) exitPointerLockSafe();
+          else setFirstPerson(false);
+        } else {
+          handled = false;
+        }
+        if (handled) {
+          e.preventDefault();
+          requestRender(4);
+        }
+      }
+
+      window.addEventListener('keydown', function (e) { onFpKey(e, true); });
+      window.addEventListener('keyup', function (e) { onFpKey(e, false); });
+      window.addEventListener('blur', function () {
+        fpKeys.w = fpKeys.a = fpKeys.s = fpKeys.d = fpKeys.shift = false;
+        fpJoyX = 0;
+        fpJoyY = 0;
+      });
+
+      // Delegated virtual joystick + prompt click binding
+      document.addEventListener('pointerdown', function (e) {
+        var joy = e.target && e.target.closest ? e.target.closest('#fp-joy') : null;
+        if (!joy || !fpActive || mode !== 'home') return;
+        e.preventDefault();
+        e.stopPropagation();
+        var pid = e.pointerId;
+        try { if (joy.setPointerCapture) joy.setPointerCapture(pid); } catch (_eC) {}
+        var knob = document.getElementById('fp-joy-knob');
+        function updateJoy(ev) {
+          var r = joy.getBoundingClientRect();
+          var cx = r.left + r.width * 0.5;
+          var cy = r.top + r.height * 0.5;
+          var maxR = Math.max(18, r.width * 0.36);
+          var dx = ev.clientX - cx;
+          var dy = ev.clientY - cy;
+          var dist = Math.hypot(dx, dy);
+          if (dist > maxR) {
+            dx = (dx / dist) * maxR;
+            dy = (dy / dist) * maxR;
+          }
+          fpJoyX = dx / maxR;
+          fpJoyY = -dy / maxR;
+          if (knob) knob.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+          requestRender(4);
+        }
+        function endJoy(ev) {
+          if (ev.pointerId !== pid) return;
+          fpJoyX = 0;
+          fpJoyY = 0;
+          if (knob) knob.style.transform = 'translate3d(0,0,0)';
+          joy.removeEventListener('pointermove', onMove);
+          joy.removeEventListener('pointerup', endJoy);
+          joy.removeEventListener('pointercancel', endJoy);
+        }
+        function onMove(ev) {
+          if (ev.pointerId === pid) updateJoy(ev);
+        }
+        updateJoy(e);
+        joy.addEventListener('pointermove', onMove);
+        joy.addEventListener('pointerup', endJoy);
+        joy.addEventListener('pointercancel', endJoy);
+      });
+    }
+
     function attachPointerControls() {
       if (!canvasEl) return;
       canvasEl.style.touchAction = 'none';
@@ -46218,6 +46827,7 @@ const CBT_B = [
       canvasEl.addEventListener('pointerleave', onPointerLeave);
       canvasEl.addEventListener('wheel', onWheel, { passive: false });
       canvasEl.addEventListener('contextmenu', onContextMenu);
+      bindFpInputHandlers();
     }
 
     /* ---------------------------------------------------------------- *
@@ -46237,7 +46847,7 @@ const CBT_B = [
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, qCfg.dpr));
         renderer.setSize(viewW, viewH, false);
         var nextAspect = viewW / viewH;
-        var nextFov = getHomeFov(nextAspect);
+        var nextFov = (fpActive && mode === 'home') ? FP_FOV : getHomeFov(nextAspect);
         camera.aspect = nextAspect;
         if (camera.fov !== nextFov) {
           camera.fov = nextFov;
@@ -46378,9 +46988,21 @@ const CBT_B = [
         nightFactor = targetNight;
         applyAtmosphere(nightFactor, true);
         var g = computeDesiredCamera(elapsed);
-        if (g.fov && camera.fov !== g.fov) { camera.fov = g.fov; camera.updateProjectionMatrix(); }
         curYaw = g.yaw; curPitch = g.pitch; curDist = g.dist;
         curTarget.copy(desiredTarget);
+        if (fpActive && mode === 'home' && fpPos) {
+          if (camera.fov !== FP_FOV || camera.near !== 0.12) {
+            camera.fov = FP_FOV;
+            camera.near = 0.12;
+            camera.updateProjectionMatrix();
+          }
+        } else {
+          if (camera.near !== 0.4 || (g.fov && camera.fov !== g.fov)) {
+            camera.near = 0.4;
+            if (g.fov) camera.fov = g.fov;
+            camera.updateProjectionMatrix();
+          }
+        }
         applyCameraTransform(0);
         markShadowDirty(true);
       }
@@ -46470,18 +47092,69 @@ const CBT_B = [
         parallaxY = lerp(parallaxY, parallaxTargetY, pAlpha);
       }
 
-      // Exponential critically-damped feel camera framing
-      var goal = computeDesiredCamera(elapsed);
-      if (camera && goal.fov && camera.fov !== goal.fov) {
-        camera.fov = goal.fov;
-        camera.updateProjectionMatrix();
+      // First-Person Open World movement & physics (or Orbit Diorama framing)
+      var fpMoving = false;
+      var goal = null;
+      if (fpActive && mode === 'home' && fpPos) {
+        if (camera && (camera.fov !== FP_FOV || camera.near !== 0.12)) {
+          camera.fov = FP_FOV;
+          camera.near = 0.12;
+          camera.updateProjectionMatrix();
+        }
+        var fwdInput = (fpKeys.w ? 1 : 0) - (fpKeys.s ? 1 : 0) + fpJoyY;
+        var strInput = (fpKeys.d ? 1 : 0) - (fpKeys.a ? 1 : 0) + fpJoyX;
+        var mag = Math.hypot(fwdInput, strInput);
+        if (mag > 0.04) {
+          if (mag > 1) { fwdInput /= mag; strInput /= mag; }
+          var speed = fpKeys.shift ? 6.2 : 3.8;
+          var fwdX = -Math.sin(fpYaw);
+          var fwdZ = -Math.cos(fpYaw);
+          var rightX = Math.cos(fpYaw);
+          var rightZ = -Math.sin(fpYaw);
+          var nextX = fpPos.x + (fwdX * fwdInput + rightX * strInput) * speed * dt;
+          var nextZ = fpPos.z + (fwdZ * fwdInput + rightZ * strInput) * speed * dt;
+          var res = resolveFpCollision(nextX, nextZ);
+          fpPos.x = res.x;
+          fpPos.z = res.z;
+          fpBobPhase += dt * (fpKeys.shift ? 13.5 : 9.6) * Math.min(1, mag);
+          fpMoving = true;
+        }
+        var groundY = getWalkableGroundY(fpPos.x, fpPos.z) + FP_EYE_H;
+        if (!fpOnGround || fpPos.y > groundY + 0.004) {
+          fpVelY -= 11.5 * dt;
+          fpPos.y += fpVelY * dt;
+          if (fpPos.y <= groundY) {
+            fpPos.y = groundY;
+            fpVelY = 0;
+            fpOnGround = true;
+          } else {
+            fpMoving = true;
+          }
+        } else {
+          fpPos.y = lerp(fpPos.y, groundY, expAlpha(18.0, dt));
+        }
+        var nowT = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        if (nowT - fpLastTargetCheckMs >= 75) {
+          fpLastTargetCheckMs = nowT;
+          evaluateFpTarget();
+        }
+      } else {
+        if (camera && camera.near !== 0.4) {
+          camera.near = 0.4;
+          camera.updateProjectionMatrix();
+        }
+        goal = computeDesiredCamera(elapsed);
+        if (camera && goal.fov && camera.fov !== goal.fov) {
+          camera.fov = goal.fov;
+          camera.updateProjectionMatrix();
+        }
+        var camRate = isDragging ? (low ? 22.0 : 13.5) : (low ? 24.0 : (reduced ? 18.0 : 6.6));
+        var cAlpha = expAlpha(camRate, dt);
+        curYaw = lerp(curYaw, goal.yaw, cAlpha);
+        curPitch = lerp(curPitch, goal.pitch, cAlpha);
+        curDist = lerp(curDist, goal.dist, cAlpha);
+        curTarget.lerp(desiredTarget, cAlpha);
       }
-      var camRate = isDragging ? (low ? 22.0 : 13.5) : (low ? 24.0 : (reduced ? 18.0 : 6.6));
-      var cAlpha = expAlpha(camRate, dt);
-      curYaw = lerp(curYaw, goal.yaw, cAlpha);
-      curPitch = lerp(curPitch, goal.pitch, cAlpha);
-      curDist = lerp(curDist, goal.dist, cAlpha);
-      curTarget.lerp(desiredTarget, cAlpha);
 
       // Subtle damped horizontal shake on wrong attempt (<= 0.14 units)
       var shakeOffset = 0;
@@ -46567,12 +47240,14 @@ const CBT_B = [
       renderCount++;
       projectPins();
 
-      lastSettled = !isDragging && pointerCount === 0 &&
+      lastSettled = !isDragging && pointerCount === 0 && !fpMoving &&
         Math.abs(targetNight - nightFactor) <= 0.001 &&
-        Math.abs(curYaw - goal.yaw) < 0.002 &&
-        Math.abs(curPitch - goal.pitch) < 0.002 &&
-        Math.abs(curDist - goal.dist) < 0.02 &&
-        curTarget.distanceToSquared(desiredTarget) < 0.0005 &&
+        (!goal || (
+          Math.abs(curYaw - goal.yaw) < 0.002 &&
+          Math.abs(curPitch - goal.pitch) < 0.002 &&
+          Math.abs(curDist - goal.dist) < 0.02 &&
+          curTarget.distanceToSquared(desiredTarget) < 0.0005
+        )) &&
         Math.abs(velYaw) < 0.001 && Math.abs(velPitch) < 0.001 &&
         Math.abs(velPanX) < 0.002 && Math.abs(velPanZ) < 0.002 &&
         shakeAmp <= 0.001 && wrongRimFlash <= 0.001 && !anyBldMoved;
@@ -46824,6 +47499,11 @@ const CBT_B = [
       }
 
       attachPointerControls();
+      if (optsRef.firstPerson !== false) {
+        setFirstPerson(true);
+      } else {
+        syncFpUiState();
+      }
       updateCursor();
 
       // Observe viewport/container resizes cleanly
@@ -46880,12 +47560,14 @@ const CBT_B = [
         velPitch = 0;
       }
       if (mode !== 'home') {
+        exitPointerLockSafe();
         pointerHoverId = null;
         pinHoverId = null;
         setPinsContainerVisible(false);
       } else if (!webglOk) {
         layoutFallbackPins();
       }
+      syncFpUiState();
       syncHoverState();
       requestRender(isLowTier() ? 4 : 2);
     }
@@ -46950,6 +47632,13 @@ const CBT_B = [
       velPitch = 0;
       velPanX = 0;
       velPanZ = 0;
+      if (fpActive && fpPos) {
+        fpPos.set(0, getWalkableGroundY(0, 8.2) + FP_EYE_H, 8.2);
+        fpYaw = 0;
+        fpPitch = -0.04;
+        fpVelY = 0;
+        fpOnGround = true;
+      }
       requestRender(5);
     }
 
@@ -47066,6 +47755,10 @@ const CBT_B = [
       renderNow: renderNow,
       updateProgress: updateProgress,
       resetCamera: resetCamera,
+      setFirstPerson: setFirstPerson,
+      isFirstPerson: function () { return fpActive; },
+      jump: triggerFpJump,
+      enterTargetPos: function () { if (fpTargetId !== null) triggerSelectPos(fpTargetId); },
       zoomBy: zoomBy,
       celebrate: celebrate,
       pulseBuilding: pulseBuilding,
@@ -48578,7 +49271,7 @@ const CBT_B = [
     var name = c.name ? String(c.name) : '';
     var tiers = [
       { id: 'ultra', label: 'Ultra' },
-      { id: 'balanced', label: 'Seimbang' },
+      { id: 'balanced', label: 'Medium' },
       { id: 'low', label: 'Low' }
     ];
     var segHTML = '';
@@ -48637,7 +49330,25 @@ const CBT_B = [
         '<button type="button" class="cam-pill" id="cam-reset" data-a="camreset" aria-label="Reset kamera">' +
           Icons.reset() + '<span>Reset</span>' +
         '</button>' +
+        '<button type="button" class="cam-pill cam-fp-btn" id="cam-fp" data-a="camfp" aria-pressed="false" aria-label="Mode Jalan-Jalan First Person">' +
+          Icons.eye() + '<span>Jalan-Jalan</span>' +
+        '</button>' +
         '<span class="cam-hint" id="cam-hint" aria-hidden="true">Geser untuk putar · Gulir untuk zoom</span>' +
+      '</div>' +
+      '<div id="fp-hud" aria-hidden="true">' +
+        '<div id="fp-crosshair"></div>' +
+        '<div id="fp-prompt">' +
+          '<span class="fp-p-badge" id="fp-p-badge">01</span>' +
+          '<div class="fp-p-meta">' +
+            '<span class="fp-p-name" id="fp-p-name">Pos 01</span>' +
+            '<span class="fp-p-sub" id="fp-p-sub">Ketuk atau tekan E untuk masuk</span>' +
+          '</div>' +
+          '<button type="button" class="fp-p-btn" data-a="fpenter">Masuk [E]</button>' +
+        '</div>' +
+        '<div id="fp-touch">' +
+          '<div id="fp-joy" role="application" aria-label="Stik jalan"><div id="fp-joy-knob"></div></div>' +
+          '<button type="button" id="fp-jump-btn" data-a="fpjump">Lompat</button>' +
+        '</div>' +
       '</div>' +
       '<div id="app">' +
         topBar(c) +
@@ -49520,16 +50231,10 @@ const CBT_B = [
   /* ---------- simpanan (100% kompatibel legacy localStorage kampung-penyebut-v1) ---------- */
   const KEY = 'kampung-penyebut-v1';
   const PREFS_KEY = 'kampung-penyebut-3d-prefs-v1';
-  const defaultQuality = () => {
-    try {
-      const cores = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4;
-      const w = (typeof window !== 'undefined' && window.innerWidth) || 1024;
-      if (w >= 1200 && cores > 4) return 'ultra';
-    } catch (e) {}
-    return 'balanced';
-  };
+  const defaultQuality = () => 'balanced';
   const normQuality = q => {
     if (q === 'low' || q === 'lite') return 'low';
+    if (q === 'medium' || q === 'med') return 'balanced';
     if (q === 'ultra' || q === 'balanced') return q;
     return defaultQuality();
   };
@@ -50261,7 +50966,7 @@ const CBT_B = [
   }
 
   function qualityLabel(q) {
-    return q === 'ultra' ? 'Ultra' : (q === 'low' || q === 'lite') ? 'Low' : 'Seimbang';
+    return q === 'ultra' ? 'Ultra' : (q === 'low' || q === 'lite') ? 'Low' : 'Medium';
   }
 
   /* ---------- stage progress sync ---------- */
@@ -50391,7 +51096,7 @@ const CBT_B = [
       <div class="set-row"><label for="set-vfx">Efek Visual</label><button type="button" class="sw ${G.fx ? 'on' : ''}" id="set-vfx" data-a="fx" role="switch" aria-checked="${G.fx ? 'true' : 'false'}"></button></div>
       <div class="set-block"><span class="set-lbl">Kualitas 3D</span><div class="seg3" role="radiogroup" aria-label="Kualitas 3D">
         <button type="button" role="radio" data-a="qual" data-b="ultra" aria-checked="${G.q === 'ultra' ? 'true' : 'false'}" class="${G.q === 'ultra' ? 'on' : ''}">Ultra</button>
-        <button type="button" role="radio" data-a="qual" data-b="balanced" aria-checked="${G.q === 'balanced' ? 'true' : 'false'}" class="${G.q === 'balanced' ? 'on' : ''}">Seimbang</button>
+        <button type="button" role="radio" data-a="qual" data-b="balanced" aria-checked="${G.q === 'balanced' ? 'true' : 'false'}" class="${G.q === 'balanced' ? 'on' : ''}">Medium</button>
         <button type="button" role="radio" data-a="qual" data-b="low" aria-checked="${G.q === 'low' ? 'true' : 'false'}" class="${G.q === 'low' ? 'on' : ''}">Low</button>
       </div></div>
       <button type="button" class="btn sm set-name-btn" data-a="name">Ganti nama</button>`;
@@ -52846,6 +53551,18 @@ const CBT_B = [
       case 'qual':
       case 'quality': setQualityTier(b); return;
       case 'camreset': SND.tap(); if (G3D.Stage && typeof G3D.Stage.resetCamera === 'function') G3D.Stage.resetCamera(); return;
+      case 'camfp':
+        SND.tap();
+        if (document.activeElement && document.activeElement.id === 'cam-fp' && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+        if (G3D.Stage && typeof G3D.Stage.setFirstPerson === 'function') {
+          const isFp = G3D.Stage.setFirstPerson(!G3D.Stage.isFirstPerson());
+          showToast(isFp ? 'Mode Jalan-Jalan aktif · WASD / stik untuk gerak, geser untuk lihat' : 'Kembali ke Kamera Peta Diorama', 2800);
+        }
+        return;
+      case 'fpenter': SND.tap(); if (G3D.Stage && typeof G3D.Stage.enterTargetPos === 'function') G3D.Stage.enterTargetPos(); return;
+      case 'fpjump': SND.tap(); if (G3D.Stage && typeof G3D.Stage.jump === 'function') G3D.Stage.jump(); return;
       case 'camzoomin': SND.tap(); if (G3D.Stage && typeof G3D.Stage.zoomBy === 'function') G3D.Stage.zoomBy(0.84); return;
       case 'camzoomout': SND.tap(); if (G3D.Stage && typeof G3D.Stage.zoomBy === 'function') G3D.Stage.zoomBy(1.18); return;
       case 'inspectwarga':
@@ -53246,6 +53963,7 @@ const CBT_B = [
         webglOk = !!G3D.Stage.init(canvasEl, pinsEl, {
           quality: G.q,
           fxVisual: G.fx,
+          firstPerson: true,
           onSelectPos(id) {
             const bid = +id;
             if (G3D.Stage && typeof G3D.Stage.pulseBuilding === 'function') G3D.Stage.pulseBuilding(bid);
