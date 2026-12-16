@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:35;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Protected? - Pencegahan Penyakit (Madya Ardi Wicaksono)</title>
+<meta name="claude:search" content="Halaman belajar interaktif tentang pencegahan penyakit: materi per bab (konsep WHO, pencegahan penyakit menular dan tidak menular, lima level Leavell dan Clark, riwayat alamiah penyakit) dan bank soal pilihan ganda dengan mode Latihan dan Ujian berwaktu. Tampilan bernuansa jingga-cokelat dengan tema terang dan gelap. Mirip kuis flashcard atau modul belajar mandiri.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Protected?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Pencegahan Penyakit · Departemen IKM-IKK · Madya Ardi Wicaksono · FK Unsoed</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Konsep dan Prinsip</h2>
+<p class="def">Menurut WHO, <strong>disease prevention</strong> adalah suatu <strong>prosedur</strong> di mana individu, terutama yang memiliki <strong>faktor risiko</strong> suatu penyakit, <strong>ditangani</strong> agar penyakit tersebut tidak terjadi.</p>
+<p>Penanganan biasanya dimulai <strong>sebelum tanda dan gejala</strong> penyakit muncul, atau <strong>sesaat sesudahnya</strong>. Bentuk penanganannya dapat berupa <strong>edukasi pasien, modifikasi gaya hidup, dan obat</strong>.</p>
+<p class="def">WHO juga memahami pencegahan penyakit sebagai <strong>intervensi spesifik, berbasis populasi dan berbasis individu</strong> untuk pencegahan <strong>primer</strong> dan <strong>sekunder (deteksi dini)</strong>, yang bertujuan <strong>meminimalkan beban penyakit dan faktor risiko</strong> terkait.</p>
+
+<h3>Prinsip pencegahan penyakit</h3>
+<div class="tw"><table>
+<tr><th>Jenis penyakit</th><th>Prinsip</th><th>Cara</th></tr>
+<tr><td><strong>Menular</strong></td><td><strong>Memutus rantai penularan</strong></td><td>Eliminasi etiologi; pengendalian vektor; modifikasi lingkungan</td></tr>
+<tr><td><strong>Tidak menular</strong></td><td><strong>Meminimalisir faktor risiko</strong></td><td>Enam upaya gaya hidup dan lingkungan (di bawah)</td></tr>
+</table></div>
+<p>Rincian contoh tiap cara pada penyakit menular dibahas di bab Penyakit Menular.</p>
+
+<h3>Pencegahan penyakit tidak menular</h3>
+<p>Bahan menampilkan enam upaya untuk meminimalisir faktor risiko penyakit tidak menular:</p>
+<ul><li>Perbaikan pola makan</li><li>Manajemen stres</li><li>Olahraga</li><li>Stop alkohol</li><li>Berhenti merokok</li><li>Lingkungan sehat</li></ul>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Penyakit Menular</h2>
+<p class="def"><strong>Segitiga epidemiologi</strong> (epidemiologic triad) terdiri atas tiga unsur: <strong>agent</strong>, <strong>host</strong>, dan <strong>environment</strong> (lingkungan). Bahan menampilkannya sebagai dasar pencegahan penyakit menular.</p>
+<div class="tw"><table>
+<tr><th>Unsur</th><th>Digambarkan sebagai</th></tr>
+<tr><td><strong>Agent</strong></td><td>Mikroorganisme: virus dan berbagai bentuk bakteri</td></tr>
+<tr><td><strong>Host</strong></td><td>Kelompok manusia</td></tr>
+<tr><td><strong>Environment</strong></td><td>Perkotaan (gedung), hutan, perairan</td></tr>
+</table></div>
+
+<h3>Empat strategi dan contohnya</h3>
+<p>Selain tiga cara memutus rantai penularan, bahan menambahkan <strong>proteksi host</strong> sebagai strategi keempat.</p>
+<div class="tw"><table>
+<tr><th>Strategi</th><th>Contoh</th></tr>
+<tr><td><strong>Eliminasi agen etiologi</strong></td><td>Sterilisasi, desinfeksi, cuci tangan (PHBS); penggunaan antibiotik; pemasakan bahan pangan hingga matang</td></tr>
+<tr><td><strong>Pengendalian vektor</strong></td><td>Pemberantasan sarang nyamuk; eliminasi vektor (misal: pemeriksaan kesehatan hewan ternak)</td></tr>
+<tr><td><strong>Modifikasi lingkungan</strong></td><td>Penggunaan masker, alat proteksi; pemeriksaan darah pada transfusi; mencegah genangan air</td></tr>
+<tr><td><strong>Proteksi host</strong></td><td>Imunisasi/vaksinasi; perbaikan status gizi; penggunaan alat pelindung diri</td></tr>
+</table></div>
+<p class="awas">Alat pelindung muncul di dua strategi: <strong>masker dan alat proteksi</strong> dicantumkan di modifikasi lingkungan, sedangkan <strong>alat pelindung diri</strong> dicantumkan di proteksi host. Ikuti pengelompokan bahan.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Lima Level</h2>
+<p class="def">Leavell &amp; Clark membagi pencegahan penyakit menjadi <strong>5 level</strong> yang berurutan dari orang sehat hingga pasien yang kembali ke masyarakat.</p>
+<ol class="flow">
+<li>Health promotion<small>promosi kesehatan</small></li>
+<li>Specific protection<small>perlindungan khusus</small></li>
+<li>Early diagnosis and prompt treatment<small>diagnosis dini dan pengobatan yang cepat dan tepat</small></li>
+<li>Disability limitation<small>pembatasan kecacatan</small></li>
+<li>Rehabilitation<small>rehabilitasi</small></li>
+</ol>
+
+<h3>1. Health promotion</h3>
+<p class="def"><strong>Menjaga keseimbangan</strong> antara agent-host-lingkungan sehingga menguntungkan manusia, dengan <strong>meningkatkan daya tahan tubuh</strong> dan <strong>memperbaiki lingkungan</strong>.</p>
+<ul><li>Penyediaan makanan sehat</li><li>Perbaikan higiene dan sanitasi lingkungan</li><li>Pendidikan kesehatan kepada masyarakat</li><li>Olahraga teratur</li><li>Rekreasi</li></ul>
+
+<h3>2. Specific protection</h3>
+<p class="def"><strong>Menghentikan proses interaksi</strong> agent-host-lingkungan pada <strong>orang sehat tetapi berisiko sakit</strong>.</p>
+<ul><li>Imunisasi pada anak atau orang yang rentan</li><li>Penggunaan alat pelindung diri (APD)</li><li>Pengendalian sumber pencemaran</li><li>Penggunaan kondom</li></ul>
+
+<h3>3. Early diagnosis and prompt treatment</h3>
+<p class="def"><strong>Menemukan penyakit sedini mungkin</strong> dan melakukan <strong>penatalaksanaan segera</strong> dengan terapi yang tepat.</p>
+<ul><li>Case finding TB</li><li>Skrining anemia pada ibu hamil</li><li>Pap smear atau IVA untuk deteksi dini Ca cervix (kanker serviks)</li></ul>
+
+<h3>4. Disability limitation</h3>
+<p class="def"><strong>Penatalaksanaan yang adekuat</strong> pada pasien untuk menyembuhkan, <strong>mencegah penyakit menjadi berat</strong>, dan <strong>mengurangi kemungkinan kecacatan</strong>.</p>
+<ul><li>Golden period untuk stroke dan infark miokard</li><li>Mobilisasi dini pada pasien rawat inap</li></ul>
+
+<h3>5. Rehabilitation</h3>
+<p class="def">Tindakan untuk <strong>mengembalikan pasien ke masyarakat</strong> agar dapat hidup dan bekerja secara wajar, atau agar <strong>tidak menjadi beban</strong> orang lain.</p>
+<ul><li>Rehabilitasi narkotika</li><li>Rehabilitasi pasien dengan gangguan jiwa</li><li>Rehabilitasi sosial bagi penyandang masalah sosial (PSK, gelandangan, narapidana)</li></ul>
+
+<h3>Ringkasan pembeda</h3>
+<div class="tw"><table>
+<tr><th>Level</th><th>Sasaran</th><th>Kata kunci</th></tr>
+<tr><td><strong>Health promotion</strong></td><td>Orang sehat secara umum</td><td>Keseimbangan, daya tahan, lingkungan</td></tr>
+<tr><td><strong>Specific protection</strong></td><td>Orang sehat tetapi berisiko</td><td>Hentikan interaksi agent-host-lingkungan</td></tr>
+<tr><td><strong>Early diagnosis</strong></td><td>Penyakit dini</td><td>Temukan dini, obati segera</td></tr>
+<tr><td><strong>Disability limitation</strong></td><td>Pasien yang sudah sakit</td><td>Cegah berat dan cacat</td></tr>
+<tr><td><strong>Rehabilitation</strong></td><td>Pasien pascasakit</td><td>Kembali ke masyarakat</td></tr>
+</table></div>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Riwayat Alamiah</h2>
+<p class="def">Bagan <strong>The Natural History of Any Disease of Man</strong> menunjukkan tempat penerapan kelima level pencegahan (levels of application of preventive measures) pada riwayat alamiah penyakit.</p>
+
+<h3>Dua periode</h3>
+<div class="tw"><table>
+<tr><th>Periode</th><th>Isi</th></tr>
+<tr><td><strong>Prepatogenesis</strong></td><td>Interrelasi faktor agent, host, dan lingkungan yang menghasilkan <strong>stimulus</strong></td></tr>
+<tr><td><strong>Patogenesis</strong></td><td><strong>Reaksi host terhadap stimulus</strong>, melalui tahap-tahap di bawah</td></tr>
+</table></div>
+<ol class="flow">
+<li>Early pathogenesis<small>patogenesis awal</small></li>
+<li>Discernible early lesions<small>lesi dini yang sudah tampak</small></li>
+<li>Advanced disease<small>penyakit lanjut</small></li>
+<li>Convalescence<small>masa pemulihan</small></li>
+</ol>
+
+<h3>Level dan jenis pencegahan</h3>
+<div class="tw"><table>
+<tr><th>Jenis pencegahan</th><th>Level Leavell &amp; Clark</th><th>Diterapkan pada</th></tr>
+<tr><td><strong>Primer</strong></td><td>Health promotion; specific protection</td><td>Periode prepatogenesis</td></tr>
+<tr><td><strong>Sekunder</strong></td><td>Early diagnosis and prompt treatment; disability limitation</td><td>Patogenesis: ED di tahap awal, DL saat lesi sudah tampak hingga penyakit lanjut</td></tr>
+<tr><td><strong>Tersier</strong></td><td>Rehabilitation</td><td>Convalescence</td></tr>
+</table></div>
+<p class="awas">Pada bagan ini <strong>disability limitation termasuk pencegahan sekunder</strong>, bukan tersier. Pencegahan tersier hanya berisi rehabilitasi.</p>
+
+<h3>Isi tiap level pada bagan</h3>
+<div class="tw"><table>
+<tr><th>Level</th><th>Upaya</th></tr>
+<tr><td><strong>Health promotion</strong></td><td>Health education; gizi baik sesuai fase perkembangan hidup; perhatian pada perkembangan kepribadian; perumahan, rekreasi, dan kondisi kerja yang layak; konseling pernikahan dan edukasi seks; genetika; pemeriksaan selektif berkala</td></tr>
+<tr><td><strong>Specific protection</strong></td><td>Imunisasi spesifik; perhatian pada higiene perorangan; sanitasi lingkungan; perlindungan dari bahaya kerja; perlindungan dari kecelakaan; nutrien spesifik; perlindungan dari karsinogen; menghindari alergen</td></tr>
+<tr><td><strong>Early diagnosis and prompt treatment</strong></td><td>Case-finding individual dan massal; survei skrining; pemeriksaan selektif</td></tr>
+<tr><td><strong>Disability limitation</strong></td><td>Terapi adekuat untuk menghentikan proses penyakit dan mencegah komplikasi serta sekuele lebih lanjut; penyediaan fasilitas untuk membatasi disabilitas dan mencegah kematian</td></tr>
+<tr><td><strong>Rehabilitation</strong></td><td>Fasilitas RS dan komunitas untuk pelatihan ulang dan edukasi agar kapasitas tersisa dipakai maksimal; edukasi publik dan industri untuk memakai orang yang telah direhabilitasi; pekerjaan sepenuh mungkin; penempatan selektif; terapi kerja di RS; sheltered colony</td></tr>
+</table></div>
+<p>Tujuan early diagnosis and prompt treatment menurut bagan:</p>
+<ul><li>Menyembuhkan dan mencegah proses penyakit</li><li>Mencegah penyebaran penyakit menular</li><li>Mencegah komplikasi dan sekuele</li><li>Memperpendek masa disabilitas</li></ul>
+<p class="awas">Bagan menempatkan <strong>sanitasi lingkungan</strong> di specific protection, sedangkan slide health promotion mencantumkan <strong>perbaikan hygiene dan sanitasi lingkungan</strong> sebagai promosi kesehatan. Perhatikan sumber yang ditanyakan.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k10-pencegahan-penyakit',bab:['Konsep dan Prinsip','Penyakit Menular','Lima Level','Riwayat Alamiah']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const LV=['Health promotion','Specific protection','Early diagnosis','Disability limitation','Rehabilitation'];
+const lv=b=>[LV[b]].concat(LV.filter((x,i)=>i!==b));
+const LI=['Promosi kesehatan bagi masyarakat','Perlindungan khusus terhadap risiko','Diagnosis dini dan pengobatan tepat','Pembatasan kecacatan pada pasien','Rehabilitasi pasien ke masyarakat'];
+const li=b=>[LI[b]].concat(LI.filter((x,i)=>i!==b));
+const ST=['Eliminasi agen etiologi','Pengendalian vektor','Modifikasi lingkungan','Proteksi host','Meminimalisir faktor risiko'];
+const st=b=>[ST[b]].concat(ST.filter((x,i)=>i!==b));
+const JP=['Primer, level health promotion','Primer, level specific protection','Sekunder, level early diagnosis','Sekunder, level disability limitation','Tersier, level rehabilitation'];
+const jp=b=>[JP[b]].concat(JP.filter((x,i)=>i!==b));
+const QRAW=[
+// BAB 1
+[1,'Menurut WHO, disease prevention adalah prosedur di mana individu, terutama yang memiliki ..., ditangani agar penyakit tidak terjadi.',['faktor risiko suatu penyakit','gejala awal suatu penyakit','riwayat keluarga yang sakit','penyakit kronis yang stabil','status gizi yang kurang baik'],'Definisi WHO menekankan individu dengan faktor risiko (risk factors) yang ditangani sebelum penyakit terjadi. Gejala awal bukan syarat, karena penanganan justru bisa dimulai sebelum gejala muncul.','',['1.01']],
+[1,'Menurut definisi WHO pada bahan, tindakan dokter tersebut paling tepat disebut...',['Pencegahan penyakit pada individu berisiko','Pengobatan kuratif pada pasien bergejala','Rehabilitasi pasien pascasakit kronis','Pembatasan kecacatan pada penyakit lanjut','Penanganan komplikasi pada pasien rawat inap'],'Pasien belum sakit tetapi memiliki faktor risiko, lalu ditangani dengan edukasi dan modifikasi gaya hidup: persis definisi disease prevention WHO. Tidak ada penyakit yang diobati, sehingga bukan kuratif atau pembatasan kecacatan.','Seorang pria 45 tahun datang untuk cek kesehatan rutin tanpa keluhan. Ia obesitas dan merokok. Dokter memberi edukasi, menyusun program perubahan gaya hidup, dan memantau tekanan darahnya.',['1.01']],
+[1,'Menurut WHO, penanganan dalam pencegahan penyakit biasanya dimulai pada saat...',['Sebelum tanda dan gejala muncul atau sesaat sesudahnya','Setelah diagnosis pasti ditegakkan di rumah sakit','Saat penyakit sudah memasuki stadium yang lanjut','Setelah komplikasi pertama kali muncul pada pasien','Saat pasien sudah memasuki masa pemulihan'],'WHO menyebut penanganan dimulai before signs and symptoms occur, or shortly thereafter. Stadium lanjut dan masa pemulihan sudah terlambat untuk disebut pencegahan menurut definisi ini.','',['1.02']],
+[1,'Bentuk penanganan dalam pencegahan penyakit yang disebut dalam definisi WHO adalah...',['Edukasi pasien, modifikasi gaya hidup, dan obat','Operasi, radioterapi, dan kemoterapi terarah','Isolasi, karantina, dan pelacakan kontak erat','Fisioterapi, terapi kerja, dan terapi wicara','Rawat inap, rawat jalan, dan rujukan berjenjang'],'WHO menyebut treatment can include patient education, lifestyle modification, and drugs. Pilihan lain adalah tindakan nyata di layanan kesehatan, tetapi tidak disebut dalam definisi tersebut.','',['1.03']],
+[1,'Definisi WHO kedua memandang pencegahan sebagai intervensi spesifik, berbasis populasi dan individu, untuk pencegahan...',['Primer dan sekunder (deteksi dini)','Sekunder dan tersier (rehabilitasi)','Primer dan tersier (rehabilitasi)','Tersier saja (pembatasan kecacatan)','Sekunder saja (deteksi dini)'],'Definisi kedua menyebut primary and secondary (early detection) prevention. Rehabilitasi (tersier) tidak tercantum dalam definisi ini.','',['1.04']],
+[1,'Tujuan intervensi pencegahan menurut definisi WHO kedua adalah meminimalkan...',['Beban penyakit dan faktor risiko terkait','Biaya rawat inap dan lama perawatan','Angka kematian bayi dan ibu hamil','Jumlah tenaga kesehatan yang dibutuhkan','Penggunaan obat dan alat kesehatan'],'WHO menulis aiming to minimize the burden of diseases and associated risk factors. Pilihan lain mungkin ikut turun sebagai dampak, tetapi bukan tujuan yang dirumuskan.','',['1.05']],
+[1,'Prinsip utama pencegahan penyakit menular adalah...',['Memutus rantai penularan','Meminimalisir faktor risiko','Membatasi kecacatan pasien','Mengembalikan pasien ke masyarakat','Menemukan kasus sedini mungkin'],'Slide prinsip pencegahan menuliskan penyakit menular dicegah dengan memutus rantai penularan. Meminimalisir faktor risiko adalah prinsip untuk penyakit tidak menular.','',['1.06']],
+[1,'Prinsip pencegahan yang mendasari seluruh rencana tersebut adalah...',['Memutus rantai penularan penyakit','Meminimalisir faktor risiko perilaku','Membatasi kecacatan akibat penyakit','Mengembalikan pasien ke masyarakat','Mempercepat masa pemulihan pasien'],'Diare adalah penyakit menular; desinfeksi, cuci tangan, dan memasak hingga matang adalah eliminasi etiologi, salah satu cara memutus rantai penularan. Faktor risiko perilaku adalah kerangka penyakit tidak menular.','Kasus diare di sebuah desa meningkat. Petugas puskesmas merencanakan desinfeksi sumber air, kampanye cuci tangan pakai sabun, dan anjuran memasak air serta makanan hingga matang.',['1.06']],
+[1,'Menurut slide prinsip pencegahan, rantai penularan diputus melalui...',['Eliminasi etiologi, pengendalian vektor, modifikasi lingkungan','Eliminasi etiologi, manajemen stres, perbaikan pola makan','Pengendalian vektor, rehabilitasi, pembatasan kecacatan','Modifikasi lingkungan, skrining, dan case finding aktif','Promosi kesehatan, rehabilitasi sosial, mobilisasi dini'],'Slide prinsip mencantumkan tiga cara: eliminasi etiologi, pengendalian vektor, dan modifikasi lingkungan. Manajemen stres dan pola makan adalah upaya penyakit tidak menular.','',['1.07']],
+[1,'Prinsip pencegahan penyakit tidak menular menurut bahan adalah...',['Meminimalisir faktor risiko','Memutus rantai penularan','Eliminasi agen etiologi','Pengendalian vektor penyakit','Modifikasi lingkungan fisik'],'Penyakit tidak menular tidak ditularkan, sehingga prinsipnya meminimalisir faktor risiko. Tiga pilihan lain adalah cara memutus rantai penularan pada penyakit menular.','',['1.08']],
+[1,'Prinsip pencegahan yang diterapkan dokter tersebut adalah...',['Meminimalisir faktor risiko penyakit','Memutus rantai penularan penyakit','Mengeliminasi agen etiologi penyakit','Mengendalikan vektor pembawa penyakit','Memodifikasi lingkungan penularan'],'Diabetes tipe 2 adalah penyakit tidak menular, sehingga pencegahannya menekan faktor risiko seperti pola makan dan kurang gerak. Agen, vektor, dan rantai penularan tidak relevan pada penyakit ini.','Seorang perempuan 50 tahun dengan riwayat keluarga diabetes melitus tipe 2 ingin mencegah penyakit itu. Dokter menganjurkan perbaikan pola makan dan olahraga teratur.',['1.08']],
+[1,'Berikut adalah upaya pencegahan penyakit tidak menular pada bahan, KECUALI...',['Penggunaan antibiotik','Manajemen stres','Stop alkohol','Lingkungan sehat','Perbaikan pola makan'],'Penggunaan antibiotik adalah eliminasi agen etiologi pada penyakit menular. Enam upaya PTM pada bahan: perbaikan pola makan, manajemen stres, olahraga, stop alkohol, berhenti merokok, lingkungan sehat.','',['1.09']],
+[1,'Kombinasi upaya pencegahan penyakit tidak menular dari bahan yang paling sesuai untuknya adalah...',['Berhenti merokok, manajemen stres, olahraga','Imunisasi, perbaikan gizi, alat pelindung diri','Desinfeksi, cuci tangan, penggunaan antibiotik','Skrining, case finding, dan pemeriksaan Pap smear','Pemberantasan sarang nyamuk, cegah genangan air'],'Tiga faktor risikonya (merokok, stres, kurang gerak) dijawab langsung oleh tiga dari enam upaya PTM. Imunisasi dan desinfeksi adalah strategi penyakit menular, sedangkan skrining adalah deteksi dini.','Seorang karyawan kantor 35 tahun merokok sebungkus sehari, sering lembur dengan tekanan kerja tinggi, dan hampir tidak pernah berolahraga.',['1.09']],
+// BAB 2
+[2,'Tiga unsur segitiga epidemiologi (epidemiologic triad) adalah...',['Agent, host, environment','Agent, vektor, reservoir','Host, vektor, lingkungan','Agent, host, dan vektor','Host, reservoir, lingkungan'],'Segitiga epidemiologi terdiri atas agent, host, dan environment. Vektor dan reservoir bukan sudut segitiga ini.','',['2.01']],
+[2,'Dalam segitiga epidemiologi, mahasiswa penghuni asrama berperan sebagai...',['Host','Agent','Environment','Vektor','Stimulus'],'Host adalah manusia yang dapat terkena penyakit; bakteri adalah agent dan dapur kotor adalah environment. Vektor dan stimulus bukan unsur segitiga epidemiologi.','Mahasiswa menganalisis wabah diare di asrama: bakteri ditemukan pada makanan, puluhan penghuni asrama jatuh sakit, dan dapur asrama dalam kondisi kotor.',['2.01','2.02']],
+[2,'Dalam segitiga epidemiologi pada bahan, gedung perkotaan, hutan, dan perairan dicontohkan sebagai unsur...',['Environment','Agent','Host','Vektor','Reservoir'],'Ketiganya menggambarkan lingkungan (environment). Agent digambarkan sebagai virus dan bakteri, host sebagai kelompok manusia.','',['2.02']],
+[2,'Strategi keempat pencegahan penyakit menular, di samping eliminasi agen etiologi, pengendalian vektor, dan modifikasi lingkungan, adalah...',['Proteksi host','Meminimalisir faktor risiko','Rehabilitasi sosial','Pembatasan kecacatan','Manajemen stres'],'Slide strategi penyakit menular menambahkan proteksi host (imunisasi, gizi, APD). Meminimalisir faktor risiko dan manajemen stres adalah ranah penyakit tidak menular.','',['2.03']],
+[2,'Strategi pencegahan penyakit menular yang dijalankan program tersebut adalah...',st(3),'Imunisasi dan perbaikan status gizi menguatkan manusianya (host), bukan menyingkirkan kuman atau vektor. Keduanya tercantum sebagai contoh proteksi host di bahan.','Puskesmas menjalankan program imunisasi campak untuk balita sekaligus pemberian makanan tambahan untuk memperbaiki status gizi balita kurang gizi.',['2.03','2.12','2.13']],
+[2,'Sterilisasi, desinfeksi, cuci tangan (PHBS), dan penggunaan antibiotik termasuk strategi...',st(0),'Keempatnya ditujukan untuk membunuh atau menyingkirkan penyebab penyakit, sehingga termasuk eliminasi agen etiologi. Modifikasi lingkungan pada bahan berisi masker, skrining darah transfusi, dan cegah genangan air.','',['2.04','2.05']],
+[2,'Menurut bahan, kebiasaan tersebut termasuk strategi pencegahan penyakit menular...',st(0),'Pemasakan bahan pangan hingga matang tercantum di eliminasi agen etiologi karena panas mematikan kuman penyebab. Tidak ada vektor yang dikendalikan dalam kebiasaan ini.','Seorang ibu selalu memasak daging ayam hingga matang sempurna agar keluarganya tidak terinfeksi Salmonella dari makanan.',['2.06']],
+[2,'Pada bahan, mencegah genangan air dikelompokkan ke dalam strategi...',st(2),'Bahan menempatkan mencegah genangan air di modifikasi lingkungan, walaupun berkaitan dengan nyamuk. Pengendalian vektor pada bahan berisi pemberantasan sarang nyamuk dan eliminasi vektor.','',['2.11','2.07']],
+[2,'Menurut bahan, kegiatan tersebut termasuk strategi...',st(1),'Pemberantasan sarang nyamuk tercantum sebagai contoh pengendalian vektor. Pengecoh terkuat adalah modifikasi lingkungan, yang pada bahan diwakili oleh mencegah genangan air.','Saat musim hujan, kader kesehatan menggerakkan warga melakukan pemberantasan sarang nyamuk (PSN) di seluruh RW untuk mencegah demam berdarah.',['2.07']],
+[2,'Eliminasi vektor pada bahan dicontohkan dengan...',['Pemeriksaan kesehatan hewan ternak','Pemeriksaan darah pada transfusi','Pemasakan bahan pangan hingga matang','Penggunaan masker dan alat proteksi','Perbaikan status gizi masyarakat'],'Bahan menulis eliminasi vektor, misal pemeriksaan kesehatan hewan ternak. Pemeriksaan darah transfusi adalah contoh modifikasi lingkungan.','',['2.08']],
+[2,'Menurut pengelompokan bahan, kegiatan tersebut termasuk strategi...',st(2),'Pemeriksaan darah pada transfusi tercantum di modifikasi lingkungan pada bahan. Pengecoh yang menggoda adalah eliminasi agen etiologi, tetapi kegiatan ini menyaring media penularannya, bukan membunuh kumannya.','Unit transfusi darah memeriksa setiap kantong darah donor terhadap HIV, hepatitis B, hepatitis C, dan sifilis sebelum diberikan kepada pasien.',['2.10']],
+[2,'Pada bahan, penggunaan masker dan alat proteksi dimasukkan ke modifikasi lingkungan, sedangkan penggunaan alat pelindung diri dimasukkan ke...',st(3),'Bahan memisahkan keduanya: masker dan alat proteksi di modifikasi lingkungan, sedangkan alat pelindung diri di proteksi host bersama imunisasi dan perbaikan gizi.','',['2.09','2.14']],
+[2,'Pasangan contoh yang keduanya termasuk proteksi host pada bahan adalah...',['Imunisasi dan perbaikan status gizi','Desinfeksi dan penggunaan antibiotik','Pemberantasan sarang nyamuk dan PSN','Skrining darah transfusi dan masker','Cegah genangan air dan sanitasi air'],'Proteksi host berisi imunisasi/vaksinasi, perbaikan status gizi, dan APD. Desinfeksi dan antibiotik adalah eliminasi agen etiologi.','',['2.12','2.13']],
+// BAB 3
+[3,'Dalam urutan lima level pencegahan Leavell & Clark, level keempat adalah...',lv(3),'Urutannya: health promotion, specific protection, early diagnosis and prompt treatment, disability limitation, rehabilitation. Disability limitation berada setelah diagnosis dini dan sebelum rehabilitasi.','',['3.01']],
+[3,'Urutan lima level pencegahan Leavell & Clark dari yang paling awal adalah...',['Promosi, perlindungan khusus, diagnosis dini, pembatasan cacat, rehabilitasi','Perlindungan khusus, promosi, diagnosis dini, pembatasan cacat, rehabilitasi','Promosi, perlindungan khusus, pembatasan cacat, diagnosis dini, rehabilitasi','Promosi, diagnosis dini, perlindungan khusus, pembatasan cacat, rehabilitasi','Promosi, perlindungan khusus, diagnosis dini, rehabilitasi, pembatasan cacat'],'Level bergerak dari orang sehat (promosi) ke orang berisiko (perlindungan khusus), lalu penyakit dini (diagnosis dini), penyakit yang sudah berjalan (pembatasan cacat), dan pemulihan (rehabilitasi).','',['3.01']],
+[3,'Level pencegahan yang bertujuan menjaga keseimbangan agent-host-lingkungan dengan meningkatkan daya tahan tubuh dan memperbaiki lingkungan adalah...',lv(0),'Itu definisi health promotion. Specific protection juga menyangkut agent-host-lingkungan, tetapi tujuannya menghentikan interaksi pada orang sehat yang berisiko, bukan menjaga keseimbangan secara umum.','',['3.02']],
+[3,'Level pencegahan Leavell & Clark yang sesuai dengan kegiatan ini adalah...',lv(0),'Senam rutin (olahraga teratur) dan penyuluhan (pendidikan kesehatan) untuk warga sehat tanpa risiko khusus adalah contoh health promotion. Tidak ada risiko spesifik yang dilindungi, sehingga bukan specific protection.','Karang taruna mengadakan senam pagi setiap Minggu dan penyuluhan gizi seimbang untuk seluruh warga desa yang sehat.',['3.02','3.04']],
+[3,'Berikut adalah contoh health promotion pada bahan, KECUALI...',['Penggunaan kondom','Penyediaan makanan sehat','Rekreasi','Olahraga teratur','Pendidikan kesehatan'],'Penggunaan kondom adalah contoh specific protection. Contoh health promotion: makanan sehat, higiene dan sanitasi lingkungan, pendidikan kesehatan, olahraga teratur, dan rekreasi.','',['3.03','3.04']],
+[3,'Menurut bahan, specific protection ditujukan pada...',['Orang sehat tetapi berisiko sakit','Pasien yang sudah sakit berat','Pasien pascasakit di masyarakat','Masyarakat umum tanpa risiko khusus','Pasien dengan penyakit stadium dini'],'Specific protection menghentikan interaksi agent-host-lingkungan pada orang sehat tetapi berisiko sakit. Masyarakat umum tanpa risiko khusus adalah sasaran health promotion.','',['3.05']],
+[3,'Level pencegahan Leavell & Clark yang diterapkan pada perawat tersebut adalah...',lv(1),'Perawat sehat tetapi berisiko tertular; vaksinasi dan APD menghentikan interaksi agent dan host pada dirinya. Ini specific protection, bukan health promotion yang bersifat umum.','Seorang perawat IGD yang sehat mendapat vaksinasi hepatitis B dan selalu memakai sarung tangan serta masker saat menangani pasien.',['3.05','3.06']],
+[3,'Menurut bahan, upaya tersebut paling tepat dimasukkan ke level...',lv(1),'Pengendalian sumber pencemaran tercantum sebagai contoh specific protection karena melindungi warga yang terpapar risiko tertentu. Health promotion lebih umum, misalnya penyediaan makanan sehat dan rekreasi.','Sebuah pabrik di dekat permukiman diwajibkan memasang instalasi pengolahan limbah untuk mengendalikan sumber pencemaran yang membahayakan warga sekitar.',['3.07']],
+[3,'Inti level early diagnosis and prompt treatment menurut bahan adalah...',['Menemukan penyakit sedini mungkin dan segera menatalaksananya','Menjaga keseimbangan agent, host, dan lingkungan sehari-hari','Menghentikan interaksi agent dan host pada orang yang berisiko','Mencegah penyakit menjadi berat dan mengurangi kecacatan','Mengembalikan pasien ke masyarakat agar hidup secara wajar'],'Level ini menemukan penyakit sedini mungkin lalu menatalaksananya segera dengan terapi tepat. Mencegah penyakit menjadi berat dan mengurangi kecacatan adalah definisi disability limitation.','',['3.08']],
+[3,'Level pencegahan yang dijalankan puskesmas adalah...',li(2),'IVA adalah contoh bahan untuk deteksi dini Ca cervix pada perempuan tanpa keluhan, sehingga termasuk diagnosis dini dan pengobatan tepat. Bukan perlindungan khusus karena tidak mencegah paparan, melainkan mencari penyakit yang mungkin sudah ada.','Puskesmas mengadakan pemeriksaan IVA massal bagi perempuan usia subur yang tidak memiliki keluhan, dan langsung menangani lesi yang ditemukan.',['3.08','3.11']],
+[3,'Contoh early diagnosis and prompt treatment pada bahan adalah...',['Case finding TB dan skrining anemia ibu hamil','Imunisasi anak dan penggunaan APD di tempat kerja','Mobilisasi dini dan golden period untuk stroke','Rehabilitasi narkotika dan pasien gangguan jiwa','Penyediaan makanan sehat dan rekreasi rutin'],'Case finding TB, skrining anemia ibu hamil, serta Pap smear/IVA adalah contoh diagnosis dini. Golden period stroke dan mobilisasi dini adalah disability limitation.','',['3.09','3.10']],
+[3,'Level pencegahan berupa penatalaksanaan adekuat untuk menyembuhkan, mencegah penyakit menjadi berat, dan mengurangi kemungkinan kecacatan adalah...',lv(3),'Itu definisi disability limitation. Early diagnosis berfokus menemukan penyakit sedini mungkin, bukan mencegah penyakit yang sudah berjalan menjadi berat.','',['3.12']],
+[3,'Menurut bahan, penanganan tim stroke tersebut termasuk level...',li(3),'Bahan mencantumkan golden period untuk stroke dan infark miokard sebagai contoh pembatasan kecacatan: penyakit sudah terjadi dan ditangani agar tidak berat dan tidak menimbulkan cacat. Pengecoh terkuat adalah diagnosis dini, tetapi stroke di sini sudah bermanifestasi jelas.','Seorang pria 60 tahun dibawa ke IGD dua jam setelah tiba-tiba lumpuh separuh badan. Tim stroke segera memberikan tatalaksana selama masih dalam golden period.',['3.12','3.13']],
+[3,'Menurut bahan, mobilisasi dini ini terutama dimaksudkan untuk...',['Mencegah penyakit menjadi berat dan kecacatan','Mengembalikan pasien bekerja di masyarakat','Menemukan penyakit lain sedini mungkin','Menghentikan interaksi agent dan host','Meningkatkan daya tahan tubuh orang sehat'],'Mobilisasi dini pasien rawat inap adalah contoh disability limitation, yang mencegah penyakit menjadi berat dan mengurangi kemungkinan kecacatan. Mengembalikan pasien bekerja adalah tujuan rehabilitasi setelah pulang.','Pasien pascaoperasi di bangsal rawat inap dianjurkan mulai duduk dan berjalan sejak hari pertama setelah operasi.',['3.14']],
+[3,'Tujuan rehabilitasi menurut bahan adalah...',['Pasien kembali ke masyarakat, hidup dan bekerja wajar','Penyakit ditemukan sedini mungkin dan segera diobati','Interaksi agent-host-lingkungan dihentikan dini','Penyakit tidak menjadi berat dan cacat berkurang','Keseimbangan agent-host-lingkungan tetap terjaga'],'Rehabilitasi mengembalikan pasien ke masyarakat agar dapat hidup dan bekerja secara wajar, atau tidak menjadi beban orang lain. Mencegah penyakit menjadi berat adalah disability limitation.','',['3.15']],
+[3,'Level pencegahan Leavell & Clark yang sesuai adalah...',li(4),'Rehabilitasi sosial bagi penyandang masalah sosial seperti narapidana tercantum di bahan; tujuannya agar ia kembali hidup dan bekerja wajar di masyarakat. Tidak ada penyakit yang sedang dicegah menjadi berat, sehingga bukan pembatasan kecacatan.','Seorang mantan narapidana mengikuti pelatihan keterampilan di balai sosial agar dapat kembali bekerja dan tidak bergantung pada keluarganya.',['3.15','3.17']],
+[3,'Pasangan contoh rehabilitasi yang tercantum di bahan adalah...',['Rehabilitasi narkotika dan gangguan jiwa','Case finding TB dan skrining anemia','Imunisasi anak dan penggunaan APD','Mobilisasi dini pasien rawat inap','Pengendalian sumber pencemaran'],'Bahan mencantumkan rehabilitasi narkotika, rehabilitasi pasien gangguan jiwa, dan rehabilitasi sosial. Mobilisasi dini terdengar seperti rehabilitasi, tetapi bahan memasukkannya ke disability limitation.','',['3.16']],
+// BAB 4
+[4,'Pada bagan riwayat alamiah penyakit, periode prepatogenesis berisi...',['Interaksi agent, host, lingkungan yang menghasilkan stimulus','Reaksi host terhadap stimulus sampai tahap pemulihan akhir','Lesi dini yang sudah dapat dikenali pada pemeriksaan klinis','Penyakit lanjut yang disertai komplikasi dan sekuele berat','Masa pemulihan pasien setelah melewati penyakit yang berat'],'Prepatogenesis adalah interrelasi agent, host, dan lingkungan yang menghasilkan stimulus. Reaksi host terhadap stimulus sudah masuk periode patogenesis.','',['4.01']],
+[4,'Urutan tahap periode patogenesis pada bagan adalah...',['Patogenesis awal, lesi dini tampak, penyakit lanjut, pemulihan','Lesi dini tampak, patogenesis awal, penyakit lanjut, pemulihan','Patogenesis awal, penyakit lanjut, lesi dini tampak, pemulihan','Patogenesis awal, lesi dini tampak, pemulihan, penyakit lanjut','Lesi dini tampak, penyakit lanjut, patogenesis awal, pemulihan'],'Bagan: early pathogenesis, discernible early lesions, advanced disease, lalu convalescence. Lesi baru dapat dikenali setelah patogenesis awal berjalan.','',['4.02']],
+[4,'Pada bagan Leavell & Clark, pencegahan primer mencakup level...',['Health promotion dan specific protection','Specific protection dan early diagnosis','Early diagnosis dan disability limitation','Disability limitation dan rehabilitation','Health promotion dan early diagnosis'],'Baris bawah bagan menaruh primary prevention di bawah health promotion dan specific protection. Early diagnosis sudah termasuk pencegahan sekunder.','',['4.03']],
+[4,'Menurut bagan, jenis dan level pencegahan program ini adalah...',jp(1),'Anak sehat yang berisiko diberi imunisasi spesifik: specific protection, yang termasuk pencegahan primer. Health promotion juga primer, tetapi bersifat umum dan tidak menyasar penyakit tertentu.','Dinas kesehatan memberikan imunisasi HPV kepada siswi kelas 5 sekolah dasar untuk mencegah kanker serviks di kemudian hari.',['4.03']],
+[4,'Pada bagan, disability limitation termasuk pencegahan...',['Sekunder, bersama early diagnosis','Tersier, bersama rehabilitation','Primer, bersama specific protection','Tersier, berdiri sendiri','Primer, bersama health promotion'],'Pada bagan ini secondary prevention membentang di bawah early diagnosis and prompt treatment serta disability limitation; tersier hanya rehabilitasi. Sebagian buku lain menaruh disability limitation di tersier, tetapi ikuti bagan pada bahan.','',['4.04']],
+[4,'Menurut bagan pada bahan, jenis dan level pencegahan tindakan ini adalah...',jp(3),'Penyakit sudah terjadi dan terapi adekuat diberikan untuk menghentikan proses penyakit serta mencegah komplikasi: disability limitation, yang di bagan ini termasuk pencegahan sekunder. Rehabilitasi baru dilakukan pada masa pemulihan.','Seorang pasien infark miokard segera dibawa ke rumah sakit dan mendapat terapi adekuat untuk menghentikan kerusakan jantung serta mencegah komplikasi dan kematian.',['4.04']],
+[4,'Pencegahan tersier menurut bagan berisi...',['Rehabilitation saja','Disability limitation saja','Rehabilitation dan disability limitation','Early diagnosis dan rehabilitation','Specific protection dan rehabilitation'],'Di bagan, tertiary prevention hanya berada di bawah kolom rehabilitation. Disability limitation masuk sekunder.','',['4.05']],
+[4,'Pada bagan, health promotion dan specific protection diterapkan pada...',['Periode prepatogenesis','Tahap patogenesis awal','Tahap penyakit lanjut','Tahap masa pemulihan','Tahap lesi dini tampak'],'Kedua panah dari health promotion dan specific protection menunjuk ke periode prepatogenesis, saat penyakit belum terjadi. Early diagnosis baru diterapkan pada patogenesis awal.','',['4.06']],
+[4,'Pada bagan, upaya ini berada pada tahap dan jenis pencegahan...',['Convalescence, pencegahan tersier','Advanced disease, pencegahan sekunder','Early pathogenesis, pencegahan sekunder','Prepatogenesis, pencegahan primer','Early lesions, pencegahan sekunder'],'Terapi kerja di rumah sakit (work therapy in hospitals) adalah isi kolom rehabilitation, yang panahnya menunjuk ke convalescence dan tergolong pencegahan tersier.','Pasien pascastroke yang kondisinya sudah stabil memasuki masa pemulihan. Ia menjalani terapi kerja di rumah sakit agar dapat memakai kemampuan yang tersisa secara maksimal.',['4.06','4.12','4.05']],
+[4,'Pada bagan, marriage counseling and sex education serta genetics dicantumkan di level...',lv(0),'Kolom health promotion berisi health education, gizi sesuai fase perkembangan, perkembangan kepribadian, perumahan dan kondisi kerja layak, konseling pernikahan dan edukasi seks, genetika, serta pemeriksaan selektif berkala.','',['4.07']],
+[4,'Pada bagan, periodic selective examinations dicantumkan di level...',lv(0),'Periodic selective examinations ada di kolom health promotion. Pengecoh terkuat adalah early diagnosis, yang memuat selective examinations tanpa kata periodic.','',['4.07']],
+[4,'Pada bagan, avoidance of allergens dan protection from carcinogens termasuk level...',lv(1),'Keduanya melindungi orang sehat dari paparan risiko tertentu, sehingga ada di kolom specific protection bersama imunisasi spesifik dan perlindungan dari bahaya kerja.','',['4.08']],
+[4,'Pada bagan Leavell & Clark, use of environmental sanitation diletakkan di level...',lv(1),'Bagan menaruh sanitasi lingkungan di specific protection. Slide health promotion pada bahan mencantumkan perbaikan hygiene dan sanitasi lingkungan sebagai promosi kesehatan, jadi perhatikan sumber yang ditanyakan.','',['4.08']],
+[4,'Case-finding individual dan massal, survei skrining, dan pemeriksaan selektif pada bagan termasuk level...',li(2),'Ketiganya mencari penyakit pada tahap awal, sehingga tercantum di early diagnosis and prompt treatment. Pemeriksaan selektif berkala yang bersifat rutin pada orang sehat justru ada di health promotion.','',['4.09']],
+[4,'Yang BUKAN tujuan early diagnosis and prompt treatment pada bagan adalah...',['Mengembalikan pasien bekerja penuh','Mencegah penyebaran penyakit menular','Mencegah komplikasi dan sekuele','Memperpendek masa disabilitas','Menyembuhkan dan mencegah proses penyakit'],'Empat tujuan ED&PT: menyembuhkan dan mencegah proses penyakit, mencegah penyebaran penyakit menular, mencegah komplikasi dan sekuele, memperpendek masa disabilitas. Pekerjaan sepenuh mungkin adalah isi kolom rehabilitasi.','',['4.10']],
+[4,'Tujuan early diagnosis and prompt treatment pada bagan yang paling khas dicapai kegiatan ini adalah...',['Mencegah penyebaran penyakit menular','Memperpendek masa disabilitas pasien','Menyediakan fasilitas pembatas disabilitas','Memaksimalkan kapasitas yang masih tersisa','Menghindarkan pasien dari paparan alergen'],'Menemukan dan mengobati kontak yang tertular memutus penularan TB ke orang lain. Fasilitas pembatas disabilitas dan kapasitas tersisa adalah isi kolom disability limitation dan rehabilitation.','Petugas puskesmas memeriksa seluruh anggota keluarga serumah pasien TB paru, lalu langsung mengobati anggota keluarga yang terbukti positif.',['4.10']],
+[4,'Penyediaan fasilitas untuk membatasi disabilitas dan mencegah kematian pada bagan termasuk level...',lv(3),'Kolom disability limitation berisi terapi adekuat untuk menghentikan proses penyakit serta penyediaan fasilitas untuk membatasi disabilitas dan mencegah kematian.','',['4.11']],
+[4,'Selective placement, work therapy in hospitals, dan use of sheltered colony pada bagan termasuk level...',lv(4),'Ketiganya membantu pasien yang sudah melewati penyakit agar kembali berfungsi dan bekerja, sehingga tercantum di kolom rehabilitation. Disability limitation masih berfokus menghentikan proses penyakit.','',['4.12']]
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
