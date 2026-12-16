@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:315;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Determined? — Determinants of Disease and Social Determinants of Health (Joko Mulyanto)</title>
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Determined?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Determinants of Disease and Social Determinants of Health · Department of Public Health and Community Medicine · Joko Mulyanto · Faculty of Medicine, Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>1. Konsep Determinan</h2>
+<p class="def"><strong>Determinant of health</strong> adalah setiap faktor, kejadian, atau karakteristik yang membawa perubahan pada status kesehatan — baik ke arah lebih baik maupun lebih buruk — dan dapat diukur pada tingkat individu (misalnya merokok) maupun populasi (misalnya akses air bersih). Sementara itu, <strong>risk factor</strong> adalah determinan yang berhubungan dengan probabilitas penyakit lebih tinggi dan umumnya diukur pada individu (misalnya hipertensi terhadap stroke).</p>
+
+<p>Dalam analisis kausal, determinan dibedakan berdasarkan kedekatannya dengan proses biologis penyakit. <strong>Determinan proximal (downstream)</strong> bekerja dekat dengan kejadian penyakit secara waktu dan biologis — seperti patogen, tekanan darah, pola makan, dan merokok. Sebaliknya, <strong>determinan distal (upstream)</strong> bekerja melalui faktor-faktor perantara — seperti pendapatan, pendidikan, perumahan, dan kebijakan — serta menentukan siapa yang lebih rentan terpajan faktor proximal.</p>
+
+<p class="klinis"><strong>Ilustrasi "Ask Why? Five Times" — Kasus Raka (3 tahun):</strong> Raka kembali dirawat di rumah sakit akibat diare. Jika kita bertanya "Mengapa?" lima kali berturut-turut, rantai kausalnya bergerak dari hilir ke hulu: (1) ia meminum air terkontaminasi bakteri; (2) keluarganya memakai sumur tak terlindung dekat jamban; (3) mereka menyewa rumah sempit di permukiman padat tanpa air perpipaan; (4) ayah buruh harian berpenghasilan tak tetap dan ibu hanya tamat SD; (5) desa tidak memiliki investasi air bersih dan pekerja informal minim perlindungan sosial. Penyebab di rekam medis adalah bakteri, tetapi determinannya menjangkau pendapatan, pendidikan, dan kebijakan.</p>
+
+<h3>Lima Kelompok Determinan Kesehatan</h3>
+<p>Determinan penyakit dikelompokkan menjadi lima domain yang saling berinteraksi. Perilaku individu dibentuk kuat oleh lingkungan sosial dan fisik, sehingga jarang merupakan murni "pilihan" pribadi.</p>
+
+<table>
+<thead><tr><th>Kelompok Determinan</th><th>Cakupan Utama</th><th>Contoh Kasus Hipertensi di Desa</th></tr></thead>
+<tbody>
+<tr><td><strong>Biologis / genetik</strong></td><td>Usia, jenis kelamin, riwayat keluarga, susunan genetik</td><td>Usia lanjut; orang tua menderita hipertensi</td></tr>
+<tr><td><strong>Perilaku</strong></td><td>Diet, aktivitas fisik, merokok, alkohol, kepatuhan minum obat</td><td>Makanan asin, merokok kretek, berhenti minum obat saat gejala hilang</td></tr>
+<tr><td><strong>Lingkungan fisik</strong></td><td>Air, sanitasi, udara, perumahan, tempat kerja</td><td>Asap dalam rumah; <em>heat stress</em> saat bertani</td></tr>
+<tr><td><strong>Sosial dan ekonomi</strong></td><td>Pendapatan, pendidikan, pekerjaan, gender, dukungan sosial, budaya</td><td>Pendapatan rendah, literasi kesehatan rendah, tak ada keluarga yang mengingatkan obat</td></tr>
+<tr><td><strong>Layanan kesehatan</strong></td><td>Akses, mutu, cakupan, tenaga kesehatan</td><td>Jarak jauh ke Posbindu, kekosongan obat, cakupan JKN</td></tr>
+</tbody>
+</table>
+
+<h3>Evolusi Model Kausasi dan Blum's Force Field</h3>
+<p>Pemikiran epidemiologi berkembang dari penyebab tunggal menuju kerangka struktural. Setiap model baru <strong>memperluas</strong> model sebelumnya, bukan menggantikannya — dokter tetap membutuhkan pengetahuan tentang patogen dan jalur patofisiologi.</p>
+
+<ol class="flow">
+<li><strong>1880-an · Germ theory (Koch)</strong> — satu agen menyebabkan satu penyakit.</li>
+<li><strong>1950–60-an · Triad and web of causation</strong> — interaksi <em>host–agent–environment</em> dan jaring multikausal.</li>
+<li><strong>1974 · Lalonde &amp; Blum</strong> — konsep <em>health fields</em> dan <em>force field</em> (lingkungan, perilaku, layanan kesehatan, herediter).</li>
+<li><strong>1991 · Dahlgren–Whitehead</strong> — lapisan pengaruh konsentris dari individu hingga masyarakat.</li>
+<li><strong>2008–2010 · WHO CSDH</strong> — determinan struktural dan perantara dengan fokus pada ekuitas kesehatan.</li>
+</ol>
+
+<p>Pada <strong>Blum's force field (H.L. Blum, 1974)</strong>, status kesehatan dibentuk oleh empat kekuatan utama: <strong>lingkungan</strong> (pengaruh terbesar, meliputi fisik, sosial-budaya, ekonomi, dan politik), <strong>perilaku/gaya hidup</strong> (sangat dibentuk oleh lingkungan), <strong>layanan kesehatan</strong> (mencakup promotif, preventif, kuratif, dan rehabilitatif — bukan sekadar pengobatan di hilir), serta <strong>herediter</strong> (pengaruh terkecil, berupa susunan genetik dan penyakit turunan).</p>
+
+<p class="awas"><strong>Peringatan Metodologis Blum:</strong> Angka yang sering dikutip dalam pengajaran di Indonesia — Lingkungan ≈ 45%, Perilaku ≈ 30%, Layanan kesehatan ≈ 20%, Herediter ≈ 5% — hanyalah <em>heuristik pengajaran</em>, <strong>BUKAN</strong> nilai terukur dari karya Blum. Keempat kekuatan tersebut saling tumpang tindih dan bekerja bersama.</p>
+
+<h3>Bukti Empiris: Pemicu Kematian Dini dan Beban Penyakit</h3>
+<p>Pada data estimasi kematian dini di Amerika Serikat (Schroeder, <em>NEJM</em> 2007 — <strong>bukan</strong> data Indonesia), proporsi penyebabnya adalah: pola perilaku ≈ 40%, predisposisi genetik ≈ 30%, kondisi sosial ≈ 15%, kekurangan layanan medis ≈ 10%, dan pajanan lingkungan ≈ 5%. Sementara itu, di Indonesia, lima faktor risiko teratas penyumbang hilangnya tahun hidup sehat (<em>DALYs</em>) tahun 2019 menurut GBD 2019 (<em>Lancet Global Health</em>, 2022) adalah:</p>
+
+<ol>
+<li><strong>Tekanan darah tinggi</strong> (<em>High blood pressure</em>)</li>
+<li><strong>Tembakau</strong> (<em>Tobacco</em>)</li>
+<li><strong>Diet tidak sehat</strong> (<em>Unhealthy diet</em>)</li>
+<li><strong>Glukosa darah puasa tinggi</strong> (<em>High fasting blood glucose</em>)</li>
+<li><strong>Indeks massa tubuh tinggi</strong> (<em>High body-mass index</em>)</li>
+</ol>
+
+<p>Kelima faktor risiko teratas Indonesia tersebut dibentuk oleh lingkungan sosial dan komersial, sekaligus seluruhnya dapat dideteksi dini di layanan kesehatan primer.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>2. SDOH dan Ekuitas</h2>
+<p class="def"><strong>Social Determinants of Health (SDOH)</strong> menurut WHO adalah faktor-faktor non-medis yang memengaruhi luaran kesehatan, mencakup kondisi tempat orang lahir, tumbuh, hidup, bekerja, dan menua, serta kekuatan dan sistem lebih luas (kebijakan ekonomi, norma sosial, politik) yang membentuk kondisi kehidupan sehari-hari.</p>
+
+<p>SDOH mencakup dua ranah utama: <strong>kondisi kehidupan sehari-hari</strong> (pendapatan, pendidikan, pekerjaan, perumahan, pangan, air dan sanitasi, dukungan sosial) serta <strong>distribusi kekuasaan dan sumber daya</strong> (kebijakan, tata kelola, norma sosial, peran gender, diskriminasi). Faktor-faktor ini disebut "sosial" karena dibentuk oleh masyarakat — sehingga <strong>dapat diubah</strong> oleh masyarakat — dan terdistribusi secara tidak merata.</p>
+
+<h3>Inequality vs Inequity &amp; Equality vs Equity</h3>
+<p>Membedakan ketidaksetaraan biologis yang wajar dari ketimpangan sosial yang tidak adil merupakan inti kesehatan masyarakat.</p>
+
+<table>
+<thead><tr><th>Istilah</th><th>Definisi</th><th>Contoh / Penerapan</th></tr></thead>
+<tbody>
+<tr><td><strong>Health inequality</strong></td><td>Segala perbedaan status kesehatan yang terukur antarkelompok</td><td>Lansia lebih sering mengalami stroke dibanding dewasa muda (terutama biologis dan wajar)</td></tr>
+<tr><td><strong>Health inequity</strong></td><td>Perbedaan kesehatan yang <strong>dapat dicegah, tidak perlu, dan tidak adil</strong> akibat cara masyarakat diorganisasi</td><td>Kematian ibu berkali-kali lebih tinggi di Papua dibanding DKI Jakarta</td></tr>
+<tr><td><strong>Equality</strong></td><td>Semua orang menerima jumlah sumber daya yang sama rata</td><td>Setiap wilayah mendapat alokasi layanan identik tanpa melihat beban masalah</td></tr>
+<tr><td><strong>Equity</strong></td><td>Sumber daya dialokasikan mengikuti kebutuhan agar setiap orang dapat mencapai derajat kesehatan yang sama</td><td>Dukungan tenaga, transportasi, dan fasilitas lebih besar bagi daerah terpencil</td></tr>
+</tbody>
+</table>
+
+<h3>The Social Gradient</h3>
+<p>Hubungan antara posisi sosial dan kesehatan tidak berhenti pada batas garis kemiskinan, melainkan membentuk tangga berjenjang yang disebut <strong>social gradient</strong>. Pada studi <strong>Whitehall</strong> (Marmot dkk., <em>Lancet</em> 1991, Whitehall II) terhadap pegawai negeri sipil Inggris — yang seluruhnya bekerja dan memiliki akses layanan kesehatan — angka mortalitas tetap meningkat pada setiap penurunan tangga jabatan. Artinya, bukan hanya kemiskinan ekstrem yang bermasalah; setiap tingkatan posisi sosial berkaitan langsung dengan derajat kesehatan.</p>
+
+<p class="klinis"><strong>Bukti Social Gradient di Indonesia:</strong> Prevalensi stunting mencapai <strong>29,8%</strong> pada kuintil rumah tangga termiskin dibanding <strong>19,8%</strong> secara nasional (SSGI 2024). Sementara itu, rasio kematian ibu mencapai <strong>565</strong> per 100.000 kelahiran hidup di Papua dibanding <strong>48</strong> di DKI Jakarta (LF SP2020).</p>
+
+<h3>Tiga Jalur dari Posisi Sosial Menuju Penyakit</h3>
+<p>Posisi sosial-ekonomi diterjemahkan menjadi penyakit melalui tiga jalur utama yang dapat diperlebar atau dipersempit oleh sistem kesehatan:</p>
+
+<ul>
+<li><strong>Jalur material:</strong> hunian padat, air tidak aman, kerawanan pangan, dan pekerjaan berbahaya — misalnya penularan TB yang mudah terjadi di rumah padat dengan ventilasi buruk.</li>
+<li><strong>Jalur psikososial:</strong> stres kronis, kontrol rendah atas pekerjaan atau hidup, dan minimnya dukungan sosial. Stres jangka panjang meningkatkan <strong>allostatic load</strong> (peningkatan tekanan darah, kortisol, dan inflamasi kronis), misalnya utang dan ketidakpastian kerja yang memperburuk hipertensi.</li>
+<li><strong>Jalur perilaku dan biologis:</strong> kebiasaan merokok, pola makan, aktivitas fisik, dan kepatuhan berobat yang dibentuk oleh apa yang terjangkau, tersedia, dan dianggap normal — misalnya rokok murah dan mi instan di warung desa.</li>
+<li><strong>Peran sistem kesehatan:</strong> jarak fasilitas, biaya, waktu tunggu, dan stigma menentukan siapa yang memperoleh pelayanan tepat waktu, sehingga sistem kesehatan dapat mempersempit maupun memperlebar kesenjangan.</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>3. Model Eco-Social</h2>
+<p class="def">Model <strong>eco-social</strong> dan <strong>WHO CSDH</strong> memetakan bagaimana faktor individu tertanam di dalam lapisan sosial, ekonomi, budaya, dan kebijakan politik, serta menjelaskan mekanisme timbulnya ketimpangan kesehatan (<em>health inequity</em>).</p>
+
+<h3>Model Pelangi Dahlgren &amp; Whitehead (1991)</h3>
+<p>Model Dahlgren dan Whitehead (1991) menggambarkan lima lapisan konsentris (seperti pelangi) dari inti individu yang tidak dapat diubah hingga konteks makro masyarakat:</p>
+
+<ol class="flow">
+<li><strong>Age, sex, hereditary factors</strong> (inti) — faktor usia, jenis kelamin, dan herediter.</li>
+<li><strong>Individual lifestyle factors</strong> — faktor gaya hidup dan perilaku individu.</li>
+<li><strong>Social and community networks</strong> — jejaring sosial, keluarga, dan dukungan komunitas.</li>
+<li><strong>Living and working conditions</strong> — kondisi hidup dan kerja, yang secara spesifik meliputi <em>agriculture and food production</em> (pertanian &amp; produksi pangan), <em>education</em> (pendidikan), <em>work environment</em> (lingkungan kerja), <em>unemployment</em> (pengangguran), <em>water and sanitation</em> (air &amp; sanitasi), <strong>health care services</strong> (layanan kesehatan), dan <em>housing</em> (perumahan).</li>
+<li><strong>General socioeconomic, cultural and environmental conditions</strong> (terluar) — kondisi sosial-ekonomi, budaya, dan lingkungan secara umum.</li>
+</ol>
+
+<h3>Kerangka Konseptual WHO CSDH (2008 / 2010)</h3>
+<p>Kerangka <em>Commission on Social Determinants of Health</em> (diadaptasi dari Solar &amp; Irwin, WHO 2010) memisahkan determinan hulu yang menciptakan stratifikasi sosial dari determinan perantara yang langsung memengaruhi kesehatan, lengkap dengan elemen pengikat dan umpan balik:</p>
+
+<ul>
+<li><strong>Structural determinants of health inequities</strong> terdiri atas dua kotak berurutan:
+  <ol>
+    <li><em>Socioeconomic and political context</em>: <strong>governance</strong> (tata kelola), <strong>macroeconomic policy</strong>, <strong>social policy</strong> (tenaga kerja, perumahan, pertanahan), <strong>public policy</strong> (pendidikan, kesehatan, perlindungan sosial), serta <strong>culture and values</strong>.</li>
+    <li><em>Socioeconomic position</em> (dibentuk oleh konteks di atas): <strong>social class</strong>, <strong>gender</strong>, <strong>ethnicity</strong>, <strong>education</strong>, <strong>occupation</strong>, dan <strong>income</strong>.</li>
+  </ol>
+</li>
+<li><strong>Intermediary determinants</strong> (dibentuk oleh posisi sosial-ekonomi) terdiri atas empat komponen: <strong>material circumstances</strong>, <strong>behaviours and biological factors</strong>, <strong>psychosocial factors</strong>, dan <strong>health system</strong>.</li>
+<li><strong>Social cohesion and social capital</strong>: elemen yang <strong>melintang (cut across)</strong> di antara posisi sosial-ekonomi dan determinan perantara.</li>
+<li><strong>Impact on equity in health and well-being</strong>: luaran akhir derajat kesehatan dan ekuitas.</li>
+<li><strong>Feedback loop (panah umpan balik):</strong> panah putus-putus kembali dari luaran kesehatan ke konteks sosial-ekonomi dan posisi sosial, menegaskan bahwa <em>penyakit dapat menurunkan pendapatan dan posisi sosial seseorang</em>.</li>
+</ul>
+
+<h3>Perbandingan Tiga Model Klasik</h3>
+<p>Pemilihan model bergantung pada pertanyaan analisis. Dalam mini-riset lapangan, gunakan <strong>Dahlgren–Whitehead</strong> untuk mendaftar seluruh determinan yang ada, lalu gunakan <strong>WHO CSDH</strong> untuk menjelaskan mengapa kelompok tertentu lebih dirugikan.</p>
+
+<table>
+<thead><tr><th>Model</th><th>Pertanyaan Utama</th><th>Keunggulan</th><th>Keterbatasan</th></tr></thead>
+<tbody>
+<tr><td><strong>Blum (1974)</strong></td><td>Kekuatan apa yang membentuk status kesehatan?</td><td>Sederhana; berguna untuk perencanaan program</td><td>Persentase tidak terukur; sedikit menunjukkan interaksi antarfaktor</td></tr>
+<tr><td><strong>Dahlgren–Whitehead (1991)</strong></td><td>Lapisan apa yang mengelilingi individu?</td><td>Mudah memetakan determinan bagi individu atau komunitas</td><td>Tidak menunjukkan jalur kausal atau kelompok mana yang lebih terpajan</td></tr>
+<tr><td><strong>WHO CSDH (2008/2010)</strong></td><td>Mengapa kesehatan tidak merata, dan lewat jalur apa?</td><td>Menjelaskan <em>inequity</em>; memisahkan struktural &amp; perantara; mengarahkan aksi kebijakan</td><td>Lebih kompleks; lebih sulit diukur di tingkat lokal</td></tr>
+</tbody>
+</table>
+
+<h3>Ekstensi Pasca-1991 (Melampaui Model Klasik)</h3>
+<p>Perkembangan kontemporer menambahkan tiga perspektif yang melengkapi model klasik:</p>
+
+<ul>
+<li><strong>Commercial determinants:</strong> bagaimana produk dan praktik korporasi memengaruhi kesehatan, seperti pemasaran tembakau, minuman berpemanis, pangan ultra-proses, serta lobi menentang kebijakan kesehatan.</li>
+<li><strong>Intersectionality:</strong> berbagai kerugian sosial yang saling bergabung sehingga menciptakan hambatan jauh lebih berat daripada prediksi satu faktor tunggal — misalnya seorang perempuan lansia miskin di perdesaan dengan disabilitas.</li>
+<li><strong>Environmental and planetary determinants:</strong> perubahan iklim, polusi udara, dan banjir menciptakan pajanan kesehatan baru dan paling awal menghantam kelompok miskin.</li>
+</ul>
+
+<p class="awas"><strong>Catatan Batas Model:</strong> <em>Commercial determinants</em>, <em>intersectionality</em>, serta <em>environmental and planetary determinants</em> adalah ekstensi pasca-1991 — <strong>BUKAN</strong> lapisan asli dalam diagram pelangi Dahlgren–Whitehead (1991).</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>4. Kasus di Indonesia</h2>
+<p class="def">Tiga masalah kesehatan prioritas Indonesia — <strong>tuberkulosis (TB)</strong>, <strong>stunting</strong>, dan <strong>kematian ibu</strong> — memperlihatkan bagaimana determinan struktural, material, psikososial, dan sistem kesehatan bekerja bersamaan di lapangan.</p>
+
+<h3>Kasus 1 · Tuberkulosis (TB) di Indonesia</h3>
+<p>Menurut <em>WHO Global TB Report 2025</em>, Indonesia menyumbang <strong>10%</strong> kasus TB dunia pada 2024 — tertinggi kedua di dunia setelah India (<strong>25%</strong>). Jika dipetakan dengan kerangka WHO CSDH, determinan TB di Indonesia meliputi: <strong>struktural</strong> (kemiskinan, kerja informal tanpa cuti sakit, pendidikan rendah), <strong>material</strong> (rumah padat kurang ventilasi, kurang gizi), <strong>perilaku/biologis</strong> (merokok, diabetes, HIV, putus obat), <strong>psikososial</strong> (stigma yang menunda pencarian pengobatan), dan <strong>sistem kesehatan</strong> (<em>under-diagnosis</em>, pengobatan di klinik swasta yang tidak melapor atau tidak mengikuti pedoman nasional).</p>
+
+<p class="klinis"><strong>Kisah Pak Rahmat (42 tahun, nelayan dengan TB):</strong> Ia berhenti minum obat setelah 2 bulan. Di rumah, 6 orang tinggal dalam 2 kamar dekat pelabuhan dengan jendela tertutup malam hari. Ia melaut berhari-hari dengan upah per tangkapan sehingga setiap kunjungan ke klinik berarti kehilangan pendapatan harian. Di desa, ia menyembunyikan diagnosis karena tetangga menyebut TB penyakit "kotor", lalu berhenti minum obat ketika merasa membaik. Rekam medis melabelinya <em>"non-compliant"</em>, padahal dosis terlewat mencerminkan hambatan perumahan, pekerjaan, dan stigma — bukan karakter buruk.</p>
+
+<h3>Kasus 2 · Stunting dan 1.000 Hari Pertama Kehidupan</h3>
+<p><strong>Stunting</strong> didefinisikan sebagai tinggi badan menurut umur di bawah <strong>−2 SD</strong> standar WHO. Berdasarkan data Kemenkes (SSGI 2024), prevalensi stunting balita Indonesia sebesar <strong>19,8%</strong> pada 2024 (turun dari <strong>21,5%</strong> pada 2023), namun mencapai <strong>29,8%</strong> pada kuintil rumah tangga termiskin. Kerangka konseptual <strong>UNICEF</strong> membagi penyebabnya menjadi tiga tingkat:</p>
+
+<ol class="flow">
+<li><strong>Immediate (langsung):</strong> asupan gizi tidak adekuat dan infeksi berulang (diare, cacingan).</li>
+<li><strong>Underlying (tak langsung):</strong> kerawanan pangan rumah tangga, praktik pemberian makan dan pengasuhan yang buruk, air dan sanitasi tidak aman, serta akses layanan kesehatan terbatas (ANC, Posyandu, imunisasi).</li>
+<li><strong>Basic (dasar):</strong> kemiskinan, pendidikan ibu rendah, pernikahan dini, norma gender, serta kebijakan pangan, air, dan perlindungan sosial.</li>
+</ol>
+
+<p class="klinis"><strong>Kisah Bu Lastri dan Nisa (1.000 Hari Pertama Kehidupan):</strong> Bu Lastri menikah muda setelah lulus SMP, mengalami anemia pada usia 19 tahun, dan hanya menjalani 2 kali kunjungan ANC. Saat Nisa berusia 3 bulan, ia kembali bekerja di sawah sehingga ASI eksklusif terhenti dan susu formula dicampur air sumur. Pada usia 6–24 bulan, jajanan kemasan murah menggantikan makanan rumah dan Nisa mengalami diare berulang; pada usia 2 tahun, tinggi menurut umurnya berada di bawah −2 SD. Pendidikan, pekerjaan, air, dan pasar membentuk tiap tahap 1.000 HPK.</p>
+
+<h3>Kasus 3 · Kematian Ibu dan Model Three Delays</h3>
+<p>Angka kematian ibu Indonesia tercatat <strong>144</strong> per 100.000 kelahiran hidup (SUPAS 2025), turun dari <strong>189</strong> pada 2020. Namun ketimpangan antarwilayah sangat tajam: sekitar <strong>12 kali</strong> lebih tinggi di Papua (<strong>565</strong>) dibanding DKI Jakarta (<strong>48</strong>) pada 2020 (LF SP2020). Model <strong>Three Delays</strong> (Thaddeus &amp; Maine, 1994) mengurai keterlambatan fatal menjadi tiga tahap:</p>
+
+<ol class="flow">
+<li><strong>Delay 1 (Memutuskan mencari pertolongan):</strong> tidak mengenali tanda bahaya, keputusan berada di tangan suami atau sesepuh, kekhawatiran biaya, dan kepercayaan pada dukun bersalin.</li>
+<li><strong>Delay 2 (Mencapai fasilitas):</strong> jarak jauh, kondisi jalan buruk, tidak ada transportasi malam hari, serta kebutuhan uang tunai untuk transportasi meskipun memiliki JKN.</li>
+<li><strong>Delay 3 (Menerima layanan adekuat):</strong> keterlambatan rujukan, tidak tersedianya darah transfusi, serta kekurangan dokter spesialis obstetri dan bidan di daerah terpencil.</li>
+</ol>
+
+<h3>Determinan Hulu Bersama (Shared Upstream Determinants)</h3>
+<p>Ketiga masalah tersebut berbagi akar hulu yang sama, sehingga satu intervensi hulu dapat menurunkan beberapa penyakit sekaligus.</p>
+
+<table>
+<thead><tr><th>Determinan Hulu Bersama</th><th>Tuberkulosis (TB)</th><th>Stunting</th><th>Kematian Ibu</th></tr></thead>
+<tbody>
+<tr><td><strong>Kemiskinan &amp; kerja informal</strong></td><td>Hilang pendapatan saat berobat</td><td>Kerawanan pangan; cepat kembali bekerja</td><td>Biaya transportasi ke fasilitas</td></tr>
+<tr><td><strong>Pendidikan &amp; gender</strong></td><td>Terlambat mencari pengobatan</td><td>Praktik pemberian makan; pernikahan dini</td><td>Siapa yang memutuskan mencari pertolongan</td></tr>
+<tr><td><strong>Perumahan, air, sanitasi</strong></td><td>Kepadatan hunian</td><td>Diare berulang</td><td>Risiko infeksi</td></tr>
+<tr><td><strong>Sistem kesehatan</strong></td><td><em>Under-diagnosis</em></td><td>Cakupan Posyandu</td><td>Rujukan dan ketersediaan darah</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>5. Peran Dokter</h2>
+<p class="def"><strong>Proportionate universalism</strong> (Marmot Review, 2010) adalah prinsip penyelenggaraan layanan kesehatan untuk semua orang (universal), disertai skala dan intensitas upaya yang lebih besar bagi kelompok yang lebih membutuhkan — menjembatani kesenjangan tanpa menyingkirkan populasi umum.</p>
+
+<h3>Aksi Dokter pada Tiga Tingkat</h3>
+<p>Dokter berperan melampaui terapi klinis melalui tiga tingkat aksi yang saling melengkapi:</p>
+
+<table>
+<thead><tr><th>Tingkat Aksi</th><th>Prinsip</th><th>Tindakan Konkret</th></tr></thead>
+<tbody>
+<tr><td><strong>Pasien individu</strong></td><td><em>Ask and adapt</em></td><td>Menggali riwayat sosial (pekerjaan, hunian, pendapatan, dukungan); menyesuaikan rencana terapi (jadwal, biaya, pengawas minum obat); merujuk ke bantuan sosial (PKH, BPJS PBI)</td></tr>
+<tr><td><strong>Komunitas</strong></td><td><em>Find and target</em></td><td>Melakukan diagnosis komunitas berbasis data lokal; bermitra dengan kader, Posyandu, dan Posbindu; memfokuskan intervensi pada kelompok dengan indeks terburuk</td></tr>
+<tr><td><strong>Kebijakan</strong></td><td><em>Advocate and connect</em></td><td>Membawa data kesehatan ke perencanaan desa/kabupaten; mendukung aksi lintas sektor (air bersih, sekolah, perumahan); menerapkan <strong>Health in All Policies</strong></td></tr>
+</tbody>
+</table>
+
+<h3>Memetakan Determinan dalam Mini-Riset Puskesmas</h3>
+<p>Saat menyusun mini-riset di Puskesmas, lima lapisan Dahlgren–Whitehead dapat langsung dihubungkan ke sumber data lokal:</p>
+
+<table>
+<thead><tr><th>Lapisan Dahlgren–Whitehead</th><th>Fokus Pengamatan</th><th>Sumber Data Puskesmas / Lokal</th></tr></thead>
+<tbody>
+<tr><td><strong>Usia, jenis kelamin, herediter</strong></td><td>Struktur usia–jenis kelamin kasus dan populasi</td><td>Register Puskesmas, proyeksi BPS</td></tr>
+<tr><td><strong>Gaya hidup individu</strong></td><td>Merokok, diet, aktivitas fisik, kepatuhan</td><td>Data Posbindu, wawancara</td></tr>
+<tr><td><strong>Jejaring sosial &amp; komunitas</strong></td><td>Dukungan keluarga, keaktifan kader, kelompok masyarakat</td><td>Wawancara kader dan keluarga</td></tr>
+<tr><td><strong>Kondisi hidup &amp; kerja</strong></td><td>Air, jamban, perumahan, pekerjaan, akses layanan</td><td>Data keluarga PIS-PK, laporan sanitasi, observasi</td></tr>
+<tr><td><strong>Kondisi umum</strong></td><td>Anggaran desa, kebijakan lokal, budaya, lingkungan</td><td>Kantor desa, Dinas Kesehatan, tokoh masyarakat</td></tr>
+</tbody>
+</table>
+
+<p class="klinis"><strong>Langkah Lanjutan dengan WHO CSDH:</strong> Setelah seluruh determinan terpetakan melalui lima lapisan Dahlgren–Whitehead, gunakan kerangka WHO CSDH untuk menanyakan kelompok mana yang paling terdampak dan melalui jalur mana (material, psikososial, perilaku/biologis, atau sistem kesehatan), lalu arahkan proposal penyuluhan kesehatan tepat pada jalur tersebut.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META = {
+  id: 'k16-k18-health-determinants',
+  bab: [
+    'Konsep Determinan',
+    'SDOH dan Ekuitas',
+    'Model Eco-Social',
+    'Kasus di Indonesia',
+    'Peran Dokter'
+  ]
+};
+
+const QRAW = [
+  // ================= BAB 1: KONSEP DETERMINAN =================
+  [1,
+    'Pada pendekatan "Ask Why? Five Times" untuk kasus Raka (3 tahun) dengan diare berulang, temuan apakah yang berada pada tingkat paling hulu (pertanyaan "Mengapa?" kelima)?',
+    [
+      'Desa belum memiliki investasi air bersih dan pekerja informal minim perlindungan sosial',
+      'Keluarga mengambil air dari sumur tak terlindung yang letaknya dekat dengan jamban',
+      'Anak meminum air yang terkontaminasi bakteri penyebab infeksi saluran cerna akut',
+      'Keluarga menyewa rumah sempit di permukiman padat tanpa sambungan air perpipaan',
+      'Ayah bekerja sebagai buruh harian berpenghasilan tak tetap dan ibu hanya tamat SD'
+    ],
+    'Rantai "Why?" kelima pada kasus Raka mengungkap determinan struktural paling hulu: ketiadaan investasi air bersih desa dan minimnya perlindungan sosial pekerja informal.',
+    'Raka, 3 tahun, kembali dirawat di rumah sakit akibat diare berulang. Tim kesehatan masyarakat menelusuri penyebabnya melalui lima pertanyaan "Mengapa?" berturut-turut.',
+    ['b01']
+  ],
+  [1,
+    'Pernyataan manakah yang paling tepat membedakan determinant of health dengan risk factor?',
+    [
+      'Determinant dapat mengubah kesehatan ke arah lebih baik atau buruk, sedangkan risk factor terkait probabilitas penyakit lebih tinggi',
+      'Determinant selalu diukur pada tingkat individu, sedangkan risk factor hanya dapat diukur pada tingkat populasi',
+      'Determinant hanya mencakup faktor biologis dan genetik, sedangkan risk factor mencakup seluruh faktor sosial-ekonomi',
+      'Determinant selalu bersifat negatif bagi kesehatan, sedangkan risk factor dapat bersifat protektif maupun merugikan',
+      'Determinant hanya berlaku untuk penyakit menular akut, sedangkan risk factor khusus untuk penyakit tidak menular kronis'
+    ],
+    'Determinant of health mencakup faktor yang mengubah status kesehatan ke arah lebih baik atau buruk (tingkat individu maupun populasi), sedangkan risk factor adalah determinan yang meningkatkan probabilitas penyakit dan umumnya diukur pada individu.',
+    null,
+    ['b02']
+  ],
+  [1,
+    'Dalam sebuah survei kecamatan, akses air bersih perpipaan dikaitkan dengan penurunan angka diare balita, sedangkan tekanan darah tinggi pada pasien dikaitkan dengan peningkatan kejadian stroke. Klasifikasi paling tepat untuk kedua variabel tersebut adalah:',
+    [
+      'Akses air bersih merupakan determinant tingkat populasi; hipertensi merupakan risk factor tingkat individu',
+      'Akses air bersih merupakan risk factor tingkat individu; hipertensi merupakan determinant tingkat populasi',
+      'Keduanya semata-mata merupakan risk factor biologis yang hanya dapat diukur pada pasien rawat jalan',
+      'Akses air bersih merupakan faktor proximal biologis; hipertensi merupakan faktor distal tingkat kebijakan',
+      'Keduanya tidak termasuk determinant of health karena akses air bersih bukan faktor klinis medis'
+    ],
+    'Akses air bersih adalah contoh determinant of health pada tingkat populasi yang mengubah status kesehatan ke arah lebih baik, sedangkan hipertensi adalah contoh risk factor tingkat individu untuk stroke.',
+    'Seorang dokter Puskesmas sedang membedakan variabel populasi dan individu dalam laporan epidemiologi kecamatan.',
+    ['b02']
+  ],
+  [1,
+    'Manakah pasangan faktor berikut yang seluruhnya termasuk determinan proximal (downstream)?',
+    [
+      'Paparan patogen, tekanan darah tinggi, pola makan, dan kebiasaan merokok',
+      'Pendapatan keluarga, tingkat pendidikan ibu, kebijakan pajak, dan perumahan',
+      'Investasi air bersih desa, perlindungan sosial, upah harian, dan kepadatan hunian',
+      'Tata kelola pemerintahan, norma gender, kebijakan tenaga kerja, dan diskriminasi',
+      'Pendidikan sekolah dasar, status pekerjaan informal, anggaran desa, dan literasi'
+    ],
+    'Determinan proximal (downstream) bekerja dekat dengan kejadian penyakit secara waktu dan biologis, seperti patogen, tekanan darah, pola makan, dan merokok.',
+    null,
+    ['b03']
+  ],
+  [1,
+    'Dalam evaluasi kasus stroke di sebuah desa, tim menemukan bahwa rendahnya pendidikan dan pendapatan tidak tetap membuat warga lebih sering mengonsumsi makanan asin murah dan jarang kontrol tekanan darah. Peran pendidikan dan pendapatan dalam jalur tersebut adalah sebagai:',
+    [
+      'Determinan distal (upstream) yang membentuk siapa yang terpajan faktor proximal',
+      'Determinan proximal (downstream) yang langsung merusak endotel pembuluh darah',
+      'Faktor biologis herediter yang tidak dapat dimodifikasi oleh intervensi kebijakan',
+      'Indikator keluaran layanan kuratif yang hanya diukur di unit gawat darurat',
+      'Faktor kausal tunggal yang menggantikan peran tekanan darah dalam patogenesis stroke'
+    ],
+    'Determinan distal (upstream) seperti pendidikan dan pendapatan bekerja melalui faktor perantara dan menentukan siapa yang lebih banyak terpajan determinan proximal (diet asin, hipertensi tak terkontrol).',
+    'Puskesmas meneliti tingginya angka stroke di desa binaan dengan menelusuri riwayat sosial-ekonomi dan pola konsumsi warga.',
+    ['b03']
+  ],
+  [1,
+    'Pada kasus hipertensi di sebuah desa, faktor "asap dalam rumah dan heat stress saat bertani" termasuk dalam kelompok determinan:',
+    [
+      'Lingkungan fisik',
+      'Sosial dan ekonomi',
+      'Perilaku individu',
+      'Biologis dan genetik',
+      'Layanan kesehatan'
+    ],
+    'Air, sanitasi, udara (termasuk asap dalam rumah), perumahan, dan kondisi tempat kerja (seperti heat stress saat bertani) termasuk kelompok determinan lingkungan fisik.',
+    null,
+    ['b04']
+  ],
+  [1,
+    'Seorang petani berusia 63 tahun dengan riwayat ayah hipertensi sering makan lauk asin, merokok kretek, dan berhenti minum amlodipin saat pusingnya reda. Jarak rumahnya jauh dari Posbindu dan ia tinggal sendiri tanpa keluarga yang mengingatkan obat. Pernyataan manakah yang paling tepat menggambarkan kasus ini?',
+    [
+      'Kelima kelompok determinan saling berinteraksi sehingga perilaku berhenti obat bukan murni pilihan pribadi',
+      'Masalah utama pasien murni merupakan kegagalan perilaku individu yang terpisah dari lingkungan sosial',
+      'Faktor layanan kesehatan tidak berperan karena pasien sudah pernah mendapatkan resep obat sebelumnya',
+      'Faktor biologis usia dan riwayat keluarga meniadakan pengaruh jarak Posbindu dan ketiadaan dukungan',
+      'Hanya faktor genetik dan diet asin yang dapat dikategorikan sebagai determinan penyakit pasien'
+    ],
+    'Kelima kelompok determinan (biologis, perilaku, lingkungan fisik, sosial-ekonomi, layanan kesehatan) saling berinteraksi; perilaku pasien dibentuk oleh lingkungan sosial dan fisik, sehingga jarang murni "pilihan" individu.',
+    'Dokter Puskesmas mengaudit penyebab hipertensi tidak terkontrol pada petani lansia di wilayah kerjanya.',
+    ['b04']
+  ],
+  [1,
+    'Urutan kronologis yang benar mengenai perkembangan model kausasi penyakit dari tahun 1880-an hingga 2010 adalah:',
+    [
+      'Germ theory → Triad & web of causation → Lalonde & Blum → Dahlgren–Whitehead → WHO CSDH',
+      'Germ theory → Lalonde & Blum → Triad & web of causation → WHO CSDH → Dahlgren–Whitehead',
+      'Triad & web of causation → Germ theory → Dahlgren–Whitehead → Lalonde & Blum → WHO CSDH',
+      'Germ theory → Triad & web of causation → Dahlgren–Whitehead → Lalonde & Blum → WHO CSDH',
+      'Lalonde & Blum → Germ theory → Triad & web of causation → Dahlgren–Whitehead → WHO CSDH'
+    ],
+    'Evolusi pemikiran kausasi bergerak dari 1880-an (Germ theory/Koch), 1950–60-an (Triad & web), 1974 (Lalonde & Blum), 1991 (Dahlgren–Whitehead), hingga 2008–2010 (WHO CSDH), di mana tiap model memperluas model sebelumnya.',
+    null,
+    ['b05']
+  ],
+  [1,
+    'Dalam model Blum\'s force field (H.L. Blum, 1974), kekuatan manakah yang diposisikan memiliki pengaruh paling besar dan paling kecil terhadap status kesehatan?',
+    [
+      'Lingkungan paling besar; herediter paling kecil',
+      'Layanan kesehatan paling besar; perilaku paling kecil',
+      'Perilaku paling besar; layanan kesehatan paling kecil',
+      'Herediter paling besar; lingkungan paling kecil',
+      'Layanan kesehatan paling besar; herediter paling kecil'
+    ],
+    'Blum (1974) menempatkan lingkungan (fisik, sosial-budaya, ekonomi, politik) sebagai kekuatan terbesar dan herediter sebagai kekuatan terkecil terhadap status kesehatan.',
+    null,
+    ['b06']
+  ],
+  [1,
+    'Seorang kepala Puskesmas berpendapat bahwa dalam model Blum, komponen layanan kesehatan cukup berfokus pada pengobatan pasien sakit di poliklinik. Koreksi paling tepat terhadap pendapat tersebut adalah:',
+    [
+      'Layanan kesehatan dalam model Blum mencakup promotif, preventif, kuratif, dan rehabilitatif',
+      'Layanan kesehatan dalam model Blum hanya mencakup tindakan rehabilitatif pasca rawat inap',
+      'Layanan kesehatan merupakan kekuatan terbesar sehingga tidak memerlukan intervensi lingkungan',
+      'Layanan kesehatan dalam model Blum sepenuhnya identik dengan cakupan asuransi swasta',
+      'Layanan kesehatan tidak termasuk dalam empat kekuatan utama model Blum\'s force field'
+    ],
+    'Dalam Blum\'s force field, layanan kesehatan meliputi seluruh spektrum promotif, preventif, kuratif, dan rehabilitatif — bukan sekadar pengobatan di hilir.',
+    'Dalam lokakarya mini Puskesmas, tim mendiskusikan alokasi program berdasarkan model Blum\'s force field.',
+    ['b06']
+  ],
+  [1,
+    'Di banyak bahan ajar di Indonesia, model Blum sering dikutip dengan angka Lingkungan ≈ 45%, Perilaku ≈ 30%, Layanan kesehatan ≈ 20%, dan Herediter ≈ 5%. Bagaimana status ilmiah angka-angka tersebut?',
+    [
+      'Hanya heuristik pengajaran, bukan nilai terukur dari karya asli Blum',
+      'Hasil pengukuran epidemiologis langsung Blum pada populasi Amerika Serikat 1974',
+      'Standar baku WHO untuk menghitung alokasi anggaran kementerian kesehatan',
+      'Data hasil sensus kesehatan nasional Indonesia yang diadaptasi ke model Blum',
+      'Proporsi pasti yang bersifat saling lepas tanpa tumpang tindih antar empat kekuatan'
+    ],
+    'Persentase 45/30/20/5 hanyalah heuristik pengajaran populer di Indonesia, BUKAN nilai terukur dari karya Blum, karena keempat kekuatan saling tumpang tindih dan bekerja bersama.',
+    null,
+    ['b07']
+  ],
+  [1,
+    'Mahasiswa kedokteran menulis di laporan mini-risetnya: "Berdasarkan pengukuran empiris H.L. Blum tahun 1974, lingkungan menyumbang tepat 45% penyakit di desa kami dan tidak berinteraksi dengan perilaku." Kesalahan konseptual utama dalam pernyataan tersebut adalah:',
+    [
+      'Menganggap angka heuristik 45% sebagai nilai terukur dan mengabaikan tumpang tindih antarkekuatan',
+      'Menyebut lingkungan sebagai kekuatan terbesar padahal herediter jauh lebih dominan menurut Blum',
+      'Menggunakan tahun 1974 padahal Blum menerbitkan model force field tersebut pada tahun 1991',
+      'Memasukkan faktor perilaku karena perilaku hanya dikenal dalam model WHO CSDH tahun 2010',
+      'Mengabaikan bahwa angka 45% tersebut sebenarnya berasal dari studi Schroeder tahun 2007'
+    ],
+    'Blum tidak pernah mengukur persentase tetap (45/30/20/5 hanya heuristik pengajaran), dan keempat kekuatan dalam force field saling tumpang tindih serta bekerja bersama.',
+    'Dosen pembimbing mengoreksi draf tinjauan pustaka mini-riset mahasiswa kedokteran di Puskesmas.',
+    ['b07']
+  ],
+  [1,
+    'Menurut estimasi penyebab kematian dini di Amerika Serikat oleh Schroeder (NEJM, 2007), dua kontributor terbesar secara berurutan adalah:',
+    [
+      'Pola perilaku (≈40%) dan predisposisi genetik (≈30%)',
+      'Kondisi sosial (≈40%) dan kekurangan layanan medis (≈30%)',
+      'Pajanan lingkungan (≈40%) dan pola perilaku (≈30%)',
+      'Kekurangan layanan medis (≈40%) dan predisposisi genetik (≈30%)',
+      'Predisposisi genetik (≈40%) dan pajanan lingkungan (≈30%)'
+    ],
+    'Estimasi AS oleh Schroeder (NEJM 2007 — bukan data Indonesia) mencatat pola perilaku ≈40%, predisposisi genetik ≈30%, kondisi sosial ≈15%, kekurangan layanan medis ≈10%, dan pajanan lingkungan ≈5%.',
+    null,
+    ['b08']
+  ],
+  [1,
+    'Berdasarkan GBD 2019 (Lancet Global Health, 2022), faktor risiko yang menempati peringkat pertama penyumbang hilangnya kesehatan (DALYs) di Indonesia tahun 2019 adalah:',
+    [
+      'Tekanan darah tinggi (high blood pressure)',
+      'Penggunaan tembakau (tobacco)',
+      'Diet tidak sehat (unhealthy diet)',
+      'Glukosa darah puasa tinggi (high fasting blood glucose)',
+      'Indeks massa tubuh tinggi (high body-mass index)'
+    ],
+    'Urutan 5 faktor risiko teratas penyumbang DALYs di Indonesia 2019 (GBD 2019) adalah: 1. Tekanan darah tinggi, 2. Tembakau, 3. Diet tidak sehat, 4. Glukosa darah puasa tinggi, 5. Indeks massa tubuh tinggi.',
+    null,
+    ['b09']
+  ],
+  [1,
+    'Mengapa lima faktor risiko teratas penyumbang DALYs di Indonesia (tekanan darah tinggi, tembakau, diet tidak sehat, glukosa darah puasa tinggi, dan IMT tinggi) sangat relevan bagi dokter layanan primer?',
+    [
+      'Kelimanya dibentuk oleh lingkungan sosial-komersial dan seluruhnya dapat dideteksi dini di layanan primer',
+      'Kelimanya murni ditentukan oleh mutasi genetik sehingga hanya memerlukan konseling herediter',
+      'Kelimanya hanya dapat didiagnosis di rumah sakit rujukan tersier dengan pemeriksaan pencitraan',
+      'Kelimanya semata-mata dipicu oleh pajanan infeksi akut yang tidak terkait gaya hidup maupun pasar',
+      'Kelimanya merupakan data estimasi Amerika Serikat dari Schroeder yang diadopsi langsung ke Puskesmas'
+    ],
+    'Kelima faktor risiko utama Indonesia tersebut dibentuk oleh lingkungan sosial dan komersial sekaligus seluruhnya dapat dideteksi dini di layanan kesehatan primer.',
+    'Kepala Puskesmas merancang prioritas skrining penyakit tidak menular berdasarkan data GBD 2019 Indonesia.',
+    ['b09']
+  ],
+
+  // ================= BAB 2: SDOH DAN EKUITAS =================
+  [2,
+    'Menurut definisi WHO, Social Determinants of Health (SDOH) mencakup:',
+    [
+      'Faktor non-medis tempat orang lahir, tumbuh, hidup, bekerja, menua serta kekuatan dan sistem lebih luas yang membentuknya',
+      'Seluruh prosedur diagnostik dan terapi farmakologis yang diberikan oleh tenaga medis di fasilitas rujukan',
+      'Kelainan kromosom dan predisposisi genetik yang diturunkan dari orang tua kepada anak sejak lahir',
+      'Hanya kondisi kemiskinan absolut di bawah garis pendapatan minimum tanpa melibatkan norma maupun kebijakan',
+      'Patogen biologis dan vektor penular penyakit yang hanya ditemukan di kawasan permukiman padat perkotaan'
+    ],
+    'WHO mendefinisikan SDOH sebagai faktor non-medis yang memengaruhi luaran kesehatan — kondisi tempat orang lahir, tumbuh, hidup, bekerja, dan menua — beserta kekuatan dan sistem lebih luas (kebijakan ekonomi, norma sosial, politik) yang membentuknya.',
+    null,
+    ['b10']
+  ],
+  [2,
+    'Dalam rapat lintas sektor kecamatan, seorang pejabat mengira SDOH hanya terbatas pada ketersediaan pangan dan air bersih di rumah tangga. Unsur penting lain yang juga termasuk cakupan SDOH menurut WHO adalah:',
+    [
+      'Distribusi kekuasaan dan sumber daya seperti kebijakan, tata kelola, norma sosial, peran gender, dan diskriminasi',
+      'Pemilihan rejimen antibiotik lini pertama berdasarkan pola resistensi kuman di laboratorium rumah sakit',
+      'Variasi alami komposisi usia penduduk antara desa berpenduduk lansia dan kota berpenduduk muda',
+      'Standar akreditasi alat radiologi dan ketersediaan ruang operasi darurat di rumah sakit kabupaten',
+      'Protokol sterilisasi instrumen bedah dan jadwal shift perawat di unit perawatan intensif'
+    ],
+    'SDOH tidak hanya mencakup kondisi kehidupan sehari-hari, melainkan juga distribusi kekuasaan dan sumber daya (kebijakan, tata kelola, norma sosial, peran gender, dan diskriminasi).',
+    'Dokter Puskesmas diminta menjelaskan ruang lingkup SDOH pada rapat perencanaan pembangunan kecamatan.',
+    ['b10', 'b11']
+  ],
+  [2,
+    'Mengapa determinan non-medis tersebut secara khusus disebut "social" dalam Social Determinants of Health?',
+    [
+      'Karena dibentuk oleh masyarakat sehingga dapat diubah oleh masyarakat, dan terdistribusi tidak merata',
+      'Karena hanya memengaruhi warga yang aktif mengikuti organisasi kemasyarakatan di tingkat desa',
+      'Karena bersifat biologis tetap sejak lahir sehingga tidak mungkin diubah melalui kebijakan publik',
+      'Karena hanya dapat diukur melalui survei media sosial dan jumlah interaksi antarwarga',
+      'Karena seluruh dampaknya murni berkaitan dengan kesehatan jiwa tanpa memengaruhi penyakit fisik'
+    ],
+    'Determinan ini disebut "sosial" karena dibentuk oleh masyarakat (sehingga dapat diubah oleh masyarakat) dan terdistribusi secara tidak merata antarkelompok.',
+    null,
+    ['b11']
+  ],
+  [2,
+    'Manakah pernyataan yang paling tepat mengenai perbedaan health inequality dan health inequity?',
+    [
+      'Health inequality adalah segala perbedaan kesehatan terukur, sedangkan health inequity adalah perbedaan yang dapat dicegah, tidak perlu, dan tidak adil',
+      'Health inequality selalu bersumber dari kebijakan yang tidak adil, sedangkan health inequity selalu bersumber dari faktor usia biologis',
+      'Health inequality hanya terjadi di negara berkembang, sedangkan health inequity hanya terjadi di negara maju',
+      'Health inequality dan health inequity adalah sinonim mutlak yang keduanya merujuk pada perbedaan genetik alami',
+      'Health inequality hanya diukur pada angka kematian ibu, sedangkan health inequity hanya diukur pada kejadian stroke'
+    ],
+    'Health inequality adalah segala perbedaan terukur antarkelompok (sebagian bisa biologis dan wajar), sedangkan health inequity adalah perbedaan yang dapat dicegah, tidak perlu, dan tidak adil akibat cara masyarakat diorganisasi.',
+    null,
+    ['b12']
+  ],
+  [2,
+    'Data menunjukkan angka kejadian stroke jauh lebih tinggi pada kelompok usia >70 tahun dibanding usia 25 tahun, sedangkan angka kematian ibu jauh lebih tinggi di Papua dibanding DKI Jakarta. Klasifikasi yang paling tepat adalah:',
+    [
+      'Perbedaan stroke antarusial lebih mencerminkan health inequality biologis; kesenjangan kematian ibu merupakan health inequity',
+      'Perbedaan stroke antarusial merupakan health inequity; kesenjangan kematian ibu merupakan health inequality alami',
+      'Keduanya merupakan health inequality murni biologis yang tidak dapat dicegah oleh kebijakan publik',
+      'Keduanya merupakan health inequity yang seluruhnya disebabkan oleh ketidakadilan distribusi fasilitas',
+      'Keduanya bukan perbedaan kesehatan terukur karena melibatkan kelompok populasi yang berbeda'
+    ],
+    'Stroke lebih tinggi pada lansia merupakan contoh health inequality (sebagian besar biologis dan wajar), sedangkan kematian ibu yang jauh lebih tinggi di Papua dibanding DKI Jakarta merupakan health inequity (dapat dicegah, tidak perlu, tidak adil).',
+    'Mahasiswa menganalisis dua perbandingan data epidemiologi Indonesia untuk membedakan konsep inequality dan inequity.',
+    ['b12']
+  ],
+  [2,
+    'Dinas Kesehatan memutuskan membagi alokasi bidan dan dana transportasi rujukan persis sama rata untuk semua kecamatan tanpa melihat kondisi geografis maupun angka kematian ibu. Kebijakan ini mencerminkan prinsip:',
+    [
+      'Equality, bukan equity',
+      'Equity, bukan equality',
+      'Proportionate universalism',
+      'Health in All Policies',
+      'Social gradient reversal'
+    ],
+    'Equality berarti semua pihak menerima sumber daya yang sama rata, sedangkan equity mengalokasikan sumber daya mengikuti kebutuhan agar setiap kelompok dapat mencapai derajat kesehatan yang sama.',
+    'Dinas Kesehatan kabupaten sedang mengevaluasi skema pembagian anggaran kesehatan ibu antar-kecamatan.',
+    ['b13']
+  ],
+  [2,
+    'Apakah inti prinsip equity dalam pengalokasian sumber daya kesehatan?',
+    [
+      'Sumber daya diberikan mengikuti kebutuhan agar setiap orang dapat mencapai derajat kesehatan yang sama',
+      'Setiap wilayah dan setiap warga menerima paket sumber daya dengan jumlah dan jenis yang identik',
+      'Sumber daya hanya diberikan kepada kelompok berpenghasilan tertinggi agar pembiayaan tetap efisien',
+      'Pengalokasian anggaran didasarkan semata-mata pada luas wilayah administratif tanpa melihat beban penyakit',
+      'Intervensi medis dibatasi pada penyakit genetik agar perbedaan alami antarusia dapat dihilangkan'
+    ],
+    'Equity mengalokasikan sumber daya sesuai kebutuhan sehingga kelompok dengan beban dan hambatan lebih besar mendapat dukungan lebih agar dapat mencapai derajat kesehatan yang setara.',
+    null,
+    ['b13']
+  ],
+  [2,
+    'Temuan utama studi Whitehall (Marmot dkk., Lancet 1991, Whitehall II) pada pegawai negeri sipil Inggris adalah:',
+    [
+      'Mortalitas meningkat di setiap penurunan tangga jabatan meski semua bekerja dan memiliki akses layanan kesehatan',
+      'Peningkatan mortalitas hanya terjadi pada kelompok pengangguran di bawah garis kemiskinan ekstrem',
+      'Akses layanan kesehatan gratis sepenuhnya menghapus perbedaan angka kematian antargolongan jabatan',
+      'Pegawai di jabatan tertinggi memiliki angka kematian tertinggi akibat beban tanggung jawab manajerial',
+      'Perbedaan mortalitas antargolongan jabatan sepenuhnya menghilang setelah disesuaikan dengan faktor usia'
+    ],
+    'Studi Whitehall II menunjukkan social gradient yang jelas: meski seluruh PNS Inggris bekerja dan punya akses layanan kesehatan, mortalitas naik di setiap langkah turun tangga jabatan.',
+    null,
+    ['b14']
+  ],
+  [2,
+    'Seorang dokter berpendapat bahwa determinan sosial kesehatan hanya relevan bagi keluarga miskin ekstrem yang tidak memiliki pekerjaan atau jaminan kesehatan. Bagaimana temuan studi Whitehall membantah anggapan tersebut?',
+    [
+      'Kesehatan mengikuti social gradient di setiap tingkatan posisi sosial, bukan hanya di bawah garis kemiskinan',
+      'Pegawai negeri berpenghasilan tetap justru tidak dipengaruhi oleh determinan sosial maupun lingkungan kerja',
+      'Kematian dini hanya berkorelasi dengan ketiadaan asuransi kesehatan dan bukan dengan status pekerjaan',
+      'Kelompok kelas menengah memiliki risiko mortalitas lebih rendah daripada kelompok berjabatan tertinggi',
+      'Kemiskinan ekstrem tidak berkorelasi dengan mortalitas apabila akses rumah sakit sudah tersedia gratis'
+    ],
+    'Social gradient dalam studi Whitehall membuktikan bahwa bukan hanya kemiskinan ekstrem yang bermasalah; setiap tingkatan posisi sosial berhubungan dengan derajat kesehatan.',
+    'Dalam diskusi blok IKM, seorang peserta menganggap SDOH hanya penting bagi penduduk miskin ekstrem.',
+    ['b14']
+  ],
+  [2,
+    'Manakah pasangan angka berikut yang secara akurat menggambarkan ketimpangan (social gradient) di Indonesia berdasarkan data SSGI 2024 dan LF SP2020?',
+    [
+      'Stunting 29,8% pada kuintil termiskin vs 19,8% nasional; AKI 565 di Papua vs 48 di DKI Jakarta per 100.000 kelahiran hidup',
+      'Stunting 19,8% pada kuintil termiskin vs 29,8% nasional; AKI 48 di Papua vs 565 di DKI Jakarta per 100.000 kelahiran hidup',
+      'Stunting 21,5% pada kuintil termiskin vs 19,8% nasional; AKI 189 di Papua vs 144 di DKI Jakarta per 100.000 kelahiran hidup',
+      'Stunting 29,8% pada kuintil termiskin vs 25,0% nasional; AKI 565 di Papua vs 144 di DKI Jakarta per 100.000 kelahiran hidup',
+      'Stunting 25,0% pada kuintil termiskin vs 10,0% nasional; AKI 189 di Papua vs 48 di DKI Jakarta per 100.000 kelahiran hidup'
+    ],
+    'Data Indonesia menunjukkan stunting 29,8% pada kuintil rumah tangga termiskin dibanding 19,8% nasional (SSGI 2024), serta AKI 565 vs 48 per 100.000 kelahiran hidup di Papua vs DKI Jakarta (LF SP2020).',
+    null,
+    ['b15']
+  ],
+  [2,
+    'Penularan tuberkulosis yang cepat pada keluarga berpenghasilan rendah yang tinggal di rumah sempit, padat, dan kurang ventilasi merupakan contoh mekanisme:',
+    [
+      'Jalur material (material pathway)',
+      'Jalur psikososial melalui allostatic load',
+      'Jalur herediter dalam model Blum',
+      'Jalur komersial melalui pemasaran produk',
+      'Jalur biologis murni tanpa konteks sosial'
+    ],
+    'Jalur material menerjemahkan posisi sosial menjadi penyakit lewat kondisi fisik nyata seperti hunian padat kurang ventilasi, air tidak aman, kerawanan pangan, dan kerja berbahaya.',
+    null,
+    ['b16']
+  ],
+  [2,
+    'Seorang buruh pabrik berupah rendah tinggal di rumah petak tanpa jendela memadai, air sumur keruh, dan sering kekurangan lauk bergizi sehingga anak-anaknya berulang kali sakit diare dan ISPA. Jalur utama yang menghubungkan posisi sosial keluarga ini dengan penyakit adalah:',
+    [
+      'Jalur material berupa hunian padat, air tidak aman, dan kerawanan pangan',
+      'Jalur psikososial semata akibat peningkatan kadar kortisol tanpa pajanan fisik',
+      'Jalur sistem kesehatan karena rumah sakit menolak pasien peserta jaminan sosial',
+      'Jalur komersial akibat paparan iklan minuman berpemanis di televisi lokal',
+      'Jalur genetik herediter yang menurunkan daya tahan mukosa saluran cerna'
+    ],
+    'Hunian padat kurang ventilasi, air tidak aman, dan kerawanan pangan merupakan wujud konkret jalur material dari posisi sosial menuju penyakit.',
+    'Mahasiswa mengamati kondisi fisik permukiman buruh padat saat kunjungan lapangan Puskesmas.',
+    ['b16']
+  ],
+  [2,
+    'Dalam jalur psikososial dari posisi sosial ke penyakit, stres kronis jangka panjang akibat kontrol kerja rendah dan dukungan sosial minim merusak kesehatan tubuh melalui peningkatan:',
+    [
+      'Allostatic load (tekanan darah, kortisol, inflamasi)',
+      'Kapasitas vital paru dan kadar hemoglobin darah',
+      'Tingkat paparan patogen langsung di air sumur',
+      'Mutasi kromosom herediter pada sel germinal',
+      'Cakupan imunisasi dasar dan kunjungan Posyandu'
+    ],
+    'Pada jalur psikososial, stres kronis, kontrol rendah atas pekerjaan/hidup, dan dukungan sosial minim meningkatkan allostatic load (peningkatan tekanan darah, kortisol, dan inflamasi).',
+    null,
+    ['b17']
+  ],
+  [2,
+    'Seorang sopir ojek daring berpenghasilan tidak menentu terlilit utang dan merasa tidak memiliki kendali atas jam kerjanya; tekanan darahnya terus meningkat meski tidak merokok. Mekanisme sosial-biologis paling tepat yang menjelaskan kondisi ini adalah:',
+    [
+      'Jalur psikososial akibat stres kronis utang dan ketidakpastian kerja (allostatic load)',
+      'Jalur material karena paparan air minum terkontaminasi dan hunian padat tanpa ventilasi',
+      'Jalur perilaku murni akibat kebiasaan mengonsumsi rokok murah di warung sekitar',
+      'Jalur sistem kesehatan akibat ketiadaan ruang ICU di rumah sakit kabupaten setempat',
+      'Jalur biologis herediter yang sepenuhnya terlepas dari kondisi pekerjaan dan utang'
+    ],
+    'Utang, ketidakpastian kerja, dan kontrol hidup yang rendah memicu stres kronis yang menaikkan allostatic load (tekanan darah, kortisol, inflamasi) sehingga memperburuk hipertensi.',
+    'Pasien laki-laki 46 tahun datang kontrol hipertensi yang sulit terkendali di poli umum Puskesmas.',
+    ['b17']
+  ],
+  [2,
+    'Ketersediaan rokok eceran murah dan mi instan di warung desa membentuk pola konsumsi warga, sementara jarak klinik yang jauh, waktu tunggu lama, dan stigma menghambat warga berobat tepat waktu. Kedua fenomena ini secara berurutan mencerminkan:',
+    [
+      'Jalur perilaku-biologis dan peran sistem kesehatan yang dapat memperlebar kesenjangan',
+      'Jalur psikososial dan jalur material murni tanpa keterlibatan layanan kesehatan',
+      'Jalur herediter dan determinan planetari akibat perubahan iklim lokal',
+      'Determinan struktural makroekonomi dan umpan balik posisi sosial',
+      'Health inequality biologis dan prinsip equality dalam alokasi sumber daya'
+    ],
+    'Rokok murah dan mi instan di warung mencerminkan jalur perilaku-biologis (dibentuk keterjangkauan, ketersediaan, dan norma), sedangkan jarak, biaya, waktu tunggu, dan stigma menunjukkan bagaimana sistem kesehatan dapat memperlebar atau mempersempit kesenjangan.',
+    null,
+    ['b18']
+  ],
+
+  // ================= BAB 3: MODEL ECO-SOCIAL =================
+  [3,
+    'Urutan lima lapisan konsentris model pelangi Dahlgren & Whitehead (1991) dari inti terdalam hingga lapisan terluar adalah:',
+    [
+      'Age, sex, hereditary → Individual lifestyle → Social & community networks → Living & working conditions → General socioeconomic, cultural & environmental conditions',
+      'Age, sex, hereditary → Social & community networks → Individual lifestyle → Living & working conditions → General socioeconomic, cultural & environmental conditions',
+      'Individual lifestyle → Age, sex, hereditary → Social & community networks → General socioeconomic conditions → Living & working conditions',
+      'Age, sex, hereditary → Individual lifestyle → Living & working conditions → Social & community networks → General socioeconomic, cultural & environmental conditions',
+      'General socioeconomic conditions → Living & working conditions → Social & community networks → Individual lifestyle → Age, sex, hereditary'
+    ],
+    'Dari inti ke luar, 5 lapisan Dahlgren–Whitehead (1991) adalah: (1) Age, sex, hereditary factors; (2) Individual lifestyle factors; (3) Social and community networks; (4) Living and working conditions; (5) General socioeconomic, cultural and environmental conditions.',
+    null,
+    ['b19']
+  ],
+  [3,
+    'Dalam sebuah pelatihan kader, peserta diminta menempatkan "dukungan kelompok pengajian dan keaktifan kader RT" pada lapisan yang tepat di model pelangi Dahlgren–Whitehead (1991). Lapisan berapakah (dari inti ke luar) yang paling tepat?',
+    [
+      'Lapisan ke-3: Social and community networks',
+      'Lapisan ke-1: Age, sex, and hereditary factors',
+      'Lapisan ke-2: Individual lifestyle factors',
+      'Lapisan ke-4: Living and working conditions',
+      'Lapisan ke-5: General socioeconomic, cultural and environmental conditions'
+    ],
+    'Dukungan keluarga, kader, dan kelompok masyarakat berada pada lapisan ke-3 dari inti dalam model Dahlgren–Whitehead, yaitu Social and community networks.',
+    'Mahasiswa memetakan hasil wawancara warga desa ke dalam lima lapisan model Dahlgren–Whitehead.',
+    ['b19']
+  ],
+  [3,
+    'Pada model pelangi Dahlgren & Whitehead (1991), di lapisan manakah "health care services" (layanan kesehatan) ditempatkan bersama pendidikan, air dan sanitasi, serta perumahan?',
+    [
+      'Living and working conditions (lapisan ke-4)',
+      'General socioeconomic, cultural and environmental conditions (lapisan ke-5)',
+      'Social and community networks (lapisan ke-3)',
+      'Individual lifestyle factors (lapisan ke-2)',
+      'Age, sex, and hereditary factors (lapisan ke-1)'
+    ],
+    'Dalam model Dahlgren–Whitehead, health care services berada di lapisan ke-4 (Living and working conditions) bersama pertanian & produksi pangan, pendidikan, lingkungan kerja, pengangguran, air & sanitasi, dan perumahan.',
+    null,
+    ['b20']
+  ],
+  [3,
+    'Unsur manakah berikut ini yang BUKAN merupakan rincian lapisan "Living and working conditions" pada model Dahlgren–Whitehead (1991)?',
+    [
+      'Usia, jenis kelamin, dan faktor herediter',
+      'Pertanian dan produksi pangan (agriculture and food production)',
+      'Lingkungan kerja dan pengangguran (work environment & unemployment)',
+      'Air dan sanitasi (water and sanitation)',
+      'Layanan kesehatan dan perumahan (health care services & housing)'
+    ],
+    'Lapisan Living and working conditions mencakup pertanian & produksi pangan, pendidikan, lingkungan kerja, pengangguran, air & sanitasi, layanan kesehatan, dan perumahan; sedangkan usia, jenis kelamin, dan herediter berada di lapisan inti.',
+    null,
+    ['b20']
+  ],
+  [3,
+    'Pada kerangka konseptual WHO CSDH (Solar & Irwin, 2010), blok Structural determinants of health inequities terdiri atas dua komponen berurutan, yaitu:',
+    [
+      'Socioeconomic and political context yang membentuk Socioeconomic position',
+      'Material circumstances yang membentuk Behaviours and biological factors',
+      'Health system yang membentuk Social cohesion and social capital',
+      'Psychosocial factors yang membentuk Impact on equity in health and well-being',
+      'Individual lifestyle factors yang membentuk Social and community networks'
+    ],
+    'Blok Structural determinants of health inequities pada WHO CSDH terdiri atas Socioeconomic and political context (governance, macroeconomic/social/public policy, culture & values) yang menentukan Socioeconomic position (social class, gender, ethnicity, education, occupation, income).',
+    null,
+    ['b21']
+  ],
+  [3,
+    'Dalam audit kebijakan kesehatan daerah, ditemukan kebijakan perumahan dan perlindungan sosial (social & public policy) yang lemah membuat kelompok berpendidikan rendah dan pekerja informal terus tertinggal. Dalam kerangka WHO CSDH, kedua elemen tersebut berturut-turut berada pada:',
+    [
+      'Socioeconomic and political context dan Socioeconomic position (blok struktural)',
+      'Material circumstances dan Psychosocial factors (keduanya Intermediary determinants)',
+      'Health system dan Social cohesion and social capital (elemen melintang)',
+      'Socioeconomic position dan Impact on equity in health and well-being',
+      'Behaviours and biological factors dan Feedback loop posisi sosial'
+    ],
+    'Kebijakan perumahan/perlindungan sosial termasuk Socioeconomic and political context, sementara pendidikan dan pekerjaan termasuk Socioeconomic position — keduanya berada dalam blok Structural determinants of health inequities.',
+    'Tim Dinkes menyusun analisis kesenjangan kesehatan kabupaten menggunakan kerangka konseptual WHO CSDH.',
+    ['b21']
+  ],
+  [3,
+    'Komponen apakah yang menyusun blok Intermediary determinants pada kerangka konseptual WHO CSDH (2010)?',
+    [
+      'Material circumstances, behaviours and biological factors, psychosocial factors, dan health system',
+      'Governance, macroeconomic policy, social policy, public policy, dan culture and values',
+      'Social class, gender, ethnicity, education, occupation, dan income',
+      'Commercial determinants, intersectionality, environmental dan planetary determinants',
+      'Age, sex, hereditary factors, individual lifestyle, dan social networks'
+    ],
+    'Blok Intermediary determinants pada WHO CSDH mencakup 4 komponen: Material circumstances, Behaviours and biological factors, Psychosocial factors, dan Health system.',
+    null,
+    ['b22']
+  ],
+  [3,
+    'Pada diagram kerangka WHO CSDH, bagaimana posisi dan peran elemen "Social cohesion and social capital"?',
+    [
+      'Melintang (cut across) menjembatani Socioeconomic position dan Intermediary determinants',
+      'Terisolasi di dalam kotak Socioeconomic and political context paling kiri',
+      'Berada di luar diagram sebagai faktor biologis yang tidak terhubung dengan kebijakan',
+      'Menjadi satu-satunya komponen di dalam blok Impact on equity in health and well-being',
+      'Menggantikan peran Health system sepenuhnya pada negara berpendapatan rendah'
+    ],
+    'Dalam kerangka WHO CSDH, Social cohesion and social capital ditempatkan melintang (cut across) di antara Socioeconomic position dan Intermediary determinants.',
+    null,
+    ['b22']
+  ],
+  [3,
+    'Apa makna panah umpan balik (feedback loop) putus-putus pada bagian bawah diagram kerangka WHO CSDH?',
+    [
+      'Penyakit dan buruknya kesehatan dapat kembali menurunkan pendapatan serta posisi sosial seseorang',
+      'Peningkatan anggaran kesehatan otomatis menghapus seluruh perbedaan kelas sosial dalam satu tahun',
+      'Faktor genetik herediter dapat mengubah kebijakan makroekonomi secara langsung',
+      'Sistem kesehatan tidak pernah memengaruhi kondisi sosial-ekonomi pasien maupun keluarganya',
+      'Ketimpangan kesehatan hanya bergerak satu arah dari kebijakan menuju penyakit tanpa dampak balik'
+    ],
+    'Panah feedback loop pada WHO CSDH menghubungkan Impact on equity in health and well-being kembali ke Socioeconomic and political context/posisi sosial dengan pesan bahwa penyakit dapat menurunkan pendapatan dan posisi sosial.',
+    null,
+    ['b23']
+  ],
+  [3,
+    'Seorang kepala keluarga pekerja lepas mengalami stroke berat sehingga kehilangan pekerjaan, tabungannya habis untuk perawatan, dan anaknya terpaksa putus sekolah. Dalam kerangka WHO CSDH, fenomena ini paling tepat menggambarkan:',
+    [
+      'Feedback loop: penyakit menurunkan pendapatan dan posisi sosial keluarga',
+      'Lapisan inti age, sex, and hereditary factors dalam model Dahlgren–Whitehead',
+      'Prinsip equality dalam alokasi sumber daya rumah sakit daerah',
+      'Komponen governance dan macroeconomic policy tingkat nasional',
+      'Efek protektif social cohesion yang mencegah penurunan status ekonomi'
+    ],
+    'Kejadian stroke yang menyebabkan hilangnya pekerjaan dan jatuhnya status sosial-ekonomi keluarga merupakan ilustrasi langsung feedback loop pada kerangka WHO CSDH.',
+    'Petugas sosial medis mencatat dampak ekonomi jangka panjang pada keluarga pasien pascastroke.',
+    ['b23']
+  ],
+  [3,
+    'Berdasarkan tabel perbandingan tiga model klasik, manakah keterbatasan utama model Dahlgren–Whitehead (1991) dibanding WHO CSDH (2008/2010)?',
+    [
+      'Tidak menunjukkan jalur kausal secara eksplisit ataupun kelompok mana yang lebih terpajan',
+      'Terlalu kompleks untuk dipakai memetakan determinan di tingkat komunitas lokal',
+      'Tidak mencantumkan layanan kesehatan maupun kondisi hidup dan kerja di dalam lapisannya',
+      'Menggunakan persentase tetap yang tidak terbukti secara empiris di lapangan',
+      'Hanya berfokus pada agen patogen tunggal sehingga mengabaikan lingkungan sosial'
+    ],
+    'Dahlgren–Whitehead mudah untuk memetakan lapisan determinan, tetapi tidak menunjukkan jalur kausal ataupun siapa yang lebih terpajan; sebaliknya WHO CSDH menjelaskan inequity dan jalur kausal meski lebih kompleks dan lebih sulit diukur secara lokal.',
+    null,
+    ['b24']
+  ],
+  [3,
+    'Manakah pernyataan yang tepat mengenai perbandingan keunggulan dan keterbatasan model Blum (1974) dengan WHO CSDH (2008/2010)?',
+    [
+      'Blum sederhana namun minim interaksi; WHO CSDH menjelaskan inequity namun kompleks diukur lokal',
+      'Blum menjelaskan jalur struktural-perantara secara rinci; WHO CSDH hanya mencantumkan empat kekuatan tanpa jalur',
+      'Blum lebih sulit diukur di tingkat lokal dibanding WHO CSDH karena memiliki lebih banyak variabel kebijakan',
+      'Keduanya sama-sama memiliki keterbatasan tidak mencantumkan peran layanan kesehatan dalam kerangkanya',
+      'WHO CSDH menggunakan persentase heuristik 45/30/20/5 yang tidak ditemukan dalam model Blum'
+    ],
+    'Blum (1974) unggul karena sederhana untuk perencanaan program namun persentasenya tak terukur dan minim interaksi; WHO CSDH (2008/2010) unggul menjelaskan inequity, memisahkan struktural & perantara, serta mengarahkan kebijakan, namun lebih kompleks dan sulit diukur di tingkat lokal.',
+    null,
+    ['b24']
+  ],
+  [3,
+    'Dalam pelaksanaan mini-riset lapangan di Puskesmas, bagaimana cara paling tepat memadukan model Dahlgren–Whitehead dan WHO CSDH?',
+    [
+      'Gunakan Dahlgren–Whitehead untuk mendaftar seluruh determinan, lalu WHO CSDH untuk menjelaskan mengapa kelompok tertentu lebih dirugikan',
+      'Gunakan WHO CSDH terlebih dahulu untuk menghapus determinan biologis, lalu Dahlgren–Whitehead untuk menghitung persentase Blum',
+      'Pilih salah satu saja karena kedua model saling bertentangan dalam memandang peran layanan kesehatan',
+      'Gunakan Dahlgren–Whitehead hanya untuk penyakit menular dan WHO CSDH khusus untuk penyakit genetik',
+      'Gunakan keduanya semata-mata untuk mendiagnosis patogen penyebab di laboratorium Puskesmas'
+    ],
+    'Kedua model bersifat saling melengkapi: pakai Dahlgren–Whitehead untuk mendaftar determinan secara komprehensif, lalu pakai WHO CSDH untuk menjelaskan mengapa kelompok tertentu lebih rentan dan melalui jalur apa.',
+    'Mahasiswa merancang kerangka konsep mini-riset penyakit tidak menular di Puskesmas.',
+    ['b25']
+  ],
+  [3,
+    'Pemasaran agresif rokok, minuman berpemanis, pangan ultra-proses, serta lobi industri yang menentang regulasi cukai dan label gizi merupakan contoh dari:',
+    [
+      'Commercial determinants of health',
+      'Intersectionality determinants',
+      'Environmental and planetary determinants',
+      'Social cohesion and social capital',
+      'Lapisan inti Dahlgren–Whitehead'
+    ],
+    'Commercial determinants of health menyoroti bagaimana produk dan praktik bisnis (pemasaran tembakau, minuman berpemanis, pangan ultra-proses, serta lobi menentang kebijakan kesehatan) memengaruhi kesehatan.',
+    null,
+    ['b26']
+  ],
+  [3,
+    'Pernyataan manakah yang paling tepat mengenai posisi commercial determinants, intersectionality, serta environmental and planetary determinants terhadap diagram pelangi Dahlgren–Whitehead (1991)?',
+    [
+      'Ketiganya merupakan ekstensi pasca-1991 dan BUKAN lapisan asli dalam model Dahlgren–Whitehead',
+      'Ketiganya adalah tiga lapisan terluar resmi yang telah digambar oleh Dahlgren dan Whitehead tahun 1991',
+      'Hanya commercial determinants yang merupakan bagian asli lapisan keempat model Dahlgren–Whitehead',
+      'Ketiganya menggantikan seluruh lima lapisan Dahlgren–Whitehead sehingga model 1991 tidak berlaku lagi',
+      'Ketiganya hanya berlaku untuk studi laboratorium dan tidak relevan bagi kesehatan masyarakat'
+    ],
+    'Commercial determinants, intersectionality, serta environmental and planetary determinants adalah perspektif ekstensi pasca-1991 yang melengkapi model klasik, BUKAN lapisan asli Dahlgren–Whitehead (1991).',
+    null,
+    ['b26', 'b28']
+  ],
+  [3,
+    'Seorang perempuan lansia miskin yang tinggal di desa terpencil dan menyandang disabilitas fisik mengalami hambatan akses layanan kesehatan jauh lebih berat daripada yang dapat diprediksi oleh faktor kemiskinan, gender, usia, atau disabilitas secara terpisah. Konsep yang paling tepat menjelaskan fenomena ini adalah:',
+    [
+      'Intersectionality',
+      'Commercial determinants',
+      'Proportionate universalism',
+      'Allostatic load',
+      'Germ theory'
+    ],
+    'Intersectionality menjelaskan bagaimana berbagai kerugian sosial yang berlapis (misalnya miskin, perdesaan, lansia, perempuan, disabilitas) saling bergabung dan menghasilkan hambatan lebih berat daripada prediksi satu faktor tunggal.',
+    'Tim survei Puskesmas menganalisis kelompok warga yang paling sulit menjangkau layanan Posbindu desa.',
+    ['b27']
+  ],
+  [3,
+    'Apa inti konsep intersectionality dalam analisis determinan kesehatan kontemporer?',
+    [
+      'Kerugian sosial berlapis saling bergabung menimbulkan hambatan lebih berat dari satu faktor',
+      'Semua determinan kesehatan bekerja secara terpisah tanpa saling memperkuat satu sama lain',
+      'Faktor lingkungan planetari selalu lebih dominan dibanding faktor gender maupun kemiskinan',
+      'Setiap warga yang memiliki satu faktor risiko otomatis mengalami tingkat hambatan yang identik',
+      'Intervensi lintas sektor hanya perlu menargetkan satu faktor risiko agar semua ketimpangan hilang'
+    ],
+    'Intersectionality menekankan bahwa kerugian sosial yang tumpang tindih saling bergabung dan memperberat hambatan melebihi efek masing-masing faktor secara terpisah.',
+    null,
+    ['b27']
+  ],
+  [3,
+    'Bagaimana perubahan iklim, polusi udara, dan banjir berperan dalam perspektif environmental and planetary determinants?',
+    [
+      'Menciptakan pajanan kesehatan baru dan paling awal menghantam kelompok masyarakat miskin',
+      'Menyerang seluruh kelompok sosial-ekonomi dengan tingkat kerentanan dan dampak yang persis sama',
+      'Hanya berdampak pada kawasan industri negara maju dan tidak memengaruhi negara berkembang',
+      'Menurunkan beban penyakit menular maupun tidak menular secara merata di perkotaan',
+      'Sepenuhnya terpisah dari kemiskinan karena merupakan fenomena alam tanpa dimensi ketimpangan'
+    ],
+    'Dalam environmental and planetary determinants, perubahan iklim, polusi udara, dan banjir menambah pajanan baru dan paling dulu menghantam kelompok miskin.',
+    null,
+    ['b28']
+  ],
+
+  // ================= BAB 4: KASUS DI INDONESIA =================
+  [4,
+    'Pada kisah Pak Rahmat (42 tahun, nelayan dengan TB yang berhenti obat setelah 2 bulan), mengapa label "non-compliant" di rekam medis dinilai tidak memadai?',
+    [
+      'Label tersebut menutupi hambatan nyata berupa hunian padat, hilangnya upah harian saat kontrol, dan stigma TB',
+      'Pak Rahmat sebenarnya sudah sembuh total setelah 2 bulan sehingga tidak lagi membutuhkan pengobatan lanjutan',
+      'Nelayan tidak berisiko menularkan TB sehingga kepatuhan minum obat tidak relevan bagi keluarganya',
+      'Pak Rahmat menolak pengobatan semata-mata karena tidak percaya pada efektivitas obat TB modern',
+      'Kunjungan ke klinik tidak memengaruhi pendapatan nelayan karena ia menerima gaji bulanan tetap'
+    ],
+    'Kasus Pak Rahmat menunjukkan bahwa dosis terlewat sering mencerminkan hambatan struktural, material, dan psikososial (rumah padat 6 orang/2 kamar, upah per tangkapan hilang saat kontrol, stigma penyakit "kotor") — bukan karakter buruk.',
+    'Pak Rahmat, nelayan 42 tahun, tinggal bersama 6 orang dalam 2 kamar berjendela tertutup, dibayar per tangkapan, dan menyembunyikan diagnosis TB dari tetangga hingga berhenti obat di bulan ke-2.',
+    ['b29']
+  ],
+  [4,
+    'Menurut WHO Global TB Report 2025, bagaimana posisi beban tuberkulosis Indonesia secara global pada tahun 2024?',
+    [
+      'Menyumbang 10% kasus TB dunia, peringkat ke-2 tertinggi setelah India (25%)',
+      'Menyumbang 25% kasus TB dunia, peringkat ke-1 tertinggi di atas India (10%)',
+      'Menyumbang 19,8% kasus TB dunia, peringkat ke-3 tertinggi di kawasan Asia',
+      'Menyumbang 5% kasus TB dunia, peringkat ke-5 tertinggi di dunia',
+      'Menyumbang 14,4% kasus TB dunia, peringkat ke-2 tertinggi setelah Tiongkok'
+    ],
+    'WHO Global TB Report 2025 melaporkan Indonesia menyumbang 10% kasus TB dunia pada 2024 — peringkat kedua tertinggi setelah India (25%).',
+    null,
+    ['b30']
+  ],
+  [4,
+    'Dalam pemetaan WHO CSDH untuk kasus TB di Indonesia, manakah yang termasuk determinan pada komponen sistem kesehatan (health system)?',
+    [
+      'Under-diagnosis serta klinik swasta yang tidak melapor atau tidak sesuai pedoman',
+      'Kemiskinan, kerja informal tanpa cuti sakit, dan tingkat pendidikan yang rendah',
+      'Hunian padat kurang ventilasi serta status gizi kurang pada anggota keluarga',
+      'Kebiasaan merokok, komorbiditas diabetes melitus, infeksi HIV, dan putus obat',
+      'Stigma masyarakat terhadap TB yang menunda pasien mencari pertolongan medis'
+    ],
+    'Pada pemetaan CSDH TB Indonesia, komponen sistem kesehatan mencakup under-diagnosis serta pasien berobat di klinik swasta yang tidak melapor atau tidak mengikuti pedoman nasional.',
+    null,
+    ['b31']
+  ],
+  [4,
+    'Di sebuah kecamatan, banyak pekerja informal dengan gejala batuk lama menunda berobat karena malu disebut mengidap penyakit "kotor" dan khawatir kehilangan upah harian karena tidak ada cuti sakit. Dalam pemetaan WHO CSDH TB Indonesia, rasa malu dan ketiadaan cuti sakit tersebut berturut-turut termasuk:',
+    [
+      'Determinan psikososial dan determinan struktural',
+      'Determinan material dan determinan perilaku-biologis',
+      'Determinan sistem kesehatan dan determinan material',
+      'Determinan struktural dan determinan sistem kesehatan',
+      'Determinan perilaku-biologis dan determinan psikososial'
+    ],
+    'Stigma yang menunda pencarian pengobatan termasuk komponen psikososial, sedangkan kerja informal tanpa cuti sakit termasuk determinan struktural dalam kerangka WHO CSDH TB Indonesia.',
+    'Tim TB Puskesmas mengevaluasi penyebab tingginya keterlambatan diagnosis TB pada pekerja sektor informal.',
+    ['b31']
+  ],
+  [4,
+    'Pada kisah 1.000 Hari Pertama Kehidupan Bu Lastri dan putrinya Nisa, faktor apakah yang memicu terhentinya ASI eksklusif dan paparan air tidak aman pada usia bayi 0–6 bulan?',
+    [
+      'Bu Lastri harus kembali bekerja di sawah saat bayi berusia 3 bulan sehingga formula dicampur air sumur',
+      'Bu Lastri mengalami anemia berat pada usia 19 tahun sehingga langsung melahirkan secara operasi sesar',
+      'Nisa diberi jajanan kemasan murah sejak lahir karena rumah tangga tidak memiliki akses ke pasar',
+      'Puskesmas setempat menghentikan program imunisasi dasar dan melarang pemberian ASI eksklusif',
+      'Keluarga pindah ke kota besar sehingga tidak lagi memiliki akses terhadap fasilitas Posyandu'
+    ],
+    'Pada fase 0–6 bulan, Bu Lastri kembali bekerja di sawah saat Nisa berusia 3 bulan sehingga ASI eksklusif terhenti dan susu formula dicampur air sumur; fase 6–24 bulan ditandai jajanan kemasan murah dan diare berulang.',
+    'Bu Lastri menikah muda setelah SMP, anemia saat hamil dengan 2 kali ANC, dan pada usia 2 tahun putrinya Nisa mengalami tinggi menurut umur di bawah −2 SD.',
+    ['b32']
+  ],
+  [4,
+    'Berdasarkan data Kemenkes (SSGI 2024), berapakah prevalensi stunting balita Indonesia tahun 2024 secara nasional serta pada kuintil rumah tangga termiskin?',
+    [
+      '19,8% secara nasional (turun dari 21,5% pada 2023) dan 29,8% pada kuintil termiskin',
+      '21,5% secara nasional (naik dari 19,8% pada 2023) dan 25,0% pada kuintil termiskin',
+      '14,4% secara nasional (turun dari 18,9% pada 2023) dan 29,8% pada kuintil termiskin',
+      '29,8% secara nasional (turun dari 35,0% pada 2023) dan 19,8% pada kuintil termiskin',
+      '10,0% secara nasional (turun dari 21,5% pada 2023) dan 25,0% pada kuintil termiskin'
+    ],
+    'Stunting (tinggi badan menurut umur < −2 SD standar WHO) di Indonesia sebesar 19,8% pada 2024 (turun dari 21,5% pada 2023), namun masih mencapai 29,8% pada kuintil rumah tangga termiskin (SSGI 2024).',
+    null,
+    ['b33']
+  ],
+  [4,
+    'Dalam kerangka konseptual UNICEF untuk stunting, manakah pasangan faktor yang termasuk penyebab langsung (immediate causes)?',
+    [
+      'Asupan gizi tidak adekuat dan infeksi berulang (diare, cacingan)',
+      'Kerawanan pangan rumah tangga dan akses layanan kesehatan terbatas',
+      'Kemiskinan, pendidikan ibu rendah, dan pernikahan dini',
+      'Air dan sanitasi tidak aman serta praktik pengasuhan yang buruk',
+      'Norma gender dan kebijakan perlindungan sosial yang lemah'
+    ],
+    'Kerangka UNICEF membagi penyebab stunting menjadi: Immediate (asupan gizi tidak adekuat, infeksi berulang seperti diare & cacingan), Underlying (kerawanan pangan, praktik makan/asuh buruk, air-sanitasi tak aman, akses layanan terbatas), dan Basic (kemiskinan, pendidikan ibu rendah, nikah dini, norma gender, kebijakan).',
+    null,
+    ['b34']
+  ],
+  [4,
+    'Survei desa menunjukkan tingginya angka pernikahan dini dan rendahnya pendidikan ibu, disertai sanitasi buruk dan rendahnya cakupan Posyandu. Dalam kerangka UNICEF untuk stunting, pernikahan dini dan cakupan Posyandu rendah berturut-turut diklasifikasikan sebagai:',
+    [
+      'Basic cause (penyebab dasar) dan underlying cause (penyebab tak langsung)',
+      'Immediate cause (penyebab langsung) dan basic cause (penyebab dasar)',
+      'Underlying cause (penyebab tak langsung) dan immediate cause (penyebab langsung)',
+      'Keduanya merupakan immediate causes yang langsung menghambat pertumbuhan linear',
+      'Keduanya merupakan faktor biologis herediter di luar kerangka konseptual UNICEF'
+    ],
+    'Pernikahan dini dan pendidikan ibu rendah berada pada tingkat Basic causes, sedangkan akses layanan kesehatan terbatas (ANC, Posyandu, imunisasi) dan sanitasi buruk berada pada tingkat Underlying causes.',
+    'Tim percepatan penurunan stunting kecamatan memetakan akar masalah balita stunting menggunakan kerangka UNICEF.',
+    ['b34']
+  ],
+  [4,
+    'Data kematian ibu di Indonesia menurut SUPAS 2025 dan LF SP2020 menunjukkan:',
+    [
+      '144 per 100.000 kelahiran hidup pada 2025 (turun dari 189 pada 2020), dengan ketimpangan ≈12× antara Papua (565) dan DKI Jakarta (48)',
+      '189 per 100.000 kelahiran hidup pada 2025 (naik dari 144 pada 2020), dengan ketimpangan ≈2× antara Papua dan DKI Jakarta',
+      '48 per 100.000 kelahiran hidup pada 2025 (turun dari 144 pada 2020), dengan angka seragam di seluruh provinsi',
+      '565 per 100.000 kelahiran hidup secara nasional pada 2025, turun dari 600 pada 2020',
+      '144 per 100.000 kelahiran hidup pada 2025, dengan DKI Jakarta lebih tinggi dibanding Papua'
+    ],
+    'SUPAS 2025 mencatat 144 kematian ibu per 100.000 kelahiran hidup (turun dari 189 pada 2020), sementara LF SP2020 menunjukkan ketimpangan sekitar 12 kali lebih tinggi di Papua (565) dibanding DKI Jakarta (48).',
+    null,
+    ['b35']
+  ],
+  [4,
+    'Dalam model Three Delays (Thaddeus & Maine, 1994), hambatan berupa "keputusan mencari pertolongan menunggu persetujuan suami atau sesepuh serta ketidaktahuan tanda bahaya" termasuk:',
+    [
+      'Delay 1 (memutuskan mencari pertolongan)',
+      'Delay 2 (mencapai fasilitas kesehatan)',
+      'Delay 3 (menerima layanan adekuat di fasilitas)',
+      'Immediate cause dalam kerangka UNICEF',
+      'Under-diagnosis sistem kesehatan primer'
+    ],
+    'Delay 1 adalah keterlambatan memutuskan mencari pertolongan (tidak mengenali tanda bahaya, keputusan di tangan suami/sesepuh, biaya, kepercayaan pada dukun bersalin).',
+    null,
+    ['b36']
+  ],
+  [4,
+    'Seorang ibu bersalin dengan perdarahan pascasalin memiliki kartu JKN aktif, tetapi keluarga kesulitan mencari kendaraan malam hari dan uang tunai sewa mobil di jalan rusak. Setelah tiba di RSUD, transfusi tertunda karena stok darah kosong dan Sp.OG sedang tidak berada di tempat. Hambatan yang dialami berturut-turut adalah:',
+    [
+      'Delay 2 (mencapai fasilitas) diikuti Delay 3 (menerima layanan adekuat)',
+      'Delay 1 (memutuskan mencari pertolongan) diikuti Delay 2 (mencapai fasilitas)',
+      'Delay 3 (menerima layanan adekuat) diikuti Delay 1 (memutuskan mencari pertolongan)',
+      'Keduanya semata-mata termasuk Delay 1 karena berkaitan dengan kondisi finansial keluarga',
+      'Keduanya tidak termasuk model Three Delays karena pasien sudah memiliki kartu JKN'
+    ],
+    'Ketiadaan transportasi malam, jalan rusak, dan kebutuhan uang tunai transportasi meski punya JKN adalah Delay 2 (mencapai fasilitas), sedangkan ketiadaan darah dan kurangnya Sp.OG adalah Delay 3 (menerima layanan adekuat).',
+    'Audit maternal perinatal kabupaten mengkaji kasus kematian ibu bersalin dari desa pegunungan.',
+    ['b36']
+  ],
+  [4,
+    'Mengapa program kesehatan masyarakat yang menyasar determinan hulu bersama (shared upstream determinants) dinilai sangat strategis di Indonesia?',
+    [
+      'Satu intervensi hulu (kemiskinan, pendidikan, sanitasi, layanan) menurunkan beberapa penyakit sekaligus',
+      'Program determinan hulu sepenuhnya menghilangkan kebutuhan tenaga dokter dan bidan di Puskesmas',
+      'TB, stunting, dan kematian ibu disebabkan oleh satu patogen biologis yang sama sehingga cukup satu vaksin',
+      'Determinan hulu bersama hanya memengaruhi angka stunting dan tidak berkaitan dengan penularan TB',
+      'Intervensi hulu jauh lebih cepat menyembuhkan perdarahan pascasalin akut dibanding transfusi darah'
+    ],
+    'Kemiskinan & kerja informal, pendidikan & gender, perumahan-air-sanitasi, serta sistem kesehatan adalah akar hulu bersama bagi TB, stunting, dan kematian ibu — sehingga intervensi hulu mengurangi beberapa penyakit sekaligus.',
+    null,
+    ['b37']
+  ],
+  [4,
+    'Pemerintah kabupaten berinvestasi memperluas jaringan air bersih dan perbaikan sanitasi desa miskin secara terpadu. Berdasarkan tabel determinan hulu bersama, dampak ganda yang paling mungkin dicapai pada TB, stunting, dan kematian ibu berturut-turut adalah penurunan:',
+    [
+      'Risiko penularan terkait kondisi hunian, diare berulang pada balita, dan risiko infeksi maternal',
+      'Biaya transportasi malam, angka pernikahan dini, dan kekosongan darah di RSUD',
+      'Stigma penyakit "kotor", iklan jajanan kemasan, dan kekurangan dokter spesialis obstetri',
+      'Kehilangan upah harian nelayan, cakupan Posyandu, dan keterlambatan rujukan antar-RS',
+      'Konsumsi rokok kretek, under-diagnosis klinik swasta, dan kepatuhan obat antihipertensi'
+    ],
+    'Domain perumahan, air, dan sanitasi memengaruhi kepadatan hunian pada TB, diare berulang pada stunting, serta risiko infeksi pada kematian ibu.',
+    'Bappeda kabupaten mempresentasikan manfaat lintas penyakit dari program sanitasi dan perumahan layak.',
+    ['b37']
+  ],
+
+  // ================= BAB 5: PERAN DOKTER =================
+  [5,
+    'Pada tingkat pasien individu ("Ask and adapt"), tindakan manakah yang paling tepat dilakukan dokter terhadap pasien TB buruh harian yang kesulitan datang mengambil obat tiap minggu?',
+    [
+      'Menggali riwayat sosial, menyesuaikan jadwal/pengawas minum obat, dan merujuk ke bantuan sosial (PKH, BPJS PBI)',
+      'Mencatat pasien sebagai "non-compliant" di rekam medis tanpa mengubah jadwal kunjungan klinik',
+      'Menghentikan terapi TB lebih awal agar pasien tidak kehilangan penghasilan harian saat kontrol',
+      'Meminta pasien menandatangani surat penolakan medis karena urusan sosial di luar kewenangan dokter',
+      'Menyerahkan seluruh pengobatan kepada klinik swasta tanpa pelaporan ke program nasional'
+    ],
+    'Pada tingkat individu (Ask and adapt), dokter menggali riwayat sosial (pekerjaan, hunian, pendapatan, dukungan), menyesuaikan rencana terapi (jadwal, biaya, PMO), serta merujuk ke bantuan sosial seperti PKH dan BPJS PBI.',
+    'Pasien TB paru berusia 39 tahun bekerja sebagai kuli angkut harian dan mengeluh sering kehilangan upah setiap kali kontrol ke Puskesmas.',
+    ['b38']
+  ],
+  [5,
+    'Manakah yang BUKAN termasuk tiga langkah utama peran dokter pada tingkat pasien individu ("Ask and adapt")?',
+    [
+      'Menyusun peraturan daerah tentang tata ruang dan subsidi perumahan kabupaten',
+      'Menggali riwayat sosial pasien (pekerjaan, hunian, pendapatan, dan dukungan)',
+      'Menyesuaikan rencana terapi berdasarkan jadwal, biaya, dan pengawas minum obat',
+      'Merujuk pasien yang memenuhi syarat ke skema bantuan sosial seperti PKH',
+      'Membantu menghubungkan pasien ke kepesertaan jaminan kesehatan BPJS PBI'
+    ],
+    'Penyusunan kebijakan lintas sektor/daerah termasuk tingkat kebijakan ("Advocate and connect"), bukan tingkat pasien individu ("Ask and adapt").',
+    null,
+    ['b38']
+  ],
+  [5,
+    'Pada tingkat komunitas ("Find and target"), langkah konkret yang dilakukan dokter Puskesmas adalah:',
+    [
+      'Diagnosis komunitas berbasis data lokal, bermitra dengan kader/Posyandu, menyasar indeks terburuk',
+      'Hanya menunggu pasien datang berobat ke poliklinik tanpa menganalisis sebaran masalah di desa',
+      'Mengganti seluruh kegiatan kader Posyandu dengan layanan rawat inap rumah sakit tersier',
+      'Memberikan intensitas penyuluhan identik di semua RW tanpa melihat kelompok paling rentan',
+      'Menyusun anggaran makroekonomi nasional bersama kementerian keuangan di tingkat pusat'
+    ],
+    'Pada tingkat komunitas (Find and target), dokter melakukan diagnosis komunitas berbasis data lokal, bekerja sama dengan kader/Posyandu/Posbindu, dan memfokuskan upaya pada kelompok dengan indeks terburuk.',
+    null,
+    ['b39']
+  ],
+  [5,
+    'Tindakan dokter yang membawa data kesehatan desa ke musyawarah perencanaan daerah serta mendorong perbaikan air bersih, sekolah, dan perumahan bersama sektor lain merupakan wujud:',
+    [
+      'Peran tingkat kebijakan ("Advocate and connect") dan prinsip Health in All Policies',
+      'Peran tingkat pasien individu ("Ask and adapt") melalui konseling kepatuhan obat',
+      'Pendekatan germ theory murni yang hanya menargetkan eradikasi agen patogen',
+      'Prinsip equality yang membagikan anggaran sama rata tanpa melihat kebutuhan sektor',
+      'Evaluasi mutu klinis ruang rawat inap tanpa keterlibatan pemerintah daerah'
+    ],
+    'Pada tingkat kebijakan (Advocate and connect), dokter membawa data ke perencanaan desa/kabupaten, mendukung aksi lintas sektor (air, sekolah, perumahan), dan menerapkan Health in All Policies.',
+    null,
+    ['b40']
+  ],
+  [5,
+    'Seorang dokter Puskesmas menemukan angka diare balita dan stunting tinggi di tiga dusun tanpa akses air bersih. Selain mengobati pasien di klinik, ia membawa peta data Puskesmas ke Musrenbang desa agar dana desa diprioritaskan untuk saluran air bersih dan perbaikan jamban. Tindakan tersebut mencerminkan:',
+    [
+      'Advocate and connect pada tingkat kebijakan dengan pendekatan Health in All Policies',
+      'Ask and adapt pada tingkat pasien individu melalui penyesuaian dosis obat',
+      'Pelanggaran batas kewenangan dokter karena air bersih bukan urusan kesehatan',
+      'Penerapan model germ theory yang mengabaikan determinan struktural desa',
+      'Penggunaan data proyeksi BPS untuk menghitung struktur umur populasi'
+    ],
+    'Membawa bukti data kesehatan ke forum perencanaan desa untuk mendorong intervensi sektor non-kesehatan (air bersih, sanitasi) adalah penerapan langsung tingkat kebijakan ("Advocate and connect") dan Health in All Policies.',
+    'Dokter Puskesmas menghadiri Musrenbang desa setelah menyelesaikan analisis data PIS-PK dan laporan sanitasi.',
+    ['b40']
+  ],
+  [5,
+    'Apakah yang dimaksud dengan konsep Proportionate universalism (Marmot Review, 2010)?',
+    [
+      'Layanan universal bagi semua orang dengan upaya lebih besar bagi kelompok lebih membutuhkan',
+      'Layanan kesehatan hanya diberikan kepada kelompok termiskin sementara kelas menengah dikecualikan',
+      'Setiap penduduk menerima intensitas layanan yang persis sama tanpa mempertimbangkan tingkat kebutuhan',
+      'Seluruh anggaran kesehatan dialihkan sepenuhnya ke rumah sakit rujukan demi efisiensi biaya',
+      'Intervensi kesehatan masyarakat hanya dilakukan bila angka kesakitan melampaui 50% populasi'
+    ],
+    'Proportionate universalism (Marmot Review, 2010) berarti layanan tersedia secara universal untuk semua orang, tetapi dengan upaya dan intensitas yang lebih besar secara proporsional bagi mereka yang lebih membutuhkan.',
+    null,
+    ['b41']
+  ],
+  [5,
+    'Puskesmas menyelenggarakan skrining hipertensi gratis untuk seluruh warga desa di Posbindu, sekaligus menambahkan kunjungan rumah rutin oleh kader dan pendampingan obat khusus bagi lansia miskin yang tinggal sendiri di dusun terpencil. Strategi ini paling tepat menggambarkan:',
+    [
+      'Proportionate universalism',
+      'Equality absolut tanpa penargetan',
+      'Commercial determinants',
+      'Delay 3 sistem rujukan',
+      'Health inequality biologis'
+    ],
+    'Menyediakan skrining universal bagi seluruh warga sambil memberi upaya ekstra (kunjungan rumah & pendampingan) bagi kelompok paling rentan adalah wujud nyata proportionate universalism.',
+    'Tim Puskesmas merancang program pengendalian hipertensi berbasis komunitas di wilayah kerja pedesaan.',
+    ['b41']
+  ],
+  [5,
+    'Dalam mini-riset Puskesmas menggunakan tabel pemetaan Dahlgren–Whitehead, sumber data manakah yang paling tepat untuk memetakan lapisan "Kondisi hidup dan kerja" (air, jamban, perumahan, pekerjaan, akses layanan)?',
+    [
+      'Data keluarga PIS-PK, laporan sanitasi, dan observasi lapangan',
+      'Register Puskesmas dan proyeksi penduduk BPS semata',
+      'Data Posbindu mengenai kebiasaan merokok dan aktivitas fisik',
+      'Wawancara tokoh masyarakat tentang kebijakan anggaran desa',
+      'Rekam medis laboratorium mikrobiologi rumah sakit rujukan'
+    ],
+    'Pada panduan mini-riset Puskesmas, lapisan Living and working conditions dipetakan menggunakan data keluarga PIS-PK, laporan sanitasi, dan observasi langsung.',
+    null,
+    ['b42']
+  ],
+  [5,
+    'Mahasiswa kedokteran ingin memetakan lapisan "Gaya hidup individu" dan lapisan "Kondisi umum (anggaran desa, kebijakan lokal, budaya)" untuk mini-riset Puskesmas. Pasangan sumber data yang paling sesuai adalah:',
+    [
+      'Posbindu/wawancara untuk gaya hidup; kantor desa/Dinkes/tokoh untuk kondisi umum',
+      'Proyeksi BPS untuk gaya hidup; laporan sanitasi PIS-PK untuk kondisi umum',
+      'Kantor desa/Dinkes untuk gaya hidup; register Puskesmas untuk kondisi umum',
+      'Wawancara kader untuk gaya hidup; data Posbindu untuk kondisi umum',
+      'Observasi jamban untuk gaya hidup; wawancara pasien individu untuk kondisi umum'
+    ],
+    'Gaya hidup individu (merokok, diet, aktivitas, kepatuhan) bersumber dari data Posbindu dan wawancara, sedangkan kondisi umum (anggaran desa, kebijakan lokal, budaya, lingkungan) bersumber dari kantor desa, Dinkes, dan tokoh masyarakat.',
+    'Kelompok mahasiswa blok 3.4 menyusun matriks instrumen pengumpulan data untuk mini-riset Puskesmas.',
+    ['b42']
+  ],
+  [5,
+    'Setelah mahasiswa selesai memetakan determinan masalah kesehatan di wilayah Puskesmas menggunakan lima lapisan Dahlgren–Whitehead, langkah lanjutan yang dianjurkan sebelum menulis proposal penyuluhan kesehatan adalah:',
+    [
+      'Memakai WHO CSDH untuk menelaah kelompok paling terdampak beserta jalurnya sebagai sasaran proposal',
+      'Menghapus seluruh temuan struktural agar proposal penyuluhan hanya berisi ceramah tentang patogen penyebab',
+      'Menghitung persentase tetap model Blum (45/30/20/5) untuk menentukan durasi penyuluhan di balai desa',
+      'Membagikan brosur identik ke seluruh dusun tanpa menentukan kelompok sasaran prioritas',
+      'Mengganti topik mini-riset menjadi uji klinis obat baru karena determinan sosial tidak dapat diintervensi'
+    ],
+    'Setelah mendaftar determinan lewat Dahlgren–Whitehead, gunakan WHO CSDH untuk menanyakan kelompok mana yang paling terdampak dan lewat jalur mana, lalu arahkan proposal penyuluhan tepat pada jalur tersebut.',
+    'Mahasiswa telah menyelesaikan pengumpulan data PIS-PK, Posbindu, dan wawancara kader di Puskesmas.',
+    ['b43']
+  ]
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+</script>
+</body>
+</html>
