@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:232;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Communal? - Pengantar Ilmu Kedokteran Komunitas (Dr. dr. Agung Saprasetya Dwi Laksana, M.Sc.PH)</title>
+<meta name="claude:search" content="Halaman belajar Pengantar Ilmu Kedokteran Komunitas berisi materi empat bab dan bank 72 soal pilihan ganda dengan mode Latihan dan Ujian berwaktu. Membahas masyarakat dan komunitas, bidang IKM dan IKK, kedokteran komunitas, serta diagnosis komunitas. Tampilan bersih bernuansa biru dengan tema terang dan gelap, mirip aplikasi kuis atau flashcard.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Communal?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Pengantar Ilmu Kedokteran Komunitas · Departemen Ilmu Kesehatan Masyarakat/Ilmu Kedokteran Komunitas · Dr. dr. Agung Saprasetya Dwi Laksana, M.Sc.PH · Fakultas Kedokteran Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Masyarakat dan Komunitas</h2>
+<p class="def"><strong>Masyarakat</strong> (menurut sosiologi): sekelompok orang dengan <strong>wilayah umum, interaksi, dan budaya</strong>.</p>
+<p class="def"><strong>Komunitas</strong>: sekelompok orang yang <strong>tinggal di tempat yang sama</strong> atau memiliki <strong>karakteristik tertentu atau kesamaan yang sama</strong>.</p>
+<p>Kuliah dibuka dengan pertanyaan: masyarakat dan komunitas, apa bedanya? Jawabannya terlihat dari asal kata dan ciri masing-masing.</p>
+
+<h3>Masyarakat</h3>
+<ol class="flow">
+<li>Socius<small>kata benda Latin: kawan, teman, atau sekutu</small></li>
+<li>Societas<small>kata Latin (di slide tertulis "sociatas")</small></li>
+<li>Masyarakat<small>istilah Indonesia</small></li>
+</ol>
+<ul>
+<li>Kelompok dalam masyarakat terdiri dari <strong>dua atau lebih beragam orang</strong> yang berinteraksi dan mengidentifikasi diri mereka dengan satu sama lain.</li>
+<li><strong>Interaksi sosial yang terus-menerus dengan berbagai komunitas</strong> merupakan aspek mendasar dari masyarakat.</li>
+</ul>
+
+<h3>Komunitas</h3>
+<ul>
+<li>Etimologi: kata Latin <em>communitas</em>, yang berarti dibagi dalam semangat umum, dan umum.</li>
+<li>Karena anggotanya tinggal di tempat yang sama atau punya kesamaan, <strong>tidak ada perbedaan yang jelas di antara mereka</strong>.</li>
+<li>Karakteristik umum yang dibagi: agama, bahasa, kasta, usia, jenis kelamin, <strong>keluarga dan kekerabatan</strong>, <strong>profesi</strong>, dan <strong>tempat tinggal</strong>.</li>
+<li>Oleh karena itu, <strong>homogenitas</strong> bertindak sebagai elemen inti dalam suatu komunitas.</li>
+</ul>
+
+<h3>Perbedaan keduanya</h3>
+<table>
+<tr><th>Aspek</th><th>Masyarakat</th><th>Komunitas</th></tr>
+<tr><th scope="row">Asal kata</th><td>Societas, dari socius (kawan, teman, sekutu)</td><td>Communitas (dibagi dalam semangat umum)</td></tr>
+<tr><th scope="row">Pengikat</th><td>Wilayah umum, interaksi, dan budaya</td><td>Tempat tinggal sama atau karakteristik atau kesamaan yang sama</td></tr>
+<tr><th scope="row">Anggota</th><td>Dua atau lebih orang yang <strong>beragam</strong></td><td>Tidak ada perbedaan yang jelas: <strong>homogen</strong></td></tr>
+<tr><th scope="row">Ciri mendasar</th><td>Interaksi sosial terus-menerus dengan <strong>berbagai komunitas</strong></td><td><strong>Homogenitas</strong> sebagai elemen inti</td></tr>
+</table>
+<p class="klinis">Para nelayan yang tinggal di satu kampung pesisir dan berbagi profesi serta tempat tinggal membentuk komunitas. Kabupaten tempat kampung itu berada, dengan warga yang beragam dan berinteraksi dengan banyak komunitas, adalah masyarakat.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Bidang IKM dan IKK</h2>
+<p class="def">Ilmu Kesehatan <strong>Masyarakat</strong> (IKM) dan Ilmu Kedokteran <strong>Komunitas</strong> (IKK) adalah dua ilmu yang sasarannya dibedakan: IKM berpasangan dengan masyarakat, IKK berpasangan dengan komunitas.</p>
+<p>Slide menandai kata "Masyarakat" dan "Komunitas" dengan warna merah: perbedaan kedua ilmu berangkat dari perbedaan sasaran yang dibahas di bab 1.</p>
+
+<h3>Bidang keilmuan</h3>
+<table>
+<tr><th>Ilmu Kesehatan Masyarakat</th><th>Ilmu Kedokteran Komunitas</th></tr>
+<tr><td>Epidemiologi</td><td><strong>Kedokteran Keluarga</strong> (<em>family medicine</em>)</td></tr>
+<tr><td>Biostatistik/Statistik Kesehatan</td><td><strong>Ilmu Kedokteran Lingkungan dan Kedokteran Kerja</strong></td></tr>
+<tr><td>Kesehatan Lingkungan</td><td>Ilmu Kedokteran Olahraga</td></tr>
+<tr><td>Promosi Kesehatan</td><td>Ilmu Kedokteran Penerbangan</td></tr>
+<tr><td>Administrasi dan Kebijakan Kesehatan</td><td>Ilmu Kedokteran Kelautan</td></tr>
+<tr><td>Gizi Masyarakat</td><td>Ilmu Kedokteran Pariwisata</td></tr>
+<tr><td>Kesehatan Kerja</td><td>dan lain-lain</td></tr>
+</table>
+<ul>
+<li>IKM memiliki <strong>tujuh</strong> bidang keilmuan.</li>
+<li>Pada IKK, dua bidang ditandai khusus di slide: <strong>Kedokteran Keluarga</strong> serta <strong>Ilmu Kedokteran Lingkungan dan Kedokteran Kerja</strong>. Daftar IKK bersifat terbuka ("dll").</li>
+</ul>
+<p class="awas">Jangan tertukar: <strong>Kesehatan Lingkungan</strong> dan <strong>Kesehatan Kerja</strong> adalah bidang IKM, sedangkan <strong>Ilmu Kedokteran Lingkungan dan Kedokteran Kerja</strong> adalah bidang IKK. Penanda pembedanya kata "Kedokteran".</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Kedokteran Komunitas</h2>
+<p class="def"><strong>Kedokteran komunitas</strong> (<em>community medicine</em>) adalah cabang kedokteran yang memusatkan perhatian kepada kesehatan anggota-anggota komunitas, dengan menekankan <strong>diagnosis dini</strong> penyakit, memperhatikan faktor-faktor yang membahayakan (<em>hazard</em>) kesehatan yang berasal dari <strong>lingkungan dan pekerjaan</strong>, serta <strong>pencegahan</strong> penyakit pada komunitas.</p>
+
+<h3>Ciri utama</h3>
+<table>
+<tr><th>Aspek</th><th>Isi</th></tr>
+<tr><th scope="row">Sasaran perhatian</th><td>Anggota komunitas yang <strong>sakit</strong> dan juga yang <strong>sehat</strong></td></tr>
+<tr><th scope="row">Tujuan utama</th><td><strong>Mencegah</strong> penyakit dan <strong>meningkatkan</strong> kesehatan anggota komunitas</td></tr>
+<tr><th scope="row">Nama lain</th><td><strong>Kedokteran pencegahan</strong> (<em>preventive medicine</em>), karena penekanannya pada upaya pencegahan penyakit</td></tr>
+<tr><th scope="row">Pelayanan</th><td><strong>Komprehensif</strong>: promotif, preventif, kuratif, hingga rehabilitatif</td></tr>
+<tr><th scope="row">Fokus</th><td>Masalah kesehatan dan penyakit pada komunitas tempat individu <strong>tinggal, bekerja, atau bersekolah</strong></td></tr>
+<tr><th scope="row">Prioritas</th><td>Penyakit dengan <strong>angka kejadian tinggi</strong> pada populasi, disebut <em>public health importance</em></td></tr>
+</table>
+<p>Walaupun disebut kedokteran pencegahan, pelayanannya tidak berhenti pada pencegahan: rentangnya dari promotif sampai rehabilitatif.</p>
+
+<h3>Kemampuan dokter berorientasi komunitas</h3>
+<ol class="flow">
+<li>Menghitung<small>frekuensi dan angka kejadian penyakit pada populasi</small></li>
+<li>Mendiagnosis<small>masalah penyakit pada populasi (<em>community diagnosis</em>)</small></li>
+<li>Membandingkan<small>distribusi penyakit pada populasi-populasi</small></li>
+<li>Menarik kesimpulan<small>tentang penyebab perbedaan distribusi penyakit</small></li>
+</ol>
+<p class="klinis">Dokter puskesmas mendapati kasus demam berdarah di desa A jauh lebih banyak daripada di desa B. Ia menghitung angka kejadian di kedua desa, membandingkan distribusinya, lalu mencari penyebab perbedaan itu, bukan hanya mengobati pasien satu per satu.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Diagnosis Komunitas</h2>
+<p class="def"><strong>Diagnosis komunitas</strong> adalah upaya yang sistematis yang meliputi upaya pemecahan masalah kesehatan, dengan <strong>keluarga sebagai unit primer komunitas</strong> dan <strong>masyarakat sebagai lokus</strong> penegakan diagnosis komunitas.</p>
+<p>Tujuan umumnya: mampu memahami dan mengaplikasikan konsep-konsep <strong>epidemiologi terapan</strong> untuk melakukan diagnosis komunitas di suatu komunitas.</p>
+
+<h3>Tahapan</h3>
+<p>Tahapan diagnosis komunitas memakai <strong>pendekatan problem solving</strong>:</p>
+<ol>
+<li>Analisis situasi</li>
+<li>Menganalisis data sekunder dan pengumpulan data sekunder</li>
+<li>Pengumpulan data primer</li>
+<li>Identifikasi masalah</li>
+<li>Penetapan prioritas masalah dan penyebab masalah</li>
+<li>Pemilihan alternatif pemecahan masalah</li>
+<li>Penyusunan program kerja</li>
+<li>Pelaksanaan</li>
+<li>Pengawasan dan monitoring serta evaluasi</li>
+</ol>
+<p class="awas">Pada tabel perbandingan (bawah), urutannya ditulis "identifikasi masalah, penyebab masalah, prioritas masalah", sedangkan pada daftar tahapan ditulis "penetapan prioritas masalah dan penyebab masalah". Keduanya tetap menempatkan prioritas dan penyebab masalah sesudah identifikasi masalah dan sebelum alternatif pemecahan.</p>
+
+<h3>Komponen (13)</h3>
+<table>
+<tr><th>No.</th><th>Komponen</th></tr>
+<tr><td>1</td><td>Demografi dan angka statistik vital penduduk yang penting</td></tr>
+<tr><td>2</td><td>Berbagai sebab morbiditas dan mortalitas, berdasarkan spesifik umur, seks, dsb.</td></tr>
+<tr><td>3</td><td>Pemanfaatan pelayanan kesehatan setempat</td></tr>
+<tr><td>4</td><td>Tahapan pemecahan masalah</td></tr>
+<tr><td>5</td><td>Pola gizi, pemberian makanan, dan penyapihan anak</td></tr>
+<tr><td>6</td><td>Keadaan sosio-kultural dan sosio-ekonomi komunitas</td></tr>
+<tr><td>7</td><td>Pola kepemimpinan dan komunikasi dalam komunitas</td></tr>
+<tr><td>8</td><td>Kesehatan mental dan sebab utama gangguan stres</td></tr>
+<tr><td>9</td><td>Fasilitas <em>hygiene</em> lingkungan pada komunitas tersebut</td></tr>
+<tr><td>10</td><td>KAP penduduk kaitan dengan kesehatan</td></tr>
+<tr><td>11</td><td>Masalah yang terkait dengan epidemiologi deskriptif</td></tr>
+<tr><td>12</td><td>Derajat keterlibatan penduduk yang terkait dengan kesehatan</td></tr>
+<tr><td>13</td><td>Sebab-sebab kegagalan program kesehatan di komunitas</td></tr>
+</table>
+<p>KAP lazim dibaca <em>knowledge, attitude, practice</em> (pengetahuan, sikap, dan praktik penduduk); slide hanya menulis singkatannya.</p>
+
+<h3>Diagnosis individual vs diagnosis komunitas</h3>
+<table>
+<tr><th>Parameter</th><th>Individu</th><th>Komunitas</th></tr>
+<tr><th scope="row">Informasi yang penting</th><td>Riwayat alamiah penyakit yang lebih spesifik, perkembangan, prognosis, terapi, status gizi; individu yang menjadi perhatian/sasarannya</td><td>Proses perjalanan penyakit dan peran faktor risiko status gizi, lingkungan, perilaku; keluarga, komunitas, dan masyarakat yang menjadi perhatian/sasarannya</td></tr>
+<tr><th scope="row">Langkah kegiatan</th><td>Anamnesis, pemeriksaan fisik, pemeriksaan penunjang, pemeriksaan diagnostik, pengobatan, perawatan dan monitoring serta follow up, problem solving yang bersifat individual</td><td>Analisis situasi, identifikasi masalah, penyebab masalah, prioritas masalah, alternatif pemecahan masalah, penyusunan program kerja, pelaksanaan, pengawasan dan monitoring, serta evaluasi</td></tr>
+<tr><th scope="row">Sasaran kegiatan</th><td>Individual</td><td>Keluarga (unit terkecil), komunitas, dan masyarakat</td></tr>
+</table>
+<p class="klinis">Seorang anak gizi kurang diperiksa, diberi terapi, dan dipantau: itu diagnosis individual. Ketika tim puskesmas menganalisis situasi gizi seluruh desa, menetapkan prioritas masalah, dan menyusun program kerja untuk keluarga-keluarga di desa itu: itu diagnosis komunitas.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k1b-pengantar-ikk',bab:['Masyarakat dan Komunitas','Bidang IKM dan IKK','Kedokteran Komunitas','Diagnosis Komunitas']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1: Masyarakat dan Komunitas =====
+[1,'Urutan asal-usul kata "masyarakat" menurut bahan adalah...',['Socius → societas → masyarakat','Communitas → societas → masyarakat','Societas → socius → masyarakat','Socius → communitas → masyarakat','Civitas → societas → masyarakat'],'Kata masyarakat berasal dari kata Latin societas (di slide tertulis "sociatas"), yang diturunkan dari kata benda socius. Communitas adalah akar kata komunitas, bukan masyarakat.','',['1.01']],
+[1,'Pasangan arti akar kata Latin yang sesuai dengan bahan adalah...',['Socius: kawan atau sekutu; communitas: dibagi dalam semangat umum','Socius: dibagi dalam semangat umum; communitas: kawan atau sekutu','Socius: wilayah bersama; communitas: kekerabatan yang sama','Socius: budaya bersama; communitas: tempat tinggal yang sama','Socius: kawan atau sekutu; communitas: wilayah administratif'],'Socius berarti kawan, teman, atau sekutu, sedangkan communitas berarti dibagi dalam semangat umum. Pilihan yang menukar keduanya terdengar mirip tetapi terbalik.','',['1.02','1.06']],
+[1,'Menurut sosiologi, masyarakat adalah sekelompok orang dengan...',['Wilayah umum, interaksi, dan budaya','Tempat tinggal, profesi, dan agama sama','Kekerabatan, bahasa, dan kasta yang sama','Wilayah umum, kekerabatan, dan profesi','Interaksi, homogenitas, dan agama sama'],'Definisi sosiologi yang disorot di bahan: sekelompok orang dengan wilayah umum, interaksi, dan budaya. Profesi, kekerabatan, agama, dan homogenitas adalah ciri yang dipakai untuk komunitas.','',['1.03']],
+[1,'Menurut definisi sosiologi dalam bahan, kelompok ini paling tepat disebut...',['Masyarakat, karena ada wilayah, interaksi, dan budaya','Komunitas, karena ada wilayah, interaksi, dan budaya','Komunitas, karena anggotanya homogen dalam profesi','Bukan masyarakat, karena para anggotanya tidak homogen','Keluarga, karena menjadi unit primer komunitas'],'Wilayah bersama, interaksi, dan budaya bersama adalah unsur definisi masyarakat. Keberagaman anggota justru ciri masyarakat; homogenitas adalah ciri komunitas.','Sekelompok orang menempati satu kabupaten, saling berinteraksi setiap hari, dan memiliki budaya bersama walaupun agama, profesi, dan bahasa ibunya berbeda-beda.',['1.03']],
+[1,'Menurut bahan, kelompok dalam masyarakat terdiri dari...',['Dua atau lebih orang beragam yang berinteraksi','Dua atau lebih orang homogen yang tinggal serumah','Minimal sepuluh orang dengan profesi sama','Satu keluarga inti beserta kerabat dekatnya','Orang-orang dengan agama dan bahasa sama'],'Bahan menyebut kelompok masyarakat terdiri dari dua atau lebih beragam orang yang berinteraksi dan mengidentifikasi diri satu sama lain. Kata kuncinya "beragam", bukan homogen.','',['1.04']],
+[1,'Ciri kelompok masyarakat manakah yang sudah terpenuhi oleh mereka?',['Dua orang beragam yang saling berinteraksi','Homogenitas sebagai elemen inti kelompok','Kesamaan agama, bahasa, dan kasta anggota','Keluarga sebagai unit primer dalam kelompok itu','Kesamaan profesi dan tempat tinggal asal'],'Mereka berjumlah dua orang, berbeda latar belakang, berinteraksi, dan mengidentifikasi diri sebagai satu kelompok: sesuai ciri kelompok masyarakat. Homogenitas dan kesamaan agama atau bahasa tidak ada pada mereka.','Di sebuah asrama, dua mahasiswa dari suku, agama, dan daerah asal berbeda setiap hari berinteraksi dan mulai menganggap diri mereka satu kelompok.',['1.04']],
+[1,'Aspek mendasar dari masyarakat menurut bahan adalah...',['Interaksi sosial terus-menerus dengan berbagai komunitas','Homogenitas para anggota sebagai elemen inti kelompoknya','Kesamaan profesi dan tempat tinggal dari para anggotanya','Ikatan keluarga dan kekerabatan antaranggota','Kesamaan agama, bahasa, dan kasta para anggota'],'Bahan menyebut interaksi sosial yang terus-menerus dengan berbagai komunitas sebagai aspek mendasar masyarakat. Homogenitas dan kesamaan karakteristik adalah ciri komunitas.','',['1.05']],
+[1,'Hubungan yang terus-menerus antarkelompok ini menunjukkan ciri dari...',['Masyarakat, yang aspek mendasarnya interaksi dengan berbagai komunitas','Komunitas, yang elemen intinya adalah interaksi dengan banyak kelompok lain','Komunitas, karena anggotanya tinggal di kota yang sama','Keluarga, karena menjadi unit primer dalam kota itu','Masyarakat, karena anggotanya homogen dalam kegiatannya'],'Interaksi sosial terus-menerus dengan berbagai komunitas adalah aspek mendasar masyarakat. Elemen inti komunitas adalah homogenitas, bukan interaksi lintas kelompok.','Sebuah kota memiliki komunitas nelayan, komunitas pedagang pasar, dan komunitas pesantren. Ketiganya terus berhubungan dalam urusan jual beli, pendidikan, dan kegiatan warga.',['1.05','1.10']],
+[1,'Komunitas didefinisikan sebagai sekelompok orang yang...',['Tinggal di tempat sama atau memiliki kesamaan yang sama','Memiliki wilayah umum, interaksi, dan budaya bersama','Terdiri dari dua atau lebih orang yang beragam latarnya','Berinteraksi terus-menerus dengan berbagai kelompok','Terikat oleh hubungan darah di dalam satu rumah tangga yang sama'],'Komunitas adalah sekelompok orang yang tinggal di tempat yang sama atau memiliki karakteristik tertentu atau kesamaan yang sama. Wilayah umum, interaksi, dan budaya adalah definisi masyarakat.','',['1.07']],
+[1,'Apakah kelompok ini dapat disebut komunitas menurut definisi dalam bahan?',['Ya, karena mereka memiliki karakteristik atau kesamaan yang sama','Tidak, karena komunitas harus tinggal di tempat yang sama','Tidak, karena para anggotanya berasal dari wilayah yang berbeda-beda','Ya, karena mereka memiliki wilayah umum dan budaya bersama','Tidak, karena komunitas harus memiliki ikatan kekerabatan'],'Definisi komunitas memakai kata "atau": tinggal di tempat yang sama ATAU memiliki karakteristik/kesamaan yang sama. Kesamaan pengalaman penyakit sudah cukup, sehingga syarat satu tempat tinggal tidak mutlak.','Para penyintas stroke dari berbagai kota bergabung dalam satu grup daring untuk berbagi pengalaman. Mereka tidak tinggal di tempat yang sama.',['1.07']],
+[1,'Manakah kelompok karakteristik yang seluruhnya disebut bahan sebagai karakteristik umum anggota komunitas?',['Keluarga dan kekerabatan, profesi, tempat tinggal','Pendapatan keluarga, tingkat pendidikan, dan status gizi','Wilayah umum, interaksi, dan budaya bersama','Status gizi, kondisi lingkungan, perilaku','Morbiditas, mortalitas, statistik vital'],'Bahan menyebut agama, bahasa, kasta, usia, jenis kelamin, keluarga dan kekerabatan, profesi, dan tempat tinggal; tiga terakhir ditonjolkan. Wilayah, interaksi, dan budaya adalah definisi masyarakat.','',['1.08']],
+[1,'Karakteristik umum apa yang membuat kelompok ini tetap dapat disebut komunitas?',['Profesi','Tempat tinggal','Kasta','Bahasa','Kekerabatan'],'Mereka tinggal di desa berbeda sehingga pengikatnya bukan tempat tinggal, melainkan profesi yang sama. Profesi termasuk karakteristik umum anggota komunitas dalam bahan.','Seorang dokter ingin mengidentifikasi komunitas di wilayah kerjanya. Ia menemukan sekelompok buruh yang bekerja di pabrik garmen yang sama walaupun tinggal di desa yang berbeda-beda.',['1.08']],
+[1,'Menurut bahan, elemen inti dalam suatu komunitas adalah...',['Homogenitas','Heterogenitas','Interaksi lintas kelompok','Kesamaan wilayah administratif','Pola kepemimpinan'],'Karena anggota komunitas berbagi karakteristik dan tidak ada perbedaan yang jelas di antara mereka, homogenitas bertindak sebagai elemen inti. Heterogenitas dan interaksi lintas kelompok lebih menggambarkan masyarakat.','',['1.09']],
+[1,'Mengapa homogenitas disebut elemen inti komunitas?',['Anggota berbagi karakteristik sehingga tak ada beda jelas','Anggota beragam namun tetap saling berinteraksi','Anggota terus berinteraksi dengan banyak komunitas lain di sekitarnya','Anggota berasal dari satu keluarga besar yang sama','Anggota tunduk pada satu pola kepemimpinan yang sama'],'Bahan menalar: anggota komunitas berbagi karakteristik umum sehingga tidak ada perbedaan yang jelas di antara mereka, maka homogenitas menjadi elemen inti. Keberagaman dan interaksi dengan banyak komunitas adalah ciri masyarakat.','',['1.09']],
+[1,'Perbedaan pokok masyarakat dan komunitas menurut bahan adalah...',['Anggota masyarakat beragam; anggota komunitas homogen','Anggota masyarakat homogen; anggota komunitas beragam','Masyarakat terikat kekerabatan; komunitas terikat budaya','Masyarakat lebih kecil dan merupakan bagian komunitas','Masyarakat tanpa wilayah; komunitas harus satu wilayah'],'Masyarakat terdiri dari orang-orang yang beragam dan berinteraksi dengan berbagai komunitas, sedangkan komunitas dicirikan homogenitas. Pilihan kedua membalik keduanya.','',['1.10']],
+[1,'Penyebutan yang tepat untuk kelompok (a) dan (b) adalah...',['(a) masyarakat, (b) komunitas','(a) komunitas, (b) masyarakat','(a) dan (b) sama-sama komunitas','(a) dan (b) sama-sama masyarakat','(a) keluarga, (b) komunitas'],'Penduduk kabupaten yang beragam dengan wilayah, interaksi, dan budaya bersama adalah masyarakat. Perajin batik satu dusun berbagi profesi dan tempat tinggal sehingga homogen: komunitas.','Mahasiswa diminta memilih sasaran kegiatan: (a) seluruh penduduk Kabupaten Banyumas yang beragam suku, agama, dan pekerjaan; (b) kelompok perajin batik di satu dusun.',['1.10']],
+
+// ===== Bab 2: Bidang IKM dan IKK =====
+[2,'Dalam penamaannya, Ilmu Kesehatan Masyarakat dan Ilmu Kedokteran Komunitas dibedakan terutama oleh...',['Sasarannya: masyarakat dan komunitas','Metodenya: statistik dan pemeriksaan klinis','Pelakunya: perawat dan dokter','Tempatnya: rumah sakit dan puskesmas','Jenis penyakitnya: akut dan kronis'],'Bahan menandai kata "Masyarakat" pada IKM dan "Komunitas" pada IKK: kedua ilmu dibedakan oleh sasarannya. Pembagian metode, pelaku, atau tempat tidak disebut sebagai pembeda.','',['2.01']],
+[2,'Manakah yang termasuk bidang keilmuan Ilmu Kesehatan Masyarakat?',['Gizi Masyarakat','Kedokteran Keluarga','Ilmu Kedokteran Kelautan','Ilmu Kedokteran Olahraga','Ilmu Kedokteran Penerbangan'],'Gizi Masyarakat adalah salah satu dari tujuh bidang IKM. Keempat pilihan lain tercantum sebagai bidang keilmuan IKK.','',['2.02']],
+[2,'Berikut adalah bidang keilmuan IKM, KECUALI...',['Kedokteran Keluarga','Epidemiologi','Promosi Kesehatan','Administrasi dan Kebijakan Kesehatan','Biostatistik/Statistik Kesehatan'],'Kedokteran Keluarga (family medicine) adalah bidang IKK. Epidemiologi, Promosi Kesehatan, Administrasi dan Kebijakan Kesehatan, serta Biostatistik termasuk tujuh bidang IKM.','',['2.02']],
+[2,'Bidang keilmuan IKK yang dikenal juga sebagai family medicine adalah...',['Kedokteran Keluarga','Kedokteran Kerja','Kedokteran Pencegahan','Kedokteran Komunitas','Kedokteran Olahraga'],'Family medicine adalah Kedokteran Keluarga, bidang IKK yang ditonjolkan di bahan. Kedokteran pencegahan adalah sebutan lain kedokteran komunitas (preventive medicine).','',['2.03']],
+[2,'Bidang keilmuan IKK yang paling sesuai dengan praktik dokter ini adalah...',['Kedokteran Keluarga','Ilmu Kedokteran Pariwisata','Ilmu Kedokteran Olahraga','Ilmu Kedokteran Kelautan','Ilmu Kedokteran Penerbangan'],'Menangani pasien bersama keluarganya secara berkesinambungan adalah ciri kedokteran keluarga, salah satu bidang IKK. Bidang lain berorientasi pada setting khusus seperti wisata, olahraga, laut, atau penerbangan.','Seorang dokter di klinik pratama menangani pasien beserta anggota keluarganya secara berkesinambungan dan menilai pengaruh keadaan keluarga terhadap kesehatan pasien.',['2.03']],
+[2,'Bidang keilmuan IKK yang menggabungkan aspek lingkungan dan tempat kerja adalah...',['Ilmu Kedokteran Lingkungan dan Kedokteran Kerja','Ilmu Kedokteran Penerbangan dan Kedokteran Kelautan','Epidemiologi dan Biostatistik Kesehatan','Promosi Kesehatan dan Gizi Masyarakat','Administrasi dan Kebijakan Kesehatan'],'Ilmu Kedokteran Lingkungan dan Kedokteran Kerja adalah satu bidang IKK yang ditonjolkan di bahan. Epidemiologi, promosi kesehatan, gizi, dan administrasi adalah bidang IKM.','',['2.04']],
+[2,'Praktik ini termasuk bidang keilmuan IKK yang mana?',['Kedokteran Lingkungan dan Kerja','Ilmu Kedokteran Olahraga','Ilmu Kedokteran Kelautan','Ilmu Kedokteran Pariwisata','Ilmu Kedokteran Penerbangan'],'Menilai dampak paparan di tempat kerja terhadap kesehatan pekerja termasuk Ilmu Kedokteran Lingkungan dan Kedokteran Kerja. Tambang bukan setting olahraga, laut, wisata, atau penerbangan.','Seorang dokter perusahaan tambang memeriksa pekerja secara berkala dan menilai pengaruh paparan debu di area kerja terhadap kesehatan mereka.',['2.04']],
+[2,'Manakah yang termasuk bidang keilmuan Ilmu Kedokteran Komunitas?',['Ilmu Kedokteran Kelautan','Administrasi dan Kebijakan Kesehatan','Biostatistik/Statistik Kesehatan','Promosi Kesehatan','Kesehatan Lingkungan'],'Ilmu Kedokteran Kelautan tercantum bersama kedokteran olahraga, penerbangan, dan pariwisata sebagai bidang IKK. Empat pilihan lain adalah bidang IKM.','',['2.05']],
+[2,'Pengelompokan yang benar menurut bahan adalah...',['Kesehatan Kerja: IKM; Kedokteran Kerja: IKK','Kesehatan Kerja: IKK; Kedokteran Kerja: IKM','Keduanya termasuk bidang IKM','Keduanya termasuk bidang IKK','Kesehatan Lingkungan: IKK; Kedokteran Kerja: IKM'],'Kesehatan Kerja tercantum di daftar IKM, sedangkan Ilmu Kedokteran Lingkungan dan Kedokteran Kerja tercantum di daftar IKK. Penanda pembedanya kata "Kedokteran".','',['2.06']],
+[2,'Koreksi yang tepat untuk catatan itu adalah...',['Itu bidang IKM; versi IKK-nya Ilmu Kedokteran Lingkungan','Catatan itu sudah benar sesuai daftar bidang IKK','Itu bidang IKM; padanan IKK-nya adalah Kedokteran Keluarga','Itu bidang IKK; versi IKM-nya Gizi Masyarakat','Itu bukan bidang IKM maupun bidang IKK'],'Kesehatan Lingkungan adalah bidang IKM; padanannya di IKK adalah Ilmu Kedokteran Lingkungan (dan Kedokteran Kerja). Kedokteran Keluarga memang bidang IKK, tetapi bukan padanan kesehatan lingkungan.','Seorang mahasiswa menulis di catatannya: "Kesehatan Lingkungan adalah bidang Ilmu Kedokteran Komunitas."',['2.06']],
+
+// ===== Bab 3: Kedokteran Komunitas =====
+[3,'Kedokteran komunitas adalah cabang kedokteran yang memusatkan perhatian kepada...',['Kesehatan anggota-anggota komunitas','Pengobatan pasien rawat inap individual','Kebijakan dan administrasi rumah sakit','Penelitian laboratorium penyakit menular','Kesehatan keluarga inti seorang pasien'],'Definisi kedokteran komunitas (community medicine): cabang kedokteran yang memusatkan perhatian kepada kesehatan anggota-anggota komunitas. Fokus pada satu pasien atau satu keluarga terlalu sempit.','',['3.01']],
+[3,'Tiga hal yang ditekankan dalam definisi kedokteran komunitas adalah...',['Diagnosis dini, hazard lingkungan dan pekerjaan, pencegahan','Terapi definitif, rehabilitasi medik, dan perawatan paliatif','Diagnosis dini, terapi bedah, dan rehabilitasi medik','Hazard genetik, terapi definitif, dan pencegahan','Promosi kesehatan, terapi bedah, perawatan intensif'],'Definisinya menekankan diagnosis dini penyakit, memperhatikan hazard dari lingkungan dan pekerjaan, serta pencegahan penyakit pada komunitas. Hazard yang dimaksud bukan genetik.','',['3.01']],
+[3,'Dalam definisi kedokteran komunitas, faktor yang membahayakan (hazard) kesehatan yang diperhatikan berasal dari...',['Lingkungan dan pekerjaan','Genetik dan keturunan','Obat-obatan dan tindakan medis','Usia dan jenis kelamin','Gizi dan pola makan'],'Bahan menyebut hazard kesehatan yang berasal dari lingkungan dan pekerjaan. Faktor genetik, usia, atau tindakan medis tidak disebut dalam definisi ini.','',['3.02']],
+[3,'Kegiatan dokter ini paling mencerminkan cabang kedokteran apa?',['Kedokteran komunitas','Kedokteran klinis individual','Kedokteran forensik','Kedokteran penerbangan','Kedokteran olahraga'],'Skrining untuk diagnosis dini, perhatian pada hazard lingkungan (air sumur), dan pencegahan pada seluruh warga adalah tiga penekanan dalam definisi kedokteran komunitas.','Dokter puskesmas di sebuah kecamatan mengadakan skrining tekanan darah bagi semua warga dewasa, memeriksa kualitas sumber air sumur warga, dan memberi penyuluhan pencegahan penyakit.',['3.01']],
+[3,'Sasaran perhatian kedokteran komunitas adalah anggota komunitas yang...',['Sakit dan juga yang sehat','Sakit berat dan dirawat inap','Sehat, bukan yang sedang sakit','Sakit kronis dan berusia lanjut','Bekerja di sektor formal'],'Kedokteran komunitas memberi perhatian tidak hanya kepada anggota komunitas yang sakit, tetapi juga yang sehat. Pilihan "sehat, bukan yang sakit" keliru karena yang sakit tetap diperhatikan.','',['3.03']],
+[3,'Menurut prinsip kedokteran komunitas, perhatian kepada warga yang sehat ini...',['Tepat, karena yang sehat juga menjadi sasaran perhatian','Kurang tepat, karena sasarannya hanyalah warga yang sedang sakit','Kurang tepat, karena itu bidang IKM, bukan bidang IKK','Tepat, tetapi hanya bila warganya berusia lanjut','Kurang tepat, karena belum ada diagnosis penyakit'],'Kedokteran komunitas memperhatikan anggota komunitas yang sakit maupun yang sehat, sejalan dengan tujuannya mencegah penyakit dan meningkatkan kesehatan. Tidak ada syarat usia atau diagnosis untuk itu.','Dokter puskesmas mengundang warga yang merasa sehat untuk senam bersama dan pemeriksaan gula darah, sementara staf lain merawat warga yang sakit.',['3.03']],
+[3,'Tujuan utama kedokteran komunitas adalah...',['Mencegah penyakit dan meningkatkan kesehatan','Mengobati penyakit dan memulihkan fungsi tubuh pasien','Menegakkan diagnosis dan memberi terapi','Menurunkan biaya dan memperluas akses','Merawat pasien dan memantau prognosis'],'Bahan menegaskan tujuan utama kedokteran komunitas adalah mencegah penyakit dan meningkatkan kesehatan anggota komunitas. Mengobati dan memulihkan termasuk pelayanannya, tetapi bukan tujuan utama.','',['3.04']],
+[3,'Program mana yang paling sesuai dengan tujuan utama kedokteran komunitas?',['Imunisasi dan penyuluhan gizi bagi warga sehat','Pembelian alat bedah untuk operasi elektif','Penambahan ruang rawat inap kelas utama','Pengadaan obat kemoterapi untuk satu orang pasien kanker','Renovasi ruang tunggu poliklinik spesialis'],'Imunisasi dan penyuluhan gizi mencegah penyakit dan meningkatkan kesehatan anggota komunitas, sesuai tujuan utama. Pilihan lain berorientasi pengobatan individual atau fasilitas.','Sebuah puskesmas memiliki dana terbatas dan harus memilih satu program yang paling sesuai dengan tujuan utama kedokteran komunitas.',['3.04']],
+[3,'Kedokteran komunitas kadang-kadang disebut juga...',['Kedokteran pencegahan (preventive medicine)','Kedokteran keluarga (family medicine)','Kedokteran klinis (clinical medicine)','Kedokteran kerja (occupational medicine)','Kedokteran wisata (travel medicine)'],'Karena menekankan upaya pencegahan penyakit, kedokteran komunitas kadang disebut kedokteran pencegahan. Kedokteran keluarga adalah salah satu bidang IKK, bukan nama lain kedokteran komunitas.','',['3.05']],
+[3,'Alasan kedokteran komunitas disebut juga kedokteran pencegahan adalah...',['Penekanannya pada upaya pencegahan penyakit','Pelayanannya terbatas pada tindakan preventif','Sasarannya terbatas pada anggota yang sehat','Ilmunya seluruhnya berasal dari epidemiologi','Tujuannya terbatas menurunkan angka kematian'],'Sebutan itu muncul karena penekanannya pada upaya pencegahan. Pelayanannya sendiri tetap komprehensif (promotif sampai rehabilitatif) dan sasarannya mencakup yang sakit.','',['3.05']],
+[3,'Pelayanan komprehensif kedokteran komunitas mencakup...',['Promotif, preventif, kuratif, hingga rehabilitatif','Preventif saja, karena disebut kedokteran pencegahan','Promotif dan preventif, tanpa upaya kuratif','Kuratif dan rehabilitatif, tanpa upaya promotif','Diagnosis dini dan kuratif, tanpa rehabilitatif'],'Bahan menyebut pelayanan komprehensif dari promotif, preventif, kuratif hingga rehabilitatif. Sebutan kedokteran pencegahan tidak berarti pelayanannya hanya preventif.','',['3.06']],
+[3,'Rangkaian kegiatan ini menunjukkan ciri kedokteran komunitas yang mana?',['Pelayanan komprehensif dari promotif sampai rehabilitatif','Prioritas pada penyakit dengan angka kejadian yang tinggi di populasi','Fokus pada tempat individu tinggal dan bekerja','Kemampuan membandingkan distribusi penyakit','Perhatian khusus pada hazard dari pekerjaan'],'Penyuluhan = promotif, imunisasi = preventif, pengobatan diare = kuratif, fisioterapi pascastroke = rehabilitatif. Keempatnya bersama menunjukkan pelayanan komprehensif.','Di sebuah desa, dokter melakukan: (1) penyuluhan cuci tangan, (2) imunisasi balita, (3) pengobatan pasien diare, dan (4) fisioterapi bagi warga pascastroke.',['3.06']],
+[3,'Fokus kedokteran komunitas adalah masalah kesehatan pada komunitas tempat individu...',['Tinggal, bekerja, atau bersekolah','Dirawat, dirujuk, atau dioperasi','Lahir, menikah, atau meninggal','Berobat, kontrol, atau dirawat','Berlibur, berolahraga, atau beribadah'],'Fokus kedokteran komunitas adalah masalah kesehatan dan penyakit pada komunitas tempat individu tinggal, bekerja, atau bersekolah, yaitu tempat hidup sehari-hari, bukan tempat ia dirawat.','',['3.07']],
+[3,'Sesuai fokus kedokteran komunitas, tempat yang paling relevan untuk ditelaah dokter adalah...',['Sekolah dan lingkungan tempat tinggal siswa','Ruang rawat inap rumah sakit rujukan','Laboratorium parasitologi di ibu kota provinsi','Apotek tempat orang tua membeli obat cacing','Kantor dinas kesehatan tingkat provinsi'],'Kedokteran komunitas berfokus pada komunitas tempat individu tinggal, bekerja, atau bersekolah; untuk siswa SD itu adalah sekolah dan lingkungan rumahnya. Rumah sakit dan laboratorium bukan tempat masalah itu terjadi.','Seorang dokter ingin menelusuri mengapa banyak siswa SD di satu kecamatan mengalami cacingan.',['3.07']],
+[3,'Penyakit dengan angka kejadian tinggi pada populasi, yang menjadi prioritas perhatian kedokteran komunitas, disebut...',['Public health importance','Community diagnosis','Preventive medicine','Family medicine','Epidemiologi deskriptif'],'Bahan menyebut penyakit dengan angka kejadian tinggi pada populasi sebagai "public health importance". Community diagnosis adalah kegiatan mendiagnosis masalah penyakit pada populasi.','',['3.08']],
+[3,'Berdasarkan prinsip public health importance dalam bahan, penyakit yang mendapat prioritas perhatian adalah...',['Diare','Tuberkulosis','Malaria','Lepra','Penyakit genetik langka'],'Prioritas diberikan kepada penyakit yang angka kejadiannya tinggi pada populasi; diare (450 kasus) tertinggi. Bahan menyederhanakan prioritas hanya dari angka kejadian; dalam praktik keparahan dan dampak juga dipertimbangkan.','Data puskesmas setahun: diare 450 kasus, tuberkulosis 30 kasus, malaria 15 kasus, lepra 2 kasus, dan satu kasus penyakit genetik langka.',['3.08']],
+[3,'Dokter berorientasi kedokteran komunitas diharapkan mampu menghitung ... penyakit pada populasi.',['Frekuensi dan angka kejadian','Dosis dan lama pengobatan','Biaya dan lama rawat inap','Skor nyeri dan tanda vital','Prognosis dan angka harapan hidup'],'Kemampuan pertama yang disebut bahan adalah menghitung frekuensi penyakit dan angka kejadian penyakit pada populasi. Dosis, biaya, dan tanda vital adalah ukuran tingkat individu atau layanan.','',['3.09']],
+[3,'Mendiagnosis masalah penyakit pada populasi disebut...',['Community diagnosis','Clinical diagnosis','Differential diagnosis','Public health importance','Preventive medicine'],'Bahan menyebut kemampuan mendiagnosis masalah penyakit pada populasi sebagai community diagnosis. Public health importance adalah sebutan bagi penyakit berangka kejadian tinggi, bukan kegiatannya.','',['3.10']],
+[3,'Apa yang membedakan kegiatan ini dari diagnosis klinis biasa?',['Yang didiagnosis adalah masalah penyakit pada populasi','Yang didiagnosis adalah satu pasien secara lebih mendalam','Diagnosis ditegakkan dengan pemeriksaan penunjang','Diagnosis ditegakkan tanpa memakai data apa pun','Yang didiagnosis hanya warga yang sedang sakit'],'Community diagnosis menetapkan masalah penyakit pada populasi, bukan pada satu pasien. Kegiatan ini justru bergantung pada data populasi.','Dokter muda di puskesmas mengumpulkan data penyakit warga satu desa, lalu menyimpulkan bahwa masalah kesehatan utama desa itu adalah hipertensi.',['3.10']],
+[3,'Bila dokter mengaitkan perbedaan angka itu dengan kondisi rumah, langkah yang sedang dilakukannya adalah...',['Menyimpulkan penyebab perbedaan distribusi','Menghitung frekuensi penyakit pada populasi','Memberikan pelayanan rehabilitatif','Menetapkan public health importance','Melakukan diagnosis secara individual'],'Setelah menghitung dan membandingkan distribusi penyakit antarpopulasi, dokter berorientasi komunitas menarik kesimpulan tentang penyebab perbedaan distribusi. Menghitung angka kejadian sudah dilakukan sebelumnya.','Angka kejadian TB di Desa A 3 per 1.000 penduduk, di Desa B 9 per 1.000 penduduk. Desa B padat dan rumah-rumahnya minim ventilasi.',['3.11','3.09']],
+
+// ===== Bab 4: Diagnosis Komunitas =====
+[4,'Diagnosis komunitas didefinisikan sebagai...',['Upaya sistematis untuk memecahkan masalah kesehatan','Pemeriksaan klinis menyeluruh terhadap seorang pasien rawat jalan','Pencatatan angka kematian penduduk setiap tahun','Upaya pengobatan massal bagi seluruh warga','Penyuluhan kesehatan kepada kelompok sasaran'],'Diagnosis komunitas adalah upaya yang sistematis yang meliputi upaya pemecahan masalah kesehatan. Pencatatan angka kematian hanya bagian data, dan penyuluhan atau pengobatan massal hanya salah satu bentuk program.','',['4.01']],
+[4,'Mengapa kegiatan ini belum dapat disebut diagnosis komunitas?',['Belum berupa upaya sistematis pemecahan masalah','Sasarannya belum mencakup wilayah satu provinsi penuh','Belum melibatkan pemeriksaan laboratorium','Tidak dilakukan oleh seorang dokter spesialis','Brosur tidak termasuk kegiatan kesehatan'],'Diagnosis komunitas adalah upaya sistematis pemecahan masalah: dimulai dari analisis situasi dan data, lalu identifikasi dan prioritas masalah. Membagi brosur tanpa data dan tanpa penetapan masalah melompati tahapan itu.','Tim mahasiswa membagikan brosur kesehatan di satu RW tanpa mengumpulkan data dan tanpa menetapkan masalah kesehatan apa yang ada di RW tersebut.',['4.01']],
+[4,'Dalam diagnosis komunitas, unit primer komunitas adalah...',['Keluarga','Individu','Rukun tetangga','Puskesmas','Desa'],'Bahan menyebut keluarga sebagai unit primer komunitas; di tabel perbandingan keluarga disebut unit terkecil. Individu adalah sasaran diagnosis individual.','',['4.02']],
+[4,'Pasangan yang tepat dalam definisi diagnosis komunitas adalah...',['Keluarga: unit primer; masyarakat: lokus diagnosis','Individu: unit primer; keluarga: lokus diagnosis','Masyarakat: unit primer; keluarga: lokus diagnosis','Keluarga: unit primer; individu: lokus diagnosis','Puskesmas: unit primer; masyarakat: lokus diagnosis'],'Keluarga adalah unit primer komunitas, sedangkan masyarakat adalah lokus penegakan diagnosis komunitas. Pilihan ketiga menukar keduanya.','',['4.02','4.03']],
+[4,'Tahap pertama dalam rangkaian tahapan diagnosis komunitas adalah...',['Analisis situasi','Identifikasi masalah','Penyusunan program kerja','Penetapan prioritas masalah','Pemilihan alternatif pemecahan'],'Rangkaian tahapan dimulai dengan analisis situasi (termasuk analisis data sekunder), baru kemudian identifikasi masalah. Masalah tidak dapat diidentifikasi sebelum situasinya dianalisis.','',['4.04']],
+[4,'Urutan yang benar untuk sebagian tahapan diagnosis komunitas adalah...',['Identifikasi masalah → prioritas masalah → alternatif pemecahan → program kerja','Prioritas masalah → identifikasi masalah → program kerja → alternatif pemecahan','Identifikasi masalah → program kerja → prioritas masalah → alternatif pemecahan','Alternatif pemecahan → identifikasi masalah → prioritas masalah → program kerja','Program kerja → identifikasi masalah → alternatif pemecahan → prioritas masalah'],'Masalah diidentifikasi dahulu, lalu diprioritaskan (beserta penyebabnya), baru dipilih alternatif pemecahan dan disusun program kerjanya. Prioritas tidak bisa ditetapkan sebelum masalah teridentifikasi.','',['4.04']],
+[4,'Tahap diagnosis komunitas berikutnya yang harus dilakukan tim adalah...',['Penyusunan program kerja','Pengumpulan data primer','Identifikasi masalah','Evaluasi','Analisis situasi'],'Sesudah prioritas masalah ditetapkan dan alternatif pemecahan dipilih, tahap berikutnya adalah penyusunan program kerja, lalu pelaksanaan. Evaluasi baru dilakukan setelah program berjalan.','Tim puskesmas telah menetapkan diare balita sebagai masalah prioritas dan sudah memilih alternatif pemecahan berupa penyuluhan sanitasi.',['4.04']],
+[4,'Tahap diagnosis komunitas yang tersisa adalah...',['Pengawasan dan monitoring serta evaluasi','Pemilihan alternatif pemecahan masalah kesehatan','Penetapan prioritas masalah','Pengumpulan data sekunder','Analisis situasi'],'Tahap terakhir sesudah pelaksanaan adalah pengawasan dan monitoring serta evaluasi. Tahap-tahap lain sudah dilewati sebelum program dilaksanakan.','Program penyuluhan sanitasi hasil diagnosis komunitas sudah dilaksanakan selama tiga bulan di desa sasaran.',['4.04']],
+[4,'Sesuai urutan tahapan dalam bahan, langkah pengumpulan data yang tepat adalah...',['Analisis laporan puskesmas dahulu, lalu survei warga','Survei warga dahulu, lalu analisis laporan puskesmas','Survei warga saja, laporan puskesmas diabaikan','Analisis laporan puskesmas saja, tanpa survei','Langsung menyusun program kerja tanpa data'],'Laporan puskesmas adalah data sekunder dan survei warga adalah data primer. Tahapan menempatkan analisis dan pengumpulan data sekunder sebelum pengumpulan data primer.','Mahasiswa memulai diagnosis komunitas di sebuah desa. Puskesmas sudah memiliki laporan bulanan penyakit, tetapi belum ada data tentang perilaku warga.',['4.05']],
+[4,'Pendekatan yang mendasari tahapan diagnosis komunitas adalah...',['Problem solving','Anamnesis','Diagnosis banding','Pendekatan kuratif','Pemeriksaan fisik'],'Bahan menyebut tahapan diagnosis komunitas sebagai pendekatan problem solving. Anamnesis dan pemeriksaan fisik adalah langkah diagnosis individual.','',['4.06']],
+[4,'Tujuan umum diagnosis komunitas adalah mampu memahami dan mengaplikasikan konsep...',['Epidemiologi terapan','Farmakologi klinik','Patologi anatomi','Bedah minor','Biologi molekuler terapan'],'Tujuan umum diagnosis komunitas adalah memahami dan mengaplikasikan konsep-konsep epidemiologi terapan untuk melakukan diagnosis komunitas di suatu komunitas.','',['4.07']],
+[4,'Jumlah komponen diagnosis komunitas menurut bahan adalah...',['13','7','9','10','12'],'Bahan mencantumkan 13 komponen, dari demografi dan statistik vital sampai sebab-sebab kegagalan program kesehatan. Angka 7 adalah jumlah bidang keilmuan IKM.','',['4.08']],
+[4,'Komponen diagnosis komunitas yang sedang dikerjakan adalah...',['Sebab morbiditas dan mortalitas per umur dan seks','Pemanfaatan pelayanan kesehatan setempat oleh warga','Keadaan sosio-kultural dan sosio-ekonomi komunitas','Derajat keterlibatan penduduk terkait kesehatan','Sebab-sebab kegagalan program kesehatan di komunitas'],'Merinci kematian dan kesakitan menurut umur dan jenis kelamin adalah komponen 2: berbagai sebab morbiditas dan mortalitas berdasarkan spesifik umur, seks. Komponen 1 (demografi dan statistik vital) melengkapinya.','Mahasiswa menyusun tabel jumlah kematian balita dan kasus pneumonia di sebuah desa, dirinci per kelompok umur dan jenis kelamin.',['4.09']],
+[4,'Komponen diagnosis komunitas yang menilai seberapa banyak warga memakai puskesmas dan posyandu adalah...',['Pemanfaatan pelayanan kesehatan setempat','Tahapan pemecahan masalah','Demografi dan angka statistik vital penduduk','Pola kepemimpinan dan komunikasi komunitas','Masalah terkait epidemiologi deskriptif'],'Pemakaian puskesmas dan posyandu oleh warga termasuk komponen 3, pemanfaatan pelayanan kesehatan setempat. Tahapan pemecahan masalah (komponen 4) menyangkut proses penyelesaian masalah, bukan pemakaian layanan.','',['4.10']],
+[4,'Dua komponen diagnosis komunitas yang paling relevan dengan temuan ini adalah...',['Pola gizi dan penyapihan; keadaan sosio-kultural dan ekonomi','Demografi dan angka statistik vital; fasilitas hygiene lingkungan','Pola kepemimpinan; derajat keterlibatan penduduk','Kesehatan mental; sebab kegagalan program kesehatan','Pemanfaatan pelayanan kesehatan; epidemiologi deskriptif'],'Penghentian ASI dan pemberian bubur dini menyangkut komponen 5 (pola gizi, pemberian makanan, dan penyapihan anak); tradisi dan penghasilan rendah menyangkut komponen 6 (sosio-kultural dan sosio-ekonomi).','Di sebuah dusun, banyak ibu menghentikan ASI pada usia 3 bulan dan menggantinya dengan bubur nasi karena tradisi. Sebagian besar keluarga di dusun itu berpenghasilan rendah.',['4.11']],
+[4,'Komponen diagnosis komunitas yang menilai siapa tokoh yang didengar warga dan bagaimana informasi menyebar adalah...',['Pola kepemimpinan dan komunikasi dalam komunitas','Kesehatan mental dan sebab utama gangguan stres','KAP penduduk kaitan dengan kesehatan','Derajat keterlibatan penduduk dalam urusan kesehatan','Keadaan sosio-kultural komunitas setempat'],'Tokoh panutan dan jalur penyebaran informasi adalah isi komponen 7, pola kepemimpinan dan komunikasi dalam komunitas. Derajat keterlibatan penduduk menilai partisipasi, bukan jalur komunikasinya.','',['4.12']],
+[4,'Komponen diagnosis komunitas yang mencatat temuan ini adalah...',['Kesehatan mental dan sebab utama gangguan stres','Pola kepemimpinan dan komunikasi dalam komunitas','Pola gizi, pemberian makanan, dan penyapihan anak','Fasilitas hygiene lingkungan pada komunitas','Demografi dan angka statistik vital penduduk'],'Sulit tidur dan cemas akibat gagal panen berulang adalah masalah kesehatan mental beserta sebab utama stresnya (komponen 8).','Survei menemukan banyak petani di sebuah desa mengalami sulit tidur dan cemas sejak gagal panen berulang kali.',['4.12']],
+[4,'Dua komponen diagnosis komunitas yang tergambar dalam temuan ini adalah...',['KAP penduduk dan fasilitas hygiene lingkungan','Demografi dan pola kepemimpinan komunitas','Kesehatan mental dan sebab gangguan stres','Pola gizi dan keadaan sosio-ekonomi warga','Epidemiologi deskriptif dan angka statistik vital'],'Warga tahu tetapi tetap berperilaku berisiko menyangkut KAP penduduk (komponen 10; lazim dibaca knowledge, attitude, practice). Jamban yang jauh dan tidak terawat menyangkut fasilitas hygiene lingkungan (komponen 9).','Survei menunjukkan warga tahu bahaya buang air besar sembarangan, tetapi tetap melakukannya karena jamban umum jauh dan tidak terawat.',['4.13']],
+[4,'Komponen diagnosis komunitas yang secara khusus menelaah keadaan ini adalah...',['Sebab-sebab kegagalan program kesehatan di komunitas','Demografi dan angka statistik vital penduduk','Fasilitas hygiene lingkungan pada komunitas','Kesehatan mental dan sebab utama gangguan stres warga','Pola gizi, pemberian makanan, dan penyapihan anak balita'],'Cakupan program yang rendah berulang kali walaupun sarana tersedia adalah bahan komponen 13, sebab-sebab kegagalan program kesehatan di komunitas.','Cakupan program imunisasi di desa X rendah selama tiga tahun berturut-turut walaupun persediaan vaksin cukup.',['4.14']],
+[4,'Manakah yang termasuk komponen diagnosis komunitas?',['Derajat keterlibatan penduduk terkait kesehatan','Jumlah dokter spesialis di rumah sakit rujukan','Riwayat alamiah penyakit pasien secara spesifik','Hasil pemeriksaan penunjang laboratorium setiap pasien','Kepatuhan minum obat seorang pasien tertentu'],'Derajat keterlibatan penduduk yang terkait dengan kesehatan adalah komponen 12. Riwayat alamiah penyakit dan pemeriksaan penunjang adalah informasi diagnosis individual.','',['4.14']],
+[4,'Informasi yang penting pada diagnosis individual adalah...',['Riwayat alamiah penyakit, prognosis, dan terapi','Peran faktor risiko lingkungan dan perilaku keluarga','Distribusi penyakit antarpopulasi di suatu wilayah','Prioritas masalah kesehatan di tingkat desa','Derajat keterlibatan penduduk dalam program'],'Pada diagnosis individual, informasi penting adalah riwayat alamiah penyakit yang lebih spesifik, perkembangan, prognosis, terapi, dan status gizi individu. Peran faktor risiko lingkungan dan perilaku adalah informasi diagnosis komunitas.','',['4.15']],
+[4,'Pada diagnosis komunitas, informasi yang penting adalah...',['Proses perjalanan penyakit dan peran faktor risiko','Prognosis dan terapi yang spesifik bagi seorang pasien','Hasil anamnesis dan pemeriksaan fisik pasien','Riwayat alamiah penyakit satu orang individu','Respons pasien terhadap obat yang diberikan'],'Diagnosis komunitas menilai proses perjalanan penyakit dan peran faktor risiko (status gizi, lingkungan, perilaku) pada keluarga, komunitas, dan masyarakat. Prognosis, terapi, dan anamnesis adalah ranah individual.','',['4.16']],
+[4,'Informasi yang dikumpulkan mahasiswa ini paling khas untuk...',['Diagnosis komunitas, karena menilai peran faktor risiko','Diagnosis individual, karena menilai status gizi','Diagnosis individual, karena menilai prognosis','Diagnosis komunitas, karena menilai terapi spesifik','Diagnosis individual, karena menilai riwayat alamiah penyakit'],'Pola makan, merokok, dan status gizi warga satu desa adalah peran faktor risiko (perilaku, status gizi) dalam proses perjalanan penyakit pada komunitas. Status gizi memang juga dinilai pada individu, tetapi di sini dinilai sebagai faktor risiko di tingkat desa.','Mahasiswa meneliti mengapa hipertensi banyak ditemukan di sebuah desa dan mencatat pola makan asin, kebiasaan merokok, dan status gizi warganya.',['4.16']],
+[4,'Langkah kegiatan yang khas pada diagnosis individual adalah...',['Anamnesis, pemeriksaan fisik, dan pengobatan','Analisis situasi dan identifikasi masalah','Penetapan prioritas masalah komunitas','Penyusunan program kerja beserta pelaksanaannya','Pemilihan alternatif pemecahan masalah'],'Langkah diagnosis individual: anamnesis, pemeriksaan fisik, penunjang, diagnostik, pengobatan, perawatan dan monitoring serta follow up. Analisis situasi, prioritas masalah, dan program kerja adalah langkah diagnosis komunitas.','',['4.17']],
+[4,'Pernyataan yang tepat tentang kedua dokter adalah...',['A melakukan diagnosis individual, B diagnosis komunitas','A melakukan diagnosis komunitas, B diagnosis individual','Keduanya melakukan diagnosis komunitas','Keduanya melakukan diagnosis individual','A melakukan diagnosis komunitas karena ada follow up'],'Anamnesis, pemeriksaan fisik, penunjang, pengobatan, dan follow up adalah langkah diagnosis individual; analisis situasi dan penyusunan program kerja adalah langkah diagnosis komunitas. Follow up juga ada pada diagnosis individual.','Dokter A menerima pasien batuk lama: menanyakan keluhan, memeriksa paru, meminta foto toraks, memberi obat, dan menjadwalkan kontrol. Dokter B menganalisis situasi TB di kecamatannya dan menyusun program kerja.',['4.17']],
+[4,'Sasaran kegiatan diagnosis komunitas adalah...',['Keluarga, komunitas, dan masyarakat','Individu yang datang berobat','Pasien rawat inap beserta seluruh keluarganya','Tenaga kesehatan di puskesmas','Individu dengan penyakit kronis'],'Sasaran diagnosis komunitas adalah keluarga (unit terkecil), komunitas, dan masyarakat, sedangkan sasaran diagnosis individual adalah individu.','',['4.18']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
