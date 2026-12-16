@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:189;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Susceptible? — Natural History of Disease (dr. Yudhi Wibowo, M.PH)</title>
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Susceptible?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Natural History of Disease · Epidemiologi · dr. Yudhi Wibowo, M.PH · Fakultas Kedokteran</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Konsep NHD</h2>
+<p class="def"><strong>Natural History of Disease (NHD)</strong> atau perjalanan alamiah penyakit adalah progresi biologis penyakit pada individu tanpa terputus sejak dimulai oleh paparan agen penyebab, tanpa intervensi manusia yang disengaja dan terencana (Fletcher) maupun pengobatan atau intervensi lain (<em>natural course</em>; Raj, 2009).</p>
+<p>NHD umumnya dipelajari pada penyakit menahun, namun konsepnya berlaku juga untuk penyakit infeksi.</p>
+
+<h3>Review model kausalitas dan posisi NHD</h3>
+<p>Teori kausa menjawab <strong>mengapa</strong> penyakit terjadi, sedangkan NHD menjawab <strong>bagaimana</strong> dan <strong>kapan</strong> penyakit berkembang. Model kausalitas bertumpu pada interaksi tiga unsur:</p>
+<table>
+<tr><th>Unsur</th><th>Komponen dalam bahan</th></tr>
+<tr><td><strong>Host (pejamu)</strong></td><td>Usia, jenis kelamin, genetik, imunitas, perilaku</td></tr>
+<tr><td><strong>Agent (penyebab)</strong></td><td>Biologis, kimia, fisik, nutrisi, psikososial</td></tr>
+<tr><td><strong>Environment (lingkungan)</strong></td><td>Fisik, biologis, sosial-budaya, ekonomi</td></tr>
+</table>
+
+<h3>NHD sebagai "eksperimen alamiah"</h3>
+<p>Pengamatan NHD dibagi menjadi dua fase besar berdasarkan status sakit individu:</p>
+<table>
+<tr><th>Fase</th><th>Arah perubahan</th><th>Apa yang diamati</th></tr>
+<tr><td><strong>Patogenik</strong></td><td>Sehat → sakit</td><td>Intervensi dilakukan oleh alam atau perilaku tanpa rancangan penelitian: intervensi alam (bencana alam), intervensi individu disengaja (merokok), atau intervensi individu tidak disengaja (makan makanan tercemar)</td></tr>
+<tr><td><strong>Patoprogresif</strong></td><td>Perjalanan klinis</td><td>Orang sudah sakit dan menunjukkan gejala klinis; diamati bagaimana penyakit berlanjut menuju <strong>sembuh, kronis, cacat, atau meninggal</strong></td></tr>
+</table>
+
+<h3>Mengapa NHD murni sulit diamati?</h3>
+<p>Dalam praktik kedokteran modern, hampir selalu ada intervensi begitu penyakit terdeteksi. Membiarkan pasien tanpa terapi efektif melanggar etika kedokteran.</p>
+<p class="awas"><strong>Studi sifilis Tuskegee (1932–1972)</strong> mengamati perjalanan sifilis tanpa terapi dan menahan penisilin meskipun terapi efektif telah tersedia. Kasus ini menjadi pelajaran sejarah dan contoh pelanggaran etika penelitian.</p>
+<p>Karena itu, NHD dipelajari melalui <strong>sumber data etis</strong>:</p>
+<ul>
+<li>Registri penyakit</li>
+<li>Studi kohort</li>
+<li>Data era sebelum terapi efektif ditemukan</li>
+<li>Kelompok yang belum memiliki akses terapi</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Empat Tingkat NHD</h2>
+<p class="def">Model <strong>Leavell &amp; Clark</strong> membagi perjalanan alamiah penyakit menjadi dua periode utama—<strong>prapatogenesis</strong> dan <strong>patogenesis</strong>—yang tersusun dalam empat tingkat berurutan, dengan hasil akhir sembuh (<em>recovery</em>), kronis, cacat (<em>disability</em>), atau meninggal (<em>death</em>).</p>
+<ol class="flow">
+<li>1. Kerentanan<small>Stage of susceptibility · Prapatogenesis</small></li>
+<li>2. Presimtomatik<small>Stage of presymptomatic disease · Patogenesis</small></li>
+<li>3. Klinis<small>Stage of clinical disease · Patogenesis</small></li>
+<li>4. Kecacatan<small>Stage of disability · Patogenesis</small></li>
+</ol>
+
+<h3>Rincian empat tingkat</h3>
+<table>
+<tr><th>Tingkat</th><th>Periode</th><th>Ciri utama</th><th>Contoh / catatan bahan</th></tr>
+<tr><td><strong>1. Kerentanan</strong> (<em>susceptibility</em>)</td><td>Prapatogenesis</td><td>Penyakit belum tampak, tetapi interaksi host–agent–environment sudah ada; dipengaruhi usia, jenis kelamin, gaya hidup, dan budaya</td><td>Kelelahan dan konsumsi alkohol meningkatkan risiko pneumonia</td></tr>
+<tr><td><strong>2. Presimtomatik</strong></td><td>Patogenesis</td><td>Belum ada gejala, tetapi terjadi <strong>perubahan patologis anatomi dan histologi</strong>; dapat dideteksi lewat skrining atau pemeriksaan khusus</td><td>Perubahan aterosklerotik sebelum stroke atau henti jantung</td></tr>
+<tr><td><strong>3. Klinis</strong></td><td>Patogenesis</td><td>Terjadi <strong>perubahan fungsional</strong>; tampak gejala dan tanda penyakit; manifestasi sangat bervariasi (<em>spectrum of disease</em>) dari ringan hingga meninggal</td><td>Kasus ringan sampai berat dan fatal</td></tr>
+<tr><td><strong>4. Kecacatan</strong></td><td>Patogenesis</td><td>Berkurangnya aktivitas seseorang, sementara atau jangka panjang, akibat penyakit akut atau kronis (definisi <strong>NHS-USA</strong>, <em>National Health Survey</em>)</td><td>Keterbatasan fungsi menetap maupun sementara</td></tr>
+</table>
+
+<h3>Fenomena gunung es (spektrum penyakit)</h3>
+<p>Diagram gunung es menggambarkan bahwa sebagian besar kasus berada di bawah <strong>garis permukaan (batas gejala klinis)</strong> dan tidak terlihat oleh layanan kesehatan:</p>
+<table>
+<tr><th>Bagian gunung es</th><th>Isi</th></tr>
+<tr><td><strong>Puncak</strong> (di atas air)</td><td>Kasus klinis yang terdiagnosis, dari ringan sampai berat</td></tr>
+<tr><td><strong>Di bawah air</strong></td><td>Infeksi subklinis dan asimtomatik yang tidak terdeteksi</td></tr>
+<tr><td><strong>Tersembunyi</strong></td><td><em>Carrier</em> dan kasus tak terlapor yang tetap dapat menularkan</td></tr>
+</table>
+<p class="klinis">Pada <strong>polio</strong>, mayoritas infeksi berlangsung tanpa gejala; hanya sebagian kecil (<strong>&lt;1%</strong>) yang berkembang menjadi kelumpuhan.</p>
+
+<h3>Spektrum kecacatan: impairment, disability, handicap</h3>
+<ol class="flow">
+<li>Impairment<small>kehilangan/kelainan struktur atau fungsi</small></li>
+<li>Disability<small>pembatasan kemampuan aktivitas normal</small></li>
+<li>Handicap<small>kerugian sosial akibat impairment/disability</small></li>
+</ol>
+<p class="klinis">Contoh pada <strong>stroke</strong>: lengan kanan lumpuh (<em>impairment</em>) → tidak dapat menulis dan berpakaian sendiri (<em>disability</em>) → kehilangan pekerjaan sebagai guru (<em>handicap</em>).</p>
+<p><strong>Catatan pembaruan:</strong> <strong>ICF (WHO, 2001)</strong> mengembangkan ketiga istilah tersebut menjadi <strong>fungsi dan struktur tubuh</strong>, <strong>aktivitas</strong>, dan <strong>partisipasi</strong>.</p>
+
+<h3>Bagan kontinuum Leavell &amp; Clark</h3>
+<p>Bagan lengkap Leavell &amp; Clark memetakan interaksi <em>Stimulus</em> (dari <em>Environment</em>: iklim, kualitas air/udara, hewan, sosial-budaya, ekonomi; serta <em>Agent</em>: kimia, fisik, biologis, nutrisi) + <em>Host</em> (usia, ras, jenis kelamin, hereditas, kebiasaan, kondisi prakanker) → <em>Interaction</em> → <em>Host Reaction</em> sepanjang kontinuum dari <em>Prepathogenesis Period</em> menuju <em>Pathogenesis Period</em>.</p>
+<p>Batas masuk fase patogenesis ditandai <strong>Biological Onset</strong>, sedangkan batas munculnya gejala klinis ditandai <strong>Clinical Horizon</strong>. Kurva patogenesis bergerak dari <em>Early Pathogenesis</em> (lesi dini yang mulai terdeteksi / <em>Discernible Early Lesion</em>) → <em>Sign and symptoms</em> → <em>Illness</em> (<em>Advanced Disease</em>) lalu bercabang menuju <em>Recovery</em> (<em>Convalescence</em>) atau berlanjut ke <em>Disability</em> → <em>Chronic state</em> → <em>Death</em>.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Penyakit Infeksi</h2>
+<p class="def">Dalam epidemiologi penyakit infeksi, kejadian infeksi pada satu pejamu <strong>bergantung pada adanya penyakit pada anggota populasi lain</strong> dan <strong>berapa lama pejamu terinfeksi mampu menularkan penyakit</strong>. Memahami kedua karakteristik ini memungkinkan langkah pengendalian yang rasional.</p>
+
+<h3>Garis waktu dan empat periode kunci</h3>
+<p>Perjalanan infeksi pada satu individu bergerak melewati dua tonggak waktu utama—<strong>paparan</strong> dan <strong>onset gejala</strong>:</p>
+<ol class="flow">
+<li>Pejamu rentan<small>sebelum paparan</small></li>
+<li>Penyakit subklinis<small>paparan → onset gejala (masa inkubasi)</small></li>
+<li>Penyakit klinis<small>setelah onset gejala</small></li>
+<li>Sembuh / meninggal<small>hasil akhir</small></li>
+</ol>
+<table>
+<tr><th>Periode</th><th>Definisi</th><th>Posisi pada garis waktu</th></tr>
+<tr><td><strong>Masa laten</strong></td><td>Interval dari infeksi (paparan) hingga <strong>mulai menular</strong> (infeksius)</td><td>Mulai saat paparan; berakhir tepat ketika masa menular dimulai</td></tr>
+<tr><td><strong>Masa inkubasi</strong></td><td>Interval dari infeksi (paparan) hingga <strong>muncul penyakit klinis (onset)</strong></td><td>Membentang sepanjang fase subklinis (paparan → onset gejala)</td></tr>
+<tr><td><strong>Masa menular (infeksius)</strong></td><td>Waktu ketika pejamu dapat menulari pejamu rentan lain</td><td>Dimulai setelah masa laten berakhir; dapat dimulai sebelum, tepat saat, atau setelah onset gejala</td></tr>
+<tr><td><strong>Tidak menular (non-infeksius)</strong></td><td>Periode ketika kemampuan pejamu menularkan penyakit berhenti</td><td>Mengikuti berakhirnya masa menular hingga sembuh/meninggal</td></tr>
+</table>
+<p class="awas">Jangan tertukar antara <strong>masa laten</strong> (berakhir saat mulai <em>menular</em>) dan <strong>masa inkubasi</strong> (berakhir saat muncul <em>gejala klinis</em>). Perbandingan keduanya menentukan strategi pengendalian.</p>
+
+<h3>Faktor yang memengaruhi masa inkubasi</h3>
+<ul>
+<li><strong>Kecepatan berkembang biak:</strong> mikroorganisme yang cepat bereplikasi menghasilkan masa inkubasi lebih pendek.</li>
+<li><strong>Jumlah mikroorganisme:</strong> dosis infeksi besar mempercepat timbulnya gejala.</li>
+<li><strong>Tempat masuk:</strong> contoh pada <strong>rabies</strong>, gigitan yang dekat dengan sistem saraf pusat cenderung berinkubasi lebih singkat.</li>
+<li><strong>Imunitas pejamu:</strong> derajat imunitas dapat memperpanjang atau memperpendek masa tunas.</li>
+</ul>
+
+<h3>Masa inkubasi tipikal dan jendela intervensi</h3>
+<p>Makin panjang masa inkubasi, makin lebar <strong>"jendela" intervensi</strong> pascapaparan (misalnya profilaksis pascapaparan untuk rabies, vaksinasi setelah paparan untuk hepatitis B, dan penelusuran kontak untuk campak).</p>
+<table>
+<tr><th>Penyakit</th><th>Rentang</th><th>Nilai tipikal (hari)</th></tr>
+<tr><td>Kolera</td><td>jam–5 hari</td><td>2</td></tr>
+<tr><td>Influenza</td><td>1–4 hari</td><td>2</td></tr>
+<tr><td>COVID-19</td><td>2–14 hari</td><td>5</td></tr>
+<tr><td>Campak</td><td>7–21 hari</td><td>10</td></tr>
+<tr><td>Malaria falsiparum</td><td>9–14 hari</td><td>12</td></tr>
+<tr><td>Cacar air</td><td>10–21 hari</td><td>14</td></tr>
+<tr><td>Hepatitis A</td><td>15–50 hari</td><td>28</td></tr>
+<tr><td>Rabies</td><td>1–3 bulan</td><td>60</td></tr>
+<tr><td>Hepatitis B</td><td>45–160 hari</td><td>90</td></tr>
+</table>
+
+<h3>Tiga pola laten vs inkubasi dan strategi kontrol</h3>
+<p>Satu konsep NHD yang sama menghasilkan strategi pengendalian yang berbeda bergantung pada perbandingan masa laten dan masa inkubasi:</p>
+<table>
+<tr><th>Penyakit</th><th>Pola</th><th>Temuan NHD</th><th>Implikasi pengendalian</th></tr>
+<tr><td><strong>Cacar air</strong></td><td>Laten &lt; inkubasi</td><td>Anak menjadi menular <strong>1–2 hari sebelum ruam muncul</strong> (ada fase menular belum bergejala di akhir inkubasi)</td><td>Meminta anak sakit tinggal di rumah kurang bermakna menurunkan penularan; <strong>vaksinasi dan penelusuran kontak</strong> lebih berdampak</td></tr>
+<tr><td><strong>HIV</strong></td><td>Laten ≪ inkubasi</td><td>Masa laten sangat pendek (<strong>hari hingga minggu</strong>); masa menular sebelum gejala berlangsung <strong>bertahun-tahun</strong>; tanpa terapi, median progresi ke AIDS <strong>±10 tahun</strong></td><td>Penularan terjadi oleh orang yang tampak sehat; perlu <strong>tes dan skrining aktif</strong> (bukan menunggu gejala) serta <strong>terapi antiretroviral</strong> untuk memutus penularan</td></tr>
+<tr><td><strong>Malaria</strong></td><td>Laten &gt; inkubasi</td><td>Menyebabkan anemia hemolitik; ditularkan antarmanusia lewat nyamuk; bentuk parasit infektif bagi nyamuk muncul <strong>±10 hari setelah gejala</strong> (laten ±10 hari lebih panjang daripada inkubasi)</td><td>Gejala muncul lebih dulu sebelum menular; <strong>skrining demam dan terapi cepat</strong> pada awal gejala berdampak besar memutus penularan</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Waktu dan Kronik</h2>
+<p class="def">Perjalanan waktu penyakit klinis dikelompokkan berdasarkan kecepatan onset dan progresinya menjadi empat kategori—<strong>peracute, acute, sub-acute, dan chronic</strong>—sedangkan hasil akhirnya diukur secara kuantitatif lewat angka kematian kasus, kesembuhan, dan kesintasan.</p>
+
+<h3>Perjalanan waktu penyakit klinis</h3>
+<ol class="flow">
+<li>Peracute<small>24–48 jam · meningokokemia fulminan</small></li>
+<li>Acute<small>hari · influenza, DBD, campak</small></li>
+<li>Sub-acute<small>hari–minggu · endokarditis subakut</small></li>
+<li>Chronic<small>bulan–tahun · DM, TB, HIV</small></li>
+</ol>
+
+<h3>Mengukur hasil akhir perjalanan penyakit</h3>
+<table>
+<tr><th>Ukuran</th><th>Definisi / rumus</th></tr>
+<tr><td><strong>Case fatality rate (CFR)</strong></td><td>Kematian akibat penyakit ÷ jumlah kasus × 100%</td></tr>
+<tr><td><strong>Angka kesembuhan</strong></td><td>Proporsi kasus yang sembuh sempurna</td></tr>
+<tr><td><strong>Survival 5 tahun</strong></td><td>Proporsi pasien yang masih hidup 5 tahun setelah diagnosis</td></tr>
+<tr><td><strong>Median survival</strong></td><td>Waktu ketika separuh (50%) pasien telah meninggal</td></tr>
+</table>
+
+<h3>NHD kanker serviks: peluang intervensi bertahun-tahun</h3>
+<p>Penyakit kronik memiliki fase subklinis yang panjang sehingga membuka peluang besar bagi skrining dan pencegahan:</p>
+<ol class="flow">
+<li>Infeksi HPV<small>sebagian besar sembuh sendiri 1–2 tahun</small></li>
+<li>Persisten<small>HPV risiko tinggi menetap</small></li>
+<li>Lesi prakanker<small>subklinis; terdeteksi IVA, Pap, tes HPV DNA</small></li>
+<li>Kanker invasif<small>umumnya 15–20 tahun sejak infeksi (lebih cepat bila imunitas lemah)</small></li>
+</ol>
+<table>
+<tr><th>Tingkat pencegahan</th><th>Tahap sasaran</th><th>Intervensi pada kanker serviks</th></tr>
+<tr><td><strong>Primer</strong></td><td>Sebelum/saat infeksi HPV</td><td>Vaksin HPV</td></tr>
+<tr><td><strong>Sekunder</strong></td><td>Infeksi persisten &amp; lesi prakanker</td><td>Skrining (IVA, Pap, tes HPV DNA) dan terapi lesi prakanker</td></tr>
+<tr><td><strong>Tersier</strong></td><td>Kanker invasif</td><td>Terapi kanker dan perawatan paliatif</td></tr>
+</table>
+
+<h3>Skrining, lead time, dan lead-time bias</h3>
+<p>Pada penyakit kronik dengan fase preklinis panjang, skrining menggeser titik diagnosis menjadi lebih awal dibanding diagnosis klinis tanpa skrining. Selisih waktu antara <strong>deteksi dini lewat skrining</strong> dan <strong>onset diagnosis klinis tanpa skrining</strong> disebut <strong>lead time</strong>.</p>
+<p class="awas"><strong>Lead-time bias:</strong> apabila waktu kematian sebenarnya tidak berubah, pasien yang terdiagnosis lewat skrining tampak memiliki masa <em>survival</em> lebih lama semata-mata karena diagnosisnya dimajukan. Skrining hanya bermanfaat bila deteksi dini benar-benar <strong>memperbaiki hasil akhir</strong> (menunda kematian atau mengubah prognosis).</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Manfaat dan Pencegahan</h2>
+<p class="def">Pemahaman NHD menuntun pencarian <strong>titik potong intervensi</strong> sepanjang perjalanan penyakit. Kerangka <strong>lima tingkat pencegahan Leavell &amp; Clark</strong>—yang dilengkapi pencegahan <strong>primordial</strong>—memetakan upaya kesehatan mulai dari sebelum faktor risiko muncul hingga rehabilitasi.</p>
+
+<h3>Empat manfaat mengetahui NHD</h3>
+<ul>
+<li><strong>Diagnosis &amp; KLB:</strong> menentukan perkiraan waktu paparan dan agen penyebab.</li>
+<li><strong>Pencegahan:</strong> menelusuri rantai perjalanan penyakit untuk mencari titik potong.</li>
+<li><strong>Pengobatan &amp; kontrol:</strong> terapi segera (<em>prompt treatment</em>) dan pengendalian penyakit.</li>
+<li><strong>Prognosis &amp; evaluasi:</strong> membandingkan hasil intervensi dengan perjalanan alamiahnya.</li>
+</ul>
+
+<h3>Masa inkubasi sebagai petunjuk KLB</h3>
+<p>Dalam investigasi Kejadian Luar Biasa (KLB), masa inkubasi digunakan dengan rumus: <strong>Perkiraan waktu paparan = waktu onset kasus − masa inkubasi</strong>.</p>
+<table>
+<tr><th>Agen</th><th>Masa inkubasi tipikal</th><th>Petunjuk klinis / epidemiologis</th></tr>
+<tr><td><em>Staphylococcus aureus</em> (toksin)</td><td>1–6 jam</td><td>Muntah dominan setelah acara makan</td></tr>
+<tr><td><em>Clostridium perfringens</em></td><td>6–24 jam</td><td>Diare, nyeri perut; makanan daging</td></tr>
+<tr><td><em>Salmonella</em></td><td>6–72 jam</td><td>Demam, diare</td></tr>
+<tr><td>Norovirus</td><td>12–48 jam</td><td>Mual muntah, mudah menular</td></tr>
+<tr><td>Hepatitis A</td><td>15–50 hari</td><td>Ikterus; paparan 2–7 minggu sebelumnya</td></tr>
+</table>
+
+<h3>Lima tingkat pencegahan Leavell &amp; Clark dan modifikasinya</h3>
+<p>Pada periode prapatogenik, interaksi agen–pejamu–lingkungan menghasilkan <strong>keseimbangan</strong> (sehat/tidak sakit) atau <strong>ketidakseimbangan</strong> (muncul faktor risiko) menuju <strong>awal penyakit</strong>, lalu masuk ke periode patogenik (perubahan jaringan/subklinis → tanda &amp; gejala/klinis → cacat/disabilitas → kematian). Pencegahan <strong>primordial</strong>—kebijakan yang mencegah munculnya faktor risiko sejak awal, misalnya <strong>cukai rokok</strong>—melengkapi lima tingkat Leavell &amp; Clark berikut:</p>
+<table>
+<tr><th>Tingkat pencegahan</th><th>Kategori</th><th>Tahap NHD &amp; sasaran</th><th>Contoh kegiatan (tabel &amp; bagan bahan)</th></tr>
+<tr><td><strong>1. Promosi kesehatan</strong> (<em>Health promotion</em>)</td><td>Primer</td><td>Kerentanan (keseimbangan &amp; ketidakseimbangan; individu sehat/kelompok berisiko)</td><td>Edukasi kesehatan &amp; gizi, aktivitas fisik, bebas rokok, sanitasi lingkungan, kesehatan reproduksi, perumahan/kerja layak, konseling perkawinan, perhatian genetik, pemeriksaan berkala selektif</td></tr>
+<tr><td><strong>2. Perlindungan khusus</strong> (<em>Specific protection</em>)</td><td>Primer</td><td>Kerentanan (ketidakseimbangan &amp; awal penyakit; individu tanpa penyakit tetapi berisiko terpapar)</td><td>Imunisasi spesifik, higiene personal, air bersih &amp; sanitasi, APD (masker, sarung tangan), kelambu anti-nyamuk, fortifikasi makanan, kemoprofilaksis, proteksi kecelakaan/bahaya kerja/karsinogen/alergen, nutrien spesifik</td></tr>
+<tr><td><strong>3. Diagnosis dini &amp; terapi segera</strong> (<em>Early diagnosis &amp; prompt treatment</em>)</td><td>Sekunder</td><td>Presimtomatik–klinis awal (individu tahap awal/subklinis)</td><td>Penemuan kasus (individu &amp; massal), skrining (tekanan darah, gula darah, IVA, Pap smear), pemeriksaan berkala &amp; deteksi dini lab/radiologi, pengobatan segera dan adekuat untuk menyembuhkan, mencegah penularan &amp; komplikasi, serta memperpendek masa disabilitas</td></tr>
+<tr><td><strong>4. Pembatasan kecacatan</strong> (<em>Disability limitation</em>)</td><td>Tersier</td><td>Klinis lanjut (penderita penyakit lanjut/komplikasi)</td><td>Pengobatan lanjutan adekuat &amp; kepatuhan obat untuk menghentikan proses penyakit, mencegah komplikasi/sekuele &amp; kematian, kontrol faktor risiko (DM, hipertensi), perawatan luka, rehabilitasi medik (fisioterapi, okupasi), alat bantu (kacamata, kursi roda)</td></tr>
+<tr><td><strong>5. Rehabilitasi</strong> (<em>Rehabilitation</em>)</td><td>Tersier</td><td>Kecacatan (penyandang cacat/masalah kesehatan kronis)</td><td>Rehabilitasi fisik, mental, sosial; konseling psikologis; pelatihan vokasional &amp; fasilitas <em>retraining</em>; dukungan keluarga &amp; masyarakat; edukasi publik/industri; penempatan kerja selektif, terapi kerja di RS, <em>sheltered colony</em>; reintegrasi sosial &amp; pekerjaan</td></tr>
+</table>
+
+<h3>Penerapan utuh: perjalanan dan intervensi Pak Budi</h3>
+<p class="klinis">Kasus <strong>Pak Budi</strong> memperlihatkan bagaimana satu penyakit kronik melewati empat tingkat NHD dan dapat dipotong di tiap tahapnya:</p>
+<table>
+<tr><th>Usia / fase</th><th>Tingkat NHD</th><th>Temuan</th><th>Intervensi &amp; kategori</th></tr>
+<tr><td>Usia 30-an</td><td>Kerentanan</td><td>Merokok, makan berlemak, jarang berolahraga</td><td>Promosi kesehatan, berhenti merokok (<strong>Primer</strong>)</td></tr>
+<tr><td>Usia 40-an</td><td>Presimtomatik</td><td>Tekanan darah tinggi tanpa gejala; plak menumpuk di arteri</td><td>Skrining tekanan darah dan kolesterol, terapi dini (<strong>Sekunder</strong>)</td></tr>
+<tr><td>Usia 52</td><td>Klinis</td><td>Nyeri dada hebat: infark miokard</td><td>Tata laksana gawat darurat (<strong>Sekunder</strong>)</td></tr>
+<tr><td>Pascaserangan</td><td>Kecacatan</td><td>Gagal jantung; tidak mampu bekerja seperti dulu</td><td>Rehabilitasi jantung (<strong>Tersier</strong>)</td></tr>
+</table>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k7-natural-history-of-disease',bab:['Konsep NHD','Empat Tingkat NHD','Penyakit Infeksi','Waktu dan Kronik','Manfaat dan Pencegahan']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1: Konsep NHD =====
+[1,'Dalam model kausalitas penyakit pada bahan, unsur yang seluruhnya termasuk komponen Host (pejamu) adalah...',['Usia, genetik, imunitas, dan perilaku','Biologis, kimia, fisik, dan nutrisi','Fisik, biologis, sosial-budaya, ekonomi','Usia, sosial-budaya, kimia, dan ekonomi','Genetik, nutrisi, fisik, dan psikososial'],'Host (pejamu) mencakup usia, jenis kelamin, genetik, imunitas, dan perilaku. Biologis–kimia–fisik–nutrisi adalah komponen Agent, sedangkan sosial-budaya dan ekonomi masuk ke Environment.','',['1.01']],
+[1,'Perbedaan utama antara teori kausa penyakit dan Natural History of Disease (NHD) menurut bahan adalah...',['Teori kausa menjawab mengapa; NHD menjawab bagaimana dan kapan','Teori kausa menjawab kapan; NHD menjawab mengapa dan di mana','Teori kausa khusus penyakit menahun; NHD khusus penyakit infeksi','Teori kausa membahas terapi klinis; NHD membahas pencegahan primer','Teori kausa menilai populasi; NHD hanya menilai angka kematian'],'Bahan menegaskan teori kausa menjawab MENGAPA penyakit terjadi, sedangkan NHD menjawab BAGAIMANA dan KAPAN penyakit berkembang. Keduanya tidak dibedakan atas penyakit menahun versus infeksi.','',['1.02']],
+[1,'Pertanyaan yang sedang dijawab tim peneliti pada kasus ini paling tepat termasuk ranah...',['Natural History of Disease (bagaimana dan kapan berkembang)','Teori kausa penyakit (mengapa penyakit mulai terjadi)','Evaluasi efektivitas pengobatan pada fasilitas rujukan','Analisis beban ekonomi akibat rawat inap rumah sakit','Pengukuran cakupan vaksinasi pada kelompok rentan'],'Memetakan bagaimana penyakit berkembang dan kapan tiap tahap muncul adalah fokus NHD. Teori kausa lebih berfokus pada mengapa penyakit terjadi sejak awal.','Sebuah tim epidemiologi menyusun peta perjalanan diabetes melitus untuk mengetahui berapa lama kadar gula meningkat tanpa gejala hingga muncul komplikasi ginjal.',['1.02']],
+[1,'Pengertian Natural History of Disease (NHD) menurut Fletcher dan Raj (2009) dalam bahan adalah...',['Progresi biologis penyakit sejak paparan tanpa intervensi manusia','Perubahan gejala klinis pasien setelah mendapat terapi standar','Rangkaian tindakan pencegahan dari primer hingga rehabilitasi','Perbandingan angka kesembuhan antara dua jenis pengobatan','Pencatatan riwayat medis keluarga untuk menilai faktor genetik'],'NHD adalah progresi biologis penyakit tanpa terputus sejak paparan agen penyebab bila tidak dipengaruhi pengobatan atau intervensi manusia yang disengaja (Fletcher; Raj, 2009). Jika sudah ada terapi standar, yang diamati bukan lagi perjalanan alamiah murni.','',['1.03']],
+[1,'Pernyataan yang tepat mengenai cakupan penerapan NHD berdasarkan bahan adalah...',['Umumnya dipelajari pada penyakit menahun, tetapi berlaku juga untuk infeksi','Hanya berlaku untuk penyakit menahun karena perjalanan waktunya panjang','Hanya berlaku untuk penyakit infeksi karena memiliki masa inkubasi jelas','Tidak dapat diterapkan pada penyakit infeksi yang sembuh dengan cepat','Hanya dipakai untuk penyakit degeneratif tanpa agen penyebab biologis'],'Bahan secara eksplisit menyatakan NHD umumnya dipelajari pada penyakit menahun, namun berlaku juga untuk penyakit infeksi. Pembatasan hanya pada salah satu kelompok keliru.','',['1.03']],
+[1,'Dalam NHD sebagai "eksperimen alamiah", perbedaan fase patogenik dan patoprogresif adalah...',['Patogenik mengamati sehat ke sakit; patoprogresif mengamati perjalanan klinis','Patogenik mengamati hasil akhir; patoprogresif mengamati faktor risiko awal','Patogenik khusus penyakit kronik; patoprogresif khusus penyakit infeksi akut','Patogenik menilai terapi dokter; patoprogresif menilai pencegahan primer','Patogenik mengukur angka kesembuhan; patoprogresif mengukur masa laten'],'Fase patogenik mengamati perubahan dari sehat menjadi sakit akibat intervensi alam atau individu, sedangkan fase patoprogresif mengamati orang yang sudah bergejala klinis menuju sembuh, kronis, cacat, atau meninggal.','',['1.04']],
+[1,'Pengamatan dokter pada kasus ini termasuk fase eksperimen alamiah berupa...',['Patoprogresif, karena pasien sudah sakit dan diamati keluarannya','Patogenik, karena pasien baru terpapar faktor risiko awal','Prapatogenesis, karena gejala klinis belum tampak pada pasien','Skrining preklinis, karena belum ada kelainan fungsi organ','Pencegahan primordial, karena dilakukan sebelum faktor risiko ada'],'Pasien sudah menunjukkan gejala klinis dan yang diamati adalah kelanjutannya menuju sembuh, kronis, cacat, atau meninggal—itulah fase patoprogresif. Fase patogenik justru mengamati peralihan dari sehat menjadi sakit.','Seorang dokter mencatat perjalanan kelompok pasien tuberkulosis paru yang sudah batuk berdarah untuk melihat berapa persen yang sembuh, menjadi kronis, atau meninggal.',['1.04']],
+[1,'Pada fase patogenik eksperimen alamiah, contoh "intervensi individu yang tidak disengaja" menurut bahan adalah...',['Makan makanan yang tercemar','Kebiasaan merokok setiap hari','Terjadinya bencana alam besar','Menahan pemberian penisilin','Menghentikan obat hipertensi'],'Bahan membagi tiga contoh pada fase patogenik: intervensi alam (bencana alam), intervensi individu disengaja (merokok), dan intervensi individu tidak disengaja (makan makanan tercemar). Merokok tergolong disengaja.','',['1.05']],
+[1,'Alasan utama NHD murni sulit diamati pada manusia di era modern menurut bahan adalah...',['Membiarkan pasien tanpa terapi efektif melanggar etika kedokteran','Semua penyakit berkembang terlalu cepat untuk dicatat secara klinis','Belum tersedia metode statistik untuk menghitung angka kesintasan','Data rekam medis rumah sakit tidak boleh dipakai untuk riset ilmiah','Sebagian besar penyakit menahun tidak memiliki fase tanpa gejala'],'Begitu penyakit terdeteksi, dokter wajib memberi terapi efektif sehingga intervensi selalu hadir; membiarkannya tanpa terapi melanggar etika kedokteran. Masalahnya adalah batas etika, bukan ketiadaan metode statistik.','',['1.06']],
+[1,'Studi sifilis Tuskegee (1932–1972) diangkat dalam bahan sebagai pelajaran sejarah karena...',['Mengamati sifilis tanpa terapi dan menahan penisilin yang efektif','Gagal menemukan agen penyebab sifilis meski berlangsung 40 tahun','Menggunakan vaksin eksperimental sebelum uji keamanan selesai','Hanya mencatat kasus ringan sehingga menimbulkan bias seleksi','Menghentikan pemantauan pasien sebelum komplikasi muncul'],'Studi Tuskegee mengamati perjalanan alamiah sifilis tanpa terapi dan tetap menahan penisilin meski sudah tersedia, sehingga menjadi contoh pelanggaran etika penelitian.','',['1.07']],
+[1,'Berikut ini merupakan sumber data etis untuk mempelajari NHD menurut bahan, KECUALI...',['Menahan terapi efektif pada pasien agar perjalanan penyakit murni','Registri penyakit yang menghimpun catatan kasus secara sistematis','Studi kohort yang mengikuti kelompok penduduk dari waktu ke waktu','Data historis dari era sebelum terapi efektif ditemukan','Pengamatan pada kelompok yang belum memiliki akses terhadap terapi'],'Sumber data etis menurut bahan meliputi registri penyakit, studi kohort, data era sebelum terapi efektif, dan kelompok tanpa akses terapi. Menahan terapi efektif justru melanggar etika seperti pada kasus Tuskegee.','',['1.08']],
+
+// ===== Bab 2: Empat Tingkat NHD =====
+[2,'Dalam pembagian Leavell & Clark, tingkat yang berada pada periode Prapatogenesis adalah...',['Kerentanan (stage of susceptibility)','Presimtomatik (stage of presymptomatic)','Klinis (stage of clinical disease)','Kecacatan (stage of disability)','Pemulihan (stage of convalescence)'],'Dari empat tingkat Leavell & Clark, hanya Tingkat 1 (Kerentanan) yang berada di periode Prapatogenesis. Tingkat 2 (Presimtomatik), 3 (Klinis), dan 4 (Kecacatan) seluruhnya masuk periode Patogenesis.','',['2.01']],
+[2,'Empat hasil akhir fase patogenesis menurut bagan Leavell & Clark pada bahan adalah...',['Sembuh, kronis, cacat, atau meninggal','Rentan, subklinis, klinis, atau sembuh','Paparan, laten, inkubasi, atau menular','Impairment, disability, handicap, atau sembuh','Peracute, acute, sub-acute, atau chronic'],'Bagan Leavell & Clark mencantumkan empat hasil akhir patogenesis: sembuh (recovery), kronis, cacat (disability), atau meninggal (death). Impairment–disability–handicap adalah spektrum kecacatan, bukan keempat hasil akhir patogenesis.','',['2.01']],
+[2,'Menurut pembagian tingkat NHD, kondisi mahasiswa ini paling tepat berada pada tingkat...',['Kerentanan (susceptibility)','Presimtomatik (subklinis)','Klinis (clinical disease)','Kecacatan (disability)','Konvalesensi (recovery)'],'Penyakit belum tampak tetapi interaksi host–agent–environment dan faktor risiko (kelelahan dan konsumsi alkohol yang meningkatkan risiko pneumonia) sudah hadir—itulah tingkat Kerentanan. Belum ada bukti perubahan patologis jaringan seperti pada tingkat presimtomatik.','Seorang mahasiswa sering begadang hingga kelelahan dan rutin mengonsumsi alkohol, tetapi pemeriksaan medis tidak menunjukkan kelainan organ maupun gejala pneumonia.',['2.02']],
+[2,'Ciri khas tingkat Presimtomatik dalam model Leavell & Clark adalah...',['Belum ada gejala, tetapi sudah terjadi perubahan patologis anatomi-histologi','Sudah tampak gejala ringan yang disertai gangguan fungsi organ tubuh','Belum terjadi perubahan jaringan, hanya ada interaksi faktor risiko','Aktivitas harian mulai berkurang akibat kelainan struktur menetap','Manifestasi klinis bervariasi luas dari gejala sedang hingga fatal'],'Pada tingkat presimtomatik, gejala klinis belum muncul tetapi perubahan patologis anatomi dan histologi sudah terjadi dan dapat dideteksi melalui skrining atau pemeriksaan khusus.','',['2.03']],
+[2,'Kondisi pasien pada kasus ini paling tepat digolongkan ke tingkat NHD...',['Presimtomatik','Kerentanan','Klinis','Kecacatan','Prapatogenesis'],'Plak aterosklerotik yang ditemukan lewat pemeriksaan khusus sebelum timbul gejala stroke atau henti jantung adalah contoh khas tingkat Presimtomatik. Pada tingkat Kerentanan, perubahan patologis jaringan belum terjadi.','Pada pemeriksaan kesehatan berkala, seorang pria usia 48 tahun tidak mengeluh apa pun, tetapi ultrasonografi karotis menemukan penebalan plak aterosklerotik yang menyempitkan lumen arteri.',['2.03']],
+[2,'Perubahan utama yang menandai masuknya penyakit ke tingkat Klinis (Tingkat 3) adalah...',['Terjadi perubahan fungsional disertai gejala dan tanda penyakit','Baru terjadi interaksi awal antara host, agent, dan environment','Hanya tampak perubahan histologi yang terdeteksi lewat skrining','Aktivitas sosial terhenti sepenuhnya akibat kecacatan menetap','Penyakit selalu berakhir pada komplikasi berat dan kematian'],'Tingkat Klinis ditandai perubahan fungsional serta munculnya gejala dan tanda penyakit dengan manifestasi sangat bervariasi (spectrum of disease) dari ringan hingga meninggal. Perubahan histologi tanpa gejala adalah ciri tingkat presimtomatik.','',['2.04']],
+[2,'Definisi kecacatan (Tingkat 4) menurut National Health Survey (NHS-USA) dalam bahan adalah...',['Berkurangnya aktivitas seseorang, sementara atau jangka panjang, akibat penyakit','Hilangnya kemampuan bekerja secara permanen setelah rawat inap rumah sakit','Perubahan anatomi pembuluh darah yang belum menimbulkan gejala klinis','Kematian dini yang terjadi sebelum usia harapan hidup rata-rata','Ketidakmampuan individu membayar biaya pengobatan penyakit kronis'],'NHS-USA mendefinisikan kecacatan sebagai berkurangnya aktivitas seseorang, baik sementara maupun jangka panjang, akibat penyakit akut maupun kronis. Jadi kecacatan tidak selalu bersifat permanen.','',['2.05']],
+[2,'Pada diagram fenomena gunung es, garis permukaan air melambangkan...',['Batas munculnya gejala klinis','Batas dimulainya masa menular','Batas terjadinya paparan agen','Batas antara sembuh dan cacat','Batas antara fase akut dan kronik'],'Dalam diagram gunung es spektrum penyakit, garis permukaan air adalah batas gejala klinis: di atasnya terletak puncak kasus klinis yang terdiagnosis, sedangkan di bawahnya berada infeksi subklinis/asimtomatik serta carrier dan kasus tak terlapor.','',['2.06']],
+[2,'Konsekuensi epidemiologis dari bagian "tersembunyi" pada fenomena gunung es adalah...',['Penularan tetap berlangsung dari carrier dan kasus tak terlapor','Penyakit mudah diberantas hanya dengan mengobati pasien rawat inap','Angka kasus terdiagnosis selalu sama dengan total infeksi populasi','Pencegahan cukup diarahkan pada kasus berat yang dirawat di rumah sakit','Infeksi asimtomatik tidak pernah berperan dalam rantai penularan'],'Bagian tersembunyi di bawah permukaan berisi carrier dan kasus tak terlapor yang tetap dapat menularkan penyakit. Karena itu, mengandalkan penanganan kasus klinis yang terlihat di puncak saja tidak cukup memutus penularan.','Saat wabah penyakit saluran cerna meluas di satu kabupaten, rumah sakit hanya merawat sedikit pasien berat, tetapi penularan di masyarakat terus berjalan cepat.',['2.06']],
+[2,'Pada contoh fenomena gunung es untuk polio dalam bahan, proporsi infeksi yang berkembang menjadi kelumpuhan adalah...',['Kurang dari 1%','Sekitar 10%','Sekitar 25%','Sekitar 50%','Lebih dari 75%'],'Bahan mencontohkan polio: mayoritas infeksi berlangsung tanpa gejala dan hanya sebagian kecil (<1%) yang menjadi lumpuh. Pengecoh angka lebih tinggi menggoda karena kelumpuhan adalah bentuk klinis yang paling dikenal.','',['2.07']],
+[2,'Urutan spektrum kecacatan yang benar beserta contohnya pada kasus stroke dalam bahan adalah...',['Lengan lumpuh (impairment) → tak bisa menulis (disability) → hilang pekerjaan (handicap)','Tak bisa menulis (impairment) → lengan lumpuh (disability) → hilang pekerjaan (handicap)','Lengan lumpuh (impairment) → hilang pekerjaan (disability) → tak bisa menulis (handicap)','Hilang pekerjaan (impairment) → tak bisa menulis (disability) → lengan lumpuh (handicap)','Lengan lumpuh (disability) → tak bisa menulis (impairment) → hilang pekerjaan (handicap)'],'Impairment adalah kelainan struktur/fungsi (lengan kanan lumpuh), Disability adalah pembatasan aktivitas normal (tidak dapat menulis dan berpakaian sendiri), dan Handicap adalah kerugian sosial (kehilangan pekerjaan sebagai guru).','',['2.08']],
+[2,'Dalam spektrum kecacatan, ketidakmampuan berjalan tanpa tongkat dan kehilangan jabatan sebagai kurir lapangan berturut-turut merupakan...',['Disability dan handicap','Impairment dan disability','Impairment dan handicap','Handicap dan disability','Disability dan impairment'],'Ketidakmampuan melakukan aktivitas berjalan secara normal adalah disability, sedangkan dampak sosial berupa kehilangan jabatan pekerjaan adalah handicap. Kelainan saraf atau otot tungkai yang mendasarinya barulah impairment.','Seorang kurir berusia 35 tahun mengalami cedera saraf tungkai akibat kecelakaan kerja sehingga tidak dapat berjalan tanpa tongkat dan akhirnya diberhentikan dari pekerjaannya.',['2.08']],
+[2,'ICF (WHO, 2001) mengembangkan istilah impairment, disability, dan handicap berturut-turut menjadi...',['Fungsi dan struktur tubuh, aktivitas, serta partisipasi','Kerentanan, presimtomatik, serta manifestasi klinis','Promosi kesehatan, perlindungan khusus, serta rehabilitasi','Patogenesis dini, penyakit lanjut, serta konvalesensi','Paparan agen, masa inkubasi, serta masa menular'],'Catatan pada bahan menyebut ICF (WHO, 2001) memperbarui ketiga istilah tersebut menjadi fungsi dan struktur tubuh, aktivitas, dan partisipasi. Pilihan lain merupakan istilah dari bagian NHD yang berbeda.','',['2.09']],
+[2,'Pada bagan kontinuum Leavell & Clark, dua garis batas penting yang memisahkan prapatogenesis dari patogenesis dan memisahkan fase subklinis dari gejala klinis adalah...',['Biological Onset dan Clinical Horizon','Early Pathogenesis dan Convalescence','Stimulus dan Host Reaction','Incubation Period dan Latent Period','Prepathogenesis dan Chronic State'],'Bagan Leavell & Clark menandai masuknya fase patogenesis dengan Biological Onset dan batas munculnya tanda/gejala dengan Clinical Horizon. Stimulus dan Host Reaction berada di sepanjang kontinuum interaksi, bukan dua garis batas tersebut.','',['2.10']],
+[2,'Urutan alur jalur tengah pada bagan kontinuum Leavell & Clark setelah Host Reaction adalah...',['Discernible Early Lesion → Advanced Disease → Convalescence','Advanced Disease → Discernible Early Lesion → Convalescence','Convalescence → Discernible Early Lesion → Advanced Disease','Early Pathogenesis → Chronic State → Discernible Early Lesion','Sign and Symptoms → Biological Onset → Advanced Disease'],'Pada bagan Leavell & Clark (hal. 16 dan 36), panah jalur tengah setelah Interaction dan Host Reaction bergerak dari Discernible Early Lesion → Advanced Disease → Convalescence, sejajar dengan kurva gejala hingga pemulihan/kronis/kematian.','',['2.10']],
+
+// ===== Bab 3: Penyakit Infeksi =====
+[3,'Dua hal utama yang memengaruhi kejadian infeksi pada satu pejamu menurut epidemiologi penyakit infeksi dalam bahan adalah...',['Adanya penyakit pada populasi lain dan lama masa menular','Jenis kelamin pejamu dan tingkat pendidikan anggota keluarga','Besar anggaran rumah sakit dan jumlah tenaga medis setempat','Panjang masa pemulihan dan riwayat penyakit menahun keluarga','Luas wilayah geografis dan suhu udara rata-rata harian'],'Bahan menyatakan kejadian infeksi pada satu pejamu bergantung pada adanya penyakit pada anggota populasi lain dan berapa lama pejamu terinfeksi mampu menularkan penyakit, yang menjadi dasar pengendalian rasional.','',['3.01']],
+[3,'Pada diagram garis waktu penyakit infeksi, dua tonggak vertikal yang membatasi tahap "Penyakit subklinis" adalah...',['Paparan dan onset gejala','Onset gejala dan sembuh','Masa laten dan tidak menular','Pejamu rentan dan paparan','Masa menular dan meninggal'],'Tahap Penyakit subklinis membentang tepat dari garis Paparan hingga garis Onset gejala—rentang yang sama dengan panjang Masa inkubasi. Setelah onset gejala barulah masuk tahap Penyakit klinis.','',['3.02']],
+[3,'Pada garis waktu penyakit infeksi, periode yang dimulai tepat ketika masa laten berakhir adalah...',['Masa menular (infeksius)','Masa inkubasi','Masa tidak menular','Tahap pejamu rentan','Tahap sembuh sempurna'],'Masa laten berakhir saat pejamu mulai mampu menularkan agen penyebab, sehingga tepat di titik itulah Masa menular (infeksius) dimulai, diikuti periode Tidak menular setelah penularan berhenti.','',['3.02']],
+[3,'Perbedaan definisi antara masa laten dan masa inkubasi adalah...',['Laten sampai mulai menular; inkubasi sampai muncul gejala klinis','Laten sampai muncul gejala klinis; inkubasi sampai mulai menular','Laten sampai pasien sembuh; inkubasi sampai pasien tidak menular','Laten berlaku di penyakit kronik; inkubasi hanya di penyakit akut','Laten dimulai setelah gejala; inkubasi dimulai sebelum paparan'],'Masa laten adalah interval dari infeksi hingga mulai menular (infeksius), sedangkan masa inkubasi adalah interval dari infeksi hingga muncul penyakit klinis (onset). Keduanya sama-sama dihitung sejak paparan/infeksi.','',['3.03']],
+[3,'Jika seorang pekerja tertular virus pada hari ke-0, mulai mengeluarkan virus infektif hari ke-3, dan baru demam hari ke-6, maka masa laten dan masa inkubasinya berturut-turut adalah...',['3 hari dan 6 hari','6 hari dan 3 hari','3 hari dan 3 hari','6 hari dan 9 hari','9 hari dan 6 hari'],'Masa laten dihitung dari paparan sampai mulai menular (hari ke-0 ke ke-3 = 3 hari), sedangkan masa inkubasi dari paparan sampai onset gejala demam (hari ke-0 ke ke-6 = 6 hari). Selisih 3 hari adalah fase menular sebelum bergejala.','Seorang pekerja terpapar virus saluran napas pada hari ke-0. Uji usap menunjukkan ia mulai menular pada hari ke-3, sementara demam dan batuk baru timbul pada hari ke-6.',['3.03']],
+[3,'Seorang anak digigit anjing terduga rabies di wajah, sedangkan anak lain digigit di betis. Menurut faktor yang memengaruhi masa inkubasi dalam bahan, anak yang digigit di wajah cenderung mengalami...',['Masa inkubasi lebih singkat karena tempat masuk dekat sistem saraf pusat','Masa inkubasi lebih panjang karena aliran darah di wajah lebih lambat','Masa inkubasi sama persis karena lokasi gigitan tidak berpengaruh','Masa laten lebih panjang karena virus tidak mencapai pembuluh darah','Tidak terjadi infeksi karena imunitas kulit wajah paling tinggi'],'Bahan mencontohkan rabies pada faktor tempat masuk: gigitan yang dekat dengan sistem saraf pusat (seperti wajah/leher) cenderung memiliki masa inkubasi lebih singkat. Tiga faktor lain adalah kecepatan replikasi, jumlah mikroorganisme, dan imunitas pejamu.','Dua anak digigit anjing terduga rabies pada hari yang sama dengan tingkat keparahan luka serupa: anak pertama di wajah dan anak kedua di betis.',['3.04']],
+[3,'Urutan penyakit dari masa inkubasi tipikal tersingkat ke terpanjang menurut grafik batang pada bahan adalah...',['Influenza (2 hr) → Campak (10 hr) → Hepatitis A (28 hr) → Hepatitis B (90 hr)','Campak (10 hr) → Influenza (2 hr) → Hepatitis A (28 hr) → Hepatitis B (90 hr)','Influenza (2 hr) → Hepatitis A (28 hr) → Campak (10 hr) → Hepatitis B (90 hr)','Influenza (2 hr) → Campak (10 hr) → Hepatitis B (90 hr) → Hepatitis A (28 hr)','Hepatitis B (90 hr) → Hepatitis A (28 hr) → Campak (10 hr) → Influenza (2 hr)'],'Menurut grafik batang nilai tipikal (hari): Kolera 2, Influenza 2, COVID-19 5, Campak 10, Malaria falsiparum 12, Cacar air 14, Hepatitis A 28, Rabies 60, Hepatitis B 90. Hepatitis B memiliki nilai tipikal terpanjang (90 hari).','',['3.05']],
+[3,'Mengapa rabies (tipikal 60 hari) dan hepatitis B (tipikal 90 hari) memungkinkan pemberian profilaksis atau vaksinasi pascapaparan menurut bahan?',['Inkubasi panjang memberi jendela intervensi yang lebar sebelum gejala','Kedua penyakit memiliki masa laten yang lebih panjang daripada gejala','Virus penyebabnya berkembang biak sangat cepat di tempat masuk','Kedua penyakit tersebut umumnya sembuh sendiri tanpa intervensi','Penularan kedua penyakit hanya terjadi setelah muncul gejala berat'],'Bahan menekankan prinsip: makin panjang masa inkubasi, makin lebar "jendela" intervensi—sehingga rabies dapat diberi profilaksis pascapaparan, hepatitis B vaksinasi setelah paparan, dan campak penelusuran kontak.','',['3.06']],
+[3,'Pada cacar air, mengapa kebijakan meminta anak yang sudah berruam tinggal di rumah kurang bermakna untuk menurunkan penularan?',['Anak sudah menular 1–2 hari sebelum ruam muncul (laten < inkubasi)','Ruam cacar air tidak mengandung virus yang dapat menular ke orang lain','Masa inkubasi cacar air lebih pendek daripada masa latennya','Cacar air hanya menular melalui vektor nyamuk di luar sekolah','Semua anak yang tertular cacar air tidak pernah mengalami ruam'],'Pada cacar air, masa laten lebih pendek daripada inkubasi sehingga anak sudah menular 1–2 hari sebelum ruam muncul. Saat anak dipulangkan karena ruam, penularan ke teman sekelas sebagian sudah terjadi.','',['3.07']],
+[3,'Langkah pengendalian yang paling berdampak untuk kasus wabah di sekolah dasar ini menurut bahan adalah...',['Vaksinasi dan penelusuran kontak sejak sebelum ruam muncul','Hanya meliburkan siswa setelah ruam tampak jelas di kelas','Menunggu seluruh siswa bergejala lalu memberi obat penurun panas','Menutup kantin sekolah karena penularan utama lewat makanan','Melakukan skrining demam harian dan terapi cepat setelah ruam'],'Karena cacar air berpola laten < inkubasi (menular sebelum bergejala), bahan menyimpulkan vaksinasi dan penelusuran kontak lebih berdampak dibanding sekadar meminta anak sakit tinggal di rumah. Skrining demam dan terapi cepat adalah strategi utama malaria, bukan cacar air.','Lima siswa di satu kelas SD muncul ruam cacar air dalam sepekan. Kepala sekolah berencana hanya memulangkan siswa yang sudah tampak ruam agar penularan berhenti.',['3.07']],
+[3,'Temuan NHD HIV pada bahan yang menyebabkan penularan senyap oleh orang tampak sehat adalah...',['Masa laten sangat pendek (hari–minggu), tetapi progresi ke AIDS ±10 tahun','Masa laten berlangsung ±10 tahun, sedangkan gejala muncul dalam 1 minggu','HIV hanya menular selama fase klinis berat ketika pasien dirawat','Masa inkubasi HIV sama panjang dengan masa latennya yaitu 1–2 hari','Masa menular HIV berhenti otomatis begitu antibodi terbentuk'],'Pada HIV, pola laten ≪ inkubasi: masa laten sangat pendek (hari hingga minggu), masa menular sebelum gejala berlangsung bertahun-tahun, dan tanpa terapi median progresi ke AIDS ±10 tahun.','',['3.08']],
+[3,'Strategi pengendalian yang paling tepat sesuai pola NHD HIV untuk klinik ini adalah...',['Tes dan skrining aktif pada kelompok berisiko serta terapi antiretroviral','Menunggu pasien datang dengan gejala AIDS baru memulai pengobatan','Isolasi singkat 1–2 hari pada pasien yang mengalami demam ringan','Pemberian vaksin pascapaparan pada seluruh kontak rumah tangga','Penyemprotan insektisida berkala di sekitar permukiman pasien'],'Karena HIV menular bertahun-tahun tanpa gejala (laten ≪ inkubasi), bahan menekankan perlunya tes dan skrining aktif—bukan menunggu gejala—serta terapi antiretroviral untuk memutus rantai penularan.','Sebuah dinas kesehatan daerah ingin menekan penularan HIV yang terus meningkat meski jumlah pasien dengan gejala klinis AIDS yang berobat masih sedikit.',['3.08']],
+[3,'Pada NHD malaria dalam bahan, perbandingan masa laten dan masa inkubasinya adalah...',['Masa laten ±10 hari lebih panjang daripada masa inkubasi','Masa laten 1–2 hari lebih pendek daripada masa inkubasi','Masa laten berlangsung bertahun-tahun lebih pendek dari inkubasi','Masa laten dan masa inkubasi berakhir bersamaan saat demam','Malaria tidak memiliki masa laten karena ditularkan lewat nyamuk'],'Pada malaria (penyebab anemia hemolitik yang ditularkan lewat nyamuk), bentuk parasit infektif bagi nyamuk baru muncul ±10 hari setelah gejala, sehingga masa laten ±10 hari lebih panjang daripada masa inkubasi (laten > inkubasi).','',['3.09']],
+[3,'Mengapa program skrining demam dan pengobatan dini pada kasus ini berdampak besar memutus penularan malaria?',['Gejala muncul lebih dulu sehingga terapi cepat mencegah parasit infektif terbentuk','Pasien malaria sudah menular ke nyamuk sejak beberapa hari sebelum demam','Pengobatan dini memperpanjang masa inkubasi hingga bertahun-tahun','Obat antimalaria hanya bekerja jika diberikan setelah parasit infektif muncul','Skrining demam menggantikan kebutuhan kelambu di seluruh wilayah endemis'],'Karena pada malaria gejala muncul lebih dulu sebelum bentuk parasit infektif bagi nyamuk terbentuk (±10 hari setelah gejala), pengobatan dini saat awal gejala memutus rantai penularan sebelum pasien menjadi infeksius.','Di wilayah endemis malaria, Puskesmas mengadakan skrining demam aktif dan langsung memberi terapi antimalaria pada hari pertama warga mengeluh demam.',['3.09']],
+[3,'Pasangan penyakit, pola perbandingan laten vs inkubasi, dan strategi kontrol utamanya yang seluruhnya benar menurut bahan adalah...',['Cacar air (laten < inkubasi: vaksinasi); HIV (laten ≪ inkubasi: skrining & ARV); Malaria (laten > inkubasi: terapi dini)','Cacar air (laten > inkubasi: terapi dini); HIV (laten < inkubasi: vaksinasi); Malaria (laten ≪ inkubasi: skrining)','Cacar air (laten ≪ inkubasi: skrining); HIV (laten > inkubasi: terapi dini); Malaria (laten < inkubasi: vaksinasi)','Cacar air (laten < inkubasi: terapi dini); HIV (laten > inkubasi: vaksinasi); Malaria (laten ≪ inkubasi: ARV)','Cacar air (laten = inkubasi: isolasi); HIV (laten > inkubasi: skrining); Malaria (laten < inkubasi: vaksinasi)'],'Satu konsep NHD menghasilkan tiga strategi kontrol: cacar air (laten < inkubasi → vaksinasi & penelusuran kontak), HIV (laten ≪ inkubasi → tes, skrining, terapi ARV), dan malaria (laten > inkubasi → terapi dini).','',['3.10']],
+
+// ===== Bab 4: Waktu dan Kronik =====
+[4,'Pasangan kategori perjalanan waktu penyakit klinis dan contohnya yang tepat menurut bahan adalah...',['Peracute: meningokokemia fulminan (24–48 jam); Sub-acute: endokarditis subakut','Peracute: influenza (hari); Sub-acute: diabetes melitus (bulan–tahun)','Acute: endokarditis subakut (hari–minggu); Chronic: campak dan DBD','Sub-acute: meningokokemia fulminan (24–48 jam); Chronic: influenza','Peracute: tuberkulosis (bulan–tahun); Acute: HIV dan diabetes melitus'],'Bahan membagi empat kategori: Peracute (24–48 jam; meningokokemia fulminan), Acute (hari; influenza, DBD, campak), Sub-acute (hari–minggu; endokarditis subakut), dan Chronic (bulan–tahun; DM, TB, HIV).','',['4.01']],
+[4,'Ukuran hasil akhir perjalanan penyakit yang didefinisikan sebagai "waktu ketika separuh pasien telah meninggal" adalah...',['Median survival','Survival 5 tahun','Case fatality rate','Angka kesembuhan','Lead time skrining'],'Median survival adalah waktu ketika 50% (separuh) pasien telah meninggal. Survival 5 tahun adalah proporsi pasien yang masih hidup 5 tahun setelah diagnosis, sedangkan CFR mengukur persentase kematian dari total kasus.','',['4.02']],
+[4,'Berdasarkan data wabah pada kasus ini, besar Case Fatality Rate (CFR) penyakit tersebut adalah...',['5%','10%','20%','25%','2%'],'Rumus CFR = (kematian akibat penyakit ÷ jumlah kasus) × 100% = (4 ÷ 80) × 100% = 5%. Jangan terbalik membagi jumlah kasus dengan jumlah kematian.','Dalam sebuah KLB penyakit infeksi akut di satu kecamatan, tercatat 80 kasus terkonfirmasi dan 4 orang di antaranya meninggal akibat penyakit tersebut.',['4.03']],
+[4,'Urutan perjalanan alamiah kanker serviks pada bahan yang benar adalah...',['Infeksi HPV → Persisten → Lesi prakanker → Kanker invasif','Infeksi HPV → Lesi prakanker → Persisten → Kanker invasif','Persisten → Infeksi HPV → Lesi prakanker → Kanker invasif','Lesi prakanker → Infeksi HPV → Persisten → Kanker invasif','Infeksi HPV → Kanker invasif → Lesi prakanker → Persisten'],'NHD kanker serviks berjalan berurutan: Infeksi HPV (sebagian besar sembuh sendiri 1–2 tahun) → Persisten (HPV risiko tinggi menetap) → Lesi prakanker (fase subklinis) → Kanker invasif (umumnya 15–20 tahun sejak infeksi).','',['4.04']],
+[4,'Pada perjalanan alamiah kanker serviks, karakteristik tahap lesi prakanker dan progresi ke kanker invasif menurut bahan adalah...',['Lesi prakanker subklinis terdeteksi IVA/Pap/HPV DNA; invasif umumnya 15–20 tahun','Lesi prakanker selalu bergejala berat; invasif umumnya muncul dalam 1–2 tahun','Sebagian besar infeksi HPV langsung menjadi kanker invasif dalam 6 bulan','Progresi ke kanker invasif melambat apabila imunitas pejamu sedang lemah','Lesi prakanker hanya dapat dideteksi setelah timbul perdarahan klinis'],'Lesi prakanker berada di fase subklinis dan terdeteksi lewat IVA, Pap smear, atau tes HPV DNA; kanker invasif umumnya berkembang 15–20 tahun sejak infeksi dan lebih cepat bila imunitas lemah.','',['4.04']],
+[4,'Pemetaan tingkat pencegahan pada perjalanan kanker serviks yang sesuai bahan adalah...',['Primer: vaksin HPV; Sekunder: skrining & terapi prakanker; Tersier: terapi kanker & paliatif','Primer: skrining IVA; Sekunder: vaksin HPV; Tersier: tes HPV DNA berkala','Primer: terapi lesi prakanker; Sekunder: vaksin HPV; Tersier: skrining Pap smear','Primer: perawatan paliatif; Sekunder: terapi kanker invasif; Tersier: vaksin HPV','Primer: vaksin HPV; Sekunder: perawatan paliatif; Tersier: skrining lesi prakanker'],'Vaksin HPV mencegah infeksi sejak awal (Primer), skrining IVA/Pap/HPV DNA dan terapi lesi prakanker memotong fase subklinis (Sekunder), sedangkan terapi kanker invasif dan perawatan paliatif termasuk Tersier.','',['4.05']],
+[4,'Yang dimaksud dengan "lead time" pada diagram skrining penyakit kronik adalah...',['Selisih waktu antara deteksi dini lewat skrining dan diagnosis klinis tanpa skrining','Tambahan usia harapan hidup nyata yang dicapai berkat terapi obat baru','Jarak waktu sejak paparan faktor risiko hingga pasien meninggal dunia','Lama fase klinis dari munculnya gejala berat sampai pasien sembuh','Selisih antara masa inkubasi dan masa laten pada penyakit menular'],'Pada diagram hal. 31, lead time adalah rentang waktu antara titik terdiagnosis dini lewat skrining dan titik diagnosis klinis yang seharusnya terjadi bila tanpa skrining.','',['4.06']],
+[4,'Fenomena yang dialami pada laporan evaluasi program skrining ini paling tepat disebut...',['Lead-time bias','Selection bias','Recall bias','Confounding','Fenomena gunung es'],'Karena waktu kematian tidak berubah (sama-sama meninggal di usia 65 tahun), survival tampak lebih lama semata-mata karena diagnosis dimajukan 3 tahun lewat skrining—itulah lead-time bias.','Dua kelompok pasien kanker sama-sama meninggal pada usia 65 tahun. Kelompok tanpa skrining terdiagnosis klinis di usia 63 tahun (survival 2 tahun), sedangkan kelompok skrining terdiagnosis di usia 60 tahun (survival tampak 5 tahun).',['4.06']],
+[4,'Menurut bahan, sebuah program skrining penyakit kronik dinilai benar-benar bermanfaat apabila...',['Deteksi dini terbukti memperbaiki hasil akhir dan menunda kematian','Survival sejak tanggal diagnosis meningkat meski saat kematian tetap sama','Program mampu mendeteksi lebih banyak kasus tanpa perlu terapi lanjut','Masa preklinis penyakit sangat singkat sehingga gejala cepat muncul','Semua peserta skrining memiliki faktor risiko genetik yang sama'],'Bahan menegaskan skrining bermanfaat bila deteksi dini memperbaiki hasil akhir (mengubah prognosis atau menunda kematian), bukan sekadar membuat survival tampak lebih lama akibat lead-time bias.','',['4.07']],
+
+// ===== Bab 5: Manfaat dan Pencegahan =====
+[5,'Berikut ini termasuk empat manfaat mengetahui NHD menurut bahan, KECUALI...',['Menetapkan tarif layanan rumah sakit berdasarkan tingkat keparahan','Menentukan waktu paparan dan agen penyebab saat diagnosis dan KLB','Menelusuri rantai perjalanan penyakit untuk mencari titik potong pencegahan','Memberi terapi segera (prompt treatment) dan pengendalian penyakit','Membandingkan hasil intervensi dengan perjalanan alamiah untuk evaluasi'],'Empat manfaat NHD pada bahan adalah Diagnosis & KLB, Pencegahan, Pengobatan & kontrol, serta Prognosis & evaluasi. Penetapan tarif layanan rumah sakit tidak termasuk manfaat tersebut.','',['5.01']],
+[5,'Berdasarkan masa inkubasi dan gejala dominan pada kasus KLB ini, agen penyebab yang paling dicurigai menurut tabel bahan adalah...',['Staphylococcus aureus (toksin)','Clostridium perfringens','Salmonella','Norovirus','Hepatitis A'],'Toksin Staphylococcus aureus memiliki masa inkubasi tipikal 1–6 jam dengan gejala muntah dominan setelah acara makan. C. perfringens (6–24 jam) dominan diare dan nyeri perut dari daging, sedangkan Norovirus 12–48 jam.','Tiga jam setelah acara makan bersama, puluhan tamu mengalami muntah hebat yang dominan tanpa demam tinggi.',['5.02']],
+[5,'Rumus pelacakan KLB yang menggunakan masa inkubasi untuk memperkirakan waktu paparan adalah...',['Perkiraan waktu paparan = waktu onset kasus − masa inkubasi','Perkiraan waktu paparan = waktu onset kasus + masa inkubasi','Perkiraan waktu paparan = masa inkubasi − waktu onset kasus','Perkiraan waktu paparan = waktu sembuh kasus − masa laten','Perkiraan waktu paparan = jumlah kasus ÷ masa inkubasi'],'Bahan merumuskan: Perkiraan waktu paparan = waktu onset kasus − masa inkubasi. Dengan mundur sejauh masa inkubasi tipikal dari saat gejala muncul, investigator dapat melacak sumber paparan.','',['5.03']],
+[5,'Jika seorang pasien mengalami ikterus (Hepatitis A, inkubasi tipikal 28 hari) pada tanggal 30 Desember, maka perkiraan waktu paparannya menurut rumus bahan adalah sekitar...',['2 Desember (4 minggu sebelumnya)','27 Desember (3 hari sebelumnya)','27 Januari (4 minggu sesudahnya)','28 November (32 hari sesudahnya)','29 Desember (1 hari sebelumnya)'],'Menggunakan rumus waktu onset − masa inkubasi: 30 Desember − 28 hari = 2 Desember (sesuai petunjuk bahan: paparan 2–7 minggu sebelumnya untuk Hepatitis A dengan rentang 15–50 hari).','Seorang warga datang ke Puskesmas dengan mata dan kulit kuning (ikterus) akibat Hepatitis A pada tanggal 30 Desember. Petugas ingin memperkirakan tanggal paparan memakai nilai tipikal 28 hari.',['5.03']],
+[5,'Dalam lima tingkat pencegahan Leavell & Clark, pasangan tingkat pencegahan dan kategorinya yang benar adalah...',['Promosi kesehatan & Perlindungan khusus = Primer; Diagnosis dini = Sekunder','Perlindungan khusus = Sekunder; Diagnosis dini & terapi segera = Primer','Diagnosis dini = Tersier; Pembatasan kecacatan & Rehabilitasi = Sekunder','Promosi kesehatan = Primordial; Pembatasan kecacatan = Sekunder','Perlindungan khusus & Diagnosis dini = Primer; Rehabilitasi = Tersier'],'Leavell & Clark mengelompokkan Promosi kesehatan dan Perlindungan khusus sebagai Primer (tahap Kerentanan), Diagnosis dini & terapi segera sebagai Sekunder (Presimtomatik–klinis awal), serta Pembatasan kecacatan dan Rehabilitasi sebagai Tersier (Klinis lanjut–Kecacatan).','',['5.04']],
+[5,'Program skrining gula darah dan pengobatan segera bagi warga yang belum bergejala termasuk tingkat pencegahan...',['Diagnosis dini & terapi segera (Sekunder)','Promosi kesehatan (Primer)','Perlindungan khusus (Primer)','Pembatasan kecacatan (Tersier)','Pencegahan primordial'],'Skrining pada tahap presimtomatik/subklinis yang diikuti terapi tepat untuk mencegah komplikasi adalah Diagnosis dini & terapi segera (pencegahan Sekunder). Promosi kesehatan dan perlindungan khusus menyasar tahap Kerentanan sebelum penyakit dimulai.','Puskesmas mengadakan pemeriksaan gula darah gratis bagi warga usia >40 tahun tanpa keluhan, lalu langsung memulai terapi bagi yang terdeteksi diabetes awal.',['5.04']],
+[5,'Kebijakan pemerintah menaikkan cukai rokok untuk mencegah munculnya kebiasaan merokok di masyarakat termasuk pencegahan...',['Primordial','Primer (perlindungan khusus)','Sekunder (diagnosis dini)','Tersier (pembatasan kecacatan)','Tersier (rehabilitasi)'],'Bahan menyebut pencegahan primordial—kebijakan yang mencegah munculnya faktor risiko sejak awal, misalnya cukai rokok—melengkapi kerangka lima tingkat Leavell & Clark.','',['5.05']],
+[5,'Pada bagan lengkap Leavell & Clark (hal. 16 & 36), contoh kegiatan yang termasuk Specific Protection (Perlindungan Khusus) adalah...',['Imunisasi spesifik, proteksi bahaya kerja, dan penghindaran alergen','Penemuan kasus massal, survei skrining, dan memperpendek masa disabilitas','Terapi kerja di rumah sakit, penempatan kerja selektif, dan sheltered colony','Edukasi kesehatan umum, perumahan layak, dan konseling perkawinan','Pengobatan adekuat untuk menghentikan proses penyakit lanjut dan kematian'],'Bagan Leavell & Clark memasukkan imunisasi spesifik, higiene personal, sanitasi, proteksi bahaya kerja, kecelakaan, karsinogen, nutrien spesifik, dan penghindaran alergen ke Specific Protection. Penemuan kasus dan skrining masuk Early Diagnosis & Prompt Treatment.','',['5.06']],
+[5,'Pada infografis modifikasi Leavell & Clark (hal. 37), interaksi agen–pejamu–lingkungan di periode prapatogenik dapat menghasilkan dua kondisi sebelum "Awal Penyakit", yaitu...',['Keseimbangan (sehat/tidak sakit) dan Ketidakseimbangan (muncul faktor risiko)','Perubahan jaringan (subklinis) dan Tanda serta gejala (klinis)','Cacat/disabilitas menetap dan Kematian dini akibat penyakit','Masa laten singkat dan Masa inkubasi berkepanjangan','Impairment struktur tubuh dan Handicap sosial pekerjaan'],'Infografis hal. 37 menggambarkan periode prapatogenik bercabang menjadi Keseimbangan (sehat/tidak sakit) dan Ketidakseimbangan (muncul faktor risiko) sebelum mencapai Awal Penyakit, lalu masuk ke 4 tahap patogenik (perubahan jaringan, tanda & gejala, cacat/disabilitas, kematian).','',['5.07']],
+[5,'Menurut infografis Mode of Preventions (hal. 37), kegiatan fortifikasi makanan dan kemoprofilaksis termasuk tingkat pencegahan dan sasaran...',['Perlindungan spesifik; individu tanpa penyakit tetapi berisiko terpapar','Promosi kesehatan; individu sehat secara umum tanpa risiko spesifik','Diagnosis dini; individu pada tahap awal atau subklinis penyakit','Pembatasan kecacatan; penderita dengan penyakit lanjut atau komplikasi','Rehabilitasi; penyandang cacat atau masalah kesehatan kronis'],'Infografis hal. 37 menempatkan imunisasi, APD, kelambu, air bersih & sanitasi, fortifikasi makanan, serta kemoprofilaksis dalam Specific Protection bagi individu tanpa penyakit tetapi berisiko terpapar.','',['5.08']],
+[5,'Pada studi kasus Pak Budi (hal. 4 & 38), saat usia 40-an ia mengalami tekanan darah tinggi tanpa gejala dan plak di arteri. Tingkat NHD dan intervensi yang sesuai adalah...',['Presimtomatik; skrining tekanan darah dan kolesterol serta terapi dini (Sekunder)','Kerentanan; promosi kesehatan dan berhenti merokok (Primer)','Klinis; tata laksana gawat darurat infark miokard (Sekunder)','Kecacatan; rehabilitasi jantung pascaserangan (Tersier)','Primordial; kebijakan larangan iklan makanan berlemak tinggi'],'Pada usia 40-an, Pak Budi sudah mengalami kelainan patologis (plak arteri, hipertensi tanpa gejala) sehingga berada di tingkat Presimtomatik; intervensinya adalah skrining tekanan darah dan kolesterol serta terapi dini (Sekunder).','',['5.09']],
+[5,'Pada perjalanan kasus Pak Budi, urutan intervensi yang benar dari usia 30-an hingga pascaserangan gagal jantung adalah...',['Berhenti merokok (Primer) → skrining & terapi dini (Sekunder) → gawat darurat (Sekunder) → rehabilitasi jantung (Tersier)','Skrining tekanan darah (Primer) → berhenti merokok (Sekunder) → rehabilitasi jantung (Sekunder) → gawat darurat (Tersier)','Berhenti merokok (Primordial) → gawat darurat (Primer) → skrining kolesterol (Sekunder) → rehabilitasi jantung (Tersier)','Berhenti merokok (Primer) → rehabilitasi jantung (Sekunder) → skrining tekanan darah (Tersier) → gawat darurat (Tersier)','Tata laksana gawat darurat (Primer) → skrining plak arteri (Sekunder) → berhenti merokok (Tersier) → rehabilitasi (Tersier)'],'Kasus Pak Budi memetakan empat tingkat secara berurutan: Kerentanan/30-an (berhenti merokok, Primer) → Presimtomatik/40-an (skrining TD & kolesterol + terapi dini, Sekunder) → Klinis/52 thn (tata laksana gawat darurat infark miokard, Sekunder) → Kecacatan/pascaserangan (rehabilitasi jantung, Tersier).','',['5.09']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+</script>
+</body>
+</html>
