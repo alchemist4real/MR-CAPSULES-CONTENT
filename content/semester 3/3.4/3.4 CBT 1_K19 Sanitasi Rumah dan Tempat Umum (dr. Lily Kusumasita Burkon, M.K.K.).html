@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:172;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Sanitary? - Sanitasi Rumah dan Tempat Umum (dr. Lily Kusumasita Burkon, M.K.K.)</title>
+<meta name="claude:search" content="Halaman belajar interaktif tentang sanitasi rumah sehat dan tempat-tempat umum, berisi materi per bab dan bank soal pilihan ganda. Pengguna membaca ringkasan materi lalu berlatih dalam mode Latihan atau Ujian berwaktu dengan pembahasan. Tampilan bersih bernuansa hijau-toska dengan tema terang dan gelap, mirip aplikasi kuis atau flashcard.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Sanitary?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Sanitasi Rumah dan Tempat Umum · Blok 3.4 Kurikulum Baru · dr. Lily Kusumasita Burkon, M.K.K. · Dept. IKM-IKK FK Unsoed</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Rumah Sehat</h2>
+<p class="def"><strong>Rumah sehat</strong> adalah bangunan tempat tinggal yang memenuhi persyaratan kesehatan sehingga dapat memberikan perlindungan bagi penghuninya dari gangguan kesehatan, baik yang berasal dari faktor <strong>fisik, kimia, biologis, maupun sosial lingkungan</strong>.</p>
+<h3>Definisi dasar</h3>
+<table>
+<tr><th>Istilah</th><th>Pengertian menurut bahan</th></tr>
+<tr><td><strong>Rumah</strong></td><td>Bangunan yang berfungsi sebagai tempat tinggal atau hunian dan sarana pembinaan keluarga.</td></tr>
+<tr><td><strong>Rumah (UU No. 4 Tahun 1992)</strong></td><td>Bagian dari lingkungan hidup manusia yang terdiri atas bangunan, halaman, dan ruang-ruang yang terikat dalam satu kesatuan fungsi dengan tersedianya prasarana dan sarana lingkungan.</td></tr>
+<tr><td><strong>Permukiman</strong></td><td>Bagian dari lingkungan hunian yang terdiri atas lebih dari satu satuan perumahan, mempunyai sarana prasarana, utilitas umum, serta penunjang kegiatan fungsi lain di kawasan perkotaan atau perdesaan.</td></tr>
+</table>
+<h3>Empat indikator kriteria rumah sehat</h3>
+<table>
+<tr><th>Indikator</th><th>Isi</th></tr>
+<tr><td>1. Komponen fisik bangunan</td><td>Bahan bangunan; lokasi dan kondisi lingkungan rumah; komponen dan penataan ruang; lantai; dinding; atap dan langit-langit; ventilasi; pencahayaan; kepadatan hunian (rinci di bab 2)</td></tr>
+<tr><td>2. Sarana sanitasi dasar</td><td>Air bersih dan air minum; jamban keluarga; air limbah rumah tangga; sampah; pengendalian vektor dan binatang pembawa penyakit (rinci di bab 3)</td></tr>
+<tr><td>3. Kualitas udara</td><td>Asap dan polusi udara</td></tr>
+<tr><td>4. Aspek perilaku individu dan sosial</td><td>Kebiasaan penghuni yang memengaruhi kesehatan rumah</td></tr>
+</table>
+<h3>Kualitas udara (asap dan polusi udara)</h3>
+<p>Kualitas udara rumah <strong>dipengaruhi oleh</strong> aktivitas penghuni, bahan bangunan, jenis bahan bakar, ventilasi, dan lingkungan sekitar.</p>
+<p>Indikatornya:</p>
+<ul>
+<li>Asap rokok di dalam dan di luar rumah</li>
+<li>Asap pembakaran sampah</li>
+<li>Asap kompor atau bahan bakar biomassa</li>
+<li>Paparan karbon monoksida (CO) dari pembakaran tidak sempurna</li>
+<li>Debu dan partikulat</li>
+<li>Bahan kimia rumah tangga</li>
+<li>Kelembapan dan pertumbuhan jamur</li>
+<li>Sirkulasi udara dan ventilasi</li>
+</ul>
+<h3>Aspek perilaku individu dan sosial</h3>
+<ul>
+<li>Kebiasaan mencuci tangan dengan sabun dan menjaga kebersihan rumah</li>
+<li>Kebiasaan merokok di dalam rumah</li>
+<li>Pengelolaan makanan dan minuman; pengelolaan air minum dan sampah</li>
+<li>Kebiasaan membuka jendela dan ventilasi</li>
+<li>Pemberantasan sarang nyamuk (PSN)</li>
+<li>Kebiasaan memelihara hewan</li>
+<li>Kepedulian terhadap kebersihan lingkungan</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Bangunan Fisik</h2>
+<p class="def">Komponen fisik bangunan rumah sehat meliputi <strong>sembilan</strong> unsur: bahan bangunan, lokasi dan kondisi lingkungan, komponen dan penataan ruang, lantai, dinding, atap dan langit-langit, ventilasi (kualitas udara), pencahayaan, serta kepadatan hunian.</p>
+<h3>Bahan bangunan dan lokasi</h3>
+<p><strong>Bahan bangunan</strong> tidak terbuat dari bahan yang melepaskan zat berbahaya dan tidak menjadi tempat berkembang biaknya mikroorganisme patogen. Batas zat berbahaya:</p>
+<table>
+<tr><th>Zat</th><th>Dianggap berbahaya bila</th></tr>
+<tr><td>Debu total</td><td>&gt; 150 &micro;g/m&sup3;</td></tr>
+<tr><td>Asbes bebas</td><td>&gt; 0,5 fiber/m&sup3;/4 jam</td></tr>
+<tr><td>Timbal (Pb)</td><td>Dilepaskan oleh bahan bangunan</td></tr>
+</table>
+<p><strong>Lokasi dan kondisi lingkungan rumah:</strong></p>
+<ul>
+<li>Tidak berada di lokasi berisiko tinggi banjir, longsor, atau bahaya lingkungan lain tanpa upaya perlindungan memadai</li>
+<li>Tidak terlalu dekat dengan sumber pencemaran yang membahayakan kesehatan</li>
+<li>Memiliki akses jalan dan lingkungan yang mendukung keselamatan penghuni</li>
+<li>Memiliki drainase lingkungan yang berfungsi</li>
+<li>Tidak ada genangan air yang berpotensi menjadi tempat perkembangbiakan vektor</li>
+</ul>
+<h3>Penataan ruang, lantai, dinding, langit-langit</h3>
+<table>
+<tr><th>Komponen</th><th>Syarat</th></tr>
+<tr><td>Penataan ruang</td><td>Pembagian fungsi jelas: ruang tamu, ruang keluarga, ruang makan, ruang tidur, dapur, kamar mandi, ruang main anak (dan toilet)</td></tr>
+<tr><td>Lantai</td><td>Kedap air, mudah dibersihkan, tidak berdebu atau berlumpur, tidak licin, tidak ada kerusakan yang berisiko cedera atau menjadi tempat organisme pengganggu</td></tr>
+<tr><td>Dinding</td><td>Kokoh dan aman, tidak mudah lembab, tidak berjamur, mudah dibersihkan, tidak retak membahayakan struktur. Dinding ruang tidur dan ruang keluarga dilengkapi lubang ventilasi. Dinding kamar mandi dan tempat cuci kedap air dan mudah dibersihkan</td></tr>
+<tr><td>Kebisingan</td><td>Dinding mencegah kebisingan dari luar; rumah yang baik kebisingannya <strong>&lt; 50 dB</strong></td></tr>
+<tr><td>Atap dan langit-langit</td><td>Langit-langit minimal <strong>2,8 m</strong>, tidak bocor, kokoh, mudah dibersihkan, tidak rawan kecelakaan, tidak menjadi sarang vektor</td></tr>
+<tr><td>Bubungan</td><td>Bubungan rumah dengan tinggi <strong>&gt; 10 m</strong> wajib dilengkapi penangkal petir</td></tr>
+</table>
+<h3>Ventilasi dan kualitas udara</h3>
+<p>Ventilasi berfungsi untuk pertukaran udara dalam ruangan serta mengurangi akumulasi polutan, kelembapan, dan panas.</p>
+<table>
+<tr><th>Parameter</th><th>Syarat</th></tr>
+<tr><td>Luas ventilasi alamiah permanen</td><td>Minimal <strong>10% luas lantai</strong></td></tr>
+<tr><td>Lubang hawa di bawah langit-langit</td><td>Minimal <strong>0,35% luas ruang</strong> yang bersangkutan</td></tr>
+<tr><td>Suhu udara nyaman</td><td><strong>18-30 &deg;C</strong></td></tr>
+<tr><td>Kelembaban</td><td><strong>40-70%</strong></td></tr>
+<tr><td>Pertukaran udara</td><td>Minimal 5 kaki kubik/menit/penghuni</td></tr>
+<tr><td>SO<sub>2</sub></td><td>Tidak &gt; 0,10 ppm/24 jam</td></tr>
+<tr><td>CO</td><td>Tidak &gt; 100 ppm/8 jam</td></tr>
+<tr><td>Formaldehid</td><td>Tidak &gt; 120 mg/m&sup3;</td></tr>
+</table>
+<p class="awas">Di slide 11 baris batas 100 ppm/8 jam tertulis "CO2". Nilai ini sesuai dengan batas gas <strong>CO (karbon monoksida)</strong>; kadar CO<sub>2</sub> udara normal saja sudah jauh di atas 100 ppm. Cek ke pengajar bila ragu.</p>
+<p>Ruangan yang memakai bahan bakar atau menghasilkan asap harus memiliki sistem pembuangan yang sesuai; ruang dapur dilengkapi sarana pembuangan asap.</p>
+<h3>Pencahayaan</h3>
+<p>Pencahayaan alami maupun buatan, langsung atau tidak langsung, dapat menerangi seluruh ruangan dengan intensitas minimal <strong>60 lux</strong> dan tidak menyilaukan. Aktivitas membaca, memasak, dan bekerja dapat dilakukan dengan aman; kamar mandi, tangga, dan jalur berjalan memiliki penerangan cukup.</p>
+<h3>Kepadatan hunian</h3>
+<p>Dinilai dari jumlah penghuni dibandingkan luas ruang. Rumus:</p>
+<ol class="flow">
+<li>Luas seluruh ruangan<small>termasuk kamar mandi dan jamban</small></li>
+<li>Dibagi jumlah penghuni<small>hasil dalam m&sup2;/jiwa</small></li>
+<li>Tidak padat bila &ge; 9 m&sup2;/jiwa<small>slide 6 menulis "minimal 8-9 m&sup2;/jiwa"</small></li>
+</ol>
+<table>
+<tr><th>Ketentuan</th><th>Nilai</th></tr>
+<tr><td>Kepala keluarga dengan 3 jiwa</td><td>21,6 m&sup2; sampai 28,8 m&sup2;</td></tr>
+<tr><td>Kepala keluarga dengan 4 jiwa</td><td>28,8 m&sup2; sampai 36 m&sup2;</td></tr>
+<tr><td>Luas ruang tidur</td><td>Minimal 9 m&sup2; untuk 2 orang, kecuali anak berusia &lt; 5 tahun</td></tr>
+</table>
+<p class="awas">Slide 13 juga mencantumkan "atap min 2,8 m" pada kepadatan hunian dan "atap min 2,4 m" pada ruang tidur tanpa penjelasan. Angka yang konsisten di seluruh bahan adalah <strong>langit-langit minimal 2,8 m</strong>.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Sanitasi Dasar</h2>
+<p class="def">Sarana sanitasi dasar rumah sehat terdiri atas: penyediaan air bersih dan air minum, jamban keluarga, pengelolaan air limbah rumah tangga, pengelolaan sampah, serta pengendalian vektor dan binatang pembawa penyakit.</p>
+<h3>Air bersih dan air minum</h3>
+<p>Tersedia air bersih minimal <strong>60 liter/hari/orang</strong>. Persyaratan yang dinilai:</p>
+<ol>
+<li>Sumber air terlindung dari pencemaran</li>
+<li>Ketersediaan air mencukupi kebutuhan sehari-hari</li>
+<li>Tempat penyimpanan air tertutup dan bersih</li>
+<li>Tidak ada kontaminasi silang antara air bersih dan air limbah</li>
+<li>Kualitas air memenuhi persyaratan sesuai peruntukannya dan peraturan yang berlaku</li>
+</ol>
+<table>
+<tr><th>Parameter kualitas air</th><th>Contoh</th></tr>
+<tr><td>Fisik</td><td>Warna, bau, rasa, kekeruhan, suhu</td></tr>
+<tr><td>Kimia</td><td>pH, nitrat, nitrit, besi, mangan, dan parameter lain sesuai sumber serta risiko pencemaran</td></tr>
+<tr><td>Mikrobiologi</td><td>Indikator pencemaran fekal, misalnya <em>Escherichia coli</em></td></tr>
+</table>
+<h3>Jamban keluarga</h3>
+<ul>
+<li>Memiliki jamban yang berfungsi, konstruksi aman dan mudah dibersihkan</li>
+<li>Tidak menimbulkan bau yang mengganggu</li>
+<li>Tinja tidak mencemari tanah, air permukaan, atau air tanah</li>
+<li>Memiliki tangki septik atau sistem pengolahan setempat yang sesuai</li>
+<li>Ada fasilitas cuci tangan dengan air dan sabun</li>
+</ul>
+<h3>Air limbah, limbah padat, dan sampah</h3>
+<table>
+<tr><th>Aspek</th><th>Syarat</th></tr>
+<tr><td>Air limbah rumah tangga</td><td>Tidak mencemari sumber air atau tanah; dialirkan melalui saluran yang sesuai; tidak dibuang sembarangan; tidak menimbulkan genangan; tidak menyebabkan bau dan berkembangnya vektor; sistem pengolahan sesuai kondisi setempat</td></tr>
+<tr><td>Limbah padat</td><td>Dikelola agar tidak menimbulkan bau dan pencemaran tanah serta air tanah</td></tr>
+<tr><td>Sampah</td><td>Tersedia tempat sampah yang mudah dibersihkan dan bertutup bila perlu; dipilah sesuai karakteristik; tidak menumpuk terlalu lama; diangkut dan diolah secara aman; tidak dibakar terbuka (menjadi polusi udara)</td></tr>
+</table>
+<h3>Vektor, binatang, dan makanan</h3>
+<p>Pengendalian vektor dan binatang pembawa penyakit dilakukan dengan <strong>pemberantasan sarang nyamuk dan pengelolaan lingkungan</strong>. Indikatornya: tidak ada jentik nyamuk; tidak ada tanda infestasi tikus, kecoa, atau lalat dalam jumlah banyak; tidak ada tempat perkembangbiakan vektor di sekitar rumah; tidak ada tikus yang bersarang di dalam rumah.</p>
+<p>Rumah juga harus memiliki <strong>sarana penyimpanan makanan yang aman</strong>.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Perumahan dan TTU</h2>
+<p class="def">Sanitasi perumahan dan tempat-tempat umum (TTU) berfokus pada <strong>pengawasan lingkungan</strong> yang digunakan oleh <strong>masyarakat</strong> luas untuk <strong>mencegah penularan penyakit</strong>.</p>
+<h3>Sanitasi perumahan</h3>
+<p><strong>Sanitasi perumahan</strong> adalah upaya pengendalian faktor lingkungan di kawasan tempat tinggal untuk mencegah penyakit dan gangguan kesehatan. Ruangnya meliputi lingkungan hunian yang terdiri atas lebih dari satu satuan perumahan dengan prasarana dan utilitas umum penunjang.</p>
+<p>Upayanya meliputi penyediaan air, pengelolaan limbah, pengelolaan sampah, pengendalian vektor, kebersihan bangunan, dan perilaku hidup bersih dan sehat (PHBS).</p>
+<p class="awas">Sanitasi perumahan <strong>tidak hanya dinilai dari kebersihan satu unit rumah</strong>, tetapi dari kualitas lingkungan permukiman secara keseluruhan.</p>
+<p>Enam cakupan sanitasi perumahan:</p>
+<ol>
+<li>Penyediaan air bersih dan minum</li>
+<li>Pengelolaan tinja dan air limbah domestik</li>
+<li>Pengelolaan sampah rumah tangga dan permukiman</li>
+<li>Drainase dan pengendalian genangan</li>
+<li>Pengendalian vektor dan binatang pembawa penyakit</li>
+<li>Perilaku hidup bersih dan sehat di lingkungan perumahan</li>
+</ol>
+<h3>Sanitasi tempat umum</h3>
+<p><strong>Tempat dan Fasilitas Umum (TFU)</strong> adalah tempat atau lokasi, sarana, dan prasarana kegiatan bagi masyarakat umum untuk melakukan aktivitas, memperoleh pelayanan, berinteraksi, bekerja, belajar, beribadah, berbelanja, maupun berekreasi.</p>
+<p>Cakupannya:</p>
+<ul>
+<li>Fasilitas kesehatan; fasilitas pendidikan; tempat ibadah</li>
+<li>Hotel atau penginapan; rumah makan dan usaha sejenis; sarana olahraga</li>
+<li>Sarana transportasi darat, laut, udara, dan kereta api; stasiun dan terminal</li>
+<li>Pasar dan pusat perbelanjaan</li>
+<li>Pelabuhan, bandar udara, dan pos lintas batas darat negara</li>
+<li>Tempat dan fasilitas umum lainnya (termasuk tempat rekreasi)</li>
+</ul>
+<h3>Media lingkungan yang diawasi (Permenkes No. 2 Tahun 2023)</h3>
+<table>
+<tr><th>Media</th><th>Ringkasan syarat</th></tr>
+<tr><td>Air</td><td>Memenuhi Standar Baku Mutu Kesehatan Lingkungan (SBMKL) fisik, biologi (misalnya <em>E. coli</em> &lt; 1 CFU/100 ml), dan kimia</td></tr>
+<tr><td>Udara</td><td>Udara dalam ruang dan ambien; sirkulasi lancar, bebas bau, asap (rokok/dapur), dan debu</td></tr>
+<tr><td>Tanah</td><td>Tidak berada di bekas pembuangan sampah atau area tambang yang tercemar</td></tr>
+<tr><td>Pangan</td><td>Terutama pangan olahan siap saji; prinsip higiene dan sanitasi pada tempat, peralatan, dan penjamah</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Dasar Regulasi</h2>
+<p class="def"><strong>Permenkes No. 2 Tahun 2023</strong> adalah Peraturan Pelaksanaan Peraturan Pemerintah No. 66 Tahun 2014 tentang Kesehatan Lingkungan.</p>
+<h3>Peraturan yang dirujuk</h3>
+<table>
+<tr><th>Peraturan</th><th>Isi menurut bahan</th></tr>
+<tr><td>Permenkes No. 2 Tahun 2023</td><td>Pelaksanaan PP No. 66/2014 tentang Kesehatan Lingkungan. Mengatur SBMKL dan persyaratan kesehatan</td></tr>
+<tr><td>Permenkes No. 3 Tahun 2026</td><td>Tentang <strong>Penanggulangan Penyakit</strong>; ditetapkan 27 Februari 2026, diumumkan dan mulai berlaku 11 Maret 2026. Setelah terbit, status keberlakuan Permenkes 2/2023 berubah</td></tr>
+<tr><td>PP No. 28 Tahun 2024</td><td>Peraturan Pelaksanaan UU No. 17 Tahun 2023 tentang Kesehatan</td></tr>
+</table>
+<h3>Lingkup Permenkes No. 2 Tahun 2023</h3>
+<p>SBMKL dan Persyaratan Kesehatan untuk enam media:</p>
+<ul>
+<li>Air, udara, tanah, pangan</li>
+<li>Sarana dan bangunan</li>
+<li>Vektor dan binatang pembawa penyakit</li>
+</ul>
+<p>Cakupan lokasinya: <strong>permukiman, tempat kerja, tempat rekreasi, serta tempat dan fasilitas umum</strong>.</p>
+<h3>Isi pokok Permenkes No. 3 Tahun 2026</h3>
+<ul>
+<li>Mengatur penyelenggaraan kesehatan lingkungan.</li>
+<li><strong>Pasal 56</strong>: upaya kesehatan lingkungan dilakukan melalui <strong>penyehatan, pengamanan, dan pengendalian</strong>.</li>
+<li><strong>Pasal 57</strong>: pengelola, penyelenggara, atau penanggung jawab lingkungan permukiman, tempat kerja, tempat rekreasi, serta tempat dan fasilitas umum <strong>wajib</strong> menyelenggarakan kesehatan lingkungan untuk memenuhi SBMKL dan persyaratan kesehatan.</li>
+</ul>
+<h3>Kedudukan kedua Permenkes dalam pembelajaran</h3>
+<table>
+<tr><th>Peraturan</th><th>Kedudukan</th></tr>
+<tr><td>Permenkes No. 2 Tahun 2023</td><td>Rujukan <strong>teknis</strong>, khususnya Lampiran dan pasal-pasal yang tetap dipertahankan</td></tr>
+<tr><td>Permenkes No. 3 Tahun 2026</td><td>Rujukan regulasi <strong>terbaru</strong> untuk penyelenggaraan kesehatan lingkungan dan penanggulangan penyakit</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Media Air</h2>
+<p class="def">SBMKL media air ditetapkan pada: <strong>air minum</strong>; <strong>air untuk keperluan higiene dan sanitasi</strong>; serta <strong>air untuk kolam renang, air SPA, dan air untuk pemandian umum</strong>. Unsurnya: fisik, biologi, kimia, dan radioaktif.</p>
+<h3>Persyaratan kesehatan air</h3>
+<ul>
+<li>Air terlindung dari sumber pencemaran, binatang pembawa penyakit, dan tempat perkembangbiakan vektor</li>
+<li>Aman dari kemungkinan terkontaminasi</li>
+<li>Pengolahan, pewadahan, dan penyajian air minum memenuhi prinsip higiene dan sanitasi serta tidak mengandung unsur mikrobiologi, fisika, kimia, dan radioaktif yang membahayakan</li>
+</ul>
+<p>Persyaratan "terlindung dan aman dari kontaminasi" diulang untuk kolam renang, SPA, dan pemandian umum.</p>
+<h3>Parameter utama uji kualitas air SPA wajib berkala</h3>
+<table>
+<tr><th>Kelompok</th><th>Parameter</th></tr>
+<tr><td>Fisik</td><td><strong>Suhu</strong> umumnya &lt; 40 &deg;C agar tidak menyebabkan luka bakar atau gangguan sirkulasi. <strong>Kekeruhan</strong> maksimal 0,5 NTU. <strong>Kejernihan</strong>: piringan Secchi (piringan putih berdiameter 20 cm) terlihat jelas di dasar kolam. <strong>Bau</strong>: tidak berbau, terutama tidak menyengat akibat bahan kimia atau kontaminasi</td></tr>
+<tr><td>Biologi</td><td><em>E. coli</em> dan total coliform harus 0 per 100 ml sampel</td></tr>
+<tr><td>Kimia</td><td>pH 6,5-8,5 (tergantung disinfektan, misalnya klorin atau bromin). Sisa khlor/bromin dalam rentang aman agar tidak memicu iritasi kulit dan saluran pernapasan</td></tr>
+</table>
+<h3>Perbandingan SBMKL kolam renang, SPA, dan pemandian umum</h3>
+<table>
+<tr><th>Parameter</th><th>Kolam renang</th><th>SPA</th><th>Pemandian umum</th></tr>
+<tr><td>Suhu</td><td>16-40 &deg;C</td><td>&lt; 40 &deg;C</td><td>15-35 &deg;C</td></tr>
+<tr><td>Kekeruhan</td><td>0,5 NTU</td><td>0,5 NTU</td><td>Kejernihan visual dibanding sumber air alami</td></tr>
+<tr><td>pH</td><td>7-8</td><td>7,2-8 (berbeda bila bromin vs klorin)</td><td>5-9</td></tr>
+<tr><td><em>E. coli</em> (CFU/100 ml)</td><td>&lt; 1</td><td>&lt; 1</td><td>Hanya untuk air tawar</td></tr>
+<tr><td>Bakteri lain</td><td><em>P. aeruginosa</em> &lt; 1, <em>S. aureus</em> &lt; 100, <em>Legionella</em> &lt; 1, HPC 100</td><td><em>P. aeruginosa</em> &lt; 1 atau &lt; 10 (air alam), <em>Legionella</em> &lt; 1, HPC &lt; 200</td><td>Enterococci (air laut dan air tawar)</td></tr>
+<tr><td>Lain-lain</td><td>Kepadatan 2,2-4 m&sup2;; alkalinitas 80-200; sisa khlor bebas dan terikat, bromin, potensial reduksi oksidasi</td><td>Alkalinitas 80-200 mg/L; khlor 1 mg/L; bromin 4-5 mg/L; ORP</td><td>Indeks UV &lt; 4; DO &le; 80%, saturasi &gt; 6,5</td></tr>
+</table>
+<p>Pada kolam renang, <em>E. coli</em> adalah indikator pencemaran oleh <strong>tinja</strong>, sedangkan <em>P. aeruginosa</em>, <em>S. aureus</em>, dan <em>Legionella</em> adalah bakteri yang <strong>tidak berasal dari tinja</strong>.</p>
+<h3>Catatan khusus SPA</h3>
+<ul>
+<li>SBMKL SPA berbeda menurut jenis SPA (indoor atau outdoor), sumber air (air alam atau air yang diolah), dan disinfektan yang dipakai. SPA berdisinfektan bromin kisaran pH-nya berbeda dengan SPA berklorin.</li>
+<li>SPA panas memerlukan khlor lebih tinggi, <strong>2-3 mg/L</strong>, karena suhu tinggi mempercepat hilangnya sisa khlor. Bila memakai bromin: 4-5 mg/L, SPA panas 3-4 mg/L.</li>
+<li><strong>Oxidation Reduction Potential (ORP)</strong> dipakai untuk mengukur efektivitas desinfeksi air.</li>
+</ul>
+<h3>Catatan khusus pemandian umum</h3>
+<ul>
+<li>Suhu <strong>15-35 &deg;C</strong> dapat digunakan untuk rekreasi (berenang/menyelam) dalam waktu cukup lama.</li>
+<li><strong>Indeks sinar matahari (UV index) &lt; 4</strong>: ukuran pajanan sinar matahari sekitar 4 jam terdekat dengan tengah hari yang dapat berdampak pada kulit dan mata.</li>
+<li>pH 5-9 agar kualitas fisik, biologi, dan kimia terjaga, karena sifat air alami <strong>tanpa pengolahan</strong>.</li>
+<li>Enterococci berlaku untuk air laut dan air tawar, sedangkan <em>E. coli</em> hanya untuk air tawar.</li>
+</ul>
+<p class="awas">Angka di bahan untuk SPA berbeda antar-slide: pH 6,5-8,5 (uji berkala umum, slide 19) dan 7,2-8 (SBMKL SPA, slide 21). Slide 20 berjudul kolam renang tetapi kalimat pertamanya menyebut "kolam terapi (SPA)". Perhatikan konteks soal.</p>
+</section>
+
+<section class="ch" data-ch="7">
+<h2>Udara, Tanah, Pangan</h2>
+<p class="def">SBMKL media udara ditetapkan untuk <strong>udara dalam ruang</strong> dan <strong>udara ambien yang memajan langsung pada manusia</strong>, dengan unsur fisik, kimia, dan kontaminan biologi.</p>
+<h3>Media udara</h3>
+<p>Persyaratan kesehatan udara dalam ruang:</p>
+<ul>
+<li>Terdapat sirkulasi dan pertukaran udara</li>
+<li>Terhindar dari asap rokok, asap dapur, asap dari sumber bergerak, dan asap dari sumber lain</li>
+<li>Tidak berbau</li>
+<li>Terbebas dari debu</li>
+</ul>
+<p>Persyaratan udara ambien yang memajan langsung pada manusia menyangkut suhu udara, kebauan, asap, dan debu yang melebihi batas toleransi tubuh, yang dipengaruhi dimensi waktu, kemampuan, dan aktivitas individu atau kelompok masyarakat terhadap pajanan.</p>
+<table>
+<tr><th>Lokasi (udara dalam ruang)</th><th>Parameter</th></tr>
+<tr><td>Permukiman dan tempat rekreasi</td><td>Suhu, pencahayaan, kelembaban, laju ventilasi, kebisingan, PM10, PM2.5, SO<sub>2</sub>, NO<sub>2</sub>, O<sub>3</sub></td></tr>
+<tr><td>Fasilitas umum</td><td>Semua parameter di atas <strong>ditambah jumlah mikroba (angka kuman)</strong></td></tr>
+<tr><td>Pelayanan kesehatan</td><td>Fisik: laju ventilasi, suhu, kelembaban, tekanan, intensitas pencahayaan, tekanan bising (sound pressure level), partikulat sesuai jenis ruangan. Kimia: SO<sub>2</sub>, NO<sub>2</sub>, CO, CO<sub>2</sub>, timbal (Pb), asbes, radon, formaldehida (CH<sub>2</sub>O), VOC, Environmental Tobacco Smoke (ETS), O<sub>3</sub>, merkuri</td></tr>
+</table>
+<h3>Media tanah</h3>
+<p>Unsur: fisik, kimia, biologi, dan radioaktif alam. Persyaratan kesehatan:</p>
+<ul>
+<li>Bukan bekas tempat pembuangan/pemrosesan akhir sampah dan bukan bekas lokasi pertambangan yang tercemar</li>
+<li>Bersih dari kotoran manusia dan hewan</li>
+<li>Bukan di daerah rawan bencana longsor</li>
+<li>Aman dari kemungkinan kontaminasi B3 dan/atau limbah B3</li>
+</ul>
+<table>
+<tr><th>Kondisi khusus</th><th>Ketentuan</th></tr>
+<tr><td>Lokasi tercemar mikroorganisme dan parasit secara alami</td><td>Tidak ditemukan host; air tidak digunakan secara langsung untuk kebutuhan rumah tangga</td></tr>
+<tr><td>Sumber daya air</td><td>Tidak di lahan yang terkontaminasi alami (kimia dan radiasi tinggi); tidak di lahan yang ditetapkan sebagai kawasan industri; bekas pemrosesan akhir sampah atau bekas tambang harus <strong>dipulihkan sampai memenuhi SBMKL</strong></td></tr>
+</table>
+<h3>Media pangan</h3>
+<p>SBMKL pangan ditetapkan untuk <strong>pangan olahan siap saji</strong>, dengan unsur biologi, kimia, dan fisik. Pengawasan dilakukan pada <strong>tempat, peralatan, penjamah pangan, dan pangan</strong>.</p>
+<p>Persyaratan kesehatan: pangan terlindung dan bebas cemaran kontaminan, dan seluruh alur berikut memenuhi prinsip higiene dan sanitasi:</p>
+<ol class="flow">
+<li>Penerimaan<small>pemilihan bahan dan penyimpanan bahan</small></li>
+<li>Persiapan<small>dan pengolahan</small></li>
+<li>Penyimpanan<small>pangan matang</small></li>
+<li>Distribusi<small>pengangkutan</small></li>
+<li>Penyajian</li>
+</ol>
+</section>
+
+<section class="ch" data-ch="8">
+<h2>Sarana dan Vektor</h2>
+<p class="def">SBMKL media <strong>vektor dan binatang pembawa penyakit</strong> terdiri atas: <strong>jenis, kepadatan, dan habitat perkembangbiakan</strong>. Persyaratan kesehatannya adalah kondisi lingkungan yang tidak memungkinkan berkembangnya vektor dan binatang pembawa penyakit.</p>
+<h3>Vektor dan binatang pembawa penyakit</h3>
+<table>
+<tr><th>Kelompok</th><th>Contoh di bahan</th></tr>
+<tr><td>Vektor</td><td>Larva, nyamuk, pinjal, lalat, kecoa</td></tr>
+<tr><td>Binatang pembawa penyakit</td><td>Tikus, keong, kelelawar</td></tr>
+</table>
+<h3>Media sarana dan bangunan</h3>
+<table>
+<tr><th>Aspek</th><th>Ketentuan</th></tr>
+<tr><td>Bahan bangunan</td><td>Kadar maksimum yang diperbolehkan paling sedikit untuk debu total, asbes bebas, dan timah hitam (Pb)</td></tr>
+<tr><td>Lokasi</td><td>Tidak di lokasi rawan longsor; tidak di bekas tempat pembuangan sampah akhir; dibuatkan pagar pembatas dengan lingkungan sekitar; tidak di jalur tegangan tinggi</td></tr>
+<tr><td>Bangunan</td><td>Atap, lantai, dinding, tangga, ruangan, langit-langit, ruangan umum</td></tr>
+<tr><td>Sarana sanitasi</td><td>Air; toilet luas minimal <strong>2 m&sup2;</strong>, ventilasi <strong>30%</strong>, jumlah <strong>1:40 untuk laki-laki</strong> dan <strong>1:25 untuk wanita</strong>; sampah; cuci tangan pakai sabun (CTPS); limbah; saluran air hujan</td></tr>
+<tr><td>Lain-lain</td><td>Pencahayaan, kebisingan, manajemen kebersihan, sistem peringatan bahaya, jalur evakuasi</td></tr>
+</table>
+<h3>Upaya perlindungan bagi kesehatan masyarakat</h3>
+<p>Upaya perlindungan ditujukan terhadap:</p>
+<ul>
+<li>Sampah yang tidak dikelola sesuai persyaratan</li>
+<li>Zat kimia yang berbahaya</li>
+<li>Gangguan fisika udara</li>
+<li>Radiasi pengion dan non pengion</li>
+<li>Pestisida</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="9">
+<h2>Penilaian Laik Sehat</h2>
+<p class="def">Penilaian laik sehat TTU menilai apakah suatu TTU memenuhi syarat berdasarkan <strong>SBMKL</strong> dalam <strong>Permenkes No. 2 Tahun 2023</strong> (Peraturan Pelaksanaan PP tentang Kesehatan Lingkungan) yang <strong>disesuaikan dengan Permenkes No. 3 Tahun 2026</strong>.</p>
+<h3>Tahapan penilaian</h3>
+<ol class="flow">
+<li>Persiapan<small>objek, tujuan, instrumen</small></li>
+<li>Inspeksi<small>amati kondisi dan perilaku</small></li>
+<li>Pengukuran<small>uji air, udara, pangan, media lain</small></li>
+<li>Identifikasi risiko<small>bahaya, jalur, kelompok</small></li>
+<li>Rekomendasi lalu evaluasi ulang<small>koreksi, lalu pastikan risiko turun</small></li>
+</ol>
+<table>
+<tr><th>Tahap</th><th>Kegiatan</th></tr>
+<tr><td>1. Persiapan</td><td>Menentukan objek, tujuan, dan instrumen pemeriksaan</td></tr>
+<tr><td>2. Inspeksi</td><td>Mengamati kondisi fisik, sanitasi, perilaku pengelola, dan pengguna</td></tr>
+<tr><td>3. Pengukuran atau pengujian</td><td>Memeriksa kualitas air, udara, pangan, atau media lain jika diperlukan</td></tr>
+<tr><td>4. Identifikasi risiko</td><td>Menentukan sumber bahaya, jalur pajanan, dan kelompok yang berisiko</td></tr>
+<tr><td>5. Rekomendasi</td><td>Menyusun tindakan koreksi berdasarkan tingkat risiko</td></tr>
+<tr><td>6. Evaluasi ulang</td><td>Memastikan perbaikan telah dilakukan dan risiko berkurang</td></tr>
+</table>
+<p class="klinis">Penilaian sebuah rumah makan: tim menyiapkan formulir inspeksi (persiapan), mengamati dapur dan cara penjamah memegang makanan (inspeksi), mengambil sampel air dan makanan bila perlu (pengukuran), menentukan bahaya terbesar dan siapa yang terpajan (identifikasi risiko), menyusun perbaikan sesuai tingkat risiko (rekomendasi), lalu datang kembali memastikan perbaikan berjalan (evaluasi ulang).</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k19-sanitasi-rumah-tempat-umum',bab:['Rumah Sehat','Bangunan Fisik','Sanitasi Dasar','Perumahan dan TTU','Dasar Regulasi','Media Air','Udara, Tanah, Pangan','Sarana dan Vektor','Penilaian Laik Sehat']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1 Rumah Sehat =====
+[1,'Menurut bahan, rumah adalah bangunan yang berfungsi sebagai tempat tinggal atau hunian dan juga sebagai...',['Sarana pembinaan keluarga','Sarana pelayanan kesehatan','Sarana pendidikan formal anak','Sarana kegiatan ekonomi','Sarana interaksi masyarakat'],'Definisi rumah di bahan menyebut dua fungsi: tempat tinggal atau hunian dan sarana pembinaan keluarga. Interaksi masyarakat dan pelayanan adalah ciri Tempat dan Fasilitas Umum, bukan rumah.','',['1.01']],
+[1,'Menurut UU No. 4 Tahun 1992, rumah terdiri atas unsur berikut yang terikat dalam satu kesatuan fungsi dengan prasarana dan sarana lingkungan...',['Bangunan, halaman, dan ruang-ruang','Bangunan, jamban, dan sumber air','Bangunan, dapur, dan kamar tidur','Halaman, pagar, dan saluran drainase','Bangunan, penghuni, dan perabot'],'UU No. 4/1992 memandang rumah sebagai bagian lingkungan hidup yang terdiri atas bangunan, halaman, dan ruang-ruang. Jamban dan sumber air termasuk sarana sanitasi dasar, bukan unsur definisi rumah.','',['1.02']],
+[1,'Ciri permukiman menurut definisi di bahan adalah...',['Lebih dari satu satuan perumahan dengan utilitas umum','Satu satuan perumahan dengan halaman dan pagar','Kumpulan bangunan usaha di kawasan perkotaan','Satu bangunan hunian bertingkat dengan banyak kamar','Kawasan industri dengan sarana pembinaan keluarga'],'Permukiman adalah bagian lingkungan hunian yang terdiri atas lebih dari satu satuan perumahan, memiliki sarana prasarana, utilitas umum, dan penunjang fungsi lain, baik di kota maupun desa. Bangunan bertingkat tunggal tetap satu satuan hunian.','',['1.03']],
+[1,'Rumah sehat memberi perlindungan bagi penghuninya dari gangguan kesehatan yang berasal dari faktor...',['Fisik, kimia, biologis, dan sosial lingkungan','Fisik, kimia, biologis, dan ekonomi keluarga','Fisik, kimia, radioaktif, dan iklim setempat','Biologis, perilaku, genetik, dan pelayanan','Fisik, kimia, biologis, dan genetik penghuni'],'Definisi rumah sehat menyebut empat faktor: fisik, kimia, biologis, dan sosial lingkungan. Ekonomi dan genetik tidak termasuk faktor yang disebut dalam definisi.','',['1.04']],
+[1,'Menurut definisi rumah sehat, rumah ini belum melindungi penghuni dari faktor gangguan kesehatan yang mana?',['Sosial','Fisik','Kimia','Biologis','Radiasi'],'Bangunan sudah memenuhi aspek fisik, kimia, dan biologis (kokoh, bersih, bebas jentik). Konflik dan rasa tidak aman di lingkungan termasuk faktor sosial lingkungan yang juga harus dilindungi oleh rumah sehat.','Sebuah rumah kokoh, bersih, berventilasi baik, dan bebas jentik. Namun penghuninya terus-menerus berkonflik dengan tetangga dan merasa tidak aman di lingkungannya.',['1.04']],
+[1,'Kriteria rumah sehat dilihat dari empat indikator. Kelompok yang tepat adalah...',['Fisik bangunan, sanitasi dasar, kualitas udara, perilaku','Fisik bangunan, sanitasi dasar, pendapatan, perilaku','Fisik bangunan, kualitas udara, akses faskes, perilaku','Sanitasi dasar, kualitas udara, status gizi, perilaku','Fisik bangunan, sanitasi dasar, kualitas udara, luas tanah'],'Empat indikator rumah sehat: komponen fisik bangunan, sarana sanitasi dasar, kualitas udara (asap dan polusi), serta aspek perilaku individu dan sosial. Luas tanah, pendapatan, dan status gizi tidak termasuk.','',['1.05']],
+[1,'Kedua pertanyaan petugas tersebut menilai indikator rumah sehat yang mana?',['Aspek perilaku individu dan sosial','Komponen fisik bangunan','Sarana sanitasi dasar','Kualitas udara dalam rumah','Pengendalian vektor dan binatang'],'Kebiasaan mencuci tangan dengan sabun dan kebiasaan memelihara hewan tercantum sebagai aspek perilaku individu dan sosial. Sarana sanitasi dasar menilai fasilitasnya (air, jamban), bukan kebiasaan penghuni.','Petugas puskesmas menilai sebuah rumah dengan menanyakan apakah anggota keluarga terbiasa mencuci tangan dengan sabun dan bagaimana keluarga memelihara hewan peliharaannya.',['1.05']],
+[1,'Kelompok faktor yang memengaruhi kualitas udara (asap dan polusi) rumah menurut bahan adalah...',['Aktivitas penghuni, bahan bangunan, bahan bakar, ventilasi','Aktivitas penghuni, jumlah kamar, warna cat, ventilasi','Jumlah penghuni, luas halaman, bahan bakar, pagar rumah','Bahan bangunan, jenis lantai, status ekonomi, ventilasi','Bahan bakar, jarak ke faskes, ventilasi, jumlah jendela'],'Bahan menyebut kualitas udara dipengaruhi oleh aktivitas penghuni, bahan bangunan, jenis bahan bakar, ventilasi, dan lingkungan sekitar. Warna cat, luas halaman, dan status ekonomi tidak disebut.','',['1.06']],
+[1,'Indikator kualitas udara dari bahan yang paling relevan dengan keadaan ini adalah...',['Asap biomassa dan CO dari pembakaran tidak sempurna','Kelembapan dan pertumbuhan jamur di dinding','Bahan kimia rumah tangga seperti pembersih','Asap pembakaran sampah di halaman tetangga','Debu dari lantai tanah yang berlumpur'],'Tungku kayu bakar adalah bahan bakar biomassa; di ruang tertutup pembakaran tidak sempurna menghasilkan karbon monoksida yang menimbulkan pusing. Jamur dan bahan kimia rumah tangga juga indikator, tetapi tidak menjelaskan keluhan saat memasak.','Sebuah keluarga di desa memasak dengan tungku kayu bakar di dapur tertutup tanpa cerobong. Anggota keluarga sering pusing ketika memasak lama.',['1.07']],
+[1,'Manakah yang termasuk aspek perilaku individu dan sosial rumah sehat?',['Kebiasaan memelihara hewan','Luas ventilasi rumah','Ketersediaan tangki septik','Intensitas pencahayaan ruang','Bahan bangunan bebas asbes'],'Kebiasaan memelihara hewan tercantum dalam daftar aspek perilaku. Ventilasi, pencahayaan, dan bahan bangunan termasuk komponen fisik bangunan, sedangkan tangki septik termasuk sarana sanitasi dasar.','',['1.08']],
+
+// ===== Bab 2 Bangunan Fisik =====
+[2,'Manakah yang termasuk komponen fisik bangunan rumah sehat, bukan sarana sanitasi dasar?',['Kepadatan hunian','Jamban keluarga','Pengelolaan sampah','Penyediaan air bersih','Pengendalian vektor'],'Kepadatan hunian adalah unsur terakhir dari sembilan komponen fisik bangunan. Jamban, sampah, air bersih, dan pengendalian vektor adalah bagian sarana sanitasi dasar.','',['2.01']],
+[2,'Bahan bangunan rumah sehat tidak boleh melepaskan debu total melebihi...',['150 µg/m³','50 µg/m³','100 µg/m³','250 µg/m³','500 µg/m³'],'Bahan menyebut bahan bangunan berbahaya bila melepaskan debu total lebih dari 150 µg/m³, asbes bebas lebih dari 0,5 fiber/m³/4 jam, atau timbal.','',['2.02']],
+[2,'Syarat lokasi rumah sehat yang dilanggar tanah tersebut adalah...',['Drainase berfungsi dan bebas genangan air','Akses jalan yang mendukung keselamatan','Jarak aman dari sumber pencemaran','Bahan bangunan bebas zat berbahaya','Pembagian fungsi ruang yang jelas'],'Lokasi rumah sehat harus memiliki drainase lingkungan yang berfungsi dan tidak ada genangan air yang dapat menjadi tempat perkembangbiakan vektor. Bahan bangunan dan pembagian ruang bukan syarat lokasi.','Sebuah keluarga ingin membangun rumah di tanah murah. Tanah itu berada di cekungan yang setiap musim hujan tergenang beberapa hari dan belum memiliki saluran drainase.',['2.03']],
+[2,'Penataan ruang rumah sehat menurut bahan menuntut...',['Pembagian fungsi ruang yang jelas','Seluruh ruang berlantai keramik','Satu ruang serbaguna untuk semua kegiatan','Kamar mandi menyatu dengan dapur','Ruang tidur berada di lantai atas'],'Komponen dan penataan ruang harus memiliki pembagian fungsi yang jelas: ruang tamu, keluarga, makan, tidur, dapur, kamar mandi, dan ruang main anak. Satu ruang serbaguna justru bertentangan dengan syarat ini.','',['2.04']],
+[2,'Syarat lantai rumah sehat menurut bahan adalah...',['Kedap air, mudah dibersihkan, tidak licin','Berpori agar air cepat meresap ke tanah','Dari tanah yang dipadatkan dan disiram','Berlapis karpet tebal agar tidak dingin','Lebih rendah dari halaman agar sejuk'],'Lantai harus kedap air, mudah dibersihkan, tidak berdebu atau berlumpur, tidak licin, dan tidak rusak. Lantai tanah yang disiram tetap berlumpur dan berdebu.','',['2.05']],
+[2,'Syarat dinding kamar mandi yang tepat menurut bahan adalah...',['Kedap air dan mudah dibersihkan','Berlubang ventilasi di bagian bawah','Dicat gelap agar noda tidak terlihat','Dibuat dari bahan berpori agar kering','Setinggi minimal 2,4 m dari lantai'],'Bahan mensyaratkan dinding kamar mandi dan tempat cuci kedap air dan mudah dibersihkan; dinding umum juga tidak boleh lembab dan berjamur. Lubang ventilasi disyaratkan untuk dinding ruang tidur dan ruang keluarga.','Dinding kamar mandi sebuah rumah terbuat dari papan kayu tanpa lapisan, tampak lembab, dan berjamur di bagian bawah.',['2.06']],
+[2,'Rumah yang baik menurut bahan memiliki tingkat kebisingan...',['< 50 dB','< 70 dB','< 85 dB','< 35 dB','< 100 dB'],'Dinding rumah harus dapat mencegah kebisingan dari luar; rumah yang baik kebisingannya kurang dari 50 dB (poin ini ditebalkan di slide).','',['2.07']],
+[2,'Bagaimana penilaian kebisingan rumah ini dan komponen yang perlu diperbaiki?',['Melebihi batas; dinding harus meredam bising luar','Memenuhi syarat karena masih di bawah 70 dB','Melebihi batas; ventilasi harus diperluas 10%','Memenuhi syarat karena rumah di kawasan kota','Melebihi batas; langit-langit harus dinaikkan'],'Batas kebisingan rumah adalah kurang dari 50 dB, sehingga 65 dB melebihi batas. Bahan mengaitkan kebisingan dengan dinding yang harus mencegah bising dari luar, bukan dengan ventilasi atau langit-langit.','Sebuah rumah berada tepat di tepi jalan raya. Pengukuran di ruang keluarga menunjukkan kebisingan 65 dB.',['2.07']],
+[2,'Tinggi langit-langit minimal menurut bahan adalah...',['2,8 m','2,2 m','2,5 m','3,2 m','3,5 m'],'Langit-langit minimal setinggi 2,8 m disebut berulang (slide 6, 10, dan 13). Angka lain tidak dipakai sebagai syarat langit-langit di bahan.','',['2.08']],
+[2,'Penilaian langit-langit kamar ini adalah...',['Belum laik: bocor dan menjadi sarang vektor','Laik karena tinggi sudah melebihi syarat 2,8 m','Laik: cukup ditambah penangkal petir','Belum laik: tinggi harus minimal 3,5 m','Laik: syarat langit-langit hanya tinggi'],'Selain tinggi minimal 2,8 m, langit-langit harus tidak bocor, kokoh, mudah dibersihkan, dan tidak menjadi tempat bersarang vektor (kecoa termasuk vektor). Tinggi yang cukup tidak menutupi syarat lainnya.','Langit-langit kamar anak setinggi 3 m, tetapi berlubang, sering bocor saat hujan, dan menjadi sarang kecoa.',['2.08']],
+[2,'Bubungan rumah wajib dilengkapi penangkal petir bila tingginya...',['> 10 m','> 5 m','> 8 m','> 15 m','> 20 m'],'Bahan menebalkan ketentuan bahwa bubungan rumah dengan tinggi lebih dari 10 m harus dilengkapi penangkal petir.','',['2.09']],
+[2,'Kelengkapan yang wajib ditambahkan pada rumah ini menurut bahan adalah...',['Penangkal petir','Lubang hawa 0,35%','Tangga darurat','Pagar pembatas','Talang air hujan'],'Bubungan 12 m melebihi batas 10 m sehingga wajib dilengkapi penangkal petir. Lubang hawa 0,35% berlaku untuk semua ruang, tidak terkait tinggi bubungan.','Sebuah rumah tiga lantai memiliki bubungan setinggi 12 m dari permukaan tanah.',['2.09']],
+[2,'Menurut bahan, ventilasi berfungsi untuk pertukaran udara dan mengurangi akumulasi...',['Polutan, kelembapan, dan panas','Cahaya, kelembapan, dan debu','Polutan, cahaya, dan kebisingan','Panas, bau, dan cahaya matahari','Vektor, polutan, dan cahaya'],'Fungsi ventilasi menurut bahan: pertukaran udara dalam ruangan serta mengurangi akumulasi polutan, kelembapan, dan panas. Cahaya diatur oleh komponen pencahayaan, bukan ventilasi.','',['2.10']],
+[2,'Selain intensitas minimal, bahan menuntut penerangan yang cukup khususnya di area...',['Kamar mandi, tangga, dan jalur berjalan','Garasi, gudang, dan loteng rumah','Halaman, pagar, dan atap rumah','Teras, taman, dan tempat parkir','Plafon, bubungan, dan talang air'],'Bahan menyebut area kamar mandi, tangga, dan jalur berjalan harus memiliki penerangan cukup, dan aktivitas membaca, memasak, serta bekerja dapat dilakukan dengan aman.','',['2.17']],
+[2,'Luas ventilasi alamiah permanen minimal menurut bahan adalah...',['10% luas lantai','5% luas lantai','20% luas lantai','0,35% luas lantai','30% luas lantai'],'Luas penghawaan atau ventilasi alamiah permanen minimal 10% dari luas lantai. Angka 0,35% adalah lubang hawa di bawah langit-langit, dan 30% adalah ventilasi toilet pada sarana TTU.','',['2.11']],
+[2,'Penilaian ventilasi ruang keluarga ini adalah...',['Kurang; minimal 2 m² (10% dari 20 m²)','Cukup; minimal 1 m² (5% dari 20 m²)','Cukup; minimal 0,07 m² (0,35% dari 20 m²)','Kurang; minimal 6 m² (30% dari 20 m²)','Cukup; minimal 1,5 m² (7,5% dari 20 m²)'],'Luas lantai 4 x 5 = 20 m²; ventilasi permanen minimal 10% x 20 = 2 m². Ventilasi 1,5 m² masih kurang 0,5 m². Angka 0,35% berlaku untuk lubang hawa, bukan ventilasi total.','Ruang keluarga berukuran 4 m x 5 m. Total luas jendela dan lubang angin permanen di ruang itu 1,5 m².',['2.11']],
+[2,'Lubang hawa yang berlokasi di bawah langit-langit minimal harus seluas...',['0,35% luas ruang','10% luas ruang','3,5% luas ruang','0,5% luas ruang','1% luas ruang'],'Bahan menebalkan syarat lubang hawa di bawah langit-langit minimal 0,35% dari luas ruang yang bersangkutan, terpisah dari syarat ventilasi alamiah 10% luas lantai.','',['2.12']],
+[2,'Luas minimal lubang hawa di bawah langit-langit yang perlu dibuat adalah...',['0,042 m² (0,35% dari 12 m²)','1,2 m² (10% dari 12 m²)','0,42 m² (3,5% dari 12 m²)','0,06 m² (0,5% dari 12 m²)','3,6 m² (30% dari 12 m²)'],'Luas kamar 3 x 4 = 12 m²; 0,35% x 12 = 0,042 m². Angka 1,2 m² (10%) adalah syarat ventilasi alamiah total, yang pada kasus ini sudah dipenuhi jendela.','Kamar tidur berukuran 3 m x 4 m memiliki jendela yang cukup luas, tetapi tidak ada lubang angin di dekat langit-langit sehingga udara panas terperangkap di bagian atas.',['2.12']],
+[2,'Rentang suhu udara nyaman dan kelembaban udara rumah sehat menurut bahan adalah...',['18-30 °C; kelembaban 40-70%','16-40 °C; kelembaban 40-70%','18-30 °C; kelembaban 20-40%','15-35 °C; kelembaban 60-90%','20-25 °C; kelembaban 30-50%'],'Suhu nyaman 18-30 °C dan kelembaban 40-70% disebut di slide 6 dan ditebalkan di slide 11. Rentang 16-40 °C dan 15-35 °C adalah suhu air kolam renang dan pemandian umum.','',['2.13']],
+[2,'Interpretasi hasil pengukuran ini adalah...',['Suhu memenuhi, kelembaban melebihi batas 70%','Suhu melebihi batas 25 °C, kelembaban memenuhi','Keduanya memenuhi karena masih di bawah 90%','Suhu di bawah batas 30 °C sehingga terlalu dingin','Kelembaban memenuhi karena batasnya 40-90%'],'Suhu 27 °C berada dalam rentang 18-30 °C, tetapi kelembaban 85% melebihi batas atas 70%. Kelembaban berlebih sesuai dengan temuan dinding berjamur.','Pengukuran di sebuah kamar tidur menunjukkan suhu 27 °C dan kelembaban 85%. Dinding kamar tampak berjamur.',['2.13']],
+[2,'Pertukaran udara minimal di dalam rumah menurut bahan adalah...',['5 kaki kubik/menit/penghuni','10 kaki kubik/menit/penghuni','5 kaki kubik/jam/penghuni','1 kaki kubik/menit/penghuni','15 kaki kubik/jam/penghuni'],'Pertukaran udara minimal 5 kaki kubik per menit per penghuni disebut di slide 6 dan 11. Perhatikan satuan waktunya per menit, bukan per jam.','',['2.14']],
+[2,'Syarat komponen ruang yang belum terpenuhi adalah...',['Dapur dilengkapi sarana pembuangan asap','Dinding dapur kedap air dan mudah dibersihkan','Langit-langit dapur minimal setinggi 2,8 m','Lantai dapur tidak licin dan tidak berlumpur','Pencahayaan dapur minimal 60 lux'],'Bahan mensyaratkan ruangan yang memakai bahan bakar atau menghasilkan asap memiliki sistem pembuangan, dan ruang dapur dilengkapi sarana pembuangan asap. Masalah kasus ini adalah asap yang tidak dibuang.','Sebuah keluarga memasak dengan kompor minyak tanah di dapur tanpa cerobong maupun jendela, sehingga asap memenuhi ruang keluarga.',['2.15']],
+[2,'Intensitas pencahayaan minimal yang harus menerangi seluruh ruangan adalah...',['60 lux','30 lux','100 lux','150 lux','250 lux'],'Pencahayaan alami atau buatan, langsung atau tidak langsung, harus menerangi seluruh ruangan dengan intensitas minimal 60 lux dan tidak menyilaukan.','',['2.16']],
+[2,'Penilaian pencahayaan ruang belajar ini adalah...',['Belum sesuai karena menyilaukan','Sesuai karena jauh di atas 60 lux','Belum sesuai karena di bawah 600 lux','Sesuai karena berasal dari lampu buatan','Belum sesuai karena harus cahaya alami'],'Syarat pencahayaan tidak hanya minimal 60 lux, tetapi juga tidak menyilaukan. Cahaya buatan diperbolehkan, jadi masalahnya adalah silau, bukan sumber cahaya.','Ruang belajar anak diterangi lampu sorot 300 lux yang diarahkan ke mata, sehingga anak silau setiap kali membaca.',['2.16']],
+[2,'Batas konsentrasi gas SO2 di udara rumah menurut bahan adalah...',['Tidak > 0,10 ppm/24 jam','Tidak > 100 ppm/8 jam','Tidak > 120 mg/m³','Tidak > 1,0 ppm/24 jam','Tidak > 0,10 ppm/8 jam'],'SO2 tidak boleh melebihi 0,10 ppm/24 jam. Angka 100 ppm/8 jam adalah batas gas CO (di slide tertulis CO2), dan 120 mg/m³ adalah batas formaldehid.','',['2.18']],
+[2,'Rumah tergolong tidak padat hunian bila luas seluruh ruangan (termasuk kamar mandi dan jamban) dibagi jumlah penghuni hasilnya...',['≥ 9 m²/jiwa','≥ 4 m²/jiwa','≥ 6 m²/jiwa','≥ 12 m²/jiwa','≥ 15 m²/jiwa'],'Slide 13 menyebut tidak padat hunian bila hasilnya ≥ 9 m²/jiwa (slide 6 menulis minimal 8-9 m²/jiwa). Pilihan lain tidak tercantum sebagai ambang.','',['2.19']],
+[2,'Penilaian kepadatan hunian rumah ini adalah...',['Padat; 7,5 m²/jiwa di bawah 9 m²/jiwa','Tidak padat; 7,5 m²/jiwa di atas 6 m²/jiwa','Tidak padat; 45 m² di atas 36 m²','Padat; 7,5 m²/jiwa di bawah 12 m²/jiwa','Tidak padat; 9 m²/jiwa memenuhi syarat'],'45 m² dibagi 6 orang = 7,5 m²/jiwa, di bawah ambang 9 m²/jiwa sehingga rumah tergolong padat. Angka 36 m² adalah batas atas untuk keluarga 4 jiwa, bukan 6 jiwa.','Sebuah rumah memiliki luas seluruh ruangan 45 m² (sudah termasuk kamar mandi dan jamban) dan dihuni 6 orang.',['2.19']],
+[2,'Kebutuhan luas rumah untuk kepala keluarga dengan 4 jiwa menurut bahan adalah...',['28,8 m² sampai 36 m²','21,6 m² sampai 28,8 m²','36 m² sampai 45 m²','18 m² sampai 24 m²','32 m² sampai 40 m²'],'Bahan mencantumkan KK dengan 3 jiwa 21,6-28,8 m² dan KK dengan 4 jiwa 28,8-36 m². Pengecoh 21,6-28,8 m² adalah angka untuk 3 jiwa.','',['2.20']],
+[2,'Luas ruang tidur minimal menurut bahan adalah...',['9 m² untuk 2 orang','9 m² untuk 3 orang','6 m² untuk 2 orang','12 m² untuk 2 orang','8 m² untuk 1 orang'],'Luas ruang tidur minimal 9 m² untuk 2 orang, dengan pengecualian anak berusia di bawah 5 tahun yang tidak dihitung.','',['2.21']],
+
+// ===== Bab 3 Sanitasi Dasar =====
+[3,'Manakah yang termasuk sarana sanitasi dasar rumah sehat?',['Pengelolaan air limbah rumah tangga','Pencahayaan alami ruang keluarga','Kepadatan hunian per jiwa','Bahan bangunan bebas asbes','Kebiasaan membuka jendela'],'Sarana sanitasi dasar terdiri atas air bersih dan air minum, jamban keluarga, air limbah rumah tangga, sampah, serta pengendalian vektor. Pencahayaan, kepadatan, dan bahan bangunan adalah komponen fisik; membuka jendela adalah perilaku.','',['3.01']],
+[3,'Ketersediaan air bersih minimal menurut bahan adalah...',['60 liter/hari/orang','30 liter/hari/orang','100 liter/hari/orang','60 liter/hari/keluarga','150 liter/hari/orang'],'Angka 60 liter/hari/orang disebut tiga kali (slide 6, 7, 12) dan ditebalkan. Satuannya per orang, bukan per keluarga.','',['3.02']],
+[3,'Penilaian ketersediaan air keluarga ini adalah...',['Kurang; kebutuhan minimal 300 liter/hari','Cukup; kebutuhan minimal 150 liter/hari','Cukup; kebutuhan minimal 60 liter/hari','Kurang; kebutuhan minimal 500 liter/hari','Cukup; kebutuhan minimal 250 liter/hari'],'Kebutuhan minimal 5 orang x 60 liter = 300 liter/hari, sedangkan sumur hanya memberi 250 liter/hari. Angka 60 liter/hari keliru karena dihitung per keluarga, bukan per orang.','Keluarga berisi 5 orang mengandalkan sumur yang dapat diambil airnya sekitar 250 liter per hari.',['3.02']],
+[3,'Dua persyaratan air yang dilanggar di rumah ini adalah...',['Penyimpanan tertutup; tanpa kontaminasi silang','Jumlah cukup; sumber air terlindung','Kualitas fisik; kualitas mikrobiologi','Penyimpanan tertutup; jumlah mencukupi','Sumber terlindung; kualitas sesuai peruntukan'],'Bak terbuka melanggar syarat tempat penyimpanan air tertutup dan bersih, sedangkan pipa air bersih di saluran limbah yang bocor adalah kontaminasi silang antara air bersih dan air limbah. Kualitas air belum tentu sudah terganggu tanpa hasil uji.','Di sebuah rumah, bak penampung air bersih dibiarkan terbuka tanpa tutup, dan pipa air bersih melintas di dalam saluran pembuangan limbah yang bocor.',['3.03']],
+[3,'Nitrat, nitrit, besi, dan mangan termasuk parameter kualitas air kelompok...',['Kimia','Fisik','Mikrobiologi','Radioaktif','Biologi'],'Bahan membagi parameter kualitas air menjadi fisik (warna, bau, rasa, kekeruhan, suhu), kimia (pH, nitrat, nitrit, besi, mangan), dan mikrobiologi (indikator fekal seperti E. coli).','',['3.04']],
+[3,'Syarat jamban keluarga yang belum terpenuhi adalah...',['Tangki septik atau sistem pengolahan setempat','Konstruksi aman dan mudah dibersihkan','Tidak menimbulkan bau yang mengganggu','Fasilitas cuci tangan dengan air dan sabun','Jamban yang berfungsi di dalam rumah'],'Jamban keluarga harus memiliki tangki septik atau sistem pengolahan setempat agar tinja tidak mencemari tanah, air permukaan, atau air tanah. Jamban yang bersih tidak cukup bila tinjanya langsung ke sungai.','Sebuah rumah memiliki jamban leher angsa yang bersih dan berfungsi, tetapi saluran tinjanya langsung dialirkan ke sungai di belakang rumah.',['3.05']],
+[3,'Pengelolaan air limbah rumah tangga yang sesuai dengan bahan adalah...',['Dialirkan ke saluran tanpa menimbulkan genangan','Dibuang ke halaman agar meresap ke tanah','Ditampung terbuka agar cepat menguap','Dialirkan langsung ke sumber air terdekat','Dibuang ke kebun agar menyuburkan tanah'],'Air limbah domestik harus dialirkan melalui saluran yang sesuai, tidak dibuang sembarangan, tidak menimbulkan genangan, dan tidak mencemari sumber air atau tanah. Membuang ke halaman atau kebun sama dengan membuang sembarangan.','',['3.06']],
+[3,'Masalah utama yang tampak menurut syarat pengelolaan air limbah di bahan adalah...',['Limbah menggenang, berbau, dan memicu vektor','Sampah dibakar terbuka di tempat umum','Air bersih kurang dari 60 liter/hari/orang','Jamban tidak memiliki fasilitas cuci tangan','Penyimpanan makanan tidak aman'],'Air limbah tidak boleh menimbulkan genangan, bau, dan berkembangnya vektor. Parit yang tidak mengalir melanggar ketiganya sekaligus; tidak ada data tentang sampah atau jumlah air.','Air bekas cucian dari beberapa rumah dibuang ke parit yang tidak mengalir sehingga tergenang, berbau, dan dipenuhi jentik nyamuk.',['3.06']],
+[3,'Menurut bahan, limbah padat rumah harus dikelola agar tidak menimbulkan...',['Bau dan pencemaran tanah serta air tanah','Kebisingan dan getaran di sekitar rumah','Kerusakan lantai dan dinding rumah','Pencahayaan berlebih di ruang keluarga','Kelembaban rendah di ruang tidur'],'Slide 13 menyebut limbah padat harus dikelola agar tidak menimbulkan bau dan pencemaran terhadap tanah dan air tanah.','',['3.07']],
+[3,'Selain air, limbah, dan pengendalian binatang, slide 13 juga mensyaratkan rumah memiliki...',['Sarana penyimpanan makanan yang aman','Kolam penampungan air hujan pribadi','Garasi kendaraan yang tertutup rapat','Taman bermain anak yang berpagar','Gudang khusus bahan bakar minyak'],'Bahan menyebut tersedianya sarana penyimpanan makanan yang aman sebagai salah satu syarat rumah sehat. Pilihan lain tidak disebut di bahan.','',['3.10']],
+[3,'Penilaian pengelolaan sampah keluarga ini adalah...',['Belum sesuai: menumpuk lama dan dibakar terbuka','Sesuai: sampah sudah dimusnahkan secara rutin','Belum sesuai: sampah harus dibakar setiap hari','Sesuai: pembakaran mengurangi tempat vektor','Belum sesuai: sampah harus dikubur di halaman'],'Sampah tidak boleh menumpuk terlalu lama dan tidak boleh dibakar secara terbuka karena menjadi polusi udara. Membakar lebih sering tetap melanggar syarat yang sama.','Sebuah keluarga menumpuk sampah di halaman selama dua minggu, lalu membakarnya setiap akhir bulan.',['3.08']],
+[3,'Indikator keberhasilan pengendalian vektor di sekitar rumah menurut bahan adalah...',['Tidak ada jentik nyamuk di sekitar rumah','Rumah disemprot insektisida setiap minggu','Hewan peliharaan dikeluarkan dari rumah','Jendela ditutup rapat siang dan malam','Lampu dinyalakan sepanjang malam'],'Bahan menilai pengendalian vektor dari hasilnya: tidak ada jentik, tidak ada tanda infestasi tikus, kecoa, atau lalat yang banyak, dan tidak ada tempat perkembangbiakan vektor. Caranya adalah PSN dan pengelolaan lingkungan, bukan penyemprotan rutin.','',['3.09']],
+
+// ===== Bab 4 Perumahan dan TTU =====
+[4,'Fokus utama sanitasi perumahan dan tempat-tempat umum menurut bahan adalah...',['Pengawasan lingkungan agar penyakit tidak menular','Pengobatan penyakit menular pada masyarakat','Pembangunan rumah bagi masyarakat miskin','Pemeriksaan kesehatan berkala pengunjung','Penegakan sanksi bagi pengelola tempat umum'],'Bahan menebalkan bahwa sanitasi ini berfokus pada pengawasan lingkungan yang digunakan masyarakat luas untuk mencegah penularan penyakit. Pengobatan dan pemeriksaan pengunjung bukan inti sanitasi.','',['4.01']],
+[4,'Pendekatan tim tersebut sesuai dengan prinsip...',['Sanitasi TTU: pengawasan lingkungan bersama','Kuratif: menyembuhkan pasien yang sudah sakit','Sanitasi rumah: menilai satu unit hunian','Rehabilitatif: memulihkan fungsi pasien','Promotif: mengadakan penyuluhan gizi pasar'],'Memeriksa air, toilet, dan sampah pasar adalah pengawasan lingkungan yang dipakai masyarakat luas untuk mencegah penularan penyakit, inti sanitasi TTU. Pasar termasuk tempat umum, bukan unit hunian.','Dinas kesehatan menemukan kasus diare berulang pada pengunjung sebuah pasar. Tim memilih memeriksa air, toilet, dan tempat sampah pasar, bukan hanya mengobati pasien.',['4.01']],
+[4,'Menurut slide 14, sanitasi perumahan meliputi lingkungan hunian yang terdiri atas...',['Lebih dari satu satuan perumahan','Satu unit rumah beserta halamannya','Satu bangunan bertingkat milik bersama','Fasilitas umum di pusat kota','Kawasan industri dan pergudangan'],'Sanitasi perumahan meliputi lingkungan hunian yang terdiri atas lebih dari satu satuan perumahan dengan prasarana dan utilitas umum penunjang. Satu unit rumah adalah lingkup rumah sehat.','',['4.02']],
+[4,'Sanitasi perumahan didefinisikan sebagai upaya...',['Pengendalian faktor lingkungan di kawasan tempat tinggal','Pengobatan penyakit pada penghuni kawasan tempat tinggal','Pembangunan rumah layak huni bagi masyarakat','Pengawasan pangan siap saji di permukiman','Penegakan aturan tata ruang perkotaan'],'Definisi di slide 15: upaya pengendalian faktor lingkungan di kawasan tempat tinggal untuk mencegah penyakit dan gangguan kesehatan. Fokusnya pada lingkungan, bukan pengobatan penghuni.','',['4.03']],
+[4,'Manakah yang termasuk upaya sanitasi perumahan menurut bahan?',['Kebersihan bangunan dan PHBS','Pemberian obat cacing massal','Imunisasi dasar anak balita','Pemeriksaan gizi ibu hamil','Pengobatan penderita TB'],'Upaya sanitasi perumahan meliputi penyediaan air, pengelolaan limbah dan sampah, pengendalian vektor, kebersihan bangunan, serta perilaku hidup bersih dan sehat. Pilihan lain adalah upaya kesehatan perorangan.','',['4.04']],
+[4,'Kesimpulan sanitasi perumahan yang tepat adalah...',['Belum baik; dinilai dari lingkungan permukiman','Baik; penilaian cukup pada unit rumah itu','Baik; saluran gang bukan tanggung jawab warga','Belum baik; rumah itu harus dibongkar ulang','Baik; sampah di gang termasuk sanitasi TTU'],'Bahan menegaskan sanitasi perumahan tidak hanya dinilai dari kebersihan satu unit rumah, tetapi dari kualitas lingkungan permukiman secara keseluruhan. Gang perumahan adalah bagian permukiman, bukan TTU.','Satu rumah di sebuah perumahan padat sangat bersih dan memenuhi semua syarat bangunan, tetapi saluran lingkungan perumahan tersumbat dan sampah menumpuk di ujung gang.',['4.05']],
+[4,'Manakah yang termasuk enam cakupan sanitasi perumahan menurut bahan?',['Drainase dan pengendalian genangan','Pengawasan kolam renang umum','Pemeriksaan pangan hotel','Penilaian toilet terminal','Pengukuran radon rumah sakit'],'Enam cakupan sanitasi perumahan: air bersih dan minum, tinja dan air limbah domestik, sampah, drainase dan pengendalian genangan, vektor dan binatang pembawa penyakit, serta PHBS. Kolam renang, hotel, terminal, dan rumah sakit adalah TTU.','',['4.06']],
+[4,'Dua cakupan sanitasi perumahan yang paling terkait dengan masalah ini adalah...',['Drainase dan genangan; pengendalian vektor','Penyediaan air bersih; pengelolaan sampah','Pengelolaan tinja; perilaku hidup bersih','Pengelolaan sampah; perilaku hidup sehat','Penyediaan air minum; air limbah domestik'],'Genangan berhari-hari adalah masalah drainase dan pengendalian genangan, dan genangan itu menjadi tempat nyamuk bertelur, yaitu masalah pengendalian vektor.','Setiap musim hujan, air menggenang berhari-hari di jalan kompleks perumahan dan menjadi tempat nyamuk bertelur.',['4.06']],
+[4,'Definisi Tempat dan Fasilitas Umum di bahan menekankan bahwa tempat itu...',['Dipakai masyarakat umum untuk beraktivitas','Dimiliki dan dikelola pemerintah daerah setempat','Dihuni lebih dari satu keluarga secara tetap','Berada di kawasan perkotaan atau perdesaan','Melayani kebutuhan kesehatan masyarakat'],'TFU adalah tempat, sarana, dan prasarana bagi masyarakat umum untuk beraktivitas, memperoleh pelayanan, berinteraksi, bekerja, belajar, beribadah, berbelanja, dan berekreasi. Kepemilikan tidak menjadi syarat, dan "dihuni" adalah ciri permukiman.','',['4.07']],
+[4,'Manakah yang termasuk Tempat dan Fasilitas Umum menurut bahan?',['Pos lintas batas darat negara','Rumah tinggal satu keluarga','Gudang pribadi yang tertutup','Kamar kos yang disewa pribadi','Kebun milik perorangan'],'Daftar TFU di bahan memuat pelabuhan, bandar udara, dan pos lintas batas darat negara, selain faskes, sekolah, tempat ibadah, hotel, rumah makan, sarana olahraga, transportasi, stasiun, terminal, dan pasar.','',['4.08']],
+[4,'Objek yang tepat untuk penilaian sanitasi TTU adalah...',['Stasiun kereta api','Rumah dinas dosen','Kamar asrama pribadi','Rumah warga RT 03','Dapur rumah tangga'],'Stasiun dan terminal tercantum sebagai Tempat dan Fasilitas Umum. Pilihan lain adalah hunian, yang dinilai dengan kriteria rumah sehat atau sanitasi perumahan.','Mahasiswa kedokteran diminta memilih satu objek praktik penilaian sanitasi tempat-tempat umum di sekitar kampus.',['4.08']],
+[4,'Menurut slide media yang diawasi (Permenkes No. 2 Tahun 2023), syarat media tanah adalah...',['Bukan bekas pembuangan sampah atau tambang tercemar','Memiliki kandungan humus dan unsur hara tinggi','Berada di dataran tinggi jauh dari sungai','Bertekstur pasir agar air cepat meresap','Telah bersertifikat hak milik pengelola'],'Media tanah tidak boleh berada di bekas pembuangan sampah atau area tambang yang tercemar. Kesuburan, ketinggian, dan status kepemilikan bukan syarat kesehatan tanah.','',['4.09']],
+[4,'Contoh SBMKL biologi media air yang disebut di bahan adalah E. coli...',['< 1 CFU/100 ml','< 10 CFU/100 ml','< 100 CFU/100 ml','< 1 CFU/1 ml','< 200 CFU/100 ml'],'Slide 14 memberi contoh SBMKL biologi air: E. coli kurang dari 1 CFU/100 ml. Angka 100 dan 200 adalah batas S. aureus dan HPC pada kolam renang atau SPA.','',['4.10']],
+
+// ===== Bab 5 Dasar Regulasi =====
+[5,'Permenkes No. 2 Tahun 2023 merupakan peraturan pelaksanaan dari...',['PP No. 66 Tahun 2014 tentang Kesehatan Lingkungan','PP No. 28 Tahun 2024 tentang Kesehatan','UU No. 17 Tahun 2023 tentang Kesehatan','UU No. 4 Tahun 1992 tentang Perumahan','Permenkes No. 3 Tahun 2026 tentang Penyakit'],'Bahan menyebut Permenkes 2/2023 adalah Peraturan Pelaksanaan PP No. 66/2014 tentang Kesehatan Lingkungan. PP 28/2024 adalah pelaksanaan UU 17/2023, peraturan yang berbeda.','',['5.01']],
+[5,'Rujukan yang memuat SBMKL media air kolam renang menurut bahan adalah...',['Permenkes No. 2 Tahun 2023 beserta lampirannya','PP No. 28 Tahun 2024 tentang Kesehatan','UU No. 4 Tahun 1992 tentang Perumahan','UU No. 17 Tahun 2023 tentang Kesehatan','PP No. 66 Tahun 2014 tanpa peraturan turunan'],'Lingkup Permenkes 2/2023 adalah SBMKL dan persyaratan kesehatan untuk media air, udara, tanah, pangan, sarana dan bangunan, serta vektor. Angka teknis seperti SBMKL kolam renang ada di sana, bukan di UU atau PP.','Mahasiswa menyusun laporan penilaian sebuah hotel dan perlu mengutip angka SBMKL air kolam renang hotel tersebut.',['5.01']],
+[5,'Permenkes No. 3 Tahun 2026 mulai berlaku pada...',['11 Maret 2026','27 Februari 2026','8 Desember 2026','1 Januari 2026','17 Agustus 2026'],'Permenkes 3/2026 ditetapkan pada 27 Februari 2026, lalu diumumkan dan mulai berlaku pada 11 Maret 2026. Tanggal penetapan berbeda dengan tanggal berlaku.','',['5.02']],
+[5,'Permenkes No. 3 Tahun 2026 menurut bahan adalah peraturan tentang...',['Penanggulangan Penyakit','Kesehatan Lingkungan','Standar Baku Mutu Air','Penyelenggaraan Rumah Sakit','Higiene Sanitasi Pangan'],'Bahan menebalkan judul Permenkes No. 3 Tahun 2026 tentang Penanggulangan Penyakit. Kesehatan Lingkungan adalah judul PP 66/2014 yang dilaksanakan Permenkes 2/2023.','',['5.03']],
+[5,'Regulasi terbaru dari bahan yang menjadi rujukan utama program tersebut adalah...',['Permenkes No. 3 Tahun 2026','Permenkes No. 2 Tahun 2023','PP No. 66 Tahun 2014','PP No. 28 Tahun 2024','UU No. 4 Tahun 1992'],'Permenkes 3/2026 mengatur penanggulangan penyakit dan penyelenggaraan kesehatan lingkungan, dan di bahan diposisikan sebagai rujukan regulasi terbaru. Permenkes 2/2023 tetap dipakai sebagai rujukan teknis angka SBMKL.','Pada akhir tahun 2026, dinas kesehatan kabupaten menyusun program penanggulangan wabah diare sekaligus penyelenggaraan kesehatan lingkungan di tempat umum.',['5.03']],
+[5,'PP No. 28 Tahun 2024 merupakan peraturan pelaksanaan dari...',['UU No. 17 Tahun 2023 tentang Kesehatan','PP No. 66 Tahun 2014 tentang Kesling','UU No. 4 Tahun 1992 tentang Perumahan','Permenkes No. 2 Tahun 2023','Permenkes No. 3 Tahun 2026'],'Bahan menyebut PP No. 28/2024 adalah Peraturan Pelaksanaan UU No. 17/2023 tentang Kesehatan. PP tidak melaksanakan Permenkes; urutannya justru sebaliknya.','',['5.04']],
+[5,'Lingkup SBMKL Permenkes No. 2 Tahun 2023 mencakup media berikut, KECUALI...',['Obat dan alat kesehatan','Air','Pangan','Sarana dan bangunan','Vektor dan binatang pembawa penyakit'],'Enam media dalam lingkup Permenkes 2/2023: air, udara, tanah, pangan, sarana dan bangunan, serta vektor dan binatang pembawa penyakit. Obat dan alat kesehatan tidak termasuk.','',['5.05']],
+[5,'Dalam kerangka Permenkes No. 2 Tahun 2023, temuan ini dinilai pada media...',['Vektor dan binatang pembawa penyakit','Sarana dan bangunan, khususnya gudang','Pangan olahan siap saji hotel','Udara dalam ruang gudang hotel','Tanah di sekitar bangunan hotel'],'Tikus adalah binatang pembawa penyakit dan kecoa adalah vektor, keduanya dinilai pada media vektor dan binatang pembawa penyakit. Gudang hanya lokasi temuan.','Petugas menemukan banyak tikus dan kecoa di gudang sebuah hotel.',['5.05']],
+[5,'Cakupan lokasi Permenkes No. 2 Tahun 2023 menurut bahan meliputi...',['Permukiman, tempat kerja, rekreasi, TFU','Permukiman, kawasan hutan, laut, udara','Tempat kerja, kendaraan pribadi, rumah','Rumah sakit, laboratorium, apotek, klinik','Permukiman, pertanian, peternakan, tambang'],'SBMKL Permenkes 2/2023 berlaku dengan cakupan permukiman, tempat kerja, tempat rekreasi, serta tempat dan fasilitas umum. Rumah sakit termasuk di dalam TFU, tetapi bukan daftar cakupan lengkap.','',['5.06']],
+[5,'Menurut bahan, Permenkes No. 3 Tahun 2026 antara lain mengatur...',['Penyelenggaraan kesehatan lingkungan','Standar kompetensi tenaga sanitarian','Tarif retribusi pemeriksaan air','Perizinan pembangunan perumahan','Akreditasi fasilitas kesehatan'],'Slide 31 menyebut Permenkes 3/2026 mengatur penyelenggaraan kesehatan lingkungan, termasuk Pasal 56 dan 57. Pilihan lain tidak disebut di bahan.','',['5.07']],
+[5,'Menurut Pasal 56 Permenkes No. 3 Tahun 2026, upaya kesehatan lingkungan dilakukan melalui...',['Penyehatan, pengamanan, pengendalian','Pencegahan, pengobatan, rehabilitasi','Penyehatan, pengobatan, pengawasan','Promosi, inspeksi, pengendalian','Perencanaan, pelaksanaan, evaluasi'],'Pasal 56 menyebut tiga cara: penyehatan, pengamanan, dan pengendalian. Pengobatan dan rehabilitasi adalah upaya kesehatan perorangan, bukan upaya kesehatan lingkungan.','',['5.08']],
+[5,'Menurut Pasal 57, pihak yang wajib menyelenggarakan kesehatan lingkungan di mal tersebut adalah...',['Pengelola atau penanggung jawab mal','Dinas kesehatan kabupaten/kota','Puskesmas di wilayah mal','Pengunjung dan penyewa toko','Kementerian Kesehatan'],'Pasal 57 mewajibkan pengelola, penyelenggara, atau penanggung jawab tempat dan fasilitas umum menyelenggarakan kesehatan lingkungan untuk memenuhi SBMKL. Dinas kesehatan berperan mengawasi, bukan mengambil alih kewajiban pengelola.','Sebuah mal besar tidak pernah memeriksa kualitas air dan udaranya. Pengelola beralasan bahwa pemeriksaan itu tugas dinas kesehatan.',['5.09']],
+[5,'Menurut tabel kedudukan peraturan di bahan, Permenkes No. 3 Tahun 2026 diposisikan sebagai...',['Rujukan regulasi terbaru penyelenggaraan kesling','Rujukan teknis berisi lampiran angka SBMKL','Peraturan pelaksanaan PP No. 66 Tahun 2014','Pengganti UU No. 17 Tahun 2023 tentang Kesehatan','Pedoman teknis kolam renang dan SPA'],'Tabel di slide 31 membedakan: Permenkes 2/2023 adalah rujukan teknis (lampiran dan pasal yang dipertahankan), sedangkan Permenkes 3/2026 adalah rujukan regulasi terbaru untuk penyelenggaraan kesehatan lingkungan dan penanggulangan penyakit.','',['5.10']],
+
+// ===== Bab 6 Media Air =====
+[6,'SBMKL media air ditetapkan pada tiga kelompok air. Kelompok yang tepat adalah...',['Air minum; higiene sanitasi; kolam renang, SPA, pemandian','Air minum; air irigasi; kolam renang, SPA, pemandian','Air minum; higiene sanitasi; air limbah industri','Air tanah; air permukaan; air hujan','Air minum; air laut; air sungai dan danau'],'SBMKL air ditetapkan pada air minum; air untuk keperluan higiene dan sanitasi; serta air untuk kolam renang, air SPA, dan air untuk pemandian umum. Air irigasi dan air limbah industri tidak termasuk.','',['6.01']],
+[6,'Unsur SBMKL media air terdiri atas...',['Fisik, biologi, kimia, radioaktif','Fisik, kimia, kontaminan biologi','Biologi, kimia, dan fisik saja','Jenis, kepadatan, dan habitat','Fisik, biologi, kimia, kebisingan'],'Hanya media air yang unsurnya fisik, biologi, kimia, dan radioaktif. Fisik, kimia, kontaminan biologi adalah unsur udara; biologi, kimia, fisik adalah unsur pangan; jenis, kepadatan, habitat adalah unsur vektor.','',['6.02']],
+[6,'Persyaratan kesehatan air menurut bahan meliputi air yang terlindung dari...',['Sumber pencemaran, BPP, dan tempat perkembangbiakan vektor','Sinar matahari langsung, angin kencang, dan perubahan suhu','Bahan disinfektan berlebih seperti klorin dan bromin','Pengunjung yang tidak membilas badan sebelum masuk','Pipa logam berkarat, tangki plastik, dan wadah kaca'],'Persyaratan kesehatan air: terlindung dari sumber pencemaran, binatang pembawa penyakit (BPP), dan tempat perkembangbiakan vektor, serta aman dari kemungkinan kontaminasi. Kalimat ini diulang untuk kolam renang, SPA, dan pemandian umum.','',['6.03']],
+[6,'Persyaratan kesehatan air yang dilanggar depot tersebut adalah...',['Pewadahan dan penyajian air minum tidak higienis','Air SPA panas tidak memakai bromin 3-4 mg/L','Air pemandian tidak diuji Enterococci','Kekeruhan air kolam melebihi 0,5 NTU','Indeks UV di lokasi depot lebih dari 4'],'Bahan mensyaratkan pengolahan, pewadahan, dan penyajian air minum memenuhi prinsip higiene dan sanitasi. Galon tidak dicuci bersih dan diletakkan dekat sampah melanggar pewadahan dan penyajian.','Sebuah depot air minum isi ulang menyimpan air olahan di galon yang dicuci tanpa sabun, lalu galon diletakkan di lantai dekat tempat sampah.',['6.03']],
+[6,'Suhu air SPA umumnya dijaga di bawah 40 °C dengan tujuan...',['Mencegah luka bakar dan gangguan sirkulasi','Mempercepat kerja disinfektan klorin','Mencegah pertumbuhan Legionella spp.','Menjaga pH air tetap 6,5-8,5','Menghemat bahan bakar pemanas air'],'Slide 19 menjelaskan suhu air SPA dijaga dalam batas aman, umumnya di bawah 40 °C, agar tidak menyebabkan luka bakar atau gangguan sirkulasi. Suhu tinggi justru mempercepat hilangnya sisa khlor.','',['6.04']],
+[6,'Batas kekeruhan air kolam renang dan SPA menurut bahan adalah...',['0,5 NTU','5 NTU','1,5 NTU','25 NTU','0,05 NTU'],'Kekeruhan 0,5 NTU disebut tiga kali: uji berkala SPA, SBMKL kolam renang, dan SBMKL SPA. Air harus sangat jernih untuk memastikan kebersihan.','',['6.05']],
+[6,'Penilaian yang tepat untuk hasil uji ini adalah...',['Tidak memenuhi; kekeruhan melebihi 0,5 NTU','Memenuhi; seluruh parameter dalam batas','Tidak memenuhi; pH harus 6,5 atau kurang','Tidak memenuhi; E. coli harus lebih dari 1','Memenuhi; kekeruhan maksimal 5 NTU'],'pH 7,5 berada dalam rentang 7-8 dan E. coli 0 memenuhi batas kurang dari 1 CFU/100 ml, tetapi kekeruhan 2 NTU melebihi batas 0,5 NTU, sehingga kolam belum memenuhi syarat.','Hasil uji air kolam renang sebuah hotel: kekeruhan 2 NTU, pH 7,5, dan E. coli 0 CFU/100 ml.',['6.05']],
+[6,'Pernyataan yang sesuai dengan parameter fisik uji berkala air SPA adalah...',['Secchi 20 cm tampak jelas dan air tidak berbau','Secchi 50 cm tampak jelas dan air berbau klorin','Secchi 20 cm tampak samar dan air tidak berbau','Secchi 10 cm tampak jelas dan air berbau belerang','Secchi 20 cm tampak jelas dan suhu di atas 45 °C'],'Kejernihan dinilai dari piringan Secchi (piringan putih berdiameter 20 cm) yang terlihat jelas di dasar kolam, dan air harus tidak berbau, terutama tidak menyengat akibat bahan kimia.','',['6.06','6.07']],
+[6,'Pada uji berkala air SPA, E. coli dan total coliform harus berjumlah...',['0 per 100 ml sampel','< 10 per 100 ml sampel','< 100 per 100 ml sampel','< 200 per 100 ml sampel','0 per 1 ml sampel'],'Slide 19 menyebut bakteri patogen E. coli dan total coliform harus berjumlah 0 per 100 ml sampel air SPA. Angka 100 dan 200 adalah batas S. aureus dan HPC.','',['6.08']],
+[6,'Mengapa sisa khlor/bromin pada air SPA harus berada dalam rentang aman?',['Agar tidak iritasi kulit dan saluran napas','Agar suhu air tetap di bawah 40 °C','Agar kekeruhan tetap di bawah 0,5 NTU','Agar indeks UV tetap di bawah 4','Agar alkalinitas di atas 200 mg/L'],'Sisa disinfektan diperlukan untuk membunuh kuman, tetapi kadarnya harus dalam rentang aman agar tidak memicu iritasi kulit maupun saluran pernapasan pelanggan. pH-nya pun disesuaikan dengan jenis disinfektan.','',['6.09']],
+[6,'Rentang suhu air kolam renang menurut SBMKL di bahan adalah...',['16-40 °C','15-35 °C','18-30 °C','20-45 °C','10-25 °C'],'Suhu air kolam renang 16-40 °C. Rentang 15-35 °C adalah suhu pemandian umum, sedangkan 18-30 °C adalah suhu udara nyaman di dalam rumah.','',['6.10']],
+[6,'Pada SBMKL kolam renang, bakteri yang dikelompokkan sebagai indikator pencemaran oleh tinja adalah...',['Escherichia coli','Pseudomonas aeruginosa','Staphylococcus aureus','Legionella spp.','Bakteri heterotrof (HPC)'],'Bahan memisahkan E. coli (indikator pencemaran tinja, kurang dari 1) dari bakteri yang tidak berasal dari tinja: P. aeruginosa, S. aureus, dan Legionella. HPC adalah parameter terpisah.','',['6.11']],
+[6,'pH dan alkalinitas air kolam renang menurut bahan adalah...',['pH 7-8; alkalinitas 80-200','pH 5-9; alkalinitas 80-200','pH 7-8; alkalinitas 20-80','pH 6-7; alkalinitas 200-400','pH 7,2-8; alkalinitas 40-80'],'Parameter kimia kolam renang: pH 7-8 dan alkalinitas 80-200, ditambah sisa khlor bebas dan terikat, bromin, dan potensial reduksi oksidasi. pH 5-9 adalah pemandian umum.','',['6.12']],
+[6,'Jawaban yang sesuai dengan bahan adalah...',['Berbeda menurut jenis SPA, sumber air, dan disinfektan','Berbeda menurut lokasi, disinfektan tidak berpengaruh','Sama, karena keduanya tergolong air SPA','Sama, karena ditetapkan dalam satu Permenkes','Berbeda menurut suhu, sumber air tidak berpengaruh'],'SBMKL SPA berbeda berdasarkan jenis SPA (indoor atau outdoor), penggunaan air alam atau air olahan, dan disinfektan; SPA bromin dan SPA klorin bahkan berbeda kisaran pH-nya.','Dua SPA di kota yang sama: SPA A indoor memakai air olahan dengan klorin, SPA B outdoor memakai air panas alam dengan bromin. Pemilik SPA bertanya apakah standarnya sama.',['6.13']],
+[6,'Batas Pseudomonas aeruginosa pada air SPA yang memakai air alam menurut bahan adalah...',['< 10 CFU/100 ml','< 1 CFU/100 ml','< 100 CFU/100 ml','< 200 CFU/100 ml','0 CFU/100 ml'],'Parameter biologi SPA: P. aeruginosa kurang dari 1, atau kurang dari 10 untuk air alam; E. coli kurang dari 1; HPC kurang dari 200; Legionella kurang dari 1.','',['6.14']],
+[6,'Kadar khlor dan pH air SPA (bukan SPA panas) menurut SBMKL di bahan adalah...',['Khlor 1 mg/L; pH 7,2-8','Khlor 2-3 mg/L; pH 7,2-8','Khlor 1 mg/L; pH 5-9','Khlor 4-5 mg/L; pH 7-8','Khlor 3-4 mg/L; pH 6,5-8,5'],'SBMKL SPA: khlor 1 mg/L dan pH 7,2-8, alkalinitas 80-200 mg/L. Khlor 2-3 mg/L untuk SPA panas, sedangkan 4-5 mg/L adalah kadar bromin.','',['6.15']],
+[6,'Penjelasan dan target kadar khlor sesuai bahan adalah...',['Suhu tinggi mempercepat hilangnya khlor; target 2-3 mg/L','pH terlalu rendah menghabiskan khlor; target 1 mg/L','Bakteri HPC memakan khlor; target 4-5 mg/L','Suhu tinggi menurunkan khlor; ganti ke bromin 1 mg/L','Sinar UV merusak khlor; target 0,5 mg/L'],'Air SPA panas memerlukan khlor 2-3 mg/L karena suhu tinggi mempercepat hilangnya sisa khlor. Bila memakai bromin, kadarnya 3-4 mg/L untuk SPA panas, bukan 1 mg/L.','Pengelola SPA air panas mendapati sisa khlor cepat turun pada sore hari walaupun dosis pagi sudah 1 mg/L.',['6.16']],
+[6,'Oxidation Reduction Potential (ORP) pada air SPA dipakai untuk mengukur...',['Efektivitas desinfeksi air','Kadar alkalinitas air','Kejernihan air kolam','Kepadatan pengunjung kolam','Suhu permukaan air'],'Bahan menyebut ORP dipakai untuk mengukur efektivitas desinfeksi air SPA; ORP juga tercantum sebagai potensial reduksi oksidasi pada kolam renang.','',['6.17']],
+[6,'Suhu air pemandian umum yang dapat digunakan untuk rekreasi dalam waktu cukup lama adalah...',['15-35 °C','16-40 °C','18-30 °C','20-40 °C','10-30 °C'],'Bahan menebalkan suhu pemandian umum 15-35 °C untuk berenang atau menyelam dalam waktu cukup lama. 16-40 °C adalah suhu air kolam renang.','',['6.18']],
+[6,'Penilaian suhu danau ini untuk rekreasi berenang lama adalah...',['Melebihi batas 35 °C pemandian umum','Memenuhi karena batasnya 40 °C','Memenuhi karena batasnya 16-40 °C','Melebihi batas 30 °C pemandian umum','Memenuhi karena air alami tidak dinilai'],'Danau wisata alami adalah pemandian umum dengan batas suhu 15-35 °C, sehingga 38 °C melebihi batas. Batas 40 °C dan 16-40 °C berlaku untuk SPA dan kolam renang.','Sebuah danau wisata alami diukur suhunya 38 °C pada siang hari di puncak musim kemarau.',['6.18']],
+[6,'Indeks sinar matahari (UV index) yang dipersyaratkan untuk pemandian umum adalah...',['< 4','< 2','< 8','< 11','< 6'],'Bahan menebalkan indeks UV kurang dari 4 sebagai syarat pemandian umum.','',['6.19']],
+[6,'Penilaian hasil ini dan dampak kesehatan yang dikhawatirkan menurut bahan adalah...',['Melebihi batas < 4; berdampak pada kulit dan mata','Memenuhi batas < 11; tidak berdampak','Melebihi batas < 4; berdampak pada saluran cerna','Memenuhi batas < 8; berdampak pada kulit','Melebihi batas < 6; berdampak pada ginjal'],'Indeks UV pemandian umum harus kurang dari 4. Indeks ini mengukur pajanan sinar matahari sekitar 4 jam terdekat dengan tengah hari yang berdampak pada kulit dan mata.','Petugas memeriksa pantai wisata pada pukul 12.00 dan mendapatkan indeks UV 8.',['6.19']],
+[6,'Rentang pH air pemandian umum (5-9) lebih lebar dibanding kolam renang karena...',['Sifat air alami tanpa pengolahan','Air diolah dengan bromin dosis tinggi','Suhunya lebih rendah dari kolam renang','Pengunjungnya lebih sedikit dari kolam','Indeks UV menurunkan keasaman air'],'Bahan menjelaskan derajat keasaman 5-9 dipakai agar kualitas air terjaga karena sifat air alami tanpa pengolahan. Kejernihannya pun dinilai visual dengan membandingkan sumber air alami.','',['6.20']],
+[6,'Parameter bakteri yang berlaku untuk air laut maupun air tawar pada pemandian umum adalah...',['Enterococci','Escherichia coli','Legionella spp.','Staphylococcus aureus','Total coliform'],'Enterococci berlaku untuk air laut dan air tawar, sedangkan E. coli hanya untuk air tawar. Karena itu pemandian laut dinilai dengan Enterococci.','',['6.21']],
+[6,'Parameter kimia pemandian umum menurut bahan mencakup...',['Dissolved Oxygen (DO) dan pH 5-9','Sisa khlor bebas dan pH 7-8','Bromin 4-5 mg/L dan pH 7,2-8','Alkalinitas 80-200 dan pH 6,5-8,5','ORP dan sisa khlor terikat'],'Kimia pemandian umum: Dissolved Oxygen (DO), saturasi air, dan pH 5-9. Air pemandian umum tidak diolah, sehingga sisa khlor dan bromin tidak dipakai sebagai parameternya.','',['6.22']],
+
+// ===== Bab 7 Udara, Tanah, Pangan =====
+[7,'SBMKL media udara ditetapkan untuk...',['Udara dalam ruang dan ambien yang memajan manusia','Udara dalam ruang dan udara di kabin pesawat','Udara ambien dan emisi cerobong industri','Udara di tempat kerja dan gas buang kendaraan','Udara dalam ruang dan udara di ruang operasi'],'SBMKL udara ditetapkan untuk udara dalam ruang dan udara ambien yang memajan langsung pada manusia. Emisi cerobong dan gas buang kendaraan adalah sumbernya, bukan objek SBMKL ini.','',['7.01']],
+[7,'Unsur SBMKL media udara terdiri atas...',['Fisik, kimia, kontaminan biologi','Fisik, biologi, kimia, radioaktif','Jenis, kepadatan, dan habitat','Fisik, kimia, radioaktif alam','Kimia, biologi, dan kebisingan'],'Media udara terdiri atas unsur fisik, kimia, dan kontaminan biologi. Unsur radioaktif muncul pada media air (radioaktif) dan tanah (radioaktif alam).','',['7.02']],
+[7,'Persyaratan kesehatan udara dalam ruang menurut bahan mencakup hal berikut, KECUALI...',['Diberi pewangi ruangan secara berkala','Terdapat sirkulasi dan pertukaran udara','Terhindar dari asap rokok dan asap dapur','Tidak berbau','Terbebas dari debu'],'Empat syarat udara dalam ruang: ada sirkulasi dan pertukaran udara, terhindar dari asap (rokok, dapur, sumber bergerak, sumber lain), tidak berbau, dan terbebas dari debu. Pewangi tidak disebut dan tidak mengganti sirkulasi.','',['7.03']],
+[7,'Persyaratan udara dalam ruang yang dilanggar adalah...',['Sirkulasi, bebas asap rokok, dan tidak berbau','Suhu 18-30 °C dan kelembaban 40-70%','Indeks UV kurang dari 4 di ruang tunggu','Kebisingan di bawah 50 dB di ruang tunggu','Pencahayaan minimal 60 lux dan tidak silau'],'Ruang tertutup tanpa jendela melanggar syarat sirkulasi dan pertukaran udara, merokok bebas melanggar syarat terhindar dari asap rokok, dan bau pengap melanggar syarat tidak berbau. Suhu dan pencahayaan tidak diberi datanya.','Ruang tunggu sebuah terminal tertutup tanpa jendela, dan pengunjung bebas merokok di dalamnya. Udara terasa pengap dan berbau.',['7.03']],
+[7,'Persyaratan udara ambien menyangkut suhu, bau, asap, dan debu yang melebihi batas toleransi tubuh. Menurut bahan, batas toleransi ini dipengaruhi oleh...',['Waktu pajanan, kemampuan, dan aktivitas individu','Luas lantai, luas ventilasi, dan intensitas pencahayaan','Jenis vektor, kepadatan vektor, dan habitatnya','Bahan bangunan, tinggi atap, dan langit-langit','Jenis bahan bakar, merek kompor, dan cerobong'],'Bahan menyebut batas toleransi tubuh terhadap udara ambien dipengaruhi dimensi waktu, kemampuan, dan aktivitas individu atau kelompok masyarakat terhadap pajanan.','',['7.04']],
+[7,'Parameter udara dalam ruang untuk permukiman dan tempat rekreasi menurut bahan mencakup...',['PM10, PM2.5, SO2, NO2, dan O3','Radon, asbes, merkuri, dan VOC','E. coli, HPC, dan Legionella','Enterococci, DO, dan pH air','Alkalinitas, ORP, dan bromin'],'Permukiman dan tempat rekreasi: suhu, pencahayaan, kelembaban, laju ventilasi, kebisingan, PM10, PM2.5, SO2, NO2, dan O3. Radon, asbes, merkuri, dan VOC tercantum khusus untuk pelayanan kesehatan.','',['7.05']],
+[7,'Parameter tambahan untuk fasilitas umum dibanding permukiman menurut bahan adalah...',['Jumlah mikroba (angka kuman)','Radon dan asbes di ruangan','Merkuri dan timbal (Pb)','Tekanan udara ruangan','Environmental Tobacco Smoke'],'Bahan menulis fasilitas umum memakai parameter permukiman ditambah jumlah mikroba (angka kuman). Radon, asbes, merkuri, tekanan, dan ETS tercantum untuk pelayanan kesehatan.','Tim memeriksa udara dalam ruang sebuah gedung bioskop (fasilitas umum) dan membandingkan daftar parameternya dengan daftar untuk perumahan.',['7.06']],
+[7,'Parameter kimia udara dalam ruang yang dicantumkan untuk pelayanan kesehatan, tetapi tidak untuk permukiman, adalah...',['Radon, asbes, merkuri, dan VOC','PM10, PM2.5, dan kebisingan','SO2, NO2, dan ozon (O3)','Suhu, kelembaban, dan pencahayaan','Laju ventilasi dan kebisingan'],'Pelayanan kesehatan memiliki daftar kimia yang lebih panjang: SO2, NO2, CO, CO2, Pb, asbes, radon, formaldehida, VOC, ETS, O3, dan merkuri. SO2, NO2, dan O3 juga ada di daftar permukiman.','',['7.07']],
+[7,'Unsur SBMKL media tanah menurut bahan adalah...',['Fisik, kimia, biologi, radioaktif alam','Fisik, kimia, kontaminan biologi','Biologi, kimia, dan fisik saja','Jenis, kepadatan, dan habitat','Fisik, kimia, biologi, dan kebisingan'],'Media tanah terdiri atas unsur fisik, kimia, biologi, dan radioaktif alam. Kontaminan biologi adalah istilah untuk media udara.','',['7.08']],
+[7,'Syarat kesehatan media tanah menurut bahan adalah...',['Aman dari kontaminasi B3 dan limbah B3','Berada di bekas tambang yang sudah ditutup','Dekat dengan tempat pemrosesan akhir sampah','Berada di lereng curam agar air mengalir','Mengandung kotoran hewan sebagai pupuk'],'Syarat tanah: bukan bekas tempat pemrosesan akhir sampah atau tambang tercemar, bersih dari kotoran manusia dan hewan, bukan daerah rawan longsor, dan aman dari kontaminasi B3 dan/atau limbah B3.','',['7.09']],
+[7,'Sikap yang sesuai dengan bahan terhadap rencana ini adalah...',['Lahan harus dipulihkan sampai memenuhi SBMKL','Boleh langsung dibangun karena sudah ditutup','Boleh dibangun bila diberi pagar pembatas','Boleh dibangun bila lantai sekolah kedap air','Boleh dibangun bila penghuni tidak padat'],'Tanah untuk peruntukan sehat tidak boleh bekas tempat pemrosesan akhir sampah; bila memakai lahan bekas TPA atau tambang, lahan harus dipulihkan sampai memenuhi SBMKL. Penutupan saja tidak cukup.','Pengembang berencana membangun sekolah di atas lahan bekas tempat pemrosesan akhir sampah yang sudah ditutup sejak 5 tahun lalu.',['7.09']],
+[7,'Pada lokasi yang tercemar mikroorganisme dan parasit secara alami, bahan mensyaratkan...',['Tidak ditemukan host dan air tidak dipakai langsung','Tanah dibakar terbuka setiap bulan sekali','Lokasi ditanami pohon peneduh yang rapat','Air sumur dipakai langsung setelah disaring pasir','Penduduk rutin diberi obat cacing setiap tahun'],'Untuk lokasi yang tercemar mikroorganisme dan parasit secara alami, bahan mensyaratkan tidak ditemukan host dan air tidak digunakan secara langsung untuk kebutuhan rumah tangga.','',['7.10']],
+[7,'Menurut bahan, sumber daya air tidak boleh terletak pada...',['Lahan yang ditetapkan sebagai kawasan industri','Lahan pertanian yang ditanami padi sepanjang tahun','Lahan di dataran tinggi yang masih berhutan lebat','Lahan yang berdekatan dengan permukiman penduduk','Lahan berpasir di pesisir dengan air payau'],'Sumber daya air tidak boleh terletak pada lahan yang terkontaminasi alami (kimia dan radiasi tinggi) dan lahan yang sudah ditetapkan sebagai kawasan industri.','',['7.11']],
+[7,'SBMKL media pangan ditetapkan untuk...',['Pangan olahan siap saji','Bahan pangan segar','Pangan kemasan pabrik','Pakan ternak','Suplemen makanan'],'Bahan menebalkan bahwa SBMKL pangan ditetapkan untuk pangan olahan siap saji, sesuai dengan fokus pada tempat, peralatan, dan penjamah pangan.','',['7.12']],
+[7,'Objek pangan yang dinilai dengan SBMKL pangan menurut bahan adalah...',['Nasi rames di warung makan','Sayur segar di lapak pasar','Beras curah di toko grosir','Ikan segar di los basah','Bumbu kering di kios rempah'],'SBMKL pangan berlaku untuk pangan olahan siap saji, sehingga nasi rames yang disajikan warung makan menjadi objeknya. Sayur, beras, ikan segar, dan bumbu kering adalah bahan pangan, bukan pangan siap saji.','Tim menilai sebuah pasar tradisional yang menjual sayur segar, dan sebuah warung makan yang menyajikan nasi rames di dalam pasar itu.',['7.12']],
+[7,'Unsur SBMKL media pangan menurut bahan adalah...',['Biologi, kimia, dan fisik','Jenis, kepadatan, dan habitat','Fisik, kimia, dan radioaktif','Kimia, gizi, dan cita rasa','Biologi, gizi, dan kemasan'],'Media pangan terdiri atas unsur biologi, kimia, dan fisik. Gizi dan cita rasa bukan unsur SBMKL.','',['7.13']],
+[7,'Pengawasan higiene sanitasi pangan dilakukan pada empat objek, yaitu...',['Tempat, peralatan, penjamah, dan pangan','Tempat, harga, penjamah, dan pangan','Peralatan, kemasan, label, dan pangan','Tempat, peralatan, pembeli, dan pangan','Penjamah, pemasok, label, dan pangan'],'Bahan menebalkan empat objek: tempat, peralatan, penjamah pangan, dan pangan. Pembeli, harga, dan label tidak disebut.','',['7.14']],
+[7,'Objek pengawasan pangan yang bermasalah pada kasus ini adalah...',['Penjamah pangan','Peralatan masak','Tempat pengolahan','Bahan baku pangan','Sarana pembuangan asap'],'Wajan bersih menunjukkan peralatan sudah baik; masalahnya ada pada penjamah pangan yang mengambil makanan dengan tangan telanjang setelah memegang uang.','Di kantin sekolah, penjual menggoreng memakai wajan yang bersih, tetapi mengambil gorengan dengan tangan telanjang setelah memegang uang.',['7.14']],
+[7,'Urutan alur pangan yang harus memenuhi prinsip higiene sanitasi menurut bahan adalah...',['Penerimaan, penyimpanan bahan, pengolahan, penyimpanan matang, distribusi, penyajian','Penerimaan, pengolahan, penyimpanan bahan, distribusi, penyimpanan matang, penyajian','Penyimpanan bahan, penerimaan, pengolahan, penyajian, penyimpanan matang, distribusi','Penerimaan, penyimpanan bahan, penyajian, pengolahan, distribusi, penyimpanan matang','Pengolahan, penerimaan, penyimpanan bahan, penyimpanan matang, penyajian, distribusi'],'Bahan menyusun alur: penerimaan atau pemilihan bahan, penyimpanan bahan, persiapan dan pengolahan, penyimpanan pangan matang, pendistribusian atau pengangkutan, lalu penyajian. Penyajian selalu menjadi langkah akhir.','',['7.15']],
+
+// ===== Bab 8 Sarana dan Vektor =====
+[8,'Kadar maksimum bahan bangunan pada SBMKL sarana dan bangunan paling sedikit ditetapkan untuk...',['Debu total, asbes bebas, dan timah hitam','Radon, merkuri, dan formaldehida (CH2O)','Debu total, gas radon, dan kadmium (Cd)','Asbes bebas, VOC, dan ozon (O3) ruangan','Timah hitam (Pb), nitrat, dan mangan'],'Parameter minimal bahan bangunan: debu total, asbes bebas, dan timah hitam (Pb). Ketiganya juga muncul pada syarat bahan bangunan rumah sehat di slide 5.','',['8.01']],
+[8,'Persyaratan lokasi sarana dan bangunan yang dilanggar rencana ini adalah...',['Jalur tegangan tinggi, tanpa pagar, rawan longsor','Kepadatan hunian, ventilasi, dan pencahayaan','Rasio toilet, CTPS, dan saluran air hujan','Kebisingan, jalur evakuasi, dan alarm bahaya','Bahan bangunan, asbes, dan timah hitam'],'Syarat lokasi sarana dan bangunan: tidak di lokasi rawan longsor, tidak di bekas tempat pembuangan sampah akhir, dibuatkan pagar pembatas, dan tidak berada pada jalur tegangan tinggi. Ketiga pelanggaran itu langsung tergambar di rencana.','Pemerintah desa merencanakan gedung serbaguna di lahan tepat di bawah jalur listrik tegangan tinggi, tanpa pagar pembatas, dan di dekat lereng rawan longsor.',['8.02']],
+[8,'Unsur yang dinilai pada sarana dan bangunan TTU di luar sarana sanitasi menurut bahan mencakup...',['Tangga, jalur evakuasi, sistem peringatan bahaya','Kepemilikan lahan, izin usaha, dan pajak bangunan','Jumlah pengunjung, omzet harian, dan jam buka','Jenis disinfektan, dosis klorin, dan pH air','Merek cat, warna dinding, dan jenis keramik'],'Bangunan dinilai dari atap, lantai, dinding, tangga, ruangan, langit-langit, dan ruangan umum; ditambah pencahayaan, kebisingan, manajemen kebersihan, sistem peringatan bahaya, dan jalur evakuasi.','',['8.03','8.05']],
+[8,'Rasio jumlah toilet di tempat umum menurut bahan adalah...',['1:40 laki-laki dan 1:25 wanita','1:25 laki-laki dan 1:40 wanita','1:20 laki-laki dan 1:15 wanita','1:50 laki-laki dan 1:50 wanita','1:60 laki-laki dan 1:30 wanita'],'Bahan menebalkan sarana sanitasi: toilet luas minimal 2 m², ventilasi 30%, jumlah 1:40 untuk laki-laki dan 1:25 untuk wanita. Pengecoh pertama membalik rasionya.','',['8.04']],
+[8,'Jumlah toilet minimal menurut rasio di bahan adalah...',['5 toilet laki-laki dan 4 toilet wanita','8 toilet laki-laki dan 3 toilet wanita','4 toilet laki-laki dan 5 toilet wanita','5 toilet laki-laki dan 2 toilet wanita','10 toilet laki-laki dan 4 toilet wanita'],'Laki-laki 200 : 40 = 5 toilet; wanita 100 : 25 = 4 toilet. Pilihan 8 dan 3 muncul bila rasio dibalik (200 : 25 dan 100 : 40).','Sebuah gedung pertemuan dirancang untuk 200 pengunjung laki-laki dan 100 pengunjung wanita sekaligus.',['8.04']],
+[8,'SBMKL media vektor dan binatang pembawa penyakit terdiri atas...',['Jenis, kepadatan, dan habitat perkembangbiakan','Fisik, kimia, biologi, dan radioaktif','Jenis, umur, dan jenis kelamin vektor dewasa','Kepadatan, resistensi, dan musim penularan','Habitat, pestisida, dan dosis penyemprotan'],'Bahan menebalkan tiga unsur SBMKL vektor dan binatang pembawa penyakit: jenis, kepadatan, dan habitat perkembangbiakan.','',['8.06']],
+[8,'Ketiga kegiatan itu berturut-turut sesuai dengan unsur SBMKL vektor...',['Jenis, kepadatan, habitat perkembangbiakan','Kepadatan, jenis, habitat perkembangbiakan','Jenis, habitat perkembangbiakan, kepadatan','Habitat perkembangbiakan, jenis, kepadatan','Kepadatan, habitat perkembangbiakan, jenis'],'Mencatat spesies adalah unsur jenis, menghitung jentik per wadah adalah kepadatan, dan mencatat tempayan berjentik adalah habitat perkembangbiakan.','Survei jentik di sebuah sekolah: petugas mencatat spesies nyamuk yang ditemukan, menghitung jumlah jentik per wadah, lalu mencatat lokasi tempayan yang berjentik.',['8.06']],
+[8,'Manakah yang tergolong vektor, bukan binatang pembawa penyakit, menurut bahan?',['Pinjal','Tikus','Keong','Kelelawar','Burung'],'Bahan memisahkan vektor (larva, nyamuk, pinjal, lalat, kecoa) dari binatang pembawa penyakit (tikus, keong, kelelawar).','',['8.07']],
+[8,'Dalam SBMKL, keong digolongkan sebagai...',['Binatang pembawa penyakit','Vektor','Larva vektor','Habitat perkembangbiakan','Kontaminan biologi tanah'],'Bahan mencantumkan keong bersama tikus dan kelelawar sebagai binatang pembawa penyakit, terpisah dari kelompok vektor (larva, nyamuk, pinjal, lalat, kecoa).','Di sebuah daerah endemis schistosomiasis, petugas menemukan banyak keong di parit sekitar permukiman.',['8.08']],
+[8,'Persyaratan kesehatan media vektor dan binatang pembawa penyakit menurut bahan adalah...',['Lingkungan yang tidak memungkinkan vektor berkembang','Penyemprotan pestisida rutin setiap minggu','Pemusnahan hewan liar di sekitar lokasi','Pemasangan perangkap tikus di setiap ruangan','Pemberian kelambu berinsektisida bagi pengguna'],'Persyaratan kesehatannya meliputi kondisi lingkungan yang tidak memungkinkan berkembangnya vektor dan binatang pembawa penyakit; fokusnya pada lingkungan, bukan tindakan kimia rutin.','',['8.09']],
+[8,'Upaya perlindungan bagi kesehatan masyarakat menurut bahan ditujukan terhadap hal berikut, KECUALI...',['Kekurangan gizi pada balita','Pestisida','Radiasi pengion dan non pengion','Gangguan fisika udara','Zat kimia yang berbahaya'],'Lima hal dalam upaya perlindungan kesehatan masyarakat: sampah yang tidak dikelola sesuai persyaratan, zat kimia berbahaya, gangguan fisika udara, radiasi pengion dan non pengion, serta pestisida. Gizi balita tidak termasuk.','',['8.10']],
+
+// ===== Bab 9 Penilaian Laik Sehat =====
+[9,'Dasar penilaian laik sehat tempat-tempat umum menurut bahan adalah SBMKL dalam...',['Permenkes No. 2/2023 yang disesuaikan Permenkes No. 3/2026','Permenkes No. 3/2026 yang menggantikan seluruh Permenkes 2/2023','PP No. 28/2024 yang disesuaikan UU No. 4/1992','UU No. 17/2023 tanpa peraturan pelaksana','PP No. 66/2014 yang disesuaikan Permenkes 3/2026'],'Bahan menebalkan bahwa TTU dinilai berdasarkan SBMKL dalam Permenkes No. 2/2023 yang disesuaikan dengan Permenkes No. 3/2026. Permenkes 2/2023 tidak diganti seluruhnya; lampirannya tetap menjadi rujukan teknis.','',['9.01']],
+[9,'Kritik yang tepat terhadap kesimpulan sanitarian ini menurut bahan adalah...',['Laik sehat harus dinilai terhadap SBMKL dan persyaratan','Penilaian cukup karena lobi mewakili seluruh hotel','Hotel tidak termasuk TTU sehingga tidak perlu dinilai','Penilaian harus dilakukan oleh pengunjung hotel','Laik sehat hanya ditentukan oleh hasil uji air'],'Penilaian laik sehat menilai apakah TTU memenuhi syarat berdasarkan SBMKL dan persyaratan kesehatan, melalui tahapan inspeksi sampai pengujian. Hotel termasuk TTU, dan kesan bersih atau wangi bukan standar.','Seorang sanitarian menilai sebuah hotel dan menyimpulkan hotel itu laik sehat hanya karena lobinya bersih dan wangi.',['9.01']],
+[9,'Urutan tahapan penilaian laik sehat TTU menurut bahan adalah...',['Persiapan, inspeksi, pengukuran, identifikasi risiko, rekomendasi, evaluasi ulang','Inspeksi, persiapan, pengukuran, rekomendasi, identifikasi risiko, evaluasi ulang','Persiapan, pengukuran, inspeksi, identifikasi risiko, evaluasi ulang, rekomendasi','Persiapan, inspeksi, identifikasi risiko, pengukuran, rekomendasi, evaluasi ulang','Persiapan, identifikasi risiko, inspeksi, pengukuran, rekomendasi, evaluasi ulang'],'Urutan di bahan: persiapan, inspeksi, pengukuran atau pengujian, identifikasi risiko, rekomendasi, dan evaluasi ulang. Risiko baru dapat diidentifikasi setelah ada hasil inspeksi dan pengukuran.','',['9.02']],
+[9,'Langkah berikutnya yang tepat menurut tahapan di bahan adalah...',['Menentukan sumber bahaya dan jalur pajanan','Memastikan perbaikan telah dilakukan','Menentukan objek, tujuan, dan instrumen','Mengamati kondisi fisik dan perilaku','Menyusun tindakan koreksi sesuai risiko'],'Inspeksi dan pengukuran sudah selesai, jadi tahap berikutnya adalah identifikasi risiko: menentukan sumber bahaya, jalur pajanan, dan kelompok berisiko. Rekomendasi baru disusun setelah tingkat risiko diketahui.','Tim telah mengamati kondisi sebuah kolam renang umum dan mengambil sampel air; hasilnya E. coli 5 CFU/100 ml.',['9.02']],
+[9,'Pasangan tahap dan kegiatan yang tepat menurut bahan adalah...',['Persiapan: menentukan instrumen; inspeksi: mengamati perilaku pengguna','Persiapan: mengamati perilaku; inspeksi: menentukan instrumen','Persiapan: menguji air; inspeksi: menyusun tindakan koreksi','Persiapan: menentukan jalur pajanan; inspeksi: menguji pangan','Persiapan: memastikan perbaikan; inspeksi: menentukan tujuan'],'Persiapan berisi penentuan objek, tujuan, dan instrumen pemeriksaan; inspeksi berisi pengamatan kondisi fisik, sanitasi, perilaku pengelola, dan pengguna. Pengecoh kedua menukar isi kedua tahap.','',['9.03','9.04']],
+[9,'Menurut tahapan di bahan, langkah yang sesuai berikutnya adalah...',['Melakukan pengujian kualitas air sumur','Menutup rumah makan tanpa pemeriksaan','Memastikan perbaikan telah dilakukan','Menentukan objek dan tujuan pemeriksaan','Menyusun laporan akhir penilaian'],'Setelah inspeksi menimbulkan kecurigaan, tahap pengukuran atau pengujian memeriksa kualitas air, udara, pangan, atau media lain bila diperlukan. Keputusan diambil setelah ada data.','Saat inspeksi sebuah rumah makan, tim mencurigai air sumur yang dipakai untuk memasak tercemar karena letaknya dekat tangki septik.',['9.05']],
+[9,'Tahap identifikasi risiko dalam penilaian laik sehat menentukan...',['Sumber bahaya, jalur pajanan, dan kelompok berisiko','Objek, tujuan, dan instrumen pemeriksaan','Kondisi fisik, sanitasi, dan perilaku pengguna','Tindakan koreksi sesuai tingkat risiko','Kualitas air, udara, dan pangan setempat'],'Identifikasi risiko menentukan sumber bahaya, jalur pajanan, dan kelompok yang berisiko. Objek dan instrumen adalah tahap persiapan, sedangkan tindakan koreksi adalah tahap rekomendasi.','',['9.06']],
+[9,'Tahap dan tujuan kunjungan kedua tim adalah...',['Evaluasi ulang: memastikan perbaikan dan risiko turun','Rekomendasi: menyusun koreksi sesuai tingkat risiko','Persiapan: menentukan objek dan instrumen baru','Inspeksi: mengamati perilaku pengguna terminal','Identifikasi risiko: mencari kelompok berisiko'],'Rekomendasi (tindakan koreksi berdasarkan tingkat risiko) sudah diberikan pada kunjungan pertama. Kunjungan kedua adalah evaluasi ulang untuk memastikan perbaikan telah dilakukan dan risiko berkurang.','Tim telah merekomendasikan pemasangan tutup tempat sampah dan perbaikan saluran limbah di sebuah terminal. Tiga bulan kemudian tim datang kembali untuk memeriksa.',['9.07','9.08']]
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
