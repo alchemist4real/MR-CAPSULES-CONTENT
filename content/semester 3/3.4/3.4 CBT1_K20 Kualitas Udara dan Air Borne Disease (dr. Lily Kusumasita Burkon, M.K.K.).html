@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:196;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Airborne? - Kualitas Udara dan Air Borne Disease (dr. Lily Kusumasita Burkon, M.K.K.)</title>
+<meta name="claude:search" content="Halaman belajar interaktif tentang kualitas udara, polusi udara, baku mutu udara ambien, dan airborne disease. Berisi materi per bab dan bank soal pilihan ganda dengan mode Latihan dan Ujian berwaktu. Mirip modul belajar atau kuis flashcard kedokteran, dengan tema toska terang dan gelap.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Airborne?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Kualitas Udara dan Air Borne Disease · Blok 3.4 Kurikulum Baru · dr. Lily Kusumasita Burkon, M.K.K. · Dept. IKM-IKK FK UNSOED · 8 Desember 2026</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Kualitas Udara</h2>
+<p class="def"><strong>Kualitas udara</strong> adalah gambaran kondisi udara berdasarkan kandungan dan konsentrasi berbagai komponen <strong>fisik, kimia, dan biologis</strong> di dalamnya, serta tingkat kesesuaiannya terhadap kebutuhan kesehatan manusia dan lingkungan.</p>
+<ul>
+<li><strong>Udara</strong>: campuran berbagai gas yang menyelimuti permukaan bumi dan membentuk atmosfer.</li>
+<li>Udara dibutuhkan manusia untuk mempertahankan kehidupan, terutama dalam proses <strong>respirasi dan pertukaran gas</strong> di dalam tubuh.</li>
+</ul>
+
+<h3>Faktor penentu kualitas udara</h3>
+<ol>
+<li>Konsentrasi polutan atau zat pencemar.</li>
+<li>Suhu dan kelembapan udara.</li>
+<li>Pergerakan dan sirkulasi udara.</li>
+<li>Ventilasi dan pertukaran udara.</li>
+<li>Keberadaan mikroorganisme dan alergen.</li>
+<li>Durasi serta intensitas pajanan manusia.</li>
+<li>Karakteristik individu yang menghirup udara tersebut.</li>
+</ol>
+
+<h3>Jenis kualitas udara berdasarkan lokasi</h3>
+<table>
+<tr><th>Jenis</th><th>Lokasi</th><th>Contoh permasalahan</th></tr>
+<tr><td><strong>Ambien</strong> (<em>ambient air quality</em>)</td><td>Luar ruang: kawasan permukiman, jalan raya, kawasan industri, sekolah, ruang terbuka</td><td>Asap kendaraan, emisi industri, pembakaran sampah, kebakaran hutan</td></tr>
+<tr><td><strong>Dalam ruang</strong> (<em>indoor air quality</em>)</td><td>Di dalam bangunan: rumah, ruang kelas, kantor, rumah sakit, kendaraan</td><td>Asap rokok, asap memasak, debu, jamur, bahan kimia pembersih, ventilasi yang tidak memadai</td></tr>
+</table>
+
+<h3>Angka acuan kualitas udara (dalam ruang)</h3>
+<table>
+<tr><th>Parameter</th><th>Nilai</th></tr>
+<tr><td>Suhu udara nyaman</td><td>18-30 °C</td></tr>
+<tr><td>Kelembaban udara</td><td>40-70%</td></tr>
+<tr><td>Konsentrasi SO₂</td><td>tidak &gt; 0,10 ppm/24 jam</td></tr>
+<tr><td>Pertukaran udara</td><td>5 kaki kubik/menit/penghuni</td></tr>
+<tr><td>Konsentrasi CO₂ (sesuai bahan)</td><td>tidak &gt; 100 ppm/8 jam</td></tr>
+<tr><td>Konsentrasi formaldehid</td><td>tidak &gt; 120 mg/m³</td></tr>
+</table>
+<p class="awas">Angka "CO₂ tidak &gt; 100 ppm/8 jam" ditulis apa adanya dari bahan. Nilai ini lebih rendah dari kadar CO₂ udara luar biasa, sehingga kemungkinan yang dimaksud adalah CO. Cek ke pengajar sebelum menghafal angka ini.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Kriteria &amp; Parameter</h2>
+<p>Kriteria udara sehat menjawab pertanyaan "kapan udara dianggap layak dihirup", sedangkan parameter menjelaskan apa yang diukur: <strong>fisik, kimia, dan biologis</strong>.</p>
+
+<h3>Kriteria udara sehat</h3>
+<table>
+<tr><th>Aspek</th><th>Kriteria</th></tr>
+<tr><td>Zat pencemar</td><td>Konsentrasi polutan dalam batas standar kesehatan yang berlaku; tidak mengandung gas beracun pada konsentrasi yang membahayakan; tidak mengandung partikulat dalam jumlah yang menimbulkan risiko kesehatan yang tidak dapat diterima.</td></tr>
+<tr><td>Kondisi ruang</td><td>Sirkulasi dan ventilasi memadai untuk penggunaan ruang tersebut; suhu dan kelembapan sesuai fungsi ruang dan kenyamanan penghuninya.</td></tr>
+<tr><td>Sumber dan agen</td><td>Tidak ada sumber pencemaran yang tidak terkendali; risiko pajanan mikroorganisme dan alergen dapat dikendalikan; tidak ada asap rokok atau pembakaran bahan yang tidak semestinya di dalam ruang.</td></tr>
+</table>
+
+<h3>Parameter fisik</h3>
+<table>
+<tr><th>Parameter</th><th>Indikator</th><th>Pengaruh pada kesehatan</th></tr>
+<tr><td>Suhu</td><td>Tingkat panas atau dinginnya udara</td><td>Kenyamanan dan risiko stres panas atau dingin</td></tr>
+<tr><td>Kelembapan</td><td>Kandungan uap air di udara</td><td>Kelembapan berlebih mendukung pertumbuhan jamur dan tungau</td></tr>
+<tr><td>Kecepatan aliran udara</td><td>Pergerakan udara dalam ruangan</td><td>Kenyamanan dan pertukaran udara</td></tr>
+<tr><td>Pencahayaan</td><td>Intensitas cahaya pada ruang</td><td>Mendukung aktivitas visual; <strong>bukan</strong> ukuran langsung konsentrasi polutan</td></tr>
+<tr><td>Ventilasi</td><td>Pertukaran udara dalam ruang dengan udara luar atau sistem mekanis</td><td>Membantu mengurangi akumulasi polutan dalam ruang</td></tr>
+<tr><td>Partikulat</td><td>Partikel padat atau cair yang melayang di udara</td><td>Dapat masuk ke saluran pernapasan dan menyebabkan inflamasi</td></tr>
+</table>
+
+<h3>Parameter kimia</h3>
+<table>
+<tr><th>Parameter</th><th>Indikator/sumber</th><th>Pengaruh pada kesehatan</th></tr>
+<tr><td>Karbon monoksida (CO)</td><td>Pembakaran tidak sempurna, kendaraan, generator</td><td>Menghambat pengangkutan oksigen oleh hemoglobin</td></tr>
+<tr><td>Karbon dioksida (CO₂)</td><td>Respirasi manusia, pembakaran</td><td>Konsentrasi tinggi dapat menyebabkan gangguan fisiologis; dalam ruang sering dipakai sebagai <strong>indikator tidak langsung kecukupan ventilasi</strong></td></tr>
+<tr><td>Sulfur dioksida (SO₂)</td><td>Pembakaran bahan bakar mengandung sulfur, industri</td><td>Iritasi saluran pernapasan dan bronkokonstriksi</td></tr>
+<tr><td>Nitrogen dioksida (NO₂)</td><td>Kendaraan bermotor dan pembakaran</td><td>Inflamasi saluran pernapasan dan peningkatan kerentanan terhadap infeksi</td></tr>
+<tr><td>Ozon (O₃)</td><td>Polutan sekunder akibat reaksi fotokimia</td><td>Iritasi saluran napas dan penurunan fungsi paru</td></tr>
+<tr><td>VOCs</td><td>Cat, pelarut, bahan bangunan, produk pembersih</td><td>Iritasi, gejala neurologis, efek toksik tertentu</td></tr>
+<tr><td>Hidrogen sulfida (H₂S)</td><td>Pembusukan bahan organik dan proses industri</td><td>Iritasi, gangguan neurologis, toksisitas pada pajanan tinggi</td></tr>
+</table>
+
+<h3>Parameter biologis</h3>
+<ul>
+<li>Bakteri, virus, spora jamur.</li>
+<li>Serbuk sari (<em>pollen</em>).</li>
+<li>Tungau debu rumah dan fragmennya.</li>
+<li>Alergen dari hewan.</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Baku Mutu</h2>
+<p class="def"><strong>Baku mutu udara ambien Indonesia</strong> ditetapkan dalam Lampiran VII PP No. 22 Tahun 2021; acuan global yang dibandingkan adalah rekomendasi <strong>WHO 2021</strong>.</p>
+
+<h3>Standar kualitas udara ambien WHO 2021</h3>
+<table>
+<tr><th>Polutan</th><th>Rekomendasi WHO 2021</th><th>Periode rata-rata</th></tr>
+<tr><td>PM₂.₅</td><td>5 µg/m³</td><td>Tahunan</td></tr>
+<tr><td>PM₂.₅</td><td>15 µg/m³</td><td>24 jam</td></tr>
+<tr><td>PM₁₀</td><td>15 µg/m³</td><td>Tahunan</td></tr>
+<tr><td>PM₁₀</td><td>45 µg/m³</td><td>24 jam</td></tr>
+<tr><td>NO₂</td><td>10 µg/m³</td><td>Tahunan</td></tr>
+<tr><td>NO₂</td><td>25 µg/m³</td><td>24 jam</td></tr>
+<tr><td>O₃</td><td>100 µg/m³</td><td>8 jam (rata-rata maksimum harian)</td></tr>
+<tr><td>SO₂</td><td>40 µg/m³</td><td>24 jam</td></tr>
+<tr><td>CO</td><td>4 mg/m³</td><td>24 jam</td></tr>
+</table>
+<p>Nilai pedoman 24 jam untuk sejumlah polutan menggunakan <strong>persentil ke-99</strong>; ini <strong>bukan</strong> berarti nilai itu boleh dilampaui setiap hari.</p>
+
+<h3>Baku mutu udara ambien Indonesia (PP 22/2021)</h3>
+<table>
+<tr><th>Parameter</th><th>1 jam</th><th>8 jam</th><th>24 jam</th><th>1 tahun</th></tr>
+<tr><td>SO₂</td><td>150</td><td>-</td><td>75</td><td>45</td></tr>
+<tr><td>CO</td><td>10.000</td><td>4.000</td><td>-</td><td>-</td></tr>
+<tr><td>NO₂</td><td>200</td><td>-</td><td>65</td><td>50</td></tr>
+<tr><td>O₃</td><td>150</td><td>100</td><td>-</td><td>-</td></tr>
+<tr><td>PM₁₀</td><td>-</td><td>-</td><td>75</td><td>40</td></tr>
+<tr><td>PM₂.₅</td><td>-</td><td>-</td><td>55</td><td>15</td></tr>
+<tr><td>Timbal (Pb)</td><td>-</td><td>-</td><td>2</td><td>-</td></tr>
+</table>
+<p>Semua angka dalam µg/m³. Tanda "-" berarti tidak ada baku mutu untuk periode tersebut di bahan.</p>
+
+<h3>Indonesia vs WHO</h3>
+<table>
+<tr><th>Contoh</th><th>Indonesia</th><th>WHO 2021</th></tr>
+<tr><td>PM₂.₅ tahunan</td><td>15 µg/m³</td><td>5 µg/m³</td></tr>
+<tr><td>PM₂.₅ 24 jam</td><td>55 µg/m³</td><td>15 µg/m³</td></tr>
+<tr><td>NO₂ 24 jam</td><td>65 µg/m³</td><td>25 µg/m³</td></tr>
+<tr><td>O₃ 8 jam</td><td>100 µg/m³</td><td>100 µg/m³</td></tr>
+</table>
+<p class="klinis">Baku mutu tahunan PM₂.₅ Indonesia (15 µg/m³) tiga kali rekomendasi WHO (5 µg/m³). Udara yang "memenuhi baku mutu nasional" belum tentu memenuhi pedoman WHO; perbedaan ini penting dalam diskusi kesehatan masyarakat dan kebijakan pengendalian polusi.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Polusi Udara</h2>
+<p class="def"><strong>Polusi udara</strong> adalah kondisi ketika udara terkontaminasi oleh zat atau agen fisik, kimia, maupun biologis dalam konsentrasi atau keadaan yang berpotensi membahayakan kesehatan manusia, makhluk hidup, maupun lingkungan.</p>
+<p>Polusi udara dapat terjadi di luar maupun di dalam ruangan, dan polutan dapat berasal dari aktivitas manusia ataupun proses alami.</p>
+
+<h3>A. Berdasarkan sumber</h3>
+<table>
+<tr><th>Jenis</th><th>Asal</th><th>Contoh</th></tr>
+<tr><td><strong>Antropogenik</strong></td><td>Aktivitas manusia</td><td>Asap kendaraan bermotor, industri dan pembangkit listrik, pembakaran sampah, kebakaran hutan dan lahan akibat aktivitas manusia, konstruksi dan pertambangan, pembakaran bahan bakar rumah tangga</td></tr>
+<tr><td><strong>Alami</strong></td><td>Proses alam</td><td>Letusan gunung berapi, debu akibat badai, kebakaran vegetasi alami, serbuk sari tumbuhan, gas dari proses pembusukan alami</td></tr>
+</table>
+
+<h3>B. Berdasarkan lokasi</h3>
+<ol>
+<li><strong>Luar ruang</strong> (<em>ambient air pollution</em>): terjadi di lingkungan terbuka. Sumber utama: transportasi, industri, pembakaran biomassa, pembangkit listrik, kegiatan konstruksi.</li>
+<li><strong>Dalam ruang</strong> (<em>household/indoor air pollution</em>): terjadi di rumah, sekolah, kantor, rumah sakit, dan bangunan lain. Sumbernya:
+<ul>
+<li>Asap rokok dan asap rokok pasif.</li>
+<li>Asap pembakaran kayu, arang, minyak tanah, dan bahan bakar padat.</li>
+<li>Asap kompor dan kegiatan memasak.</li>
+<li>Debu dan tungau; jamur akibat kelembapan.</li>
+<li>Bahan kimia dari cat, perekat, dan produk pembersih.</li>
+<li>Emisi dari furnitur dan material bangunan.</li>
+<li>Radon pada lokasi tertentu.</li>
+</ul></li>
+</ol>
+
+<h3>C. Berdasarkan bentuk polutan</h3>
+<table>
+<tr><th>Kelompok</th><th>Contoh</th><th>Karakteristik</th></tr>
+<tr><td>Partikulat</td><td>PM₂.₅, PM₁₀, debu, jelaga</td><td>Partikel padat atau cair yang melayang di udara</td></tr>
+<tr><td>Gas anorganik</td><td>CO, CO₂, SO₂, NO₂, O₃</td><td>Gas yang dapat menimbulkan efek toksik atau iritasi</td></tr>
+<tr><td>Senyawa organik</td><td>Benzena, formaldehida, VOCs</td><td>Dapat berasal dari bahan bakar, pelarut, cat, material bangunan</td></tr>
+<tr><td>Logam berat</td><td>Timbal, merkuri, kadmium</td><td>Dapat menimbulkan efek toksik sistemik</td></tr>
+<tr><td>Agen biologis</td><td>Virus, bakteri, spora jamur, serbuk sari</td><td>Dapat menyebabkan infeksi atau reaksi alergi</td></tr>
+</table>
+
+<h3>Faktor yang memengaruhi tingkat polusi udara</h3>
+<table>
+<tr><th>Kelompok</th><th>Faktor</th></tr>
+<tr><td>Sumber emisi</td><td>Jumlah dan jenis sumber emisi; jumlah kendaraan dan kepadatan lalu lintas; aktivitas industri; penggunaan bahan bakar</td></tr>
+<tr><td>Cuaca dan alam</td><td>Kecepatan dan arah angin; suhu dan kelembapan; curah hujan; kondisi topografi</td></tr>
+<tr><td>Manusia dan bangunan</td><td>Jarak manusia dari sumber pencemar; kondisi ventilasi bangunan</td></tr>
+</table>
+<p>Pengelompokan tiga baris di atas dibuat untuk memudahkan hafalan; bahan menyebut kesepuluh faktor sebagai satu daftar.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Airborne Disease</h2>
+<p class="def"><strong>Penyakit akibat polusi udara</strong> disebut juga <strong>airborne disease</strong>: penyakit bawaan udara, yaitu penyakit yang disebabkan oleh patogen dan ditularkan melalui udara dalam bentuk partikel kecil, dalam waktu dan jarak tertentu.</p>
+<table>
+<tr><th>Agen</th><th>Contoh</th></tr>
+<tr><td>Infeksius</td><td>Bakteri, virus, jamur</td></tr>
+<tr><td>Non infeksius</td><td>Debu, silika, asbes, senyawa kimia, dll.</td></tr>
+</table>
+<p>Jenis polutan udara yang penting dalam kesehatan: <strong>PM, CO, SO₂, NO₂, O₃, dan VOCs</strong> (dibahas di bab Polutan Utama).</p>
+
+<h3>Mekanisme pajanan polusi udara pada manusia</h3>
+<ul>
+<li><strong>Inhalasi</strong> (pernapasan): jalur utama untuk polutan udara.</li>
+<li><strong>Deposisi</strong> partikel pada mukosa dan permukaan saluran pernapasan.</li>
+<li><strong>Absorpsi</strong> gas atau partikel tertentu melalui paru.</li>
+<li>Masuk ke <strong>sirkulasi darah</strong> untuk polutan atau komponennya yang dapat melewati sawar paru.</li>
+</ul>
+
+<h3>Airborne transmission pathway: tiga fase</h3>
+<ol class="flow">
+<li>Release Phase<small>Ditentukan oleh agen infeksius, sifat partikel, dan jumlah partikel</small></li>
+<li>Fate, Transport, and Exposure Phase<small>Ditentukan oleh sifat partikel, agen infeksius, lingkungan, dan reseptor (host)</small></li>
+<li>Infection Phase<small>Ditentukan oleh sifat partikel, agen infeksius, dan reseptor (host)</small></li>
+</ol>
+<p>Pada skema, faktor <strong>lingkungan</strong> tercantum sebagai penentu di fase perpindahan dan pajanan; faktor <strong>host</strong> tercantum di fase pajanan dan fase infeksi.</p>
+
+<h3>Airborne transmission pathway: alur penularan</h3>
+<ol class="flow">
+<li>Host asal<small>Mengeluarkan partikel infeksius</small></li>
+<li>Udara<small>Partikel berpindah melalui udara</small></li>
+<li>Inhalasi<small>Partikel terhirup</small></li>
+<li>Host baru<small>Menjadi sakit</small></li>
+</ol>
+
+<h3>Penyakit infeksi yang ditularkan lewat udara</h3>
+<table>
+<tr><th>Agen</th><th>Organisme (penyakit)</th></tr>
+<tr><td>Bakteri</td><td><em>Mycobacterium tuberculosis</em> (tuberkulosis), <em>Bordetella pertussis</em> (pertusis), <em>Neisseria meningitidis</em> (meningitis), <em>Diplococcus pneumoniae</em> (pneumonia)</td></tr>
+<tr><td>Virus</td><td>Varicella zoster (chickenpox), measles virus (rubeola), mumps virus (parotitis), rubella virus (German measles), avian paramyxovirus (Newcastle disease), influenza dan parainfluenza virus (influenza), coronavirus (Covid-19)</td></tr>
+<tr><td>Fungi</td><td><em>Histoplasma capsulatum</em> (histoplasmosis), <em>Aspergillus fumigatus</em> dan <em>A. flavus</em> (aspergillosis), <em>Coccidioides immitis</em> dan <em>C. posadasii</em> (coccidioidomycosis)</td></tr>
+</table>
+<p class="awas">Jangan tertukar: measles = rubeola (campak), sedangkan rubella = German measles. Mumps = parotitis.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Agen, Lingkungan, Host</h2>
+<p>Penyebaran dan dampak airborne disease dipengaruhi tiga kelompok faktor: <strong>agen</strong> (infeksius dan non infeksius), <strong>lingkungan</strong>, dan <strong>host</strong>.</p>
+<table>
+<tr><th>Kelompok</th><th>Faktor</th></tr>
+<tr><td>Agen (infeksius &amp; non infeksius)</td><td>Ukuran, jumlah (PPM); patogenisitas, virulensi; sifat fisik &amp; kimiawi</td></tr>
+<tr><td>Lingkungan</td><td>Kecepatan &amp; arah angin, turbulensi, kelembaban, suhu, radiasi, jarak</td></tr>
+<tr><td>Host</td><td>Reseptor, aktivitas, status imunitas</td></tr>
+</table>
+
+<h3>Agen: partikel fisik</h3>
+<table>
+<tr><th>Ukuran</th><th>Golongan</th></tr>
+<tr><td>≤ 5 µm</td><td>Aerodinamis</td></tr>
+<tr><td>&gt; 5 µm</td><td>Droplet</td></tr>
+</table>
+<p>Jumlah: bakteri dan fungi secara umum ada di udara sebanyak 10³ sampai 10⁴ per m³.</p>
+<p>Agen fisik lain dan akibatnya:</p>
+<ul>
+<li>Kebisingan → polusi suara.</li>
+<li>Suhu panas → heat stroke.</li>
+<li>Sinar ultraviolet → kanker kulit.</li>
+<li>Radiasi → karsinogenik, teratogenik, mutasi genetik (contoh: Chernobyl).</li>
+</ul>
+
+<h3>Lingkungan</h3>
+<ul>
+<li>Patogen lebih mudah menyebar apabila ada <strong>aliran udara dan turbulensi</strong>.</li>
+<li>Patogen lebih mudah menyebar pada <strong>suhu dan kelembaban</strong> yang sesuai dengan lingkungan hidupnya.</li>
+<li><strong>Jarak</strong>: semakin dekat, semakin mudah menyebar.</li>
+<li>Patogen dapat <strong>menempel pada permukaan benda</strong>.</li>
+</ul>
+
+<h3>Host</h3>
+<ul>
+<li>Fungsi respirasi.</li>
+<li>Jumlah reseptor / jumlah populasi.</li>
+<li>Status kesehatan host: usia, jenis kelamin, status gizi, status imunitas.</li>
+</ul>
+<p class="klinis">Lansia bergizi kurang dengan imunitas menurun yang tinggal di ruang padat dan pengap memiliki tiga faktor sekaligus: host rentan, jarak dekat, dan aliran udara buruk yang membuat partikel menumpuk.</p>
+</section>
+
+<section class="ch" data-ch="7">
+<h2>Polutan Utama</h2>
+<p>Enam polutan udara yang penting dalam kesehatan: PM, CO, SO₂, NO₂, O₃, VOCs.</p>
+
+<h3>A. Particulate Matter (PM)</h3>
+<p class="def"><strong>Particulate Matter</strong>: campuran partikel padat dan cair yang melayang di udara, berasal dari debu, asap, pembakaran bahan bakar, kegiatan industri, dan reaksi kimia di atmosfer.</p>
+<table>
+<tr><th>Kelompok</th><th>Diameter aerodinamik</th><th>Tempat deposisi</th><th>Dampak</th></tr>
+<tr><td>PM₁₀</td><td>≤ 10 µm</td><td>Hidung, faring, trakea, dan saluran napas lebih distal</td><td>Iritasi, batuk, inflamasi</td></tr>
+<tr><td>PM₂.₅</td><td>≤ 2,5 µm</td><td>Bronkiolus dan alveolus; sebagian komponen masuk sirkulasi</td><td>Inflamasi sistemik, gangguan kardiovaskular dan respirasi</td></tr>
+</table>
+<p>Prinsipnya: partikel yang lebih kecil dapat mencapai bagian paru yang lebih dalam.</p>
+
+<h3>B. Karbon monoksida (CO)</h3>
+<ul>
+<li>Gas <strong>tidak berwarna, tidak berbau, tidak berasa</strong>.</li>
+<li>Kompetitor O₂ pada ikatan dengan Hb: O₂Hb + CO → COHb + O₂, sehingga perfusi oksigen dalam tubuh terganggu (pengangkutan oksigen oleh hemoglobin terhambat).</li>
+<li>Afinitas CO terhadap Hb (membentuk COHb) hingga <strong>200 kali</strong> lebih kuat → hipoksia jaringan.</li>
+<li>Gas toksik → dapat menyebabkan mati lemas.</li>
+<li>Sumber: pembakaran tidak sempurna bahan bakar, kendaraan bermotor, generator atau mesin berbahan bakar, kompor dan pemanas berbahan bakar, kebakaran di ruang tertutup.</li>
+</ul>
+
+<h3>C. Sulfur dioksida (SO₂)</h3>
+<ul>
+<li>Terutama dihasilkan dari pembakaran bahan bakar yang mengandung sulfur dan beberapa proses industri.</li>
+<li>Sumber: alami (gunung berapi, dekomposisi) dan buatan (sisa pembakaran).</li>
+<li>Sifat: tidak berwarna, iritatif, korosif, karsinogenik. Korosif pada bangunan → <strong>hujan asam</strong>.</li>
+<li>Dampak kesehatan: iritasi hidung dan tenggorokan, batuk, <strong>bronkokonstriksi</strong>, memperberat asma, gangguan pernapasan pada individu rentan.</li>
+</ul>
+
+<h3>D. Nitrogen dioksida (NO₂)</h3>
+<ul>
+<li>Gas hasil pembakaran <strong>bersuhu tinggi</strong>, terutama dari kendaraan bermotor, pembangkit listrik, dan kegiatan industri.</li>
+<li>Sumber: udara bebas; berada dalam bentuk N₂O pada polusi udara, dan NO₂ pada hasil pembakaran kendaraan bermotor.</li>
+<li>Toksik: <strong>50 ppm</strong> → bronkiolitis dan pneumonia; <strong>500 ppm</strong> → keracunan dan kematian.</li>
+<li>Dampak kesehatan: inflamasi saluran pernapasan, penurunan fungsi paru, memperberat asma, meningkatkan kerentanan terhadap infeksi saluran pernapasan.</li>
+</ul>
+
+<h3>E. Ozon (O₃)</h3>
+<ul>
+<li>Ozon di lapisan troposfer merupakan <strong>polutan sekunder</strong>.</li>
+<li>Terbentuk melalui reaksi fotokimia antara nitrogen oksida (NOx) dan VOCs dengan bantuan sinar matahari.</li>
+<li>Dampak kesehatan: iritasi saluran napas, batuk dan nyeri saat menarik napas dalam, penurunan fungsi paru sementara, memperburuk asma, meningkatkan respons inflamasi saluran napas.</li>
+</ul>
+<p class="awas">Bedakan: ozon di <strong>stratosfer</strong> membantu menyerap radiasi ultraviolet, sedangkan ozon di dekat permukaan bumi adalah polutan yang membahayakan kesehatan.</p>
+
+<h3>F. Volatile Organic Compounds (VOCs)</h3>
+<ul>
+<li>Kelompok senyawa organik yang <strong>mudah menguap pada suhu ruang</strong>.</li>
+<li>Contoh: benzena, formaldehida, toluena, xilena, pelarut organik.</li>
+<li>Sumber: cat, lem, bahan pembersih, bahan bakar, material bangunan.</li>
+<li>Dampak bergantung pada jenis senyawa dan dosis pajanan: iritasi mata dan saluran napas, sakit kepala, hingga efek toksik organ tertentu.</li>
+<li><strong>Benzena</strong> diketahui bersifat karsinogenik.</li>
+</ul>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k20-kualitas-udara-airborne',bab:['Kualitas Udara','Kriteria & Parameter','Baku Mutu','Polusi Udara','Airborne Disease','Agen, Lingkungan, Host','Polutan Utama']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1: Kualitas Udara =====
+[1,'Pernyataan yang sesuai bahan tentang udara adalah...',['Campuran gas pembentuk atmosfer, dibutuhkan untuk respirasi','Gas oksigen murni pembentuk atmosfer, dibutuhkan untuk respirasi','Campuran gas di permukaan laut, dibutuhkan untuk termoregulasi','Campuran uap air pembentuk awan, dibutuhkan untuk hidrasi tubuh','Campuran gas di stratosfer, dibutuhkan untuk menyerap radiasi'],'Udara adalah campuran berbagai gas yang menyelimuti bumi dan membentuk atmosfer, dibutuhkan terutama untuk respirasi dan pertukaran gas. Udara bukan satu gas tunggal, dan fungsi menyerap radiasi adalah sifat ozon stratosfer, bukan definisi udara.','',['1.01','1.02']],
+[1,'Kualitas udara menggambarkan kondisi udara berdasarkan kandungan dan konsentrasi komponen...',['Fisik, kimia, dan biologis','Fisik, kimia, dan radioaktif','Kimia dan biologis saja','Gas, cair, dan padat','Organik dan anorganik'],'Definisi bahan menyebut tiga komponen: fisik, kimia, dan biologis, serta kesesuaiannya bagi kesehatan manusia dan lingkungan. Polutan sering dibayangkan hanya debu dan gas, padahal mikroorganisme dan alergen (komponen biologis) juga bagian kualitas udara; radioaktif tidak disebut sebagai komponen dalam definisi.','',['1.03']],
+[1,'Menurut definisi kualitas udara di bahan, unsur yang terlewat dari penilaiannya adalah...',['Komponen biologis dan kesesuaian bagi kesehatan','Komponen radioaktif dan kadar mineral udara','Tekanan atmosfer dan ketinggian tempat ruang','Intensitas cahaya dan tingkat kebisingan di ruang','Warna dinding dan luas lantai per penghuni'],'Kualitas udara dinilai dari komponen fisik, kimia, dan biologis sekaligus tingkat kesesuaiannya terhadap kebutuhan kesehatan manusia dan lingkungan. Debu (fisik) dan gas (kimia) sudah diukur, sehingga yang terlewat adalah komponen biologis dan penilaian kesesuaiannya bagi kesehatan.','Seorang mahasiswa menilai udara kelasnya hanya dari kadar debu dan kadar gas, lalu langsung menyimpulkan bahwa kualitas udaranya baik.',['1.03']],
+[1,'Faktor penentu kualitas udara menurut bahan adalah berikut, KECUALI...',['Intensitas pencahayaan ruang','Durasi dan intensitas pajanan','Karakteristik individu penghirup','Mikroorganisme dan alergen','Ventilasi dan pertukaran udara'],'Tujuh faktor penentu di bahan: konsentrasi polutan, suhu dan kelembapan, sirkulasi, ventilasi, mikroorganisme dan alergen, durasi/intensitas pajanan, serta karakteristik individu. Pencahayaan disebut pada tabel parameter fisik justru sebagai hal yang bukan ukuran langsung konsentrasi polutan.','',['1.04']],
+[1,'Ruang kelas, kantor, rumah sakit, dan kendaraan termasuk lokasi kualitas udara jenis...',['Dalam ruang (indoor air quality)','Ambien (ambient air quality)','Emisi (emission air quality)','Troposfer (tropospheric air)','Atmosfer bebas (free air quality)'],'Bahan menggolongkan rumah, ruang kelas, kantor, rumah sakit, dan kendaraan sebagai kualitas udara dalam ruang. Ambien adalah kualitas udara luar ruang, misalnya permukiman, jalan raya, dan kawasan industri.','',['1.05']],
+[1,'Jenis kualitas udara yang sedang dinilai adalah...',['Ambien, karena berada di lingkungan luar ruang','Dalam ruang, karena dekat dengan rumah permukiman','Dalam ruang, karena menyangkut rumah warga','Ambien, karena sumber pencemarnya alami','Emisi, karena berasal dari sumber tetap'],'Jalan raya dan kawasan permukiman di luar bangunan termasuk kualitas udara ambien; asap kendaraan dan pembakaran sampah adalah contoh masalahnya. Kedekatan dengan rumah tidak menjadikannya udara dalam ruang, karena yang diukur adalah udara di luar bangunan.','Dinas kesehatan mengukur udara di tepi jalan raya dan di kawasan permukiman yang dekat dengan tempat pembakaran sampah terbuka.',['1.05','1.06']],
+[1,'Contoh permasalahan kualitas udara dalam ruang menurut bahan adalah...',['Asap memasak dan bahan kimia pembersih','Emisi industri dan kebakaran hutan','Asap kendaraan dan pembakaran sampah','Kebakaran hutan dan asap kendaraan','Pembakaran sampah dan emisi kawasan industri'],'Masalah udara dalam ruang di bahan: asap rokok, asap memasak, debu, jamur, bahan kimia pembersih, dan ventilasi yang tidak memadai. Keempat pilihan lain adalah contoh masalah udara ambien.','',['1.06']],
+[1,'Rentang suhu udara nyaman dan kelembaban udara menurut bahan adalah...',['18-30 °C dan 40-70%','20-25 °C dan 40-70%','18-30 °C dan 30-60%','16-28 °C dan 50-80%','22-32 °C dan 40-60%'],'Bahan menyebut suhu nyaman 18-30 °C dan kelembaban 40-70%. Pengecoh lain hanya menggeser salah satu batas.','',['1.07']],
+[1,'Parameter yang berada di luar rentang acuan bahan adalah...',['Suhu, karena melewati 30 °C','Kelembaban, karena melewati 60%','Keduanya, karena melewati batas','Tidak ada, keduanya dalam rentang','Kelembaban, karena kurang dari 70%'],'Acuan bahan: suhu 18-30 °C dan kelembaban 40-70%. Suhu 33 °C melewati batas atas, sedangkan kelembaban 65% masih di dalam rentang 40-70%.','Ruang kuliah tercatat bersuhu 33 °C dengan kelembaban 65% pada siang hari.',['1.07']],
+[1,'Menurut bahan, konsentrasi SO₂ pada udara yang baik tidak boleh melebihi...',['0,10 ppm/24 jam','0,10 ppm/8 jam','1,0 ppm/24 jam','100 ppm/8 jam','0,01 ppm/24 jam'],'Daftar kualitas udara di bahan mencantumkan SO₂ tidak lebih dari 0,10 ppm/24 jam. Angka 100 ppm/8 jam adalah batas yang ditulis untuk gas lain pada daftar yang sama.','',['1.08']],
+[1,'Kebutuhan pertukaran udara yang disebut dalam bahan adalah...',['5 kaki kubik/menit/penghuni','5 kaki kubik/jam/penghuni','10 kaki kubik/menit/penghuni','50 kaki kubik/menit/ruang','0,5 kaki kubik/menit/penghuni'],'Bahan menyebut pertukaran udara 5 kaki kubik per menit per penghuni; satuannya per menit dan per orang, bukan per jam atau per ruang. Pada daftar yang sama juga tercantum formaldehid tidak lebih dari 120 mg/m³.','',['1.08']],
+// ===== Bab 2: Kriteria & Parameter =====
+[2,'Kriteria udara sehat terkait partikulat menurut bahan adalah...',['Tidak menimbulkan risiko yang tak dapat diterima','Kadarnya cukup lebih rendah dari kadar di luar ruang','Hanya PM₁₀ yang perlu dibatasi, PM₂.₅ diabaikan','Kadarnya boleh tinggi asalkan ventilasi memadai','Kadarnya dinilai dari intensitas pencahayaan ruang'],'Kriteria bahan: udara sehat tidak mengandung partikulat dalam jumlah yang menimbulkan risiko kesehatan yang tidak dapat diterima. Ventilasi yang baik adalah kriteria terpisah dan tidak membenarkan kadar partikulat yang tinggi.','',['2.01']],
+[2,'Menurut kriteria udara sehat, suhu dan kelembapan ruang yang baik adalah yang...',['Sesuai fungsi ruang dan kenyamanan penghuni','Sama persis untuk semua jenis ruangan','Mengikuti suhu dan kelembapan udara luar','Serendah mungkin agar patogen tidak hidup','Ditentukan oleh jumlah lampu di dalam ruangan'],'Kriteria bahan: suhu dan kelembapan sesuai dengan fungsi ruang dan kenyamanan penghuninya. Jadi standarnya bergantung pada penggunaan ruang, bukan satu angka untuk semua ruang.','',['2.02']],
+[2,'Kriteria udara sehat yang dilanggar adalah...',['Bebas asap rokok dan pembakaran di dalam ruang','Sirkulasi dan ventilasi memadai untuk ruang itu','Suhu sesuai fungsi ruang dan kenyamanan','Kelembapan sesuai kenyamanan penghuni ruang','Pencahayaan cukup untuk aktivitas visual'],'Salah satu kriteria udara sehat adalah tidak ada asap rokok atau pembakaran bahan yang tidak semestinya di dalam ruang. Ventilasi dan suhu sudah terpenuhi, sehingga pelanggarannya ada pada asap rokok.','Ruang tunggu puskesmas berventilasi baik dan suhunya nyaman, tetapi beberapa pengunjung merokok di pojok ruangan.',['2.02']],
+[2,'Dua kriteria udara sehat yang paling jelas tidak terpenuhi adalah...',['Ventilasi memadai dan alergen terkendali','Bebas asap rokok dan bebas dari gas beracun','Pencahayaan cukup dan suhu yang nyaman','Kadar SO₂ dan NO₂ di bawah standar','Bebas logam berat dan bebas partikulat'],'Jendela yang tidak pernah dibuka berarti sirkulasi dan ventilasi tidak memadai, sedangkan jamur pada ruang lembap adalah sumber alergen yang tidak terkendali. Tidak ada keterangan tentang asap, gas, atau logam pada kasus ini.','Gudang arsip sebuah kantor lembap, dindingnya berjamur, dan jendelanya tidak pernah dibuka. Pegawai yang bekerja di sana sering bersin.',['2.02']],
+[2,'Pengaruh kelembapan berlebih terhadap kesehatan menurut tabel parameter fisik adalah...',['Mendukung pertumbuhan jamur dan tungau','Meningkatkan risiko stres panas pada tubuh','Menghambat pengangkutan oksigen darah','Mengurangi akumulasi polutan ruang','Mengganggu aktivitas visual penghuni'],'Tabel bahan: kelembapan berlebih dapat mendukung pertumbuhan jamur dan tungau. Stres panas atau dingin adalah pengaruh parameter suhu, dan mengurangi akumulasi polutan adalah peran ventilasi.','',['2.03']],
+[2,'Parameter fisik yang berperan membantu mengurangi akumulasi polutan dalam ruang adalah...',['Ventilasi','Pencahayaan','Kelembapan','Suhu','Partikulat'],'Ventilasi, yaitu pertukaran udara dalam ruang dengan udara luar atau sistem mekanis, membantu mengurangi akumulasi polutan. Partikulat justru polutannya, dan kelembapan berlebih malah mendukung jamur.','',['2.04']],
+[2,'Pernyataan yang sesuai tabel parameter fisik adalah...',['Pencahayaan bukan ukuran langsung kadar polutan','Partikulat hanya terdiri atas partikel padat','Pencahayaan dipakai untuk mengukur partikulat','Partikulat tidak memicu inflamasi saluran napas','Kecepatan aliran udara mengukur kadar polutan'],'Tabel bahan menyebut pencahayaan mendukung aktivitas visual dan bukan ukuran langsung konsentrasi polutan. Partikulat adalah partikel padat atau cair yang dapat masuk saluran napas dan menyebabkan inflamasi.','',['2.05','2.06']],
+[2,'Menurut tabel parameter kimia, sumber CO₂ di udara adalah...',['Respirasi manusia dan pembakaran','Pembusukan bahan organik dan industri','Cat, pelarut, dan produk pembersih','Reaksi fotokimia di udara luar ruang','Bahan bakar yang mengandung sulfur'],'CO₂ berasal dari respirasi manusia dan pembakaran. Pembusukan bahan organik adalah sumber H₂S, cat dan pelarut adalah sumber VOCs, reaksi fotokimia membentuk ozon, dan bahan bakar bersulfur menghasilkan SO₂.','',['2.07']],
+[2,'Interpretasi paling tepat menurut bahan adalah...',['Ventilasi ruang tidak mencukupi jumlah penghuni','Ada sumber pembakaran tidak sempurna tersembunyi','Terjadi reaksi fotokimia di dalam ruang rapat','Ada pembusukan bahan organik di dalam ruang','Kelembapan ruang sedang mendukung jamur'],'Dalam ruang, CO₂ sering dipakai sebagai indikator tidak langsung kecukupan ventilasi. Tanpa sumber pembakaran, kenaikan CO₂ berasal dari respirasi banyak orang yang tidak diimbangi pertukaran udara.','Sensor di ruang rapat menunjukkan kadar CO₂ terus naik selama rapat 3 jam yang diikuti 30 peserta. Tidak ada kompor, genset, atau sumber pembakaran lain di ruangan.',['2.07']],
+[2,'Parameter kimia yang berasal dari pembusukan bahan organik dan proses industri, dengan efek iritasi dan gangguan neurologis, adalah...',['Hidrogen sulfida (H₂S)','Karbon dioksida (CO₂)','Ozon (O₃)','Nitrogen dioksida (NO₂)','Karbon monoksida (CO)'],'Tabel bahan: H₂S berasal dari pembusukan bahan organik dan proses industri, menyebabkan iritasi, gangguan neurologis, dan toksisitas pada pajanan tinggi. VOCs juga dapat menimbulkan gejala neurologis, tetapi sumbernya cat, pelarut, dan bahan bangunan.','',['2.08']],
+[2,'Yang termasuk parameter biologis kualitas udara menurut bahan adalah...',['Tungau debu rumah dan fragmennya','Formaldehida dari perabot baru','Jelaga dari pembakaran bahan bakar','Timbal dari bahan bakar kendaraan','Radon yang keluar dari tanah'],'Parameter biologis di bahan: bakteri, virus, spora jamur, serbuk sari, tungau debu rumah dan fragmennya, serta alergen hewan. Formaldehida, timbal, dan radon adalah zat kimia, sedangkan jelaga adalah partikulat.','',['2.09']],
+// ===== Bab 3: Baku Mutu =====
+[3,'Rekomendasi WHO 2021 untuk PM₂.₅ rata-rata 24 jam adalah...',['15 µg/m³','5 µg/m³','25 µg/m³','45 µg/m³','55 µg/m³'],'WHO 2021 merekomendasikan PM₂.₅ 15 µg/m³ untuk 24 jam dan 5 µg/m³ untuk rata-rata tahunan. Angka 55 µg/m³ adalah baku mutu 24 jam Indonesia.','',['3.01']],
+[3,'Rekomendasi WHO 2021 untuk PM₁₀ adalah...',['15 µg/m³ tahunan dan 45 µg/m³ per 24 jam','5 µg/m³ tahunan dan 15 µg/m³ per 24 jam','40 µg/m³ tahunan dan 75 µg/m³ per 24 jam','10 µg/m³ tahunan dan 25 µg/m³ per 24 jam','15 µg/m³ tahunan dan 55 µg/m³ per 24 jam'],'WHO 2021: PM₁₀ 15 µg/m³ tahunan dan 45 µg/m³ per 24 jam. Pasangan 40 dan 75 adalah baku mutu PM₁₀ Indonesia, sedangkan 5 dan 15 adalah angka WHO untuk PM₂.₅.','',['3.02']],
+[3,'Rekomendasi WHO 2021 untuk NO₂ rata-rata tahunan adalah...',['10 µg/m³','25 µg/m³','40 µg/m³','50 µg/m³','65 µg/m³'],'WHO 2021: NO₂ 10 µg/m³ tahunan dan 25 µg/m³ per 24 jam. Angka 50 µg/m³ adalah baku mutu tahunan NO₂ Indonesia.','',['3.03']],
+[3,'Untuk ozon, WHO 2021 merekomendasikan 100 µg/m³ sebagai...',['Rata-rata maksimum harian 8 jam','Rata-rata tahunan seluruh pengukuran','Rata-rata 24 jam pada persentil ke-99','Rata-rata 1 jam pada siang terik','Nilai puncak 15 menit dalam sehari'],'Bahan menyebut WHO merekomendasikan O₃ 100 µg/m³ sebagai rata-rata maksimum harian 8 jam. Periode 1 jam ada pada baku mutu Indonesia (150 µg/m³), bukan pada tabel WHO.','',['3.04']],
+[3,'Pasangan rekomendasi WHO 2021 (rata-rata 24 jam) yang benar adalah...',['SO₂ 40 µg/m³ dan CO 4 mg/m³','SO₂ 75 µg/m³ dan CO 4 mg/m³','SO₂ 40 µg/m³ dan CO 4 µg/m³','SO₂ 150 µg/m³ dan CO 10 mg/m³','SO₂ 45 µg/m³ dan CO 40 mg/m³'],'WHO 2021: SO₂ 40 µg/m³ dan CO 4 mg/m³, keduanya rata-rata 24 jam. Perhatikan satuan CO adalah miligram, bukan mikrogram; SO₂ 75 µg/m³ adalah baku 24 jam Indonesia.','',['3.04']],
+[3,'Nilai pedoman 24 jam WHO untuk sejumlah polutan memakai persentil ke-99. Maknanya menurut bahan adalah...',['Nilai itu bukan izin untuk dilampaui setiap hari','Nilai itu boleh dilampaui 99 hari tiap tahun','Nilai itu berlaku untuk 99% penduduk saja','Nilai itu hanya berlaku di 99 kota besar di dunia','Nilai itu boleh 99% lebih tinggi dari tahunan'],'Bahan menegaskan bahwa penggunaan persentil ke-99 tidak berarti nilai tersebut boleh dilampaui setiap hari. Persentil adalah cara statistik menyusun pedoman, bukan kuota hari atau penduduk.','',['3.05']],
+[3,'Baku mutu udara ambien Indonesia yang dikutip bahan tercantum dalam...',['Lampiran VII PP No. 22 Tahun 2021','Lampiran VII PP No. 41 Tahun 1999','Lampiran I PP No. 22 Tahun 2021','Lampiran VII UU No. 32 Tahun 2009','Lampiran II Permenkes No. 22 Tahun 2021'],'Bahan menyebut baku mutu udara ambien Indonesia berdasarkan Lampiran VII PP No. 22 Tahun 2021. Pengecoh lain mengubah nomor lampiran, jenis, atau tahun peraturan.','',['3.06']],
+[3,'Baku mutu SO₂ Indonesia untuk waktu pengukuran 24 jam adalah...',['75 µg/m³','150 µg/m³','45 µg/m³','40 µg/m³','65 µg/m³'],'SO₂ Indonesia: 150 µg/m³ (1 jam), 75 µg/m³ (24 jam), 45 µg/m³ (1 tahun). Angka 40 µg/m³ adalah rekomendasi WHO untuk 24 jam.','',['3.07']],
+[3,'Baku mutu CO Indonesia untuk waktu pengukuran 8 jam adalah...',['4.000 µg/m³','10.000 µg/m³','400 µg/m³','40.000 µg/m³','1.000 µg/m³'],'CO Indonesia: 10.000 µg/m³ untuk 1 jam dan 4.000 µg/m³ untuk 8 jam. Periode yang lebih panjang mendapat batas yang lebih rendah.','',['3.08']],
+[3,'Menurut bahan, kesimpulan yang tepat adalah...',['Memenuhi baku Indonesia, melebihi pedoman WHO','Melebihi baku Indonesia dan pedoman WHO','Memenuhi baku Indonesia dan pedoman WHO','Melebihi baku Indonesia, memenuhi pedoman WHO','Belum dapat dinilai tanpa data rata-rata 1 jam'],'Baku mutu NO₂ 24 jam Indonesia adalah 65 µg/m³, sedangkan pedoman WHO 25 µg/m³. Nilai 60 µg/m³ masih di bawah 65 tetapi jauh di atas 25.','Stasiun pemantau di dekat terminal bus mencatat NO₂ rata-rata 24 jam sebesar 60 µg/m³.',['3.09','3.03']],
+[3,'Baku mutu O₃ Indonesia untuk 1 jam dan 8 jam berturut-turut adalah...',['150 dan 100 µg/m³','200 dan 100 µg/m³','150 dan 75 µg/m³','100 dan 60 µg/m³','235 dan 150 µg/m³'],'O₃ Indonesia: 150 µg/m³ (1 jam) dan 100 µg/m³ (8 jam). Angka 200 µg/m³ adalah baku 1 jam untuk NO₂.','',['3.10']],
+[3,'Baku mutu PM₁₀ Indonesia untuk 24 jam dan 1 tahun berturut-turut adalah...',['75 dan 40 µg/m³','55 dan 15 µg/m³','45 dan 15 µg/m³','150 dan 50 µg/m³','65 dan 50 µg/m³'],'PM₁₀ Indonesia: 75 µg/m³ (24 jam) dan 40 µg/m³ (1 tahun). Pasangan 55 dan 15 adalah baku PM₂.₅ Indonesia, sedangkan 45 dan 15 adalah angka WHO untuk PM₁₀.','',['3.11']],
+[3,'Dibanding baku mutu Indonesia, nilai ini...',['Masih di bawah baku 24 jam (55 µg/m³)','Melebihi baku 24 jam (15 µg/m³)','Melebihi baku 24 jam (45 µg/m³)','Tepat sama dengan baku 24 jam (50 µg/m³)','Melebihi baku 24 jam (40 µg/m³)'],'Baku mutu PM₂.₅ Indonesia untuk 24 jam adalah 55 µg/m³, sehingga 50 µg/m³ masih di bawahnya. Angka 15 µg/m³ adalah baku tahunan Indonesia (dan pedoman 24 jam WHO), bukan baku 24 jam Indonesia.','Data pemantauan kota X menunjukkan PM₂.₅ rata-rata 24 jam sebesar 50 µg/m³.',['3.11']],
+[3,'Parameter logam yang memiliki baku mutu udara ambien Indonesia 2 µg/m³ (24 jam) adalah...',['Timbal (Pb)','Merkuri (Hg)','Kadmium (Cd)','Arsen (As)','Kromium (Cr)'],'Tabel baku mutu Indonesia di bahan mencantumkan timbal (Pb) 2 µg/m³ untuk 24 jam. Merkuri dan kadmium disebut di bahan sebagai contoh logam berat, tetapi tidak dalam tabel baku mutu ambien.','',['3.12']],
+[3,'Baku mutu tahunan PM₂.₅ Indonesia dibanding rekomendasi WHO 2021 adalah...',['15 berbanding 5 µg/m³','5 berbanding 15 µg/m³','15 berbanding 15 µg/m³','55 berbanding 15 µg/m³','40 berbanding 15 µg/m³'],'Contoh di bahan: baku mutu tahunan PM₂.₅ Indonesia 15 µg/m³, sedangkan WHO 5 µg/m³. Pasangan 55 berbanding 15 adalah perbandingan untuk periode 24 jam.','',['3.13']],
+[3,'Tanggapan paling tepat berdasarkan bahan adalah...',['Memenuhi baku nasional, di atas pedoman WHO','Melebihi baku nasional dan juga pedoman WHO','Memenuhi baku nasional dan juga pedoman WHO','Melebihi baku nasional, memenuhi pedoman WHO','Belum bisa dinilai tanpa data PM₁₀ tahunan kota'],'PM₂.₅ tahunan 12 µg/m³ di bawah baku Indonesia (15) tetapi di atas WHO (5). Bahan menekankan perbedaan ini penting dalam diskusi kesehatan masyarakat: "sesuai standar nasional" belum tentu aman menurut pedoman WHO.','Pemerintah kota melaporkan PM₂.₅ rata-rata tahunan kotanya 12 µg/m³ dan menyatakan bahwa udara kota "sehat sesuai standar".',['3.13']],
+// ===== Bab 4: Polusi Udara =====
+[4,'Menurut definisi bahan, polusi udara terjadi bila udara terkontaminasi zat atau agen...',['Fisik, kimia, atau biologis yang berpotensi bahaya','Kimia saja yang melampaui baku mutu nasional','Buatan manusia yang menimbulkan bau menyengat','Fisik dan kimia saja yang tampak oleh mata telanjang','Biologis saja yang menyebabkan penyakit menular'],'Polusi udara: udara terkontaminasi agen fisik, kimia, maupun biologis dalam konsentrasi atau keadaan yang berpotensi membahayakan kesehatan manusia, makhluk hidup, maupun lingkungan. Definisinya tidak terbatas pada zat kimia atau buatan manusia.','',['4.01']],
+[4,'Menurut definisi bahan, kondisi ini...',['Sudah polusi, karena berpotensi membahayakan','Belum polusi, karena belum ada warga yang sakit','Belum polusi, karena berasal dari kebakaran','Sudah polusi, hanya bila melampaui baku WHO','Belum polusi, karena terjadi di luar ruang'],'Definisi bahan memakai kata "berpotensi membahayakan" kesehatan manusia, makhluk hidup, maupun lingkungan. Jadi tidak perlu menunggu manusia sakit; dampak pada tanaman dan hewan sudah termasuk.','Asap kebakaran lahan membuat kadar partikel di sebuah kota tinggi selama seminggu. Belum ada warga yang sakit, tetapi tanaman dan ternak mulai terdampak.',['4.01']],
+[4,'Pernyataan yang sesuai bahan tentang tempat dan asal polusi udara adalah...',['Bisa di luar maupun dalam ruang, dari manusia atau alam','Hanya di luar ruang, dari manusia atau dari alam','Bisa di luar maupun dalam ruang, hanya dari manusia','Hanya di dalam ruang tertutup, hanya dari aktivitas manusia','Hanya di luar ruang, dan hanya dari proses alam'],'Bahan menyatakan polusi udara dapat terjadi di luar maupun di dalam ruangan, dan polutan dapat berasal dari aktivitas manusia ataupun proses alami.','',['4.02']],
+[4,'Klasifikasi polusi udara berdasarkan sumbernya membagi polusi menjadi...',['Antropogenik dan alami','Ambien dan dalam ruang','Partikulat dan gas','Infeksius dan non infeksius','Organik dan anorganik'],'Berdasarkan sumber: antropogenik (aktivitas manusia) dan alami (proses alam). Ambien dan dalam ruang adalah klasifikasi berdasarkan lokasi, sedangkan partikulat dan gas adalah klasifikasi berdasarkan bentuk polutan.','',['4.03']],
+[4,'Berdasarkan sumbernya, polusi ini tergolong...',['Polusi udara alami','Polusi udara antropogenik','Polusi udara dalam ruang','Polusi udara rumah tangga','Polusi udara industri'],'Letusan gunung berapi adalah contoh polusi udara alami karena berasal dari proses alam. Polusi antropogenik berasal dari aktivitas manusia seperti kendaraan dan industri.','Setelah letusan gunung berapi, warga di desa sekitarnya mengeluh batuk karena abu dan gas yang terbawa udara.',['4.03','4.05']],
+[4,'Berikut contoh polusi udara antropogenik menurut bahan, KECUALI...',['Kebakaran vegetasi alami','Kegiatan konstruksi dan pertambangan','Kebakaran hutan akibat aktivitas manusia','Pembakaran bahan bakar rumah tangga','Industri dan pembangkit listrik'],'Kebakaran vegetasi alami tergolong polusi alami. Bahan membedakan kebakaran hutan dan lahan akibat aktivitas manusia (antropogenik) dari kebakaran vegetasi alami (alami); pembedanya adalah penyebab kebakarannya.','',['4.04']],
+[4,'Yang termasuk contoh polusi udara alami menurut bahan adalah...',['Serbuk sari tumbuhan','Pembakaran sampah','Asap kendaraan bermotor','Kegiatan pertambangan','Pembangkit listrik'],'Contoh polusi alami di bahan: letusan gunung berapi, debu akibat badai, kebakaran vegetasi alami, serbuk sari tumbuhan, dan gas dari pembusukan alami. Keempat pilihan lain berasal dari aktivitas manusia.','',['4.05']],
+[4,'Sumber utama polusi udara luar ruang (ambient air pollution) menurut bahan meliputi...',['Transportasi, pembakaran biomassa, konstruksi','Asap rokok pasif, radon, dan emisi furnitur','Kompor, perekat cat, dan produk pembersih','Debu, tungau, dan jamur akibat kelembapan','Arang, minyak tanah, dan asap kegiatan memasak'],'Sumber utama polusi luar ruang: transportasi, industri, pembakaran biomassa, pembangkit listrik, dan kegiatan konstruksi. Pilihan lain adalah sumber polusi dalam ruang.','',['4.06']],
+[4,'Sumber polusi udara dalam ruang yang di bahan disebut hanya "pada lokasi tertentu" adalah...',['Radon','Formaldehida','Asap rokok pasif','Tungau debu','Spora jamur'],'Daftar sumber polusi dalam ruang di bahan menutup dengan radon pada lokasi tertentu. Asap rokok, debu dan tungau, serta jamur akibat kelembapan disebut tanpa batasan lokasi.','',['4.07']],
+[4,'Jenis polusi udara yang paling berperan pada keluarga ini adalah...',['Polusi dalam ruang (household/indoor)','Polusi luar ruang (ambient air pollution)','Polusi alami dari vegetasi','Polusi industri skala besar','Polusi dari pembangkit listrik'],'Asap pembakaran kayu, jamur akibat kelembapan, dan asap rokok di dalam rumah semuanya adalah sumber polusi udara dalam ruang (household/indoor air pollution) menurut bahan.','Sebuah keluarga di desa memasak dengan tungku kayu di dapur tertutup, dinding rumahnya lembap berjamur, dan ayah merokok di dalam rumah. Balita mereka sering batuk.',['4.07']],
+[4,'Menurut klasifikasi bentuk polutan, CO, CO₂, SO₂, NO₂, dan O₃ termasuk kelompok...',['Gas anorganik','Senyawa organik','Partikulat','Logam berat','Agen biologis'],'Tabel bentuk polutan: gas anorganik meliputi CO, CO₂, SO₂, NO₂, dan O₃, yang dapat menimbulkan efek toksik atau iritasi. Partikulat contohnya PM₂.₅, PM₁₀, debu, dan jelaga.','',['4.08']],
+[4,'Benzena dan formaldehida termasuk kelompok polutan...',['Senyawa organik','Gas anorganik','Logam berat toksik','Agen biologis','Partikulat'],'Senyawa organik di bahan: benzena, formaldehida, dan VOCs, yang dapat berasal dari bahan bakar, pelarut, cat, dan material bangunan.','',['4.09']],
+[4,'Pasangan kelompok polutan dan karakteristiknya yang benar adalah...',['Logam berat: efek toksik sistemik','Senyawa organik: infeksi atau alergi','Partikulat: gas toksik atau iritan','Agen biologis: efek toksik sistemik','Gas anorganik: partikel melayang'],'Logam berat (timbal, merkuri, kadmium) dapat menimbulkan efek toksik sistemik. Infeksi atau alergi adalah karakteristik agen biologis, dan partikel melayang adalah karakteristik partikulat.','',['4.10']],
+[4,'Agen biologis di udara menurut tabel bentuk polutan dapat menyebabkan...',['Infeksi atau reaksi alergi','Efek toksik sistemik organ','Hujan asam dan korosi bangunan','Hipoksia jaringan','Mutasi genetik'],'Agen biologis (virus, bakteri, spora jamur, serbuk sari) dapat menyebabkan infeksi atau reaksi alergi. Efek toksik sistemik adalah karakteristik logam berat.','',['4.11']],
+[4,'Dari faktor berikut, yang berhubungan langsung dengan jumlah emisi yang dilepaskan adalah...',['Kepadatan lalu lintas','Curah hujan','Kondisi topografi wilayah','Arah angin','Kelembapan udara'],'Jumlah kendaraan dan kepadatan lalu lintas menentukan banyaknya emisi yang dilepas. Curah hujan, topografi, angin, dan kelembapan memengaruhi penyebaran dan pengenceran polutan, bukan jumlah yang dilepaskan.','',['4.12']],
+[4,'Kota A lebih berisiko memiliki tingkat polusi lebih tinggi terutama karena faktor...',['Topografi, angin, dan curah hujan','Jumlah kendaraan dan industri','Jenis bahan bakar yang dipakai warga','Jumlah sumber emisi di kota','Kepadatan lalu lintas kota'],'Sumber emisi kedua kota mirip, jadi pembedanya adalah faktor alam yang disebut bahan: kecepatan dan arah angin, curah hujan, dan kondisi topografi. Lembah yang tertutup bukit dan jarang hujan membuat polutan sulit tersebar dan tercuci.','Dua kota memiliki jumlah kendaraan dan industri yang mirip. Kota A terletak di lembah yang dikelilingi bukit dan jarang hujan, sedangkan kota B di pesisir yang berangin dengan hujan yang sering.',['4.13']],
+[4,'Selain faktor sumber emisi dan cuaca, bahan menyebut dua faktor lain yang memengaruhi tingkat polusi udara, yaitu...',['Jarak dari sumber dan ventilasi bangunan','Usia penghuni dan status gizi para penghuni','Jenis kelamin dan status imunitas','Patogenisitas dan virulensi agen','Intensitas cahaya dan kebisingan'],'Bahan mencantumkan jarak manusia dari sumber pencemar dan kondisi ventilasi bangunan. Usia, gizi, jenis kelamin, dan imunitas adalah faktor host, sedangkan patogenisitas dan virulensi adalah faktor agen.','',['4.14']],
+// ===== Bab 5: Airborne Disease =====
+[5,'Menurut bahan, airborne disease adalah penyakit yang disebabkan patogen dan ditularkan melalui...',['Partikel kecil di udara dalam waktu dan jarak tertentu','Air minum yang tercemar, dalam waktu dan jarak tertentu','Gigitan vektor serangga dalam waktu tertentu','Kontak kulit langsung dengan penderita','Makanan terkontaminasi dalam waktu tertentu'],'Airborne disease adalah penyakit bawaan udara: disebabkan patogen dan ditularkan lewat udara dalam bentuk partikel kecil, dalam waktu dan jarak tertentu. Air, vektor, kontak langsung, dan makanan adalah jalur penularan lain.','',['5.01']],
+[5,'Unsur definisi airborne disease yang paling tergambar pada kasus ini adalah...',['Penularan lewat udara dalam jarak tertentu','Penularan lewat makanan dalam waktu tertentu','Penularan lewat vektor dalam jarak tertentu','Penularan lewat darah dalam waktu tertentu','Penularan lewat kontak kulit dengan kulit'],'Penularan tanpa kontak fisik dari jarak beberapa bangku sesuai unsur definisi bahan: patogen berpindah lewat udara dalam bentuk partikel kecil, dalam waktu dan jarak tertentu. Varicella zoster (chickenpox) juga tercantum sebagai virus airborne.','Dua siswa tertular cacar air (chickenpox) dari teman yang duduk dua bangku di depan mereka, padahal mereka tidak pernah bersentuhan.',['5.01']],
+[5,'Yang termasuk agen non infeksius penyakit akibat polusi udara menurut bahan adalah...',['Silika dan asbes','Bakteri dan virus','Virus dan jamur','Jamur dan bakteri','Spora jamur dan virus'],'Bahan membagi agen menjadi infeksius (bakteri, virus, jamur) dan non infeksius (debu, silika, asbes, senyawa kimia). Semua pengecoh adalah agen infeksius.','',['5.02']],
+[5,'Enam jenis polutan udara yang disebut penting dalam kesehatan pada bahan adalah PM, CO, SO₂, NO₂, O₃, dan...',['VOCs','Radon','Timbal','Asbes','Silika'],'Daftar bahan: Particulate Matter, CO, SO₂, NO₂, O₃, dan Volatile Organic Compounds (VOCs). Keenamnya kemudian dibahas satu per satu (A sampai F).','',['5.03']],
+[5,'Jalur utama masuknya polutan udara ke tubuh manusia menurut bahan adalah...',['Inhalasi atau pernapasan','Absorpsi melalui kulit','Ingesti melalui saluran cerna','Kontak dengan konjungtiva','Injeksi melalui luka terbuka'],'Mekanisme pajanan di bahan diawali inhalasi atau pernapasan sebagai jalur utama polutan udara, diikuti deposisi partikel, absorpsi melalui paru, dan masuk sirkulasi.','',['5.04']],
+[5,'Mekanisme pajanan yang paling menjelaskan efek kardiovaskularnya adalah...',['Komponen polutan melewati sawar paru ke sirkulasi','Deposisi partikel hanya pada mukosa hidung bagian depan','Absorpsi polutan melalui kulit yang terpajan','Polutan tertelan bersama ludah ke lambung','Partikel tertahan di faring lalu dibatukkan'],'Bahan menyebut polutan atau komponennya yang dapat melewati sawar paru masuk ke sirkulasi darah, sehingga efeknya meluas ke luar saluran napas. Deposisi di mukosa hidung hanya menjelaskan iritasi lokal.','Seorang petugas gerbang tol terpajan asap kendaraan setiap hari. Selain iritasi saluran napas, ia kemudian mengalami gangguan kardiovaskular.',['5.04']],
+[5,'Urutan fase pada airborne transmission pathway adalah...',['Release → Transport/Exposure → Infection','Transport/Exposure → Release → Infection','Release → Infection → Transport/Exposure','Infection → Release → Transport/Exposure','Exposure → Transport → Release → Infection'],'Skema bahan menunjukkan tiga fase berurutan: Release, lalu Fate, Transport, and Exposure, lalu Infection. Partikel harus dilepas dan berpindah sampai memajani host sebelum infeksi terjadi.','',['5.05']],
+[5,'Dalam skema airborne transmission pathway, peristiwa ini termasuk fase...',['Release, ditentukan agen dan sifat serta jumlah partikel','Infection, ditentukan agen, partikel, dan reseptor dari host','Exposure, ditentukan lingkungan dan reseptor host saja','Transport, ditentukan angin dan turbulensi udara saja','Infection, ditentukan status imunitas pasien sumber'],'Pengeluaran partikel infeksius oleh sumber adalah Release Phase, yang menurut skema ditentukan oleh agen infeksius, sifat partikel, dan jumlah partikel. Fase infeksi terjadi pada host penerima, bukan pada pasien sumber.','Seorang pasien tuberkulosis batuk berulang di ruang tunggu dan mengeluarkan banyak partikel infeksius kecil ke udara.',['5.05']],
+[5,'Pada skema airborne transmission pathway, faktor lingkungan tercantum sebagai penentu pada...',['Fase perpindahan dan pajanan','Fase pelepasan partikel','Fase infeksi pada host','Fase pelepasan dan infeksi','Fase infeksi dan pemulihan host'],'Skema menulis Fate, Transport, and Exposure Phase ditentukan oleh sifat partikel, agen infeksius, lingkungan, dan reseptor (host). Fase release ditentukan agen dan partikel, sedangkan fase infection oleh partikel, agen, dan host.','',['5.06']],
+[5,'Urutan alur penularan airborne pada bahan adalah...',['Host asal → udara → inhalasi → host baru','Host asal → inhalasi → udara → host baru','Udara → host asal → inhalasi → host baru','Host asal → udara → host baru → inhalasi','Inhalasi → host asal → udara → host baru'],'Diagram bahan: host asal mengeluarkan partikel ke udara, partikel terhirup (inhalasi), lalu orang yang menghirupnya menjadi host baru yang sakit.','',['5.07']],
+[5,'Dalam alur penularan pada bahan, penumpang yang menghirup udara tersebut berada pada tahap...',['Inhalasi, sebelum menjadi host baru','Udara, sebelum menjadi host asal','Host asal, sebelum masuk tahap inhalasi','Host baru, sebelum tahap udara','Udara, setelah menjadi host baru'],'Alur bahan: host asal → udara → inhalasi → host baru. Penumpang yang menghirup partikel ada di tahap inhalasi, dan setelah demam ia menjadi host baru; ibu yang batuk adalah host asal.','Seorang ibu yang sedang flu batuk berulang di dalam angkutan umum yang tertutup. Penumpang di sebelahnya menghirup udara yang sama dan dua hari kemudian demam.',['5.07']],
+[5,'Bakteri penyebab pertusis yang disebut pada bahan adalah...',['Bordetella pertussis','Neisseria meningitidis','Mycobacterium tuberculosis','Diplococcus pneumoniae','Histoplasma capsulatum'],'Daftar bakteri airborne di bahan: Mycobacterium tuberculosis (TB), Bordetella pertussis (pertusis), Neisseria meningitidis (meningitis), Diplococcus pneumoniae (pneumonia). Histoplasma adalah jamur.','',['5.08']],
+[5,'Dari daftar bakteri airborne pada bahan, organisme yang paling sesuai dengan penyakit ini adalah...',['Neisseria meningitidis','Bordetella pertussis','Mycobacterium tuberculosis','Diplococcus pneumoniae','Aspergillus fumigatus'],'Gambaran demam, sakit kepala, dan kaku kuduk mengarah ke meningitis, dan bahan mencantumkan Neisseria meningitidis sebagai bakteri airborne penyebab meningitis. Aspergillus adalah jamur penyebab aspergillosis.','Di sebuah asrama yang padat, beberapa mahasiswa mengalami demam tinggi, sakit kepala hebat, dan kaku kuduk. Penularannya diduga melalui udara.',['5.08']],
+[5,'Pasangan virus dan penyakit yang benar menurut bahan adalah...',['Measles virus: rubeola','Rubella virus: rubeola','Mumps virus: German measles','Measles virus: parotitis','Varicella zoster: German measles'],'Bahan: measles virus (rubeola), mumps virus (parotitis), rubella virus (German measles), varicella zoster (chickenpox). Rubeola dan rubella sering tertukar; rubella adalah German measles.','',['5.09']],
+[5,'Avian paramyxovirus pada bahan disebut sebagai penyebab...',['Newcastle disease','Parotitis (mumps)','Rubeola (measles)','Chickenpox (varicella)','Influenza'],'Bahan mencantumkan avian paramyxovirus sebagai penyebab Newcastle disease. Influenza disebabkan influenza dan parainfluenza virus, sedangkan Covid-19 oleh coronavirus.','',['5.10']],
+[5,'Aspergillus fumigatus dan Aspergillus flavus disebut pada bahan sebagai penyebab...',['Aspergillosis','Histoplasmosis','Coccidioidomycosis','Newcastle disease','Pneumonia'],'Fungi airborne di bahan: Histoplasma capsulatum (histoplasmosis), Aspergillus fumigatus dan A. flavus (aspergillosis), Coccidioides immitis dan C. posadasii (coccidioidomycosis).','',['5.11']],
+[5,'Coccidioides immitis dan Coccidioides posadasii termasuk agen airborne...',['Golongan fungi, penyebab coccidioidomycosis','Golongan bakteri, penyebab coccidioidomycosis','Golongan virus, penyebab histoplasmosis','Golongan fungi, penyebab aspergillosis','Golongan bakteri, penyebab pneumonia'],'Bahan mengelompokkan Coccidioides immitis dan C. posadasii ke dalam fungi dengan penyakit coccidioidomycosis. Histoplasmosis disebabkan Histoplasma capsulatum dan aspergillosis oleh Aspergillus.','',['5.11']],
+// ===== Bab 6: Agen, Lingkungan, Host =====
+[6,'Tiga kelompok faktor yang memengaruhi airborne disease menurut bagan bahan adalah...',['Agen, lingkungan, dan host','Agen, vektor, dan host','Sumber, media, dan reseptor','Agen, ventilasi, dan populasi','Fisik, kimia, dan biologis'],'Bagan "Faktor yang mempengaruhi" berisi tiga kotak: agen (infeksius dan non infeksius), lingkungan, dan host. Fisik, kimia, dan biologis adalah pembagian parameter kualitas udara, bukan faktor penyebaran penyakit.','',['6.01']],
+[6,'Kelompok faktor yang paling menjelaskan perbedaan ini adalah...',['Host','Agen','Lingkungan','Agen dan lingkungan','Sumber emisi'],'Agen dan lingkungan sama untuk seluruh siswa di kelas itu; yang berbeda adalah status gizi dan imunitas, yaitu faktor host. Bagan bahan menyebut status imunitas sebagai faktor host.','Dalam satu ruang kelas yang sama, hanya siswa yang bergizi buruk dan imunitasnya rendah yang jatuh sakit setelah terpajan virus influenza.',['6.01','6.04']],
+[6,'Menurut bagan faktor, yang termasuk faktor agen adalah...',['Patogenisitas dan virulensi','Turbulensi udara dan radiasi','Reseptor dan aktivitas','Kelembaban dan suhu','Jarak dan arah angin'],'Faktor agen di bagan: ukuran, jumlah (PPM), patogenisitas, virulensi, serta sifat fisik dan kimiawi. Turbulensi, radiasi, kelembaban, suhu, jarak, dan angin adalah faktor lingkungan; reseptor dan aktivitas adalah faktor host.','',['6.02']],
+[6,'Menurut bagan faktor, turbulensi, radiasi, dan jarak termasuk faktor...',['Lingkungan','Agen','Host','Agen non infeksius','Reseptor'],'Faktor lingkungan di bagan: kecepatan dan arah angin, turbulensi, kelembaban, suhu, radiasi, dan jarak. Reseptor adalah bagian dari faktor host.','',['6.03']],
+[6,'Menurut bagan faktor, faktor host meliputi...',['Reseptor, aktivitas, status imunitas','Ukuran, jumlah, dan virulensi dari agen','Suhu, kelembaban, dan radiasi','Angin, turbulensi, dan jarak','Sifat fisik dan sifat kimiawi'],'Bagan mencantumkan faktor host: reseptor, aktivitas, dan status imunitas. Ukuran, jumlah, virulensi, serta sifat fisik dan kimiawi adalah faktor agen.','',['6.04']],
+[6,'Menurut bahan, partikel berukuran lebih dari 5 µm digolongkan sebagai...',['Droplet','Aerodinamis','PM₂.₅','Aerosol halus','Nukleus droplet'],'Bahan membagi ukuran partikel: aerodinamis jika ≤ 5 µm dan droplet jika > 5 µm.','',['6.05']],
+[6,'Menurut pembagian ukuran pada bahan, partikel ini tergolong...',['Aerodinamis, karena ≤ 5 µm','Droplet, karena ≤ 5 µm','Droplet, karena > 2,5 µm','Aerodinamis, karena > 2,5 µm','Droplet, karena berasal dari batuk'],'Batas pada bahan adalah 5 µm: ≤ 5 µm aerodinamis, > 5 µm droplet. Partikel 3 µm tergolong aerodinamis; asal partikel dari batuk tidak menentukan golongannya.','Hasil pengukuran menunjukkan partikel infeksius dari batuk seorang pasien sebagian besar berdiameter sekitar 3 µm.',['6.05']],
+[6,'Jumlah bakteri dan fungi di udara secara umum menurut bahan adalah...',['10³ sampai 10⁴ per m³','10⁶ sampai 10⁷ per m³','10 sampai 10² per m³','10⁸ sampai 10⁹ per m³','10⁴ sampai 10⁵ per cm³'],'Bahan menulis bakteri dan fungi ada di udara sebanyak 10⁴ sampai 10³ m⁻³; urutannya terbalik, jadi rentangnya 10³ sampai 10⁴ per meter kubik. Perhatikan satuannya per m³, bukan per cm³.','',['6.06']],
+[6,'Pasangan agen fisik dan akibatnya yang sesuai bahan adalah...',['Sinar ultraviolet: kanker kulit','Kebisingan: heat stroke','Suhu panas: polusi suara lingkungan','Radiasi: heat stroke','Kebisingan: kanker kulit'],'Bahan: kebisingan → polusi suara, suhu panas → heat stroke, sinar ultraviolet → kanker kulit, radiasi → karsinogenik, teratogenik, mutasi genetik.','',['6.07']],
+[6,'Bencana Chernobyl dicontohkan bahan untuk agen fisik radiasi yang bersifat...',['Karsinogenik, teratogenik, mutagenik','Iritatif, korosif, dan menyebabkan asfiksia','Alergenik, infeksius, dan iritatif','Asfiksian, neurotoksik, korosif','Korosif, alergenik, dan iritatif'],'Bahan menyebut radiasi bersifat karsinogenik, teratogenik, dan menyebabkan mutasi genetik, dengan Chernobyl sebagai contoh. Sifat korosif dan iritatif disebut untuk SO₂.','',['6.07']],
+[6,'Menurut bahan, patogen lebih mudah menyebar bila...',['Ada aliran udara dan turbulensi','Udara diam tanpa pergerakan','Suhu jauh dari lingkungan hidupnya','Jarak dari sumber semakin jauh','Kelembaban tidak sesuai bagi patogen'],'Bahan: patogen lebih mudah menyebar bila ada aliran udara dan turbulensi, serta pada suhu dan kelembaban yang sesuai dengan lingkungan hidupnya. Jarak yang makin dekat, bukan makin jauh, memudahkan penyebaran.','',['6.08']],
+[6,'Dua faktor lingkungan yang paling memudahkan penyebaran patogen di sini adalah...',['Turbulensi udara dan jarak yang dekat','Pencahayaan ruang dan jarak yang dekat','Turbulensi udara dan pencahayaan ruang','Status gizi dan usia para pasien','Jenis kelamin dan jumlah reseptor'],'Kipas yang berputar kencang menimbulkan aliran udara dan turbulensi, dan duduk berdekatan berarti jarak dekat; keduanya faktor lingkungan yang menurut bahan memudahkan penyebaran. Gizi, usia, jenis kelamin, dan reseptor adalah faktor host.','Di ruang praktik dokter yang sempit, kipas angin berputar kencang dan seorang pasien yang batuk duduk berdekatan dengan pasien lain.',['6.08','6.09']],
+[6,'Selain menyebar melalui udara, bahan menyebut bahwa patogen dapat...',['Menempel pada permukaan benda','Tumbuh lebih cepat di sinar ultraviolet','Lebih mudah menyebar bila jaraknya jauh','Berubah menjadi polutan sekunder','Larut sempurna dalam air hujan asam'],'Bahan menyebut patogen dapat menempel pada permukaan benda. Bahan juga menyatakan jarak yang semakin dekat, bukan semakin jauh, yang memudahkan penyebaran.','',['6.09']],
+[6,'Status kesehatan host yang disebut pada bahan meliputi...',['Usia, jenis kelamin, gizi, imunitas','Usia, pekerjaan, gizi, pendidikan','Ras, jenis kelamin, gizi, pendapatan','Usia, golongan darah, gizi, imunitas','Pekerjaan, aktivitas, ras, imunitas'],'Bahan: status kesehatan host meliputi usia, jenis kelamin, status gizi, dan status imunitas. Faktor host lain adalah fungsi respirasi dan jumlah reseptor atau populasi.','',['6.10']],
+// ===== Bab 7: Polutan Utama =====
+[7,'Menurut bahan, Particulate Matter adalah...',['Campuran partikel padat dan cair yang melayang','Partikel padat saja yang mengendap di permukaan tanah','Gas anorganik hasil pembakaran tak sempurna','Senyawa organik yang menguap pada suhu ruang','Partikel cair saja yang terbentuk dari hujan'],'PM adalah campuran partikel padat dan cair yang melayang di udara, berasal dari debu, asap, pembakaran bahan bakar, industri, dan reaksi kimia di atmosfer. Senyawa yang menguap pada suhu ruang adalah definisi VOCs.','',['7.01']],
+[7,'PM₁₀ menurut bahan terutama mencapai...',['Hidung, faring, trakea, saluran napas distal','Bronkiolus dan alveolus, lalu ke sirkulasi','Alveolus saja, lalu menembus sawar darah','Esofagus dan lambung melalui proses menelan ludah','Konjungtiva dan kulit wajah yang terpajan'],'PM₁₀ (≤ 10 µm) mencapai hidung, faring, trakea, dan saluran napas lebih distal, menimbulkan iritasi, batuk, dan inflamasi. Bronkiolus, alveolus, dan sirkulasi adalah jangkauan PM₂.₅.','',['7.02']],
+[7,'Fraksi partikel dan efek yang paling sesuai menurut bahan adalah...',['PM₁₀: iritasi, batuk, inflamasi saluran napas','PM₂.₅: inflamasi sistemik dan gangguan jantung','PM₂.₅: deposisi di alveolus dan ke sirkulasi','CO: hipoksia jaringan akibat terbentuk COHb','O₃: penurunan fungsi paru yang sementara'],'Keluhan terbatas pada saluran napas atas dan tengah tanpa keluhan sistemik sesuai efek PM₁₀ di bahan: iritasi, batuk, dan inflamasi. Efek sistemik dan kardiovaskular adalah ciri PM₂.₅.','Seorang penyapu jalan berdebu mengeluh hidung gatal, batuk, dan tenggorokan teriritasi, tanpa keluhan sistemik lainnya.',['7.02']],
+[7,'Ukuran diameter aerodinamik PM₂.₅ adalah...',['2,5 µm atau lebih kecil','2,5 µm atau lebih besar','10 µm atau lebih kecil','5 µm atau lebih kecil','25 µm atau lebih kecil'],'PM₂.₅ adalah partikel dengan diameter aerodinamik 2,5 mikrometer atau lebih kecil; PM₁₀ adalah 10 mikrometer atau lebih kecil. Batas 5 µm dipakai untuk membedakan partikel aerodinamis dan droplet.','',['7.03']],
+[7,'Penjelasan temuan ini menurut bahan adalah...',['PM₂.₅ mencapai alveolus dan sebagian masuk sirkulasi','PM₂.₅ tertahan di hidung lalu memicu refleks jantung','PM₂.₅ bereaksi dengan Hb membentuk ikatan COHb','PM₂.₅ hanya mengendap di trakea dan bronkus besar','PM₂.₅ memicu hujan asam yang merusak pembuluh'],'Partikel yang lebih kecil mencapai bagian paru lebih dalam. PM₂.₅ mencapai bronkiolus dan alveolus, sebagian komponennya masuk sirkulasi, dan menyebabkan inflamasi sistemik serta gangguan kardiovaskular.','Studi di kota berpolusi menemukan bahwa kenaikan PM₂.₅ diikuti kenaikan kunjungan pasien dengan gangguan jantung, bukan hanya keluhan napas.',['7.03']],
+[7,'Sifat fisik CO yang membuatnya sulit dikenali tanpa alat menurut bahan adalah...',['Tidak berwarna, tidak berbau, tidak berasa','Berwarna cokelat, berbau tajam, berasa asam','Tidak berwarna, berbau busuk, terasa pahit','Berwarna biru, tidak berbau, terasa manis','Tidak berwarna, berbau menyengat, berasa'],'CO adalah gas tidak berwarna, tidak berbau, dan tidak memiliki rasa, sehingga pajanannya tidak disadari indra.','',['7.04']],
+[7,'Afinitas CO terhadap hemoglobin dibanding O₂ menurut bahan adalah hingga...',['200 kali lebih kuat','20 kali lebih kuat','2 kali lebih kuat','2.000 kali lebih kuat','200 kali lebih lemah'],'Bahan menyebut afinitas CO terhadap Hb (membentuk COHb) hingga 200 kali lebih kuat, sehingga CO menggeser O₂ dan menyebabkan hipoksia jaringan.','',['7.05']],
+[7,'Mekanisme utama keracunan menurut bahan adalah...',['CO menggeser O₂ dari Hb dan membentuk COHb','CO memicu bronkokonstriksi berat dan asma','CO membentuk ozon yang merusak alveolus','CO mengiritasi mukosa sampai terjadi edema','CO larut dalam darah menjadi asam sulfat'],'Genset di ruang tertutup adalah sumber CO. CO bersaing dengan O₂ untuk berikatan dengan Hb (O₂Hb + CO → COHb + O₂), sehingga perfusi oksigen terganggu, terjadi hipoksia jaringan, dan dapat menyebabkan mati lemas. Bronkokonstriksi adalah efek SO₂.','Satu keluarga ditemukan lemas dan tidak sadar di kamar tertutup tempat genset menyala semalaman.',['7.05']],
+[7,'Sumber CO menurut bahan adalah berikut, KECUALI...',['Reaksi fotokimia NOx dan VOCs','Kebakaran di ruang tertutup','Kompor dan pemanas berbahan bakar','Generator atau mesin berbahan bakar','Pembakaran tidak sempurna bahan bakar'],'Sumber CO di bahan: pembakaran tidak sempurna, kendaraan bermotor, generator atau mesin, kompor dan pemanas, serta kebakaran di ruang tertutup. Reaksi fotokimia NOx dan VOCs membentuk ozon, bukan CO.','',['7.06']],
+[7,'SO₂ terutama dihasilkan dari...',['Pembakaran bahan bakar yang mengandung sulfur','Reaksi fotokimia dengan bantuan sinar matahari','Respirasi manusia di dalam ruang tertutup','Pembusukan bahan organik di tempat sampah','Penguapan cat dan pelarut pada suhu ruang'],'SO₂ terutama berasal dari pembakaran bahan bakar yang mengandung sulfur dan beberapa proses industri; sumber alaminya gunung berapi dan dekomposisi. Reaksi fotokimia membentuk ozon, dan respirasi manusia menghasilkan CO₂.','',['7.07']],
+[7,'Sifat SO₂ terhadap bangunan dan lingkungan menurut bahan adalah...',['Korosif dan berperan dalam hujan asam','Menyerap radiasi UV di lapisan stratosfer','Menjadi indikator kecukupan ventilasi','Membentuk COHb bersama hemoglobin','Mudah menguap pada suhu ruang biasa'],'Bahan menyebut SO₂ tidak berwarna, iritatif, korosif, dan karsinogenik; korosif pada bangunan dan berkaitan dengan hujan asam. Menyerap UV adalah peran ozon stratosfer, dan indikator ventilasi adalah CO₂.','',['7.08']],
+[7,'Dampak kesehatan SO₂ menurut bahan adalah berikut, KECUALI...',['Hipoksia jaringan akibat COHb','Bronkokonstriksi saluran napas','Memperberat serangan asma','Iritasi hidung dan tenggorokan','Gangguan napas individu rentan'],'Dampak SO₂ di bahan: iritasi hidung dan tenggorokan, batuk, bronkokonstriksi, memperberat asma, dan gangguan pernapasan pada individu rentan. Hipoksia jaringan akibat COHb adalah dampak CO.','',['7.09']],
+[7,'Polutan dan mekanisme yang paling sesuai dengan keluhannya adalah...',['SO₂, menyebabkan bronkokonstriksi','CO, membentuk COHb dalam darah','O₃, polutan sekunder fotokimia','Benzena, bersifat karsinogenik','H₂S, menyebabkan gangguan neurologis'],'Pembakaran bahan bakar bersulfur menghasilkan SO₂, yang menurut bahan menyebabkan bronkokonstriksi dan memperberat asma; inilah dasar sesak dan mengi. CO menyebabkan hipoksia, bukan bronkokonstriksi.','Seorang penderita asma tinggal dekat pabrik yang membakar bahan bakar tinggi sulfur. Ia mengalami sesak dan mengi setiap kali cerobong pabrik beroperasi.',['7.09']],
+[7,'NO₂ menurut bahan terutama dihasilkan dari...',['Pembakaran bersuhu tinggi, misalnya kendaraan','Pembusukan bahan organik, misalnya sampah','Respirasi manusia, misalnya di ruang padat','Penguapan pelarut, misalnya dari cat dinding','Letusan gunung berapi, misalnya abu vulkanik halus'],'NO₂ adalah gas hasil pembakaran bersuhu tinggi, terutama dari kendaraan bermotor, pembangkit listrik, dan industri. Bahan juga menyebut bentuk N₂O pada polusi udara dan NO₂ pada hasil pembakaran kendaraan.','',['7.10']],
+[7,'Konsentrasi NO₂ yang menurut bahan menyebabkan bronkiolitis dan pneumonia adalah...',['50 ppm','5 ppm','500 ppm','0,5 ppm','5.000 ppm'],'Bahan: NO₂ pada 50 ppm menyebabkan bronkiolitis dan pneumonia, sedangkan pada 500 ppm menyebabkan keracunan dan kematian.','',['7.11']],
+[7,'Dampak kesehatan yang disebut bahan untuk NO₂ adalah...',['Meningkatkan kerentanan infeksi saluran napas','Menyebabkan hujan asam yang merusak bangunan kota','Menghambat pengangkutan oksigen oleh Hb','Nyeri dada saat menarik napas dalam-dalam','Bersifat karsinogenik seperti pada benzena'],'Dampak NO₂: inflamasi saluran napas, penurunan fungsi paru, memperberat asma, dan meningkatkan kerentanan infeksi saluran napas. Nyeri saat menarik napas dalam disebut untuk ozon, dan hambatan transpor oksigen untuk CO.','',['7.12']],
+[7,'Ozon di troposfer disebut polutan sekunder karena...',['Terbentuk dari reaksi fotokimia NOx dan VOCs','Dilepas langsung dari knalpot kendaraan','Turun dari lapisan stratosfer ke permukaan bumi','Dihasilkan dari pembakaran bahan bersulfur','Dilepaskan dari pembusukan bahan organik'],'Ozon troposfer tidak dilepas langsung, tetapi terbentuk melalui reaksi fotokimia antara NOx dan VOCs dengan bantuan sinar matahari; karena itu disebut polutan sekunder.','',['7.13']],
+[7,'Penjelasan pola ini menurut bahan adalah...',['Sinar matahari memicu reaksi NOx dan VOCs','Kendaraan melepas ozon langsung siang hari','Ozon stratosfer turun saat suhu meningkat','Pembakaran sulfur bertambah saat siang hari','Respirasi manusia meningkat pada siang hari'],'Ozon dekat permukaan terbentuk dari NOx dan VOCs (banyak dari kendaraan) dengan bantuan sinar matahari, sehingga kadarnya tinggi saat siang terik. Kendaraan menyumbang bahan bakunya, bukan ozon secara langsung.','Di kota yang padat kendaraan, kadar ozon dekat permukaan meningkat tajam pada siang hari yang terik dan rendah pada malam hari.',['7.13']],
+[7,'Dampak kesehatan ozon menurut bahan adalah...',['Batuk dan nyeri saat menarik napas dalam','Hipoksia jaringan akibat ikatan dengan Hb','Bronkiolitis pada kadar sekitar 50 ppm','Hujan asam dan korosi pada bangunan','Kanker akibat pajanan kronik benzena'],'Dampak ozon: iritasi saluran napas, batuk dan nyeri saat menarik napas dalam, penurunan fungsi paru sementara, memperburuk asma, dan meningkatkan respons inflamasi. Bronkiolitis pada 50 ppm disebut untuk NO₂.','',['7.14']],
+[7,'Perbedaan ozon stratosfer dan ozon dekat permukaan menurut bahan adalah...',['Stratosfer menyerap UV; dekat permukaan polutan','Stratosfer polutan; dekat permukaan menyerap UV','Keduanya polutan sekunder yang membahayakan','Keduanya menyerap UV dan melindungi kulit','Stratosfer memicu asma; permukaan menyerap UV'],'Bahan menekankan ozon di stratosfer membantu menyerap radiasi ultraviolet, sedangkan ozon di dekat permukaan bumi merupakan polutan yang membahayakan kesehatan.','',['7.15']],
+[7,'VOCs didefinisikan sebagai senyawa organik yang...',['Mudah menguap pada suhu ruang','Hanya menguap pada suhu tinggi','Mengendap sebagai partikel padat','Larut dalam air hujan asam','Terbentuk dari reaksi fotokimia'],'VOCs adalah kelompok senyawa organik yang mudah menguap pada suhu ruang, misalnya benzena, formaldehida, toluena, xilena, dan pelarut organik. Reaksi fotokimia justru memakai VOCs untuk membentuk ozon.','',['7.16']],
+[7,'Kelompok polutan yang paling mungkin berperan adalah...',['VOCs dari cat dan lem','CO dari pembakaran tidak sempurna','SO₂ dari bahan bakar bersulfur','PM₁₀ dari debu jalan raya','O₃ dari reaksi fotokimia luar'],'Cat dan lem adalah sumber VOCs, dan dampaknya menurut bahan meliputi iritasi mata dan saluran napas serta sakit kepala, bergantung pada jenis senyawa dan dosis. Tidak ada sumber pembakaran di kelas tersebut.','Setelah ruang kelas dicat ulang dan dipasangi karpet baru dengan lem, beberapa siswa mengeluh mata perih dan sakit kepala.',['7.17']],
+[7,'Contoh VOCs yang menurut bahan diketahui bersifat karsinogenik adalah...',['Benzena','Toluena','Xilena','Aseton','Etanol'],'Bahan menyebut benzena diketahui bersifat karsinogenik. Toluena dan xilena juga tercantum sebagai contoh VOCs tetapi tidak disebut karsinogenik di bahan.','',['7.18']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
