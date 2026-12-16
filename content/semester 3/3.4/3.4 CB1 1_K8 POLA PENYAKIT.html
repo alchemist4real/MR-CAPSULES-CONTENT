@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:230;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Patterned? — Pola Kejadian Penyakit (Mata Kuliah Epidemiologi · FK Unsoed)</title>
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Patterned?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Pola Kejadian Penyakit · Epidemiologi Deskriptif · Mata Kuliah Epidemiologi · FK Unsoed</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+  <h2>1 · Konsep &amp; Lensa OTW</h2>
+  <p class="def"><strong>Pola kejadian penyakit</strong> adalah gambaran sistematis <strong>frekuensi</strong> dan <strong>distribusi</strong> suatu penyakit dalam populasi menurut tiga variabel deskriptif: <strong>orang</strong>, <strong>tempat</strong>, dan <strong>waktu</strong> (OTW). Penyakit tidak muncul secara acak, sehingga polanya dapat diukur, dipetakan, dan diprediksi.</p>
+
+  <p>Saat menghadapi lonjakan kasus mendadak—misalnya 12 anak demam tinggi dari satu kecamatan yang datang bersamaan ke IGD puskesmas pada Senin pagi—empat pertanyaan awal harus diajukan sebelum menyimpulkan apa pun: <em>APA</em> penyakitnya, <em>SIAPA</em> yang terkena, <em>DI MANA</em> terjadinya, dan <em>KAPAN</em> mulai serta puncaknya. Tiga pertanyaan terakhir (siapa, di mana, kapan) membentuk pola kejadian penyakit.</p>
+
+  <p>Data global dan nasional membuktikan sifat terpola ini: WHO mencatat lebih dari <strong>14 juta kasus dengue global pada 2024</strong> (tertinggi sejak pencatatan 2010), Kemenkes RI melaporkan kontribusi Indonesia sebesar <strong>7,3% dari kasus dengue global pada 2025</strong>, dan WHO mencatat <strong>1.000+ kasus baru mpox per bulan</strong> secara global pada 2026.</p>
+
+  <h3>Alur Epidemiologi &amp; Pengguna Pola Penyakit</h3>
+  <ol class="flow">
+    <li>Frekuensi<small>Berapa banyak? Insidensi, prevalensi, rate</small></li>
+    <li>Distribusi (OTW)<small>Pada siapa, di mana, dan kapan terjadi</small></li>
+    <li>Hipotesis Determinan<small>Mengapa terjadi? Diuji dengan studi analitik</small></li>
+  </ol>
+
+  <table>
+    <tr><th>Pengguna</th><th>Manfaat Membaca Pola Kejadian Penyakit</th></tr>
+    <tr><td><strong>Klinisi</strong></td><td>Menduga diagnosis banding lebih cepat dari pola musiman dan demografi pasien.</td></tr>
+    <tr><td><strong>Epidemiolog</strong></td><td>Mendeteksi sinyal wabah secara dini lewat analisis tren dan ambang epidemik.</td></tr>
+    <tr><td><strong>Pembuat kebijakan</strong></td><td>Mengalokasikan sumber daya tepat sasaran menurut tempat, waktu, dan kelompok berisiko.</td></tr>
+    <tr><td><strong>Masyarakat</strong></td><td>Memahami risiko personal dan ikut mencegah penyakit berbasis bukti.</td></tr>
+  </table>
+
+  <h3>Tiga Lensa Deskriptif: Orang, Tempat, Waktu</h3>
+  <p>Satu kasus selalu memuat siapa, di mana, dan kapan secara simultan. Ketiga lensa harus dibaca bersamaan—misalnya pada DBD Indonesia 2025: kematian tertinggi pada usia 5–14 tahun (<strong>orang</strong>), Jawa Barat menyumbang ±26% kasus (<strong>tempat</strong>), dan puncak terjadi di bulan Mei lalu turun di Juni (<strong>waktu</strong>).</p>
+
+  <p class="awas"><strong>Prinsip perbandingan wajib:</strong> Saat membandingkan beban penyakit antar kelompok populasi atau antar wilayah administratif, selalu gunakan <strong>rate</strong> (laju per populasi berisiko), bukan jumlah kasus absolut semata.</p>
+
+  <table>
+    <tr><th>Lensa</th><th>Atribut / Dimensi Utama</th><th>Catatan Kunci &amp; Alat</th></tr>
+    <tr><td><strong>Orang (Person)</strong></td><td>Usia (risiko berbeda tiap fase hidup), jenis kelamin (paparan &amp; respons biologis), pekerjaan (risiko okupasional), perilaku (kebiasaan, mobilitas, kebersihan), imunisasi &amp; gizi (status imunisasi, gizi, riwayat sakit), sosial-ekonomi (pendidikan, etnis, akses layanan).</td><td>Bandingkan sebagai <strong>rate</strong>, bukan jumlah kasus mentah.</td></tr>
+    <tr><td><strong>Tempat (Place)</strong></td><td>Wilayah administratif (kab/kota, provinsi dalam rate), urban vs rural (kepadatan &amp; mobilitas), geografi &amp; iklim (ketinggian, suhu, curah hujan memengaruhi vektor), akses layanan (kapasitas fasilitas memengaruhi deteksi &amp; pelaporan).</td><td>Menjawab apakah kasus tersebar merata atau mengelompok. Alat peta: <strong>spot map</strong>, <strong>choropleth</strong>, dan <strong>analisis klaster (GIS)</strong>.</td></tr>
+    <tr><td><strong>Waktu (Time)</strong></td><td>Tren jangka panjang/sekuler, pola musiman, pola siklik, dan lonjakan mendadak (<em>point epidemic</em>).</td><td>Mulai dari <strong>baseline</strong>: pola normal <strong>5 tahun terakhir</strong> sebagai pembanding semua pola waktu.</td></tr>
+  </table>
+
+  <p>Empat bentuk pola waktu memiliki ciri khas masing-masing:</p>
+  <ul>
+    <li><strong>Tren jangka panjang (sekuler):</strong> Naik atau turun secara bertahap selama bertahun-tahun (contoh: penurunan kasus campak setelah imunisasi massal).</li>
+    <li><strong>Musiman (seasonal):</strong> Berulang pada musim tertentu setiap tahun (contoh: DBD meningkat pada musim hujan).</li>
+    <li><strong>Siklik (periodik):</strong> Berulang dalam rentang beberapa tahun (contoh: campak era pra-vaksin dengan puncak tiap 2–3 tahun).</li>
+    <li><strong>Lonjakan mendadak (point epidemic):</strong> Kasus naik cepat menuju puncak tajam lalu turun cepat (contoh: keracunan makanan pada satu pesta).</li>
+  </ul>
+
+  <h3>Jembatan ke Sebab: Segitiga Epidemiologi</h3>
+  <p>Variabel <strong>Orang–Tempat–Waktu</strong> menjawab <em>apa yang terjadi</em> (deskripsi), sedangkan <strong>Segitiga Epidemiologi (Agen–Host–Lingkungan)</strong> menjawab <em>mengapa terjadi</em> (penjelasan): <strong>Orang → Host (pejamu)</strong>, <strong>Tempat → Lingkungan</strong>, dan <strong>Waktu → Dinamika agen, host, dan lingkungan</strong> (seperti musim dan masa inkubasi). Penyakit muncul akibat interaksi saling memengaruhi antara ketiga komponen; mengendalikan salah satu komponen atau interaksinya dapat mencegah atau menghentikan penyakit.</p>
+
+  <table>
+    <tr><th>Komponen</th><th>Rincian Faktor &amp; Contoh</th><th>Strategi Pengendalian Terintegrasi</th></tr>
+    <tr><td><strong>Agen</strong> (penyebab penyakit)</td><td>Bakteri (<em>Mycobacterium tuberculosis</em>), virus (SARS-CoV-2), jamur, parasit (<em>Plasmodium</em>), bahan kimia (pestisida), dan agen fisik.</td><td>Pengobatan, desinfeksi/sterilisasi, pengendalian vektor, keamanan pangan dan air.</td></tr>
+    <tr><td><strong>Host / Pejamu</strong> (tempat agen hidup &amp; berkembang)</td><td>Usia, jenis kelamin, genetik, imunitas, status gizi, perilaku, dan pekerjaan.</td><td>Imunisasi/vaksinasi, gizi seimbang, perilaku hidup bersih dan sehat (PHBS), pencegahan penyakit, dan peningkatan imunitas.</td></tr>
+    <tr><td><strong>Lingkungan</strong> (tempat agen bertahan &amp; berkembang)</td><td>Fisik (suhu, kelembapan, pencahayaan), biologis (vektor, reservoir), sosial (kepadatan penduduk, budaya, ekonomi), sanitasi (air bersih, limbah), dan perubahan iklim.</td><td>Sanitasi lingkungan, penyediaan air bersih, perumahan sehat, pengelolaan limbah, dan pengendalian kepadatan penduduk.</td></tr>
+  </table>
+
+  <h3>Gambaran Besar: Dari Pola ke Intervensi</h3>
+  <p>Integrasi pola Waktu–Tempat–Orang berjalan dalam lima langkah sistematis menuju tujuan akhir <strong>mengendalikan penyakit dan meningkatkan kesehatan masyarakat</strong>:</p>
+  <ol class="flow">
+    <li>Identifikasi pola<small>Analisis distribusi W-T-O</small></li>
+    <li>Populasi berisiko<small>Prioritaskan kelompok rentan</small></li>
+    <li>Bangun hipotesis<small>Sumber pajanan &amp; penularan</small></li>
+    <li>Investigasi lanjut<small>Studi analitik: kasus-kontrol, kohort</small></li>
+    <li>Intervensi &amp; evaluasi<small>Tindakan tepat sasaran lalu pantau</small></li>
+  </ol>
+
+  <p class="klinis"><strong>Empat kunci interpretasi praktis:</strong> (1) Apakah ada peningkatan kasus dari waktu ke waktu? (2) Apakah ada konsentrasi pada lokasi tertentu? (3) Kelompok siapa yang paling banyak atau paling berisiko? (4) Apa yang dapat kita lakukan selanjutnya?</p>
+</section>
+
+<section class="ch" data-ch="2">
+  <h2>2 · Spektrum &amp; Kurva Epidemik</h2>
+  <p class="def"><strong>Spektrum pola kejadian penyakit</strong> mengklasifikasikan tingkat penyebaran penyakit berdasarkan skala dan luas wilayahnya, dari kemunculan acak (<strong>sporadik</strong>) hingga penyebaran lintas benua (<strong>pandemik</strong>). Sementara itu, <strong>kurva epidemik (epidemic curve)</strong> adalah histogram jumlah kasus (sumbu Y) menurut waktu timbulnya gejala atau <em>onset</em> (sumbu X) untuk menduga sumber dan cara penularan KLB.</p>
+
+  <h3>Spektrum Pola Kejadian Penyakit</h3>
+  <ol class="flow">
+    <li>Sporadik<small>Acak</small></li>
+    <li>Endemik<small>Menetap</small></li>
+    <li>Epidemik<small>&gt; Ambang</small></li>
+    <li>Pandemik<small>Global</small></li>
+  </ol>
+
+  <table>
+    <tr><th>Pola</th><th>Definisi</th><th>Contoh</th></tr>
+    <tr><td><strong>Sporadik</strong></td><td>Muncul tidak teratur tanpa pola waktu atau tempat yang jelas.</td><td>Rabies pada manusia di wilayah non-endemik.</td></tr>
+    <tr><td><strong>Endemik</strong></td><td>Menetap terus-menerus pada tingkat yang diharapkan (<em>baseline</em>) di suatu wilayah.</td><td>Malaria di Papua; DBD sepanjang tahun di Indonesia.</td></tr>
+    <tr><td><strong>Epidemik / KLB</strong></td><td>Jumlah kasus melampaui ambang normal (<em>baseline</em>) pada wilayah dan waktu tertentu.</td><td>Lonjakan DBD musim hujan di atas rata-rata 5 tahun.</td></tr>
+    <tr><td><strong>Pandemik</strong></td><td>Epidemi yang menyebar luas lintas negara atau lintas benua.</td><td>COVID-19 (2020–2023); influenza 1918.</td></tr>
+  </table>
+
+  <h3>Kegunaan &amp; Batasan Kurva Epidemik</h3>
+  <p>Kurva epidemik digunakan untuk empat tujuan utama: (1) <strong>mengidentifikasi sumber dan cara penularan</strong>, (2) <strong>merencanakan tindakan pengendalian</strong> yang tepat, (3) <strong>mengevaluasi efektivitas intervensi</strong>, dan (4) <strong>memprediksi kemungkinan terjadinya kasus baru</strong>.</p>
+
+  <p class="awas"><strong>Jangan berhenti di kurva:</strong> Bentuk kurva epidemik hanyalah petunjuk awal. Interpretasinya wajib didukung informasi <strong>masa inkubasi</strong>, <strong>data klinis</strong>, <strong>hasil laboratorium</strong>, dan <strong>investigasi lapangan</strong>.</p>
+
+  <h3>Empat Tipe Kurva Epidemik &amp; Responsnya</h3>
+  <table>
+    <tr><th>Tipe Kurva</th><th>Mekanisme &amp; Bentuk Kurva</th><th>Contoh Kejadian</th><th>Respons Pengendalian</th></tr>
+    <tr><td><strong>Point-source</strong> (sumber tunggal)</td><td>Populasi rentan terpapar sekali dalam waktu singkat; kasus naik cepat ke satu puncak tajam lalu turun cepat, seluruhnya dalam <strong>satu masa inkubasi</strong>.</td><td>48 tamu pesta pernikahan diare &amp; muntah 2–10 jam pascamakan siang (semua dalam 1 hari); pajanan bahan kimia tunggal; air/minuman terkontaminasi sekali.</td><td>Telusuri sumber tunggal (mis. makanan) dan amankan segera.</td></tr>
+    <tr><td><strong>Common source — Intermittent</strong> (sumber intermiten)</td><td>Paparan berulang secara terputus-putus dari sumber yang sama; setiap paparan memicu kasus baru sehingga muncul beberapa puncak/gelombang tak beraturan.</td><td>Pasokan air terkontaminasi bergantian; makanan yang disiapkan berkali-kali dengan kontaminasi.</td><td>Lacak sumber bersama yang tercemar berkala dan hentikan kontaminasi berulang.</td></tr>
+    <tr><td><strong>Common source — Continuous</strong> (sumber kontinu)</td><td>Paparan berlangsung terus-menerus dari sumber yang sama dalam waktu lama; kasus naik cepat, bertahan tinggi membentuk <strong>plato</strong>, lalu turun setelah sumber dihentikan.</td><td>Sumur komunal tercemar dipakai berminggu-minggu; air minum terus terkontaminasi; lingkungan kerja berpajanan kontinu.</td><td>Identifikasi dan tutup sumber pajanan.</td></tr>
+    <tr><td><strong>Propagated</strong> (penularan berantai)</td><td>Penularan dari orang ke orang bermula dari kasus indeks; membentuk beberapa generasi gelombang yang makin tinggi dengan jarak antarpuncak sekitar <strong>satu masa inkubasi</strong>.</td><td>Wabah campak di sekolah (gelombang makin besar berjarak ±10–12 hari); influenza; COVID-19; diare infeksius.</td><td>Isolasi kasus, vaksinasi, dan putus rantai penularan.</td></tr>
+  </table>
+</section>
+
+<section class="ch" data-ch="3">
+  <h2>3 · Analisis &amp; Ukuran Frekuensi</h2>
+  <p class="def"><strong>Analisis epidemiologi deskriptif</strong> mengubah data mentah surveilans menjadi ukuran frekuensi, visualisasi, dan perbandingan terhadap <em>baseline</em> melalui lima langkah berurutan, dengan empat ukuran frekuensi inti: <strong>Insidensi Kumulatif</strong>, <strong>Attack Rate</strong>, <strong>Prevalensi</strong>, dan <strong>Case Fatality Rate (CFR)</strong>.</p>
+
+  <h3>Lima Langkah Analisis Deskriptif</h3>
+  <ol class="flow">
+    <li>Kumpulkan data<small>Surveilans, rekam medis, sensus (denominator)</small></li>
+    <li>Bersihkan &amp; verifikasi<small>Cek duplikasi, kelengkapan, definisi kasus</small></li>
+    <li>Hitung frekuensi<small>Insidensi, prevalensi, rate menurut OTW</small></li>
+    <li>Visualisasikan<small>Kurva epidemik, peta, grafik tren</small></li>
+    <li>Bandingkan baseline<small>Normal (endemik) atau menyimpang (KLB)?</small></li>
+  </ol>
+
+  <p class="awas"><strong>Tiga jebakan umum analisis deskriptif:</strong> (1) definisi kasus yang berubah-ubah sepanjang periode pengamatan, (2) penggunaan denominator populasi yang salah, dan (3) skala grafik yang menyesatkan.</p>
+
+  <h3>Empat Ukuran Frekuensi Wajib Dikuasai</h3>
+  <table>
+    <tr><th>Ukuran</th><th>Rumus</th><th>Kegunaan &amp; Contoh Hitung</th></tr>
+    <tr><td><strong>Insidensi Kumulatif</strong></td><td>Kasus baru ÷ populasi berisiko pada awal periode (× 100.000)</td><td>Menilai risiko terkena penyakit dalam periode tertentu. Contoh: 120 kasus baru DBD pada 240.000 penduduk = 120 ÷ 240.000 × 100.000 = <strong>50 per 100.000 penduduk</strong>.</td></tr>
+    <tr><td><strong>Attack Rate</strong></td><td>Kasus baru ÷ populasi berisiko selama wabah × 100%</td><td>Investigasi KLB berdurasi pendek (bentuk khusus insidensi). Contoh: 32 tamu diare dari 80 tamu pesta = 32 ÷ 80 × 100% = <strong>40%</strong>.</td></tr>
+    <tr><td><strong>Prevalensi</strong></td><td>(Kasus baru + kasus lama) ÷ total populasi pada satu titik/periode</td><td>Menggambarkan total beban penyakit yang ada di populasi saat ini.</td></tr>
+    <tr><td><strong>Case Fatality Rate (CFR)</strong></td><td>Kematian akibat penyakit ÷ kasus terkonfirmasi × 100%</td><td>Mengukur keparahan/keganasan penyakit (mpox 2026 ≈ 0,3–0,5%). Contoh: 2 meninggal dari 500 kasus DBD terkonfirmasi = 2 ÷ 500 × 100% = <strong>0,4%</strong>.</td></tr>
+  </table>
+
+  <h3>Sumber Data &amp; Perangkat Analisis</h3>
+  <table>
+    <tr><th>Sumber Data</th><th>Fungsi Utama dalam Surveilans</th></tr>
+    <tr><td><strong>SKDR Kemenkes</strong></td><td>Laporan mingguan puskesmas dan rumah sakit untuk kewaspadaan dini dan respons.</td></tr>
+    <tr><td><strong>SatuSehat</strong></td><td>Integrasi data rekam medis elektronik secara nasional.</td></tr>
+    <tr><td><strong>WHO Situation Report</strong></td><td>Laporan situasi wabah lintas negara yang diperbarui secara berkala.</td></tr>
+    <tr><td><strong>Sensus &amp; survei BPS</strong></td><td>Menyediakan denominator populasi yang akurat untuk menghitung rate.</td></tr>
+    <tr><td><strong>Registry rumah sakit</strong></td><td>Data klinis rawat inap dan rawat jalan untuk validasi kasus.</td></tr>
+    <tr><td><strong>Surveilans sentinel</strong></td><td>Pemantauan mendalam pada populasi terpilih untuk deteksi dini.</td></tr>
+  </table>
+
+  <p>Pengolahan data memanfaatkan <strong>alat analisis statistik</strong> (R/RStudio, Python, SPSS/Stata, Excel, dan EpiInfo dari CDC) serta <strong>alat visualisasi dan spasial</strong> (QGIS/ArcGIS, Power BI/Tableau, Dashboard SKDR, Google Earth Engine, dan WHO GHO).</p>
+
+  <h3>Analisis Spasial: Peta Mengungkap Klaster</h3>
+  <p>Pemilihan jenis peta memengaruhi kesan yang ditangkap pembaca walau sumber datanya sama. Pada pemetaan <strong>COVID-19 di Delaware (Mei 2020)</strong>, peta <strong>Choropleth</strong> (rate per 100.000 per batas wilayah administratif) memperlihatkan perbedaan blok wilayah, sedangkan <strong>Heat map</strong> (rate per 10.000) menampilkan gradasi kepadatan kasus secara kontinu. Sementara itu, <strong>Spot map dengan radius buffer</strong> (contoh Montecchio Maggiore: titik kasus primer berwarna merah dan kasus sekunder berwarna biru dalam lingkaran buffer 200 m dan 250 m) memetakan kedekatan spasial antarkasus secara presisi.</p>
+
+  <p class="klinis"><strong>Prinsip kunci spasial:</strong> Angka agregat satu kabupaten atau provinsi sering menyembunyikan klaster lokal berisiko tinggi. Pemetaan menentukan titik geografis tempat intervensi harus diprioritaskan.</p>
+</section>
+
+<section class="ch" data-ch="4">
+  <h2>4 · Interpretasi &amp; Kausalitas</h2>
+  <p class="def"><strong>Interpretasi epidemiologi</strong> adalah proses menilai makna klinis dan kesehatan masyarakat dari pola data dengan menyingkirkan distorsi (<strong>bias</strong>, <strong>confounding</strong>, cacat kualitas data) sebelum menarik kesimpulan sebab-akibat (<strong>Kriteria Bradford Hill</strong>) atau menyatakan KLB (<strong>ambang epidemik</strong>).</p>
+
+  <h3>Lima Prinsip Membaca Data dengan Benar</h3>
+  <p>Angka tanpa konteks dapat menyesatkan; interpretasi adalah perpaduan seni dan sains yang bertumpu pada lima prinsip:</p>
+  <ul>
+    <li><strong>Korelasi bukan kausalitas:</strong> Asosiasi statistik antara dua variabel belum membuktikan hubungan sebab-akibat tanpa kriteria tambahan.</li>
+    <li><strong>Waspadai bias:</strong> <em>Bias seleksi</em> (cara memilih subjek) dan <em>bias informasi</em> (cara mengukur/mencatat data) dapat mendistorsi pola yang tampak.</li>
+    <li><strong>Kenali confounding:</strong> Variabel perancu (<em>confounder</em>) dapat menciptakan asosiasi semu antara paparan dan penyakit.</li>
+    <li><strong>Bandingkan dengan baseline:</strong> Selalu rujuk pola historis sebelum menyimpulkan terjadinya lonjakan atau KLB.</li>
+    <li><strong>Perhatikan kualitas data:</strong> <em>Under-reporting</em> (pelaporan kurang) dan keterlambatan lapor (<em>reporting lag</em>) dapat memengaruhi bentuk tren.</li>
+  </ul>
+
+  <h3>Kriteria Bradford Hill (6 Kriteria Utama)</h3>
+  <p>Disederhanakan dari 9 kriteria Sir Austin Bradford Hill (1965), enam kriteria berikut dipakai untuk menilai dugaan hubungan kausal:</p>
+  <table>
+    <tr><th>Kriteria</th><th>Makna dalam Penilaian Kausalitas</th></tr>
+    <tr><td><strong>1. Kekuatan asosiasi</strong></td><td>Semakin besar risiko relatif, semakin kuat dugaan hubungan kausal.</td></tr>
+    <tr><td><strong>2. Konsistensi</strong></td><td>Temuan serupa berulang pada studi, waktu, dan populasi berbeda.</td></tr>
+    <tr><td><strong>3. Temporalitas (WAJIB)</strong></td><td>Paparan <strong>harus mendahului</strong> timbulnya penyakit—satu-satunya syarat mutlak.</td></tr>
+    <tr><td><strong>4. Hubungan dosis-respons</strong></td><td>Semakin besar tingkat paparan, semakin besar risiko penyakit.</td></tr>
+    <tr><td><strong>5. Plausibilitas biologis</strong></td><td>Tersedia mekanisme biologis yang masuk akal secara ilmiah.</td></tr>
+    <tr><td><strong>6. Reversibilitas</strong></td><td>Menghilangkan atau mengurangi paparan menurunkan risiko penyakit.</td></tr>
+  </table>
+
+  <p class="awas"><strong>Syarat mutlak kausalitas:</strong> Dari seluruh kriteria Bradford Hill, hanya <strong>temporalitas</strong> yang berstatus <strong>WAJIB</strong>. Jika paparan tidak terbukti mendahului penyakit, hubungan sebab-akibat otomatis gugur.</p>
+
+  <h3>Kapan Disebut KLB? Ambang Epidemik</h3>
+  <p>Garis batas penentu sinyal KLB adalah <strong>ambang epidemik</strong>, yang dihitung dengan rumus: <strong>rata-rata + 2 standar deviasi (2 SD)</strong> dari data <strong>lima tahun terakhir pada minggu epidemiologi yang sama</strong>.</p>
+
+  <table>
+    <tr><th>Minggu</th><th>Situasi terhadap Ambang Epidemik</th><th>Makna &amp; Waktu Respons</th></tr>
+    <tr><td><strong>W1–W2</strong></td><td>Kasus aktual masih di bawah garis ambang (W1 ≈ 38 vs 40; W2 ≈ 41 vs 42).</td><td>Masih dalam rentang normal (endemik); lanjutkan pemantauan rutin.</td></tr>
+    <tr><td><strong>W3–W4</strong></td><td>Kasus mulai melampaui ambang (<strong>W3: 50 &gt; 45</strong>; <strong>W4: 68 &gt; 44</strong>).</td><td><strong>Sinyal KLB!</strong> Respons pengendalian ideal dimulai di fase ini (sebelum puncak).</td></tr>
+    <tr><td><strong>W5–W6</strong></td><td>Kasus terus menanjak hingga mencapai <strong>puncak pada W6 (110 kasus)</strong>.</td><td>Terlambat jika intervensi baru dimulai saat puncak.</td></tr>
+    <tr><td><strong>W7–W8</strong></td><td>Kasus menurun (W7 ≈ 90; W8 ≈ 60) setelah intervensi berjalan.</td><td>Menunjukkan dampak tindakan pengendalian.</td></tr>
+  </table>
+</section>
+
+<section class="ch" data-ch="5">
+  <h2>5 · Pelaporan &amp; Komunikasi</h2>
+  <p class="def"><strong>Pelaporan investigasi wabah</strong> adalah penyampaian hasil analisis pola kejadian penyakit secara terstruktur, etis, dan berbasis bukti agar pengambil keputusan dan masyarakat dapat bertindak tepat waktu.</p>
+
+  <h3>Struktur Baku Laporan Investigasi Wabah (6 Bagian)</h3>
+  <p>Laporan investigasi wabah disusun secara runtut dalam enam bagian baku:</p>
+  <ol>
+    <li><strong>Ringkasan eksekutif:</strong> Gambaran singkat kejadian, dampak utama, dan rekomendasi inti bagi pengambil keputusan.</li>
+    <li><strong>Latar belakang:</strong> Konteks wilayah, riwayat kejadian serupa sebelumnya, dan urgensi investigasi.</li>
+    <li><strong>Metode:</strong> Definisi kasus yang dipakai, sumber data, serta metode analisis yang digunakan.</li>
+    <li><strong>Hasil (pola O-T-W):</strong> Deskripsi lengkap distribusi kasus menurut orang, tempat, dan waktu.</li>
+    <li><strong>Pembahasan:</strong> Interpretasi temuan, kemungkinan penyebab, serta keterbatasan data.</li>
+    <li><strong>Rekomendasi:</strong> Tindakan pengendalian dan pencegahan yang spesifik serta dapat ditindaklanjuti.</li>
+  </ol>
+
+  <h3>Lima Prinsip Komunikasi Risiko</h3>
+  <ol class="flow">
+    <li>Jelas<small>Bahasa sederhana, hindari jargon</small></li>
+    <li>Tepat waktu<small>Tunda = nilai tindak lanjut turun</small></li>
+    <li>Transparan<small>Akui ketidakpastian &amp; batas data</small></li>
+    <li>Berbasis bukti<small>Tiap klaim punya sumber terverifikasi</small></li>
+    <li>Berorientasi aksi<small>Langkah konkret bagi pengambil keputusan</small></li>
+  </ol>
+
+  <h3>Etika Pelaporan &amp; Menjaga Kualitas Data</h3>
+  <table>
+    <tr><th>Aspek</th><th>Kaidah Wajib yang Harus Dipenuhi</th></tr>
+    <tr><td><strong>Etika pelaporan (4 kaidah)</strong></td><td>(1) Anonimkan identitas pasien, (2) hindari stigmatisasi kelompok atau wilayah tertentu, (3) cantumkan sumber data secara lengkap, dan (4) hindari visualisasi atau grafik yang menyesatkan.</td></tr>
+    <tr><td><strong>Menjaga kualitas data (3 langkah)</strong></td><td>(1) Pertahankan definisi kasus yang konsisten sepanjang periode, (2) lakukan validasi silang dengan lebih dari satu sumber data, dan (3) catat <em>reporting lag</em> (keterlambatan lapor) serta perbarui data secara berkala.</td></tr>
+  </table>
+
+  <p class="awas"><strong>Etika komunikasi publik:</strong> Menyebut nama pasien atau melabeli suatu kelompok etnis/wilayah sebagai "sumber wabah" melanggar etika pelaporan dan memicu stigma yang justru menghambat warga melapor atau berobat.</p>
+</section>
+
+<section class="ch" data-ch="6">
+  <h2>6 · Studi Kasus DBD &amp; Mpox</h2>
+  <p class="def">Dua studi kasus aktual—<strong>DBD Indonesia 2025</strong> dan <strong>Mpox Global 2025–2026</strong>—memperlihatkan penerapan langsung lensa Orang–Tempat–Waktu dan membuktikan satu prinsip kritis: <strong>angka agregat global atau nasional dapat menyembunyikan lonjakan lokal</strong>.</p>
+
+  <h3>Studi Kasus 1: DBD Indonesia 2025</h3>
+  <p>Data SKDR Kemenkes RI periode <strong>Januari–Oktober 2025</strong> mencatat <strong>131.393 kasus</strong> dan <strong>544 kematian</strong> DBD. Pembacaan tiga lensa OTW menunjukkan profil berikut:</p>
+  <ul>
+    <li><strong>Orang:</strong> 47% kasus terjadi pada anak dan remaja; kelompok usia 15–44 tahun juga sering terinfeksi; angka kematian tertinggi pada kelompok usia <strong>5–14 tahun</strong>.</li>
+    <li><strong>Tempat:</strong> Jawa Barat penyumbang terbesar (±26%), diikuti Jawa Timur, Bali, dan Jawa Tengah, sedangkan dataran tinggi Papua nyaris nihil kasus.</li>
+    <li><strong>Waktu:</strong> Puncak kasus konsisten pada bulan <strong>Mei</strong>, mulai menurun memasuki Juni, dan tren 2025 lebih rendah dibanding rekor 2024 (Jan–Jun turun ±49% dari <strong>175.212</strong> menjadi <strong>89.845 kasus</strong>).</li>
+  </ul>
+
+  <table>
+    <tr><th>Peringkat (s.d. Juni 2025)</th><th>Provinsi</th><th>Jumlah Kasus</th><th>Proporsi Nasional</th></tr>
+    <tr><td>1</td><td>Jawa Barat</td><td>17.281</td><td>26%</td></tr>
+    <tr><td>2</td><td>Jawa Timur</td><td>10.290</td><td>15%</td></tr>
+    <tr><td>3</td><td>Bali</td><td>6.443</td><td>10%</td></tr>
+    <tr><td>4</td><td>Jawa Tengah</td><td>6.279</td><td>9%</td></tr>
+    <tr><td>5</td><td>Lampung</td><td>4.858</td><td>7%</td></tr>
+  </table>
+
+  <p class="klinis"><strong>Dari pola ke tindakan DBD:</strong> Pada suhu <strong>33°C</strong>, nyamuk <em>Aedes</em> menggigit tiap <strong>2 hari</strong> dibandingkan tiap <strong>5,5 hari</strong> pada suhu <strong>18°C</strong>, mempercepat penularan terutama di musim hujan. Karena itu, program <strong>3M Plus</strong> dan <strong>1 Rumah 1 Jumantik (1R1J)</strong> harus diintensifkan sejak <em>awal musim hujan</em>, bukan menunggu kasus melonjak.</p>
+
+  <p>Penurunan ±49% kasus Jan–Jun 2025 dibanding 2024 tetap harus ditafsirkan hati-hati: penurunan bisa disebabkan dampak nyata (<strong>vaksinasi dengue</strong> atau teknologi <strong><em>Wolbachia</em></strong>), namun juga bisa dipengaruhi <strong>keterlambatan pelaporan</strong> di sejumlah daerah.</p>
+
+  <h3>Studi Kasus 2: Mpox Global 2025–2026</h3>
+  <p>Menurut <strong>WHO Situation Report #67 (Juni 2026)</strong>, masih dilaporkan <strong>1.000+ kasus baru terkonfirmasi tiap bulan</strong> dengan status darurat kesehatan global masih berlaku. Penularan terjadi dalam jejaring seksual (memengaruhi pria dan wanita) serta penularan lanjut dalam satu rumah tangga, dengan <strong>CFR rendah dan stabil (±0,3–0,5%)</strong>.</p>
+
+  <p>Secara geografis, <strong>Madagaskar</strong> mengalami wabah tajam <strong>clade Ib</strong> sejak Desember 2025 dengan <strong>2.117 kasus dan 7 kematian</strong> (per 14 Juni 2026). Kasus <em>travel-related</em> terdeteksi di Spanyol, Prancis, dan Portugal, sementara kasus indeks di <strong>Qatar</strong> teridentifikasi sebagai virus <strong>rekombinan clade Ib/IIb</strong>.</p>
+
+  <table>
+    <tr><th>Bulan (WHO SitRep #60–#67)</th><th>Nov'25</th><th>Des'25</th><th>Jan'26</th><th>Feb'26</th><th>Mar'26</th><th>Apr'26</th><th>Mei'26</th></tr>
+    <tr><td><strong>Kasus konfirmasi global</strong></td><td>1.400</td><td>1.300</td><td>1.258</td><td>1.142</td><td>1.180</td><td>1.066</td><td>1.000</td></tr>
+  </table>
+
+  <p class="awas"><strong>Angka global bisa menipu:</strong> Tren global memang menurun sejak awal 2026 (&lt;200 kasus/minggu di Afrika, sempat naik sedikit di Mar'26 ke 1.180) berkat respons efektif di episentrum awal (<strong>DRC, Guinea, Liberia</strong>), tetapi pada saat bersamaan <strong>Madagaskar</strong> mengalami lonjakan tajam. Selain itu, penurunan kapasitas surveilans memicu <em>under-reporting</em>—selalu uji apakah penurunan itu nyata atau artefak data. Temuan rekombinan <strong>Ib/IIb</strong> pada kasus <em>travel-related</em> menegaskan perlunya <strong><em>genomic surveillance</em> lintas negara</strong>.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={"id": "k12-pola-kejadian-penyakit", "bab": ["Konsep & Lensa OTW", "Spektrum & Kurva Epidemik", "Analisis & Ukuran Frekuensi", "Interpretasi & Kausalitas", "Pelaporan & Komunikasi", "Studi Kasus DBD & Mpox"]};
+const QRAW=[
+ [
+  1,
+  "Dari empat pertanyaan awal yang diajukan sebelum menyimpulkan kejadian tersebut, tiga pertanyaan mana yang membentuk pola kejadian penyakit?",
+  [
+   "Siapa yang terkena, di mana terjadinya, dan kapan mulai serta puncaknya",
+   "Apa penyakitnya, bagaimana patofisiologinya, dan siapa yang menularkan",
+   "Apa obat utamanya, di mana pasien dirawat, dan berapa biaya terapinya",
+   "Siapa dokter jaga, kapan laporan dikirim, dan apa diagnosis bandingnya",
+   "Apa agen penyebabnya, bagaimana mekanisme imun, dan di mana asal vektor"
+  ],
+  "Empat pertanyaan awal saat lonjakan kasus adalah APA penyakitnya, SIAPA yang terkena, DI MANA terjadinya, dan KAPAN mulai serta puncaknya. Tiga pertanyaan terakhir (siapa, di mana, kapan) adalah pola kejadian penyakit.",
+  "Senin pagi, IGD puskesmas Anda dipenuhi 12 anak dengan demam tinggi yang seluruhnya berasal dari satu kecamatan.",
+  [
+   "1.01"
+  ]
+ ],
+ [
+  1,
+  "Manakah pasangan angka beban penyakit global dan nasional yang tepat menurut data WHO dan Kemenkes RI pada bahan kuliah?",
+  [
+   "14 juta+ dengue global 2024, kontribusi Indonesia 7,3% (2025), 1.000+ mpox/bulan (2026)",
+   "7,3 juta dengue global 2024, kontribusi Indonesia 14% (2025), 10.000+ mpox/bulan (2026)",
+   "10 juta+ dengue global 2024, kontribusi Indonesia 3,7% (2025), 500+ mpox/bulan (2026)",
+   "14 juta+ dengue global 2025, kontribusi Indonesia 17,3% (2024), 2.000+ mpox/bulan (2026)",
+   "4 juta+ dengue global 2024, kontribusi Indonesia 7,3% (2026), 1.000+ mpox/tahun (2026)"
+  ],
+  "WHO mencatat >14 juta kasus dengue global pada 2024 (tertinggi sejak 2010), Kemenkes RI melaporkan kontribusi Indonesia 7,3% dengue global pada 2025, dan WHO (2026) mencatat 1.000+ kasus baru mpox per bulan secara global.",
+  "",
+  [
+   "1.02"
+  ]
+ ],
+ [
+  1,
+  "Peran siapakah yang secara spesifik menggunakan analisis tren dan ambang epidemik untuk mendeteksi sinyal wabah secara dini?",
+  [
+   "Epidemiolog dalam sistem surveilans penyakit",
+   "Klinisi saat menyusun diagnosis banding di poliklinik",
+   "Pembuat kebijakan saat membagi anggaran kesehatan",
+   "Masyarakat saat menilai risiko tertular secara personal",
+   "Apoteker saat menghitung stok obat antibiotik bulanan"
+  ],
+  "Epidemiolog memakai pola kejadian penyakit untuk mendeteksi sinyal wabah dini lewat analisis tren dan ambang epidemik. Klinisi memakainya untuk diagnosis banding, pembuat kebijakan untuk alokasi sumber daya, dan masyarakat untuk pencegahan personal.",
+  "",
+  [
+   "1.03"
+  ]
+ ],
+ [
+  1,
+  "Apa definisi paling tepat dari pola kejadian penyakit dalam epidemiologi deskriptif?",
+  [
+   "Gambaran sistematis frekuensi dan distribusi penyakit menurut orang, tempat, dan waktu",
+   "Perhitungan jumlah kematian absolut penyakit menular dalam satu tahun kalender berjalan",
+   "Penelusuran mekanisme patogenesis kuman di tingkat seluler pada pasien rawat inap",
+   "Pengujian hipotesis hubungan sebab-akibat melalui uji klinis acak terkontrol di rumah sakit",
+   "Daftar seluruh penyakit kronis yang dilaporkan oleh fasilitas layanan kesehatan primer"
+  ],
+  "Pola kejadian penyakit adalah gambaran sistematis frekuensi dan distribusi suatu penyakit dalam populasi menurut orang, tempat, dan waktu; polanya tidak acak sehingga dapat diukur, dipetakan, dan diprediksi.",
+  "",
+  [
+   "1.04"
+  ]
+ ],
+ [
+  1,
+  "Sebuah dinas kesehatan menyatakan bahwa lonjakan diare di tiga desa pesisir hanyalah kebetulan acak sehingga tidak perlu dipetakan. Prinsip dasar epidemiologi mana yang dilanggar pernyataan tersebut?",
+  [
+   "Penyakit tidak muncul secara acak; polanya dapat diukur, dipetakan, dan diprediksi",
+   "Penyakit menular hanya dapat diukur setelah seluruh kasus sembuh atau meninggal",
+   "Pemetaan penyakit hanya berlaku untuk penyakit tidak menular yang bersifat kronis",
+   "Distribusi penyakit baru bermakna bila sudah menyebar ke minimal tiga provinsi",
+   "Frekuensi penyakit tidak memerlukan informasi tempat dan waktu kejadian kasus"
+  ],
+  "Prinsip dasar pola kejadian penyakit menegaskan bahwa penyakit tidak terjadi secara acak; frekuensi dan distribusinya menurut orang, tempat, dan waktu dapat diukur, dipetakan, dan diprediksi untuk memandu intervensi.",
+  "Kepala seksi suatu wilayah menunda pemetaan kasus diare akut di tiga desa pesisir karena menganggap kemunculan kasus bersifat acak dan tidak bisa diprediksi.",
+  [
+   "1.04"
+  ]
+ ],
+ [
+  1,
+  "Bagaimana alur yang tepat dari epidemiologi deskriptif menuju epidemiologi analitik?",
+  [
+   "Frekuensi ditambah distribusi (OTW) melahirkan hipotesis determinan untuk diuji analitik",
+   "Determinan kausal diuji terlebih dahulu sebelum menghitung frekuensi dan distribusi kasus",
+   "Distribusi geografis langsung menetapkan kausalitas tanpa memerlukan studi analitik",
+   "Frekuensi kasus absolut langsung menentukan kebijakan tanpa membaca pola waktu dan orang",
+   "Studi analitik menggantikan kebutuhan pengukuran insidensi, prevalensi, dan distribusi"
+  ],
+  "Alur epidemiologi bergerak dari Frekuensi (berapa banyak) + Distribusi (siapa, di mana, kapan: OTW) → membangun hipotesis Determinan (mengapa terjadi) yang kemudian diuji melalui epidemiologi analitik.",
+  "",
+  [
+   "1.05"
+  ]
+ ],
+ [
+  1,
+  "Mengapa ketiga lensa Orang, Tempat, dan Waktu harus dibaca secara bersamaan, bukan terpisah satu per satu?",
+  [
+   "Karena setiap kasus secara simultan memuat siapa yang sakit, di mana, dan kapan terjadi",
+   "Karena pembacaan terpisah membuat jumlah kasus absolut berubah menjadi angka prevalensi",
+   "Karena variabel tempat hanya bisa dihitung jika variabel usia pasien tidak diketahui",
+   "Karena data waktu baru tersedia setelah intervensi kesehatan masyarakat selesai dievaluasi",
+   "Karena undang-undang surveilans melarang pelaporan usia tanpa koordinat geografis rumah"
+  ],
+  "Satu kasus selalu mengandung unsur siapa, di mana, dan kapan secara bersamaan. Membaca ketiganya serentak memberi gambaran utuh, misalnya DBD: kematian tertinggi usia 5–14 tahun (orang), terbanyak di Jawa Barat ±26% (tempat), dan puncak di Mei (waktu).",
+  "",
+  [
+   "1.06"
+  ]
+ ],
+ [
+  1,
+  "Manakah kelompok atribut yang seluruhnya termasuk dalam variabel Orang (Person) pada epidemiologi deskriptif?",
+  [
+   "Usia, jenis kelamin, pekerjaan, perilaku, status imunisasi-gizi, dan sosial-ekonomi",
+   "Usia, ketinggian wilayah, curah hujan, kepadatan penduduk, dan jenis kelamin",
+   "Pekerjaan, tren sekuler, fluktuasi musiman, status gizi, dan riwayat vaksinasi",
+   "Jenis kelamin, akses rumah sakit, batas kabupaten, suhu udara, dan pendidikan",
+   "Status sosial-ekonomi, pola siklik, titik klaster GIS, perilaku, dan mobilitas"
+  ],
+  "Enam atribut utama variabel Orang adalah usia, jenis kelamin, pekerjaan, perilaku, imunisasi & gizi, serta sosial-ekonomi. Ketinggian/curah hujan/batas wilayah termasuk Tempat, sedangkan tren/musiman/siklik termasuk Waktu.",
+  "",
+  [
+   "1.07"
+  ]
+ ],
+ [
+  1,
+  "Mengapa perbandingan beban penyakit antar kelompok populasi atau antar wilayah harus dinyatakan dalam bentuk rate?",
+  [
+   "Karena jumlah kasus absolut mengabaikan perbedaan besar populasi berisiko di tiap kelompok",
+   "Karena rate selalu menghasilkan angka lebih besar sehingga mudah menarik perhatian pejabat",
+   "Karena rate tidak memerlukan data sensus penduduk ataupun catatan kematian di rumah sakit",
+   "Karena jumlah kasus absolut hanya dapat digunakan pada penyakit menular berbasis vektor",
+   "Karena rate otomatis menyingkirkan seluruh bias informasi dan keterlambatan pelaporan"
+  ],
+  "Perbandingan wajib menggunakan rate (laju per populasi berisiko), bukan jumlah kasus absolut semata, agar perbedaan ukuran populasi antar kelompok atau wilayah tidak menyesatkan kesimpulan risiko.",
+  "",
+  [
+   "1.08"
+  ]
+ ],
+ [
+  1,
+  "Langkah metodologis apa yang harus dilakukan sebelum menyimpulkan bahwa Kecamatan A lebih berisiko DBD daripada Kecamatan B?",
+  [
+   "Menghitung rate kasus per jumlah penduduk masing-masing kecamatan sebagai pembanding",
+   "Menjumlahkan seluruh kasus dari kedua kecamatan lalu membaginya dengan dua belas bulan",
+   "Langsung menyimpulkan Kecamatan A lebih parah karena selisihnya mencapai 250 kasus",
+   "Menunggu hingga akhir tahun depan untuk melihat apakah jumlah absolut tetap lebih tinggi",
+   "Membandingkan jumlah tempat tidur puskesmas di kedua kecamatan tanpa melihat populasi"
+  ],
+  "Jumlah kasus absolut tidak boleh langsung dibandingkan tanpa denominator populasi. Dengan menghitung rate: Kecamatan A = 400/200.000 = 200 per 100.000, sedangkan Kecamatan B = 150/30.000 = 500 per 100.000—ternyata risiko di Kecamatan B 2,5 kali lebih tinggi!",
+  "Kecamatan A (penduduk 200.000 jiwa) melaporkan 400 kasus DBD, sedangkan Kecamatan B (penduduk 30.000 jiwa) melaporkan 150 kasus DBD pada triwulan yang sama.",
+  [
+   "1.08"
+  ]
+ ],
+ [
+  1,
+  "Dimensi variabel Tempat manakah yang secara langsung menjelaskan mengapa wilayah dengan fasilitas kesehatan lengkap sering mencatat lebih banyak kasus terlaporkan?",
+  [
+   "Akses layanan kesehatan yang memengaruhi kapasitas deteksi dan pelaporan kasus",
+   "Ketinggian dan iklim yang mempercepat perkembangbiakan vektor nyamuk penular",
+   "Batas wilayah administratif yang membagi provinsi menjadi kabupaten dan kota",
+   "Perbedaan usia dan status gizi penduduk antara wilayah perkotaan dan pedesaan",
+   "Perubahan musim hujan yang menggeser puncak kasus dari bulan Mei ke bulan Juni"
+  ],
+  "Empat dimensi variabel Tempat meliputi wilayah administratif, urban vs rural, geografi & iklim, serta akses layanan. Kapasitas fasilitas pada dimensi akses layanan memengaruhi seberapa banyak kasus yang terdeteksi dan dilaporkan.",
+  "",
+  [
+   "1.09"
+  ]
+ ],
+ [
+  1,
+  "Tiga alat utama yang digunakan epidemiolog untuk memetakan distribusi penyakit menurut variabel Tempat adalah...",
+  [
+   "Spot map, peta choropleth, dan analisis klaster berbasis GIS",
+   "Kurva epidemik, diagram batang mingguan, dan garis ambang 2 SD",
+   "Tabel kontingensi 2×2, rasio prevalensi, dan kurva kaplan-meier",
+   "Sensus BPS, rekam medis SatuSehat, dan laporan mingguan SKDR",
+   "Kriteria Bradford Hill, analisis regresi, dan uji hipotesis kohort"
+  ],
+  "Alat utama pemetaan distribusi spasial (Tempat) dalam bahan kuliah adalah spot map (peta titik), choropleth (graduasi warna wilayah), dan analisis klaster berbasis GIS.",
+  "",
+  [
+   "1.10"
+  ]
+ ],
+ [
+  1,
+  "Pola kejadian penyakit menurut waktu yang berulang secara periodik setiap beberapa tahun (seperti puncak campak tiap 2–3 tahun pada era pra-vaksin) disebut...",
+  [
+   "Pola siklik",
+   "Pola musiman",
+   "Tren jangka panjang",
+   "Lonjakan mendadak",
+   "Pola sporadik"
+  ],
+  "Empat pola waktu: tren jangka panjang/sekuler (bertahun-tahun searah), musiman (berulang pada musim tertentu tiap tahun), siklik (berulang tiap beberapa tahun, mis. campak pra-vaksin 2–3 tahun), dan lonjakan mendadak/point epidemic.",
+  "",
+  [
+   "1.11"
+  ]
+ ],
+ [
+  1,
+  "Grafik surveilans 15 tahun terakhir di suatu negara menunjukkan angka insidensi hepatitis B anak terus menurun stabil dari tahun ke tahun sejak imunisasi rutin diperluas. Pola waktu apakah yang tampak pada grafik tersebut?",
+  [
+   "Tren jangka panjang (sekuler) menurun",
+   "Pola siklik periodik tiga tahunan",
+   "Pola musiman berulang setiap kemarau",
+   "Lonjakan mendadak tipe point epidemic",
+   "Fluktuasi acak tanpa pola terukur"
+  ],
+  "Perubahan naik atau turun yang berlangsung bertahun-tahun dalam jangka panjang (seperti penurunan campak setelah imunisasi massal) merupakan tren jangka panjang atau tren sekuler.",
+  "Data surveilans nasional selama 15 tahun memperlihatkan penurunan konsisten kasus hepatitis B anak setiap tahun setelah cakupan imunisasi rutin mencapai di atas 90%.",
+  [
+   "1.11"
+  ]
+ ],
+ [
+  1,
+  "Apa yang menjadi pembanding dasar (baseline) saat mengevaluasi semua bentuk pola kejadian penyakit menurut waktu?",
+  [
+   "Pola normal kejadian penyakit selama lima tahun terakhir",
+   "Jumlah kasus tertinggi yang pernah tercatat sepanjang sejarah",
+   "Angka rata-rata kasus dari negara tetangga pada bulan berjalan",
+   "Target penurunan kasus yang ditetapkan dalam rencana strategis",
+   "Jumlah kasus yang tercatat pada minggu pertama bulan Januari"
+  ],
+  "Pembacaan pola waktu harus dimulai dari baseline, yakni pola normal lima tahun terakhir sebagai pembanding untuk mengenali penyimpangan tren.",
+  "",
+  [
+   "1.12"
+  ]
+ ],
+ [
+  1,
+  "Dalam jembatan dari epidemiologi deskriptif ke Segitiga Epidemiologi, bagaimana pemetaan yang tepat antara Orang–Tempat–Waktu dengan Agen–Host–Lingkungan?",
+  [
+   "Orang ke Host, Tempat ke Lingkungan, Waktu ke dinamika agen-host-lingkungan",
+   "Orang ke Agen, Tempat ke Host, Waktu ke perubahan lingkungan fisik semata",
+   "Orang ke Lingkungan, Tempat ke Agen, Waktu ke tingkat kekebalan pejamu",
+   "Orang ke Host, Tempat ke Agen, Waktu ke kapasitas layanan fasilitas kesehatan",
+   "Orang ke Dinamika musim, Tempat ke Host, Waktu ke jenis agen penyebab"
+  ],
+  "Orang–Tempat–Waktu menjawab 'apa yang terjadi' (deskripsi), sedangkan Segitiga Epidemiologi menjawab 'mengapa terjadi' (penjelasan): Orang → Host (pejamu), Tempat → Lingkungan, dan Waktu → dinamika agen, host, serta lingkungan (musim, masa inkubasi).",
+  "",
+  [
+   "1.13"
+  ]
+ ],
+ [
+  1,
+  "Seorang mahasiswa kedokteran ingin menjelaskan mengapa lonjakan kasus DBD hanya terjadi di wilayah dataran rendah saat musim hujan. Kerangka konsep mana yang tepat menjembatani data OTW menuju penjelasan penyebab tersebut?",
+  [
+   "Segitiga Epidemiologi melalui interaksi Agen, Host, dan Lingkungan",
+   "Struktur laporan wabah bagian ringkasan eksekutif dan metode",
+   "Daftar sumber data sekunder dari sensus BPS dan registry rumah sakit",
+   "Perhitungan Case Fatality Rate dari seluruh pasien yang dirawat inap",
+   "Etika anonimisasi data pasien untuk menghindari stigmatisasi wilayah"
+  ],
+  "Segitiga Epidemiologi (Agen–Host–Lingkungan) menjembatani deskripsi OTW ('apa yang terjadi') menuju penjelasan kausal ('mengapa terjadi'), misalnya menghubungkan Tempat/Waktu (dataran rendah, musim hujan) dengan Lingkungan vektor dan dinamika penularan.",
+  "Dalam diskusi kelompok, Anda diminta menjelaskan mengapa data deskriptif DBD yang memuncak di dataran rendah saat musim hujan bisa terjadi secara kausal.",
+  [
+   "1.13"
+  ]
+ ],
+ [
+  1,
+  "Menurut prinsip utama pada infografis Segitiga Epidemiologi, bagaimana penyakit dapat dicegah atau dihentikan?",
+  [
+   "Dengan mengendalikan salah satu komponen segitiga atau memutus interaksinya",
+   "Hanya dengan memusnahkan seluruh agen patogen hingga nol di seluruh dunia",
+   "Hanya dengan memberikan terapi antibiotik pada seluruh penduduk sehat",
+   "Dengan membiarkan agen dan host berinteraksi hingga tercapai keseimbangan alami",
+   "Dengan memindahkan seluruh penduduk keluar dari wilayah administratif terdampak"
+  ],
+  "Prinsip utama Segitiga Epidemiologi menyatakan penyakit timbul akibat interaksi Agen, Host, dan Lingkungan; mengendalikan salah satu komponen atau memutus interaksinya dapat mencegah atau menghentikan penyakit.",
+  "",
+  [
+   "1.14"
+  ]
+ ],
+ [
+  1,
+  "Berdasarkan infografis Segitiga Epidemiologi, manakah pasangan komponen dan contoh faktornya yang paling tepat?",
+  [
+   "Agen: Plasmodium dan pestisida; Lingkungan: vektor, suhu, sanitasi, kepadatan",
+   "Agen: usia dan status gizi; Host: suhu udara, kelembapan, dan pengelolaan limbah",
+   "Host: SARS-CoV-2 dan bakteri; Lingkungan: genetik, imunitas, dan jenis kelamin",
+   "Agen: vektor nyamuk dan reservoir; Host: pencahayaan rumah dan air bersih",
+   "Lingkungan: pekerjaan dan perilaku; Agen: imunitas kelompok dan budaya lokal"
+  ],
+  "Pada infografis Segitiga Epidemiologi: Agen mencakup bakteri (M. tuberculosis), virus (SARS-CoV-2), jamur, parasit (Plasmodium), bahan kimia (pestisida), agen fisik; Host mencakup usia, jenis kelamin, genetik, imunitas, gizi, perilaku, pekerjaan; Lingkungan mencakup fisik (suhu, kelembapan, pencahayaan), biologis (vektor, reservoir), sosial (kepadatan, budaya, ekonomi), sanitasi (air bersih, limbah), dan perubahan iklim.",
+  "",
+  [
+   "1.15"
+  ]
+ ],
+ [
+  1,
+  "Intervensi berupa penyediaan air bersih, perumahan sehat, pengelolaan limbah, dan pengendalian kepadatan penduduk merupakan strategi pengendalian pada komponen mana dari Segitiga Epidemiologi?",
+  [
+   "Perbaiki Lingkungan",
+   "Kendalikan Agen",
+   "Perkuat Host (Pejamu)",
+   "Validasi Sumber Data",
+   "Penentuan Masa Inkubasi"
+  ],
+  "Pada infografis Segitiga Epidemiologi, perbaikan lingkungan mencakup sanitasi lingkungan, penyediaan air bersih, perumahan sehat, pengelolaan limbah, dan pengendalian kepadatan penduduk.",
+  "",
+  [
+   "1.16"
+  ]
+ ],
+ [
+  1,
+  "Dalam lima langkah integrasi Waktu–Tempat–Orang menuju pengendalian penyakit, langkah apa yang dilakukan tepat setelah membangun hipotesis sumber pajanan dan cara penularan?",
+  [
+   "Investigasi lanjut menggunakan studi analitik seperti kasus-kontrol atau kohort",
+   "Mengidentifikasi pola distribusi awal menurut waktu, tempat, dan orang",
+   "Menentukan populasi berisiko dari data demografi dasar rumah sakit",
+   "Menutup seluruh fasilitas kesehatan primer hingga kasus turun ke nol",
+   "Menghentikan pengumpulan data surveilans karena hipotesis sudah dirumuskan"
+  ],
+  "Urutan 5 langkah integrasi W-T-O (hal. 32): (1) Identifikasi pola → (2) Tentukan populasi berisiko → (3) Bangun hipotesis → (4) Investigasi lanjut (studi analitik: kasus-kontrol, kohort) → (5) Intervensi & pencegahan lalu evaluasi, menuju tujuan akhir mengendalikan penyakit dan meningkatkan kesehatan masyarakat.",
+  "",
+  [
+   "1.17"
+  ]
+ ],
+ [
+  1,
+  "Manakah yang BUKAN termasuk empat pertanyaan kunci interpretasi pada poster Gambaran Besar Waktu–Tempat–Orang?",
+  [
+   "Berapa biaya operasional laboratorium untuk setiap sampel positif?",
+   "Apakah ada peningkatan kasus dari waktu ke waktu?",
+   "Apakah ada konsentrasi kasus pada lokasi tertentu?",
+   "Kelompok siapa yang paling banyak terkena atau paling berisiko?",
+   "Apa langkah tindak lanjut yang dapat kita lakukan selanjutnya?"
+  ],
+  "Empat kunci interpretasi pada poster W-T-O (hal. 32) adalah: (1) apakah ada peningkatan kasus dari waktu ke waktu, (2) apakah ada konsentrasi pada lokasi tertentu, (3) kelompok siapa yang paling banyak/berisiko, dan (4) apa yang dapat dilakukan selanjutnya.",
+  "",
+  [
+   "1.18"
+  ]
+ ],
+ [
+  2,
+  "Kemunculan kasus rabies pada manusia sesekali secara tidak teratur tanpa pola waktu atau lokasi yang jelas di wilayah non-endemik termasuk pola...",
+  [
+   "Sporadik",
+   "Endemik",
+   "Epidemik",
+   "Pandemik",
+   "Siklik"
+  ],
+  "Sporadik adalah penyakit yang muncul tidak teratur tanpa pola waktu atau tempat yang jelas, seperti rabies pada manusia di wilayah non-endemik.",
+  "",
+  [
+   "2.01"
+  ]
+ ],
+ [
+  2,
+  "Malaria yang terus menetap di Papua pada tingkat kasus yang diharapkan setiap tahun merupakan contoh pola kejadian...",
+  [
+   "Endemik",
+   "Sporadik",
+   "Epidemik",
+   "Pandemik",
+   "Point-source"
+  ],
+  "Endemik adalah pola penyakit yang menetap secara terus-menerus pada tingkat normal/baseline yang diharapkan di suatu wilayah, misalnya malaria di Papua atau DBD sepanjang tahun di Indonesia.",
+  "",
+  [
+   "2.02"
+  ]
+ ],
+ [
+  2,
+  "Apa kriteria utama yang membedakan pola Epidemik/KLB dari pola Endemik?",
+  [
+   "Jumlah kasus melampaui ambang normal (baseline) pada wilayah dan periode tertentu",
+   "Penyakit harus menyebar melewati batas antarbenua dengan angka kematian di atas 10%",
+   "Penyakit harus disebabkan oleh virus baru yang belum pernah ditemukan sebelumnya",
+   "Jumlah kasus tetap stabil sepanjang tahun sesuai rata-rata lima tahun terakhir",
+   "Kasus muncul secara acak di satu atau dua rumah tangga tanpa keterkaitan waktu"
+  ],
+  "Epidemik/KLB didefinisikan sebagai peningkatan jumlah kasus yang melampaui ambang normal (baseline) pada suatu wilayah dan periode tertentu, seperti lonjakan DBD musim hujan di atas rata-rata 5 tahun.",
+  "",
+  [
+   "2.03"
+  ]
+ ],
+ [
+  2,
+  "Kabupaten X merupakan daerah endemik DBD dengan rata-rata 30 kasus per bulan pada musim hujan lima tahun terakhir. Pada bulan ini tercatat 95 kasus yang jauh melampaui ambang normalnya. Status pola kejadian di Kabupaten X saat ini adalah...",
+  [
+   "Epidemik / Kejadian Luar Biasa (KLB)",
+   "Endemik stabil sesuai ekspektasi",
+   "Sporadik tanpa pola musiman jelas",
+   "Pandemik lintas benua global",
+   "Penurunan sekuler jangka panjang"
+  ],
+  "Meskipun DBD bersifat endemik di Indonesia, ketika jumlah kasus melonjak melampaui ambang normal (baseline) 5 tahun terakhir pada wilayah tersebut, kondisinya menjadi Epidemik/KLB.",
+  "Kabupaten X biasanya mencatat sekitar 30 kasus DBD per bulan pada musim hujan dalam 5 tahun terakhir, namun bulan ini kasus melonjak menjadi 95 kasus melampaui batas ambang.",
+  [
+   "2.03"
+  ]
+ ],
+ [
+  2,
+  "COVID-19 (2020–2023) dan influenza 1918 diklasifikasikan sebagai pandemik karena...",
+  [
+   "Epidemi menyebar luas lintas negara hingga lintas benua",
+   "Penyakit hanya menetap pada satu wilayah administratif tertentu",
+   "Kasus muncul acak tanpa keterkaitan waktu dan penularan antarmanusia",
+   "Sumber penularannya berasal dari satu lokasi makanan yang tercemar",
+   "Case Fatality Rate penyakit tersebut melebihi lima puluh persen"
+  ],
+  "Pandemik adalah epidemi yang menyebar luas melintasi batas negara atau benua, dengan contoh klasik COVID-19 (2020–2023) dan influenza 1918.",
+  "",
+  [
+   "2.04"
+  ]
+ ],
+ [
+  2,
+  "Urutan spektrum pola kejadian penyakit dari skala dan luas penyebaran terkecil hingga terbesar yang tepat adalah...",
+  [
+   "Sporadik → Endemik → Epidemik/KLB → Pandemik",
+   "Endemik → Sporadik → Epidemik/KLB → Pandemik",
+   "Sporadik → Epidemik/KLB → Endemik → Pandemik",
+   "Endemik → Epidemik/KLB → Sporadik → Pandemik",
+   "Sporadik → Endemik → Pandemik → Epidemik/KLB"
+  ],
+  "Seiring meningkatnya skala dan luas penyebaran, spektrum pola kejadian penyakit tersusun: Sporadik → Endemik → Epidemik/KLB → Pandemik.",
+  "",
+  [
+   "2.05"
+  ]
+ ],
+ [
+  2,
+  "Pada kurva epidemik (epidemic curve), variabel apa yang diplot pada sumbu X dan sumbu Y?",
+  [
+   "Sumbu X: waktu timbulnya gejala (onset); Sumbu Y: jumlah kasus",
+   "Sumbu X: jumlah kasus terkonfirmasi; Sumbu Y: tanggal laporan diterima",
+   "Sumbu X: usia kelompok pasien; Sumbu Y: angka kematian per 100.000",
+   "Sumbu X: jarak geografis dari sumber; Sumbu Y: lama masa inkubasi",
+   "Sumbu X: waktu pemeriksaan laboratorium; Sumbu Y: populasi berisiko"
+  ],
+  "Kurva epidemik menggambarkan waktu onset (timbulnya gejala) pada sumbu horizontal (X) dan jumlah kasus pada sumbu vertikal (Y) untuk membaca pola sumber dan cara penularan KLB.",
+  "",
+  [
+   "2.06"
+  ]
+ ],
+ [
+  2,
+  "Seorang petugas surveilans memplot kurva epidemik memakai tanggal saat formulir laporan tiba di dinas kesehatan, bukan tanggal mulai sakit pasien. Apa kesalahan utama dari grafik tersebut?",
+  [
+   "Sumbu X seharusnya menggunakan waktu onset gejala agar bentuk kurva akurat",
+   "Sumbu Y seharusnya menggunakan persentase populasi bukan jumlah kasus",
+   "Kurva epidemik tidak boleh dibuat sebelum wabah dinyatakan selesai total",
+   "Tanggal laporan lebih tepat karena menyingkirkan variasi masa inkubasi",
+   "Kurva epidemik hanya dipakai untuk penyakit kronis berdurasi tahunan"
+  ],
+  "Sumbu X kurva epidemik wajib menggunakan waktu onset/timbulnya gejala, bukan tanggal pelaporan, agar pola pajanan dan masa inkubasi terbaca akurat tanpa terdistorsi keterlambatan lapor.",
+  "Dalam investigasi KLB demam tifoid di sebuah asrama, petugas menyusun histogram dengan sumbu X berupa tanggal masuknya laporan ke dinas kesehatan.",
+  [
+   "2.06"
+  ]
+ ],
+ [
+  2,
+  "Manakah yang BUKAN termasuk empat kegunaan utama kurva epidemik menurut infografis bahan kuliah?",
+  [
+   "Menghitung tarif premi asuransi kesehatan bagi warga terdampak",
+   "Mengidentifikasi sumber dan cara penularan penyakit pada KLB",
+   "Merencanakan tindakan pengendalian wabah yang tepat sasaran",
+   "Mengevaluasi efektivitas intervensi pengendalian yang dijalankan",
+   "Memprediksi kemungkinan terjadinya kasus baru di waktu mendatang"
+  ],
+  "Empat kegunaan kurva epidemik (infografis hal. 12): (1) mengidentifikasi sumber dan cara penularan, (2) merencanakan tindakan pengendalian tepat, (3) mengevaluasi efektivitas intervensi, dan (4) memprediksi kemungkinan kasus baru.",
+  "",
+  [
+   "2.07"
+  ]
+ ],
+ [
+  2,
+  "Mengapa seorang epidemiolog tidak boleh menarik kesimpulan akhir hanya dari bentuk kurva epidemik semata?",
+  [
+   "Karena interpretasi kurva wajib didukung masa inkubasi, data klinis, lab, dan lapangan",
+   "Karena bentuk kurva epidemik selalu sama untuk semua penyakit menular dan keracunan",
+   "Karena kurva epidemik hanya menggambarkan variabel tempat tanpa informasi waktu",
+   "Karena kurva epidemik tidak dapat membedakan antara sumber tunggal dan penularan berantai",
+   "Karena sumbu Y kurva epidemik tidak mencerminkan jumlah kasus yang sakit"
+  ],
+  "Bentuk kurva hanyalah petunjuk awal; interpretasinya wajib didukung informasi lain berupa masa inkubasi, data klinis, hasil pemeriksaan laboratorium, dan investigasi lapangan.",
+  "",
+  [
+   "2.08"
+  ]
+ ],
+ [
+  2,
+  "Ciri khas kurva epidemik tipe Point-source adalah...",
+  [
+   "Naik cepat ke satu puncak tajam lalu turun cepat dalam satu masa inkubasi",
+   "Naik cepat lalu bertahan datar (plato) selama berminggu-minggu sebelum turun",
+   "Membentuk beberapa gelombang bertingkat yang makin tinggi berjarak satu inkubasi",
+   "Menampilkan puncak-puncak kecil terputus dengan jarak tak teratur sepanjang bulan",
+   "Menurun perlahan secara linier selama sepuluh tahun sejak vaksinasi dimulai"
+  ],
+  "Kurva Point-source berasal dari pajanan tunggal dalam waktu singkat; semua kasus terjadi dalam satu masa inkubasi sehingga grafik naik cepat menuju satu puncak tajam lalu turun cepat.",
+  "",
+  [
+   "2.09"
+  ]
+ ],
+ [
+  2,
+  "Bentuk kurva epidemik manakah yang paling sesuai dengan kejadian keracunan tersebut?",
+  [
+   "Point-source dengan satu puncak tajam dalam satu masa inkubasi",
+   "Propagated dengan beberapa gelombang makin tinggi antar generasi",
+   "Continuous common source dengan puncak datar (plato) memanjang",
+   "Intermittent common source dengan puncak terputus sepanjang bulan",
+   "Tren sekuler jangka panjang yang meningkat selama bertahun-tahun"
+  ],
+  "Seluruh 48 tamu terpapar sekali pada acara makan siang dan sakit dalam rentang waktu singkat (2–10 jam, dalam 1 hari/satu masa inkubasi)—ciri klasik kurva Point-source.",
+  "Setelah menghadiri pesta pernikahan, 48 tamu mengalami diare dan muntah 2–10 jam pascamakan siang; seluruh kasus muncul dalam satu hari.",
+  [
+   "2.09"
+  ]
+ ],
+ [
+  2,
+  "Suatu pabrik mengalami KLB gastroenteritis dengan beberapa puncak kasus terpisah yang muncul tidak beraturan setiap kali tangki air cadangan yang tercemar dinyalakan bergantian. Tipe kurva epidemik apakah ini?",
+  [
+   "Common source — Intermittent (sumber intermiten)",
+   "Common source — Continuous (sumber kontinu)",
+   "Point-source (pajanan tunggal sekali waktu)",
+   "Propagated (penularan berantai antar manusia)",
+   "Pola endemik stabil di bawah garis ambang"
+  ],
+  "Paparan berulang secara terputus-putus dari sumber yang sama (seperti pasokan air terkontaminasi bergantian) menghasilkan kurva Common source Intermittent dengan beberapa puncak tak beraturan.",
+  "Di sebuah kompleks pabrik, kasus gastroenteritis muncul dalam tiga puncak terpisah dengan jarak hari yang tidak beraturan, bertepatan dengan hari-hari pengoperasian tangki air cadangan yang terkontaminasi.",
+  [
+   "2.10"
+  ]
+ ],
+ [
+  2,
+  "Ciri bentuk kurva epidemik tipe Continuous common source (sumber kontinu) adalah...",
+  [
+   "Kasus naik cepat, bertahan tinggi membentuk plato, lalu turun saat sumber ditutup",
+   "Semua kasus terkumpul dalam satu puncak sempit berdurasi kurang dari satu masa inkubasi",
+   "Muncul deretan gelombang makin tinggi yang dipisahkan jarak satu masa inkubasi",
+   "Kasus muncul satu per satu secara acak tanpa pernah membentuk kenaikan nyata",
+   "Grafik selalu memiliki dua puncak terpisah akibat dua jenis makanan yang berbeda"
+  ],
+  "Pada Continuous common source, paparan dari sumber yang sama berlangsung terus-menerus dalam periode lama sehingga kasus naik, bertahan tinggi (plato), dan baru turun setelah sumber dihentikan.",
+  "",
+  [
+   "2.11"
+  ]
+ ],
+ [
+  2,
+  "Kurva epidemik manakah yang paling menggambarkan wabah di desa tersebut?",
+  [
+   "Continuous common source dengan fase plato memanjang",
+   "Point-source dengan kenaikan dan penurunan sangat singkat",
+   "Propagated dengan gelombang bertingkat jarak 10–12 hari",
+   "Sporadik acak tanpa pola waktu maupun lokasi jelas",
+   "Intermittent source dengan jeda nol kasus selama dua minggu"
+  ],
+  "Sumur komunal yang tercemar dan dipakai terus-menerus berminggu-minggu merupakan pajanan kontinu dari sumber bersama, menghasilkan kurva Continuous common source (naik cepat lalu plato).",
+  "Sebuah sumur komunal di desa tercemar bakteri patogen dan terus dipakai warga selama beberapa minggu; kasus diare naik cepat lalu bertahan tinggi membentuk plato.",
+  [
+   "2.11"
+  ]
+ ],
+ [
+  2,
+  "Bagaimana mekanisme terbentuknya kurva epidemik tipe Propagated?",
+  [
+   "Penularan berantai orang ke orang dari kasus indeks membentuk gelombang bertingkat",
+   "Paparan bahan kimia tunggal dalam satu jam yang mengenai seluruh pekerja serentak",
+   "Konsumsi air minum dari satu pipa bocor yang terus mengalir tanpa perbaikan",
+   "Paparan makanan basi dari satu katering yang dikonsumsi pada acara resepsi tunggal",
+   "Keterlambatan pelaporan mingguan dari puskesmas yang menumpuk di akhir bulan"
+  ],
+  "Kurva Propagated terjadi akibat penularan berantai orang ke orang (mis. campak, influenza, COVID-19, diare infeksius); berawal dari kasus indeks lalu membentuk generasi gelombang makin tinggi berjarak sekitar satu masa inkubasi.",
+  "",
+  [
+   "2.12"
+  ]
+ ],
+ [
+  2,
+  "Berdasarkan pola gelombang tersebut, tipe kurva epidemik apakah yang terjadi di sekolah itu?",
+  [
+   "Propagated akibat penularan berantai orang ke orang",
+   "Point-source akibat satu kali pajanan kantin sekolah",
+   "Continuous common source akibat air keran tercemar kontinu",
+   "Intermittent common source akibat katering mingguan tercemar",
+   "Pola musiman rutin yang selalu terjadi tiap semester"
+  ],
+  "Gelombang kasus yang makin besar dengan jarak antarpuncak ±10–12 hari (sekitar satu masa inkubasi campak) menunjukkan penularan orang ke orang (kurva Propagated).",
+  "Wabah campak di sebuah sekolah dasar memunculkan kasus secara bergelombang; setiap gelombang lebih besar dari sebelumnya dengan jarak antarpuncak sekitar 10–12 hari.",
+  [
+   "2.12"
+  ]
+ ],
+ [
+  2,
+  "Manakah pasangan tipe kurva epidemik dan respons pengendalian utama yang paling tepat?",
+  [
+   "Point-source: telusuri & amankan sumber tunggal; Propagated: isolasi & vaksinasi",
+   "Point-source: vaksinasi massal berulang; Continuous: biarkan hingga herd immunity",
+   "Propagated: cukup tutup satu warung makan; Continuous: isolasi pasien tanpa tutup sumber",
+   "Continuous: telusuri makanan resepsi tunggal; Point-source: karantina wilayah 30 hari",
+   "Propagated: hentikan pasokan air bersih; Point-source: berikan profilaksis seumur hidup"
+  ],
+  "Respons sesuai tipe kurva (hal. 14): Point-source → telusuri sumber tunggal (makanan) dan amankan; Continuous common source → identifikasi dan tutup sumber; Propagated → isolasi, vaksinasi, dan putus rantai penularan.",
+  "",
+  [
+   "2.13"
+  ]
+ ],
+ [
+  2,
+  "Jika investigasi KLB di sebuah asrama mahasiswa menghasilkan kurva epidemik berbentuk plato panjang (Continuous common source), prioritas respons lapangan utama yang harus segera dijalankan adalah...",
+  [
+   "Mengidentifikasi sumber pajanan berkelanjutan dan segera menutup atau menghentikannya",
+   "Menunggu gelombang kedua dan ketiga muncul untuk memastikan jarak masa inkubasi",
+   "Hanya melakukan wawancara menu makan siang pada hari pertama tanpa memeriksa air",
+   "Menyatakan wabah sudah berakhir karena jumlah kasus harian tidak lagi bertambah naik",
+   "Mengisolasi seluruh penghuni kamar secara terpisah tanpa memperbaiki sumber air"
+  ],
+  "Pada kurva Continuous common source, kasus bertahan tinggi (plato) selama sumber terus memajan populasi; respons kuncinya adalah mengidentifikasi dan menutup/menghentikan sumber pajanan tersebut.",
+  "Kurva epidemik KLB gastroenteritis di asrama mahasiswa menunjukkan kenaikan cepat pada hari ke-3 hingga ke-5 lalu bertahan datar tinggi (plato) hingga hari ke-11.",
+  [
+   "2.13"
+  ]
+ ],
+ [
+  3,
+  "Urutan lima langkah analisis epidemiologi deskriptif yang benar adalah...",
+  [
+   "Kumpulkan data → bersihkan & verifikasi → hitung frekuensi → visualisasikan → bandingkan baseline",
+   "Visualisasikan data → kumpulkan data → hitung frekuensi → bandingkan baseline → bersihkan data",
+   "Hitung frekuensi → kumpulkan data → bersihkan & verifikasi → bandingkan baseline → visualisasikan",
+   "Kumpulkan data → hitung frekuensi → visualisasikan → bersihkan & verifikasi → bandingkan baseline",
+   "Bandingkan baseline → kumpulkan data → bersihkan & verifikasi → visualisasikan → hitung frekuensi"
+  ],
+  "Lima langkah berurutan analisis deskriptif (hal. 15): (1) Kumpulkan data, (2) Bersihkan & verifikasi, (3) Hitung ukuran frekuensi, (4) Visualisasikan, dan (5) Bandingkan dengan baseline.",
+  "",
+  [
+   "3.01"
+  ]
+ ],
+ [
+  3,
+  "Pada tahap apa dalam lima langkah analisis deskriptif petugas wajib memeriksa duplikasi laporan, kelengkapan variabel, dan konsistensi definisi kasus?",
+  [
+   "Langkah ke-2: Bersihkan dan verifikasi data sebelum menghitung ukuran frekuensi",
+   "Langkah ke-1: Kumpulkan data mentah dari sensus penduduk dan rumah sakit",
+   "Langkah ke-3: Hitung insidensi, prevalensi, dan rate menurut orang-tempat-waktu",
+   "Langkah ke-4: Visualisasikan kurva epidemik, spot map, dan grafik tren",
+   "Langkah ke-5: Bandingkan hasil akhir dengan baseline lima tahun terakhir"
+  ],
+  "Langkah ke-2 (Bersihkan & verifikasi) berfokus pada pengecekan duplikasi, kelengkapan data, dan konsistensi definisi kasus sebelum melangkah ke perhitungan frekuensi.",
+  "Seorang staf surveilans menerima 420 baris laporan kasus DBD dari 18 puskesmas dan menemukan beberapa pasien tercatat dua kali karena dirujuk ke RSUD.",
+  [
+   "3.01"
+  ]
+ ],
+ [
+  3,
+  "Manakah yang merupakan tiga jebakan umum dalam analisis epidemiologi deskriptif?",
+  [
+   "Definisi kasus berubah-ubah, denominator salah, dan skala grafik menyesatkan",
+   "Sampel terlalu besar, data sensus terlalu lengkap, dan periode pengamatan 5 tahun",
+   "Penggunaan rate per 100.000, pemakaian spot map, dan verifikasi data ganda",
+   "Pelaporan tepat waktu, validasi silang dua sumber, dan anonimisasi identitas",
+   "Pemisahan kasus baru dan lama, penggunaan baseline, dan uji laboratorium"
+  ],
+  "Tiga jebakan umum analisis deskriptif (hal. 15) adalah definisi kasus berubah-ubah, denominator salah, dan skala grafik yang menyesatkan.",
+  "",
+  [
+   "3.02"
+  ]
+ ],
+ [
+  3,
+  "Apa rumus dan fungsi utama dari Insidensi Kumulatif?",
+  [
+   "Kasus baru dibagi populasi berisiko awal periode; menilai risiko terkena penyakit",
+   "Kasus baru ditambah kasus lama dibagi populasi; menggambarkan total beban saat ini",
+   "Jumlah kematian dibagi kasus terkonfirmasi dikali 100%; menilai keparahan penyakit",
+   "Jumlah kasus rawat inap dibagi total tempat tidur; menilai kapasitas rumah sakit",
+   "Kasus lama dibagi populasi sehat akhir periode; menilai efektivitas pengobatan"
+  ],
+  "Insidensi Kumulatif = Kasus baru ÷ populasi berisiko pada awal periode, berfungsi menilai risiko terkena penyakit dalam periode waktu tertentu.",
+  "",
+  [
+   "3.03"
+  ]
+ ],
+ [
+  3,
+  "Berapakah Insidensi Kumulatif DBD di Kabupaten S selama tahun 2025 per 100.000 penduduk?",
+  [
+   "75 kasus per 100.000 penduduk",
+   "50 kasus per 100.000 penduduk",
+   "150 kasus per 100.000 penduduk",
+   "30 kasus per 100.000 penduduk",
+   "7,5 kasus per 100.000 penduduk"
+  ],
+  "Langkah hitung: Insidensi Kumulatif = (kasus baru ÷ populasi berisiko) × 100.000 = (150 ÷ 200.000) × 100.000 = 0,00075 × 100.000 = 75 kasus per 100.000 penduduk.",
+  "Selama tahun 2025, Kabupaten S dengan populasi berisiko 200.000 jiwa mencatat 150 kasus baru DBD.",
+  [
+   "3.03"
+  ]
+ ],
+ [
+  3,
+  "Ukuran frekuensi manakah yang merupakan bentuk khusus insidensi untuk menilai risiko sakit selama KLB berdurasi pendek?",
+  [
+   "Attack Rate (kasus baru dibagi populasi berisiko selama wabah)",
+   "Prevalensi titik (kasus baru dan lama dibagi total populasi)",
+   "Case Fatality Rate (kematian dibagi kasus terkonfirmasi)",
+   "Rasio odds (perbandingan peluang paparan kasus dan kontrol)",
+   "Angka kematian kasar (total kematian dibagi total penduduk)"
+  ],
+  "Attack Rate = Kasus baru ÷ populasi berisiko selama wabah (× 100%), digunakan secara khusus pada investigasi KLB berdurasi pendek seperti keracunan pangan.",
+  "",
+  [
+   "3.04"
+  ]
+ ],
+ [
+  3,
+  "Berapakah Attack Rate kejadian keracunan makanan pada kegiatan seminar tersebut?",
+  [
+   "25%",
+   "20%",
+   "30%",
+   "40%",
+   "15%"
+  ],
+  "Langkah hitung: Attack Rate = (jumlah kasus baru ÷ populasi berisiko selama wabah) × 100% = (30 ÷ 120) × 100% = 0,25 × 100% = 25%.",
+  "Sebanyak 120 peserta menghadiri seminar kampus dan menyantap makan siang yang sama; dalam 12 jam, 30 peserta mengalami mual, muntah, dan diare akut.",
+  [
+   "3.04"
+  ]
+ ],
+ [
+  3,
+  "Apa perbedaan mendasar antara Prevalensi dan Insidensi Kumulatif?",
+  [
+   "Prevalensi menghitung kasus baru plus lama untuk beban saat ini; insidensi hanya kasus baru",
+   "Prevalensi hanya menghitung kematian akibat wabah; insidensi menghitung pasien sembuh",
+   "Prevalensi memakai populasi berisiko awal periode; insidensi memakai total kasus lama",
+   "Prevalensi khusus untuk KLB keracunan makanan 24 jam; insidensi khusus penyakit kronis",
+   "Prevalensi selalu lebih kecil daripada angka insidensi pada penyakit kronis menahun"
+  ],
+  "Prevalensi = (kasus baru + kasus lama) ÷ total populasi pada satu titik atau periode untuk menggambarkan total beban penyakit saat ini, sedangkan insidensi hanya menghitung kasus baru untuk menilai risiko.",
+  "",
+  [
+   "3.05"
+  ]
+ ],
+ [
+  3,
+  "Sebuah puskesmas ingin memperkirakan kebutuhan total obat hipertensi rutin dan kapasitas poli lansia untuk seluruh penderita yang sedang menyandang hipertensi saat ini (baik terdiagnosis lama maupun baru). Ukuran frekuensi apa yang paling tepat digunakan?",
+  [
+   "Prevalensi",
+   "Attack Rate",
+   "Case Fatality Rate",
+   "Insidensi Kumulatif",
+   "Ambang Epidemik"
+  ],
+  "Prevalensi mencakup kasus baru dan kasus lama pada satu titik/periode waktu sehingga paling tepat untuk menggambarkan total beban penyakit saat ini dan merencanakan kebutuhan layanan.",
+  "Kepala puskesmas meminta data beban penderita hipertensi yang aktif membutuhkan obat rutin bulan ini, mencakup pasien lama maupun pasien baru terdiagnosis.",
+  [
+   "3.05"
+  ]
+ ],
+ [
+  3,
+  "Apa yang diukur oleh Case Fatality Rate (CFR) dan bagaimana rumusnya?",
+  [
+   "Keparahan penyakit; kematian akibat penyakit dibagi kasus terkonfirmasi dikali 100%",
+   "Kecepatan penularan; kasus baru dibagi total penduduk sehat dikali 100.000",
+   "Beban penyakit kronis; kasus baru plus lama dibagi seluruh penduduk dikali 100%",
+   "Risiko wabah singkat; kasus sakit dibagi peserta pesta dikali 100%",
+   "Cakupan pelaporan; kasus terlaporkan dibagi perkiraan total kasus dikali 100%"
+  ],
+  "CFR = (Kematian akibat penyakit ÷ kasus terkonfirmasi) × 100%, berfungsi mengukur tingkat keparahan atau keganasan penyakit (contoh: CFR mpox 2026 sekitar 0,3–0,5%).",
+  "",
+  [
+   "3.06"
+  ]
+ ],
+ [
+  3,
+  "Berapakah Case Fatality Rate (CFR) KLB campak di kabupaten tersebut?",
+  [
+   "1,5%",
+   "0,15%",
+   "3,0%",
+   "0,6%",
+   "15%"
+  ],
+  "Langkah hitung: CFR = (jumlah kematian ÷ jumlah kasus terkonfirmasi) × 100% = (3 ÷ 200) × 100% = 0,015 × 100% = 1,5%.",
+  "Selama KLB campak di suatu kabupaten, tercatat 200 kasus terkonfirmasi dan 3 pasien di antaranya meninggal dunia akibat komplikasi pneumonia.",
+  [
+   "3.06"
+  ]
+ ],
+ [
+  3,
+  "Pada latihan hitung bersama bahan kuliah (32 sakit dari 80 tamu pesta; 120 kasus baru DBD pada 240.000 penduduk; 2 meninggal dari 500 kasus DBD), hasil Attack Rate, Insidensi, dan CFR berturut-turut adalah...",
+  [
+   "40%, 50 per 100.000 penduduk, dan 0,4%",
+   "32%, 120 per 100.000 penduduk, dan 2,0%",
+   "40%, 5 per 100.000 penduduk, dan 4,0%",
+   "25%, 50 per 100.000 penduduk, dan 0,04%",
+   "40%, 500 per 100.000 penduduk, dan 0,4%"
+  ],
+  "Langkah hitung: (1) AR = 32÷80×100% = 40%; (2) Insidensi = 120÷240.000×100.000 = 50 per 100.000 penduduk; (3) CFR = 2÷500×100% = 0,4%.",
+  "",
+  [
+   "3.07"
+  ]
+ ],
+ [
+  3,
+  "Manakah pasangan sumber data epidemiologi dan fungsi utamanya yang tepat?",
+  [
+   "SKDR Kemenkes: laporan mingguan kewaspadaan dini; BPS: denominator populasi",
+   "SatuSehat: laporan wabah lintas negara; WHO SitRep: rekam medis elektronik RI",
+   "Sensus BPS: validasi klinis rawat inap; Registry RS: denominator jumlah penduduk",
+   "Surveilans sentinel: sensus seluruh penduduk; SKDR: catatan kependudukan 10 tahunan",
+   "WHO SitRep: laporan mingguan puskesmas lokal; BPS: integrasi rekam medis RS"
+  ],
+  "Enam sumber data (hal. 18): SKDR Kemenkes (laporan mingguan puskesmas & RS untuk kewaspadaan dini), SatuSehat (integrasi RME nasional), WHO SitRep (laporan wabah lintas negara), Sensus/survei BPS (denominator populasi), Registry RS (data klinis validasi kasus), dan Surveilans sentinel (data mendalam populasi terpilih).",
+  "",
+  [
+   "3.08"
+  ]
+ ],
+ [
+  3,
+  "Perangkat lunak manakah yang termasuk kelompok alat visualisasi dan pemetaan spasial (bukan semata pengolah statistik tabel)?",
+  [
+   "QGIS, ArcGIS, Power BI, Tableau, dan Google Earth Engine",
+   "SPSS, Stata, EpiInfo, dan kalkulator ilmiah standar",
+   "EpiInfo, RStudio konsol teks, dan lembar sensus kertas",
+   "Formulir manual puskesmas, buku register, dan mikroskop",
+   "Python terminal dasar, SPSS statistik, dan Stata regresi"
+  ],
+  "Bahan kuliah membedakan alat analisis statistik (R/RStudio, Python, SPSS/Stata, Excel, EpiInfo CDC) dan alat visual & spasial (QGIS/ArcGIS, Power BI/Tableau, Dashboard SKDR, Google Earth Engine, WHO GHO).",
+  "",
+  [
+   "3.09"
+  ]
+ ],
+ [
+  3,
+  "Pada perbandingan peta COVID-19 Delaware Mei 2020 (Map A Choropleth vs Map B Heat map), pelajaran utama apa yang ditunjukkan?",
+  [
+   "Data yang sama dapat memberi kesan visual berbeda tergantung jenis peta dan skala",
+   "Peta Choropleth selalu lebih akurat dibandingkan Heat map untuk segala jenis penyakit",
+   "Heat map hanya boleh menampilkan angka kasus absolut tanpa pembagi populasi",
+   "Choropleth tidak memerlukan batas wilayah administratif saat mewarnai peta",
+   "Kedua jenis peta tersebut hanya dapat dibuat setelah pandemi berakhir total"
+  ],
+  "Perbandingan Choropleth (Map A, rate per 100.000 per batas administratif) vs Heat map (Map B, rate per 10.000 kontur kepadatan kontinu) pada data COVID-19 Delaware Mei 2020 menunjukkan bahwa data yang sama dapat memberi kesan berbeda.",
+  "",
+  [
+   "3.10"
+  ]
+ ],
+ [
+  3,
+  "Kapan peta Choropleth lebih sesuai dibandingkan Heat map saat menyajikan data surveilans kepada kepala daerah?",
+  [
+   "Saat ingin membandingkan rate teragregasi antar batas wilayah administratif (kecamatan/kabupaten)",
+   "Saat ingin menampilkan titik koordinat alamat rumah setiap pasien secara terbuka ke publik",
+   "Saat ingin memperlihatkan gradasi kepadatan kasus kontinu tanpa mengikuti batas kecamatan",
+   "Saat ingin mengukur jarak meteran antara kasus indeks dan kasus sekunder di sekitar sumur",
+   "Saat tidak tersedia data jumlah penduduk untuk menghitung angka laju penyakit"
+  ],
+  "Peta Choropleth mewarnai area berdasarkan batas administratif (mis. rate per 100.000 per kabupaten/kecamatan), sedangkan Heat map menampilkan kepadatan kontinu lintas batas dan Spot map memetakan titik koordinat kasus.",
+  "Tim surveilans dinas kesehatan hendak mempresentasikan perbandingan rate DBD antar 27 kecamatan agar alokasi anggaran per kecamatan jelas.",
+  [
+   "3.10"
+  ]
+ ],
+ [
+  3,
+  "Pada spot map investigasi wabah Montecchio Maggiore, apa manfaat penambahan lingkaran radius buffer (200 m dan 250 m) di sekitar titik kasus primer (merah) dan sekunder (biru)?",
+  [
+   "Melacak kedekatan spasial sumber penularan dan sebaran klaster kasus lanjutan",
+   "Menghitung rata-rata usia seluruh penduduk yang tinggal di negara Italia",
+   "Menggantikan pemeriksaan laboratorium untuk memastikan jenis patogen penyebab",
+   "Menentukan angka kematian kasar nasional selama lima tahun terakhir",
+   "Menghapus data kasus sekunder yang berada di luar batas administratif kota"
+  ],
+  "Spot map dengan radius buffer (seperti 200 m dan 250 m mengelilingi kasus primer merah dan sekunder biru di Montecchio Maggiore) memetakan konsentrasi lokal dan kedekatan spasial penularan untuk prioritas intervensi.",
+  "",
+  [
+   "3.11"
+  ]
+ ],
+ [
+  3,
+  "Mengapa peta spasial tetap dibutuhkan meskipun angka insidensi agregat tingkat kabupaten tampak rendah?",
+  [
+   "Karena angka agregat wilayah dapat menyembunyikan klaster lokal berisiko tinggi",
+   "Karena angka agregat kabupaten tidak pernah menggunakan denominator penduduk",
+   "Karena peta spasial otomatis menaikkan angka rata-rata kabupaten agar mendapat dana",
+   "Karena angka agregat hanya menghitung pasien rawat jalan tanpa pasien rawat inap",
+   "Karena peta spasial tidak memerlukan data pelaporan dari fasilitas puskesmas"
+  ],
+  "Prinsip kunci analisis spasial (hal. 19): angka agregat menyembunyikan klaster lokal, sehingga peta sangat penting untuk menentukan di mana intervensi harus diprioritaskan.",
+  "",
+  [
+   "3.12"
+  ]
+ ],
+ [
+  4,
+  "Manakah yang BUKAN termasuk lima prinsip membaca data epidemiologi dengan benar?",
+  [
+   "Anggap setiap korelasi statistik sebagai bukti sebab-akibat yang sah",
+   "Waspadai bias seleksi dan bias informasi yang mendistorsi pola",
+   "Kenali confounding (variabel perancu) yang menciptakan asosiasi semu",
+   "Bandingkan temuan dengan baseline historis sebelum menyimpulkan KLB",
+   "Perhatikan kualitas data termasuk under-reporting dan keterlambatan lapor"
+  ],
+  "Lima prinsip interpretasi data (hal. 20): (1) Korelasi ≠ kausalitas, (2) Waspadai bias, (3) Kenali confounding, (4) Bandingkan dengan baseline, dan (5) Perhatikan kualitas data.",
+  "",
+  [
+   "4.01"
+  ]
+ ],
+ [
+  4,
+  "Apa perbedaan dampak antara bias (seleksi/informasi) dan confounding dalam interpretasi pola penyakit?",
+  [
+   "Bias mendistorsi pola lewat cara pilih/ukur; confounding membuat asosiasi semu lewat variabel perancu",
+   "Bias selalu meningkatkan angka kasus; confounding selalu menurunkan angka kasus menjadi nol",
+   "Bias hanya terjadi pada data laboratorium; confounding hanya terjadi pada data sensus BPS",
+   "Bias disebabkan keterlambatan laporan puskesmas; confounding disebabkan kerusakan perangkat lunak",
+   "Bias membuktikan hubungan sebab-akibat; confounding membuktikan tidak adanya paparan"
+  ],
+  "Bias seleksi dan informasi mendistorsi pola yang tampak akibat kesalahan pemilihan subjek atau pengukuran data, sedangkan confounding (variabel perancu) menciptakan asosiasi semu antara paparan dan penyakit.",
+  "",
+  [
+   "4.02"
+  ]
+ ],
+ [
+  4,
+  "Survei di sebuah kota menemukan bahwa pemilik korek api lebih sering menderita kanker paru. Setelah dianalisis, ternyata kebiasaan merokok berhubungan dengan keduanya. Fenomena epidemiologi apakah yang terjadi?",
+  [
+   "Confounding, dengan kebiasaan merokok sebagai variabel perancu",
+   "Temporalitas terbalik karena kanker paru muncul sebelum membeli korek",
+   "Under-reporting akibat rumah sakit lupa mencatat status kepemilikan korek",
+   "Bias skala grafik akibat sumbu Y tidak dimulai dari angka nol",
+   "Efek reversibilitas karena membuang korek langsung menyembuhkan paru"
+  ],
+  "Merokok adalah variabel perancu (confounder) yang berhubungan dengan paparan (membawa korek api) sekaligus penyakit (kanker paru), sehingga menciptakan asosiasi semu antara korek api dan kanker paru.",
+  "Analisis data survei kesehatan menemukan asosiasi statistik kuat antara kebiasaan membawa korek api di saku dan kejadian kanker paru; saat dikontrol menurut status merokok, asosiasi tersebut menghilang.",
+  [
+   "4.02"
+  ]
+ ],
+ [
+  4,
+  "Mengapa penurunan grafik kasus penyakit dalam dua minggu terakhir belum tentu menandakan wabah benar-benar mereda?",
+  [
+   "Karena under-reporting dan reporting lag dapat menciptakan penurunan semu pada tren",
+   "Karena grafik kasus penyakit menular tidak mungkin turun dalam waktu dua minggu",
+   "Karena angka kasus dua minggu terakhir selalu menggunakan rumus prevalensi",
+   "Karena ambang epidemik otomatis berubah menjadi nol pada akhir bulan",
+   "Karena kriteria konsistensi Bradford Hill melarang evaluasi sebelum satu tahun"
+  ],
+  "Kualitas data—khususnya under-reporting (pelaporan kurang) dan keterlambatan lapor (reporting lag)—dapat memengaruhi bentuk tren sehingga tampak menurun padahal sebagian kasus belum masuk sistem.",
+  "Laporan mingguan SKDR menunjukkan kasus diare turun tajam pada minggu berjalan, padahal 40% puskesmas belum mengunggah laporan mingguannya karena gangguan jaringan.",
+  [
+   "4.03"
+  ]
+ ],
+ [
+  4,
+  "Enam kriteria Bradford Hill (disederhanakan dari 9 kriteria Hill 1965) yang diajarkan untuk menilai kausalitas terdiri atas...",
+  [
+   "Kekuatan asosiasi, konsistensi, temporalitas, dosis-respons, plausibilitas biologis, reversibilitas",
+   "Insidensi, prevalensi, attack rate, case fatality rate, ambang epidemik, dan baseline",
+   "Jelas, tepat waktu, transparan, berbasis bukti, berorientasi aksi, dan anonimitas",
+   "Orang, tempat, waktu, agen, pejamu, dan lingkungan fisik-sosial",
+   "Bias seleksi, bias informasi, confounding, under-reporting, reporting lag, dan validasi"
+  ],
+  "Enam kriteria Bradford Hill pada bahan kuliah (hal. 21): kekuatan asosiasi, konsistensi, temporalitas (WAJIB), hubungan dosis-respons, plausibilitas biologis, dan reversibilitas.",
+  "",
+  [
+   "4.04"
+  ]
+ ],
+ [
+  4,
+  "Kriteria Bradford Hill manakah yang berstatus WAJIB (syarat mutlak) agar suatu paparan dapat dianggap penyebab penyakit?",
+  [
+   "Temporalitas (paparan harus mendahului timbulnya penyakit)",
+   "Kekuatan asosiasi (risiko relatif harus lebih dari sepuluh)",
+   "Konsistensi (harus terbukti di minimal sepuluh negara berbeda)",
+   "Reversibilitas (penyakit harus langsung sembuh saat paparan berhenti)",
+   "Hubungan dosis-respons (risiko harus meningkat secara linier sempurna)"
+  ],
+  "Dari seluruh kriteria Bradford Hill, hanya Temporalitas yang bersifat WAJIB: paparan harus terbukti terjadi sebelum penyakit muncul.",
+  "",
+  [
+   "4.05"
+  ]
+ ],
+ [
+  4,
+  "Sebuah studi potong lintang menunjukkan pasien depresi lebih sering mengonsumsi minuman berkafein tinggi, tetapi tidak diketahui mana yang muncul lebih dulu. Kriteria Bradford Hill manakah yang gagal dipenuhi sehingga kausalitas belum dapat disimpulkan?",
+  [
+   "Temporalitas",
+   "Plausibilitas biologis",
+   "Kekuatan asosiasi",
+   "Reversibilitas",
+   "Konsistensi"
+  ],
+  "Karena tidak diketahui apakah konsumsi kafein mendahului depresi atau sebaliknya, syarat mutlak Temporalitas (paparan mendahului penyakit) tidak terpenuhi.",
+  "Peneliti mengamati asosiasi antara konsumsi kafein tinggi dan gejala depresi pada data potong lintang satu waktu, namun tidak memiliki catatan urutan mana yang timbul lebih dulu.",
+  [
+   "4.05"
+  ]
+ ],
+ [
+  4,
+  "Hasil studi menunjukkan pekerja yang terpapar debu silika 1 jam/hari memiliki risiko relatif 1,8, paparan 4 jam/hari berisiko 3,5, dan paparan 8 jam/hari berisiko 6,2. Kriteria Bradford Hill manakah yang paling jelas ditunjukkan oleh pola tersebut?",
+  [
+   "Hubungan dosis-respons",
+   "Reversibilitas",
+   "Konsistensi lintas benua",
+   "Plausibilitas biologis",
+   "Temporalitas semata"
+  ],
+  "Peningkatan risiko penyakit yang sejalan dengan peningkatan intensitas atau lama paparan (makin besar paparan → makin besar risiko) mencerminkan kriteria hubungan dosis-respons.",
+  "Data kesehatan kerja memperlihatkan risiko penyakit paru meningkat bertahap dari RR 1,8 (paparan 1 jam/hari), menjadi RR 3,5 (4 jam/hari), hingga RR 6,2 (8 jam/hari).",
+  [
+   "4.06"
+  ]
+ ],
+ [
+  4,
+  "Bagaimana rumus standar untuk menentukan Ambang Epidemik (garis batas sinyal KLB)?",
+  [
+   "Rata-rata ditambah 2 standar deviasi (SD) dari 5 tahun terakhir pada minggu yang sama",
+   "Rata-rata dikurangi 2 standar deviasi (SD) dari 1 tahun terakhir pada bulan yang sama",
+   "Jumlah kasus tertinggi sepanjang sejarah dibagi 5 tahun terakhir pada bulan Januari",
+   "Median kasus 3 bulan terakhir dikali dua tanpa mempertimbangkan variasi musiman",
+   "Total kasus nasional dibagi jumlah provinsi lalu ditambah 10% margin kesalahan"
+  ],
+  "Ambang epidemik dihitung dengan rumus: rata-rata + 2 SD dari data 5 tahun terakhir pada minggu epidemiologi yang sama.",
+  "",
+  [
+   "4.07"
+  ]
+ ],
+ [
+  4,
+  "Rata-rata kasus DBD pada minggu epidemiologi ke-12 selama lima tahun terakhir adalah 32 kasus dengan standar deviasi (SD) sebesar 6 kasus. Berapakah nilai ambang epidemik pada minggu tersebut?",
+  [
+   "44 kasus",
+   "38 kasus",
+   "34 kasus",
+   "64 kasus",
+   "20 kasus"
+  ],
+  "Langkah hitung: Ambang epidemik = rata-rata + (2 × SD) = 32 + (2 × 6) = 32 + 12 = 44 kasus. Jika kasus aktual melampaui 44 kasus, itu merupakan sinyal KLB.",
+  "Data historis 5 tahun terakhir untuk minggu ke-12 menunjukkan rata-rata 32 kasus DBD dengan standar deviasi 6 kasus.",
+  [
+   "4.07"
+  ]
+ ],
+ [
+  4,
+  "Pada grafik ambang epidemik W1–W8 di bahan kuliah, kapan sinyal KLB mulai muncul dan kapan respons ideal seharusnya dimulai?",
+  [
+   "Sinyal KLB mulai W3–W4 (50 > 45; 68 > 44); respons ideal dimulai sebelum puncak W6",
+   "Sinyal KLB baru muncul saat puncak W6 (110 kasus); respons dimulai pada W7–W8",
+   "Sinyal KLB sudah terjadi sejak W1–W2; respons ditunda sampai kasus turun di W8",
+   "Sinyal KLB hanya sah bila kasus melebihi 100 per minggu selama empat minggu berturut",
+   "Respons ideal baru dimulai di W7 setelah puncak W6 terlewati agar evaluasi mudah"
+  ],
+  "Pada grafik W1–W8 (hal. 22), kasus mulai melampaui garis ambang pada W3 (50 > 45) dan W4 (68 > 44) sebagai sinyal KLB. Respons ideal harus dimulai pada fase ini sebelum mencapai puncak W6 (110 kasus), sehingga kasus turun di W7–W8.",
+  "",
+  [
+   "4.08"
+  ]
+ ],
+ [
+  4,
+  "Apa kesimpulan dan tindakan yang paling tepat untuk puskesmas Anda pada minggu ke-14 tersebut?",
+  [
+   "Belum melampaui ambang epidemik; lanjutkan pemantauan rutin tanpa status KLB",
+   "Sudah memenuhi kriteria KLB; segera deklarasikan status darurat pandemik",
+   "Langsung hentikan surveilans karena kasus sudah pasti akan turun ke nol",
+   "Turunkan garis ambang epidemik menjadi 25 agar puskesmas mendapat dana KLB",
+   "Nyatakan terjadi kesalahan hitung karena kasus aktual selalu di atas ambang"
+  ],
+  "Jika kasus aktual (30) masih berada di bawah ambang epidemik minggu yang sama (45)—seperti kondisi W1–W2 pada grafik ambang—maka belum terjadi KLB, namun pemantauan rutin tetap dilanjutkan.",
+  "Pada minggu ke-14, puskesmas Anda mencatat 30 kasus DBD, sedangkan ambang epidemik historis untuk minggu ke-14 adalah 45 kasus.",
+  [
+   "4.08"
+  ]
+ ],
+ [
+  5,
+  "Urutan enam bagian baku dalam struktur laporan investigasi wabah adalah...",
+  [
+   "Ringkasan eksekutif → Latar belakang → Metode → Hasil (OTW) → Pembahasan → Rekomendasi",
+   "Latar belakang → Ringkasan eksekutif → Hasil (OTW) → Metode → Rekomendasi → Pembahasan",
+   "Metode → Latar belakang → Ringkasan eksekutif → Hasil (OTW) → Pembahasan → Rekomendasi",
+   "Ringkasan eksekutif → Metode → Latar belakang → Pembahasan → Hasil (OTW) → Rekomendasi",
+   "Latar belakang → Metode → Hasil (OTW) → Pembahasan → Ringkasan eksekutif → Rekomendasi"
+  ],
+  "Struktur baku laporan investigasi wabah (hal. 23) terdiri dari 6 bagian berurutan: (1) Ringkasan eksekutif, (2) Latar belakang, (3) Metode, (4) Hasil (pola O-T-W), (5) Pembahasan, dan (6) Rekomendasi.",
+  "",
+  [
+   "5.01"
+  ]
+ ],
+ [
+  5,
+  "Bupati meminta dokumen singkat di halaman paling depan laporan investigasi KLB agar ia segera memahami inti kejadian, dampak, dan rekomendasi utama dalam dua menit. Bagian laporan manakah yang memenuhi kebutuhan tersebut?",
+  [
+   "Ringkasan eksekutif (bagian ke-1)",
+   "Latar belakang (bagian ke-2)",
+   "Metode investigasi (bagian ke-3)",
+   "Hasil pola O-T-W (bagian ke-4)",
+   "Pembahasan keterbatasan (bagian ke-5)"
+  ],
+  "Ringkasan eksekutif diletakkan di urutan pertama laporan investigasi wabah untuk menyajikan gambaran singkat kejadian, dampak, dan rekomendasi utama bagi pengambil keputusan.",
+  "Tim investigasi wabah diminta menyiapkan satu halaman pembuka yang langsung merangkum kejadian, dampak, dan rekomendasi kunci bagi kepala daerah.",
+  [
+   "5.01"
+  ]
+ ],
+ [
+  5,
+  "Definisi kasus yang dipakai, sumber data surveilans, dan teknik analisis statistik harus dicantumkan pada bagian mana dari laporan investigasi wabah?",
+  [
+   "Metode",
+   "Ringkasan eksekutif",
+   "Latar belakang",
+   "Hasil (pola O-T-W)",
+   "Rekomendasi"
+  ],
+  "Bagian Metode memuat definisi kasus, sumber data, dan metode analisis. Latar belakang memuat konteks wilayah, riwayat kejadian serupa, dan urgensi investigasi.",
+  "",
+  [
+   "5.02"
+  ]
+ ],
+ [
+  5,
+  "Di bagian mana dari laporan investigasi wabah tim harus memaparkan interpretasi temuan, dugaan penyebab, serta keterbatasan data seperti kemungkinan under-reporting?",
+  [
+   "Pembahasan",
+   "Hasil (pola O-T-W)",
+   "Metode",
+   "Latar belakang",
+   "Ringkasan eksekutif"
+  ],
+  "Bagian Hasil memaparkan deskripsi lengkap distribusi O-T-W, bagian Pembahasan memuat interpretasi, kemungkinan penyebab, dan keterbatasan data, sedangkan Rekomendasi berisi tindakan pengendalian dan pencegahan yang dapat ditindaklanjuti.",
+  "",
+  [
+   "5.03"
+  ]
+ ],
+ [
+  5,
+  "Manakah yang termasuk lima prinsip komunikasi risiko epidemiologi yang tepat?",
+  [
+   "Jelas, tepat waktu, transparan, berbasis bukti, dan berorientasi aksi",
+   "Rahasia, menunggu selesai total, penuh jargon teknis, absolut, dan normatif",
+   "Sensasional, cepat tanpa verifikasi, menyembunyikan ragu, dan teoretis",
+   "Singkat tanpa sumber, menunda rilis, fokus pada teori, dan tanpa langkah konkret",
+   "Bahasa akademis rumit, hanya untuk dokter, tanpa keterbatasan, dan retrospektif"
+  ],
+  "Lima prinsip komunikasi risiko (hal. 24): Jelas (bahasa sederhana, hindari jargon berlebihan), Tepat waktu, Transparan (sampaikan ketidakpastian & keterbatasan), Berbasis bukti, dan Berorientasi aksi.",
+  "",
+  [
+   "5.04"
+  ]
+ ],
+ [
+  5,
+  "Prinsip komunikasi risiko manakah yang diterapkan juru bicara dinas kesehatan tersebut?",
+  [
+   "Transparan sekaligus berorientasi aksi",
+   "Menghindari bukti demi kecepatan rilis",
+   "Memakai jargon medis agar terdengar ilmiah",
+   "Menunda informasi sampai hasil lab 100% rampung",
+   "Menyembunyikan keterbatasan agar warga tidak panik"
+  ],
+  "Menyampaikan bahwa hasil laboratorium masih berproses mencerminkan prinsip Transparan (mengakui ketidakpastian/keterbatasan), sedangkan memberi langkah konkret merebus air dan PHBS mencerminkan Berorientasi aksi.",
+  "Saat merilis peringatan dini KLB diare, juru bicara dinas kesehatan menjelaskan dengan bahasa sederhana bahwa hasil kultur lab masih menunggu konfirmasi, sambil mengimbau warga segera merebus air minum dan cuci tangan pakai sabun.",
+  [
+   "5.04"
+  ]
+ ],
+ [
+  5,
+  "Sebuah siaran pers mencantumkan nama lengkap, alamat RT/RW pasien indeks, serta menyebut satu kelompok pendatang sebagai 'biang keladi wabah'. Dua kaidah etika pelaporan apa yang dilanggar?",
+  [
+   "Kewajiban anonimisasi identitas pasien dan larangan stigmatisasi kelompok atau wilayah",
+   "Kewajiban memakai skala grafik logaritmik dan mencantumkan rumus standar deviasi",
+   "Kewajiban melaporkan hanya pada akhir tahun dan menyembunyikan sumber data",
+   "Larangan menyajikan data menurut variabel usia dan kewajiban memakai bahasa asing",
+   "Kewajiban menunggu izin WHO dan larangan memberi rekomendasi pencegahan"
+  ],
+  "Empat kaidah etika pelaporan (hal. 24): (1) anonimkan identitas pasien, (2) hindari stigmatisasi kelompok atau wilayah, (3) cantumkan sumber data secara lengkap, dan (4) hindari visualisasi yang menyesatkan.",
+  "Draf siaran pers KLB sebuah kabupaten mencantumkan nama lengkap pasien pertama beserta alamat detail dan melabeli komunitas pekerja pendatang sebagai sumber penularan.",
+  [
+   "5.05"
+  ]
+ ],
+ [
+  5,
+  "Tiga langkah utama untuk menjaga kualitas data dalam pelaporan epidemiologi adalah...",
+  [
+   "Definisi kasus konsisten, validasi silang >1 sumber, catat reporting lag & perbarui berkala",
+   "Ubah definisi kasus tiap minggu, gunakan satu sumber saja, dan bekukan angka awal",
+   "Hapus seluruh data yang terlambat masuk, pakai angka absolut, dan abaikan duplikasi",
+   "Gunakan data media sosial sebagai sumber tunggal tanpa verifikasi rekam medis",
+   "Samakan semua kasus suspek dan konfirmasi agar jumlah laporan selalu meningkat"
+  ],
+  "Tiga cara menjaga kualitas data (hal. 24): (1) definisi kasus konsisten sepanjang periode, (2) validasi silang dengan lebih dari satu sumber, serta (3) catat reporting lag dan perbarui data secara berkala.",
+  "",
+  [
+   "5.06"
+  ]
+ ],
+ [
+  6,
+  "Menurut data SKDR Kemenkes RI periode Januari–Oktober 2025, bagaimana profil dimensi Orang pada kasus DBD Indonesia?",
+  [
+   "131.393 kasus & 544 kematian; 47% pada anak-remaja; kematian tertinggi usia 5–14 tahun",
+   "131.393 kasus & 544 kematian; 80% pada lansia; kematian tertinggi usia di atas 65 tahun",
+   "89.845 kasus & 544 kematian; hanya menyerang bayi; usia 15–44 tahun kebal total",
+   "175.212 kasus & 2.117 kematian; kematian tertinggi pada usia dewasa muda 25–44 tahun",
+   "50.000 kasus & 544 kematian; proporsi merata tanpa kelompok usia dominan"
+  ],
+  "Data SKDR Kemenkes RI Jan–Okt 2025 mencatat 131.393 kasus dan 544 kematian DBD; 47% kasus pada anak dan remaja, usia 15–44 tahun juga sering terinfeksi, dan kematian tertinggi pada usia 5–14 tahun.",
+  "",
+  [
+   "6.01"
+  ]
+ ],
+ [
+  6,
+  "Bagaimana gambaran distribusi Tempat dan Waktu DBD Indonesia 2025 menurut data surveilans?",
+  [
+   "Terbanyak di Jawa Barat (±26%), dataran tinggi Papua nyaris nihil; puncak konsisten Mei",
+   "Terbanyak di dataran tinggi Papua (±26%), Jawa Barat terendah; puncak konsisten Oktober",
+   "Merata di seluruh provinsi; puncak kasus terjadi pada bulan Januari lalu naik terus ke Juni",
+   "Terbanyak di Bali (±26%); tren 2025 jauh lebih tinggi dibandingkan rekor kasus tahun 2024",
+   "Terbanyak di Lampung (±26%); puncak kasus terjadi di puncak kemarau bulan Agustus"
+  ],
+  "Pada DBD Indonesia 2025 (hal. 25): Jawa Barat penyumbang terbesar (±26%) diikuti Jawa Timur, Bali, dan Jawa Tengah, sementara dataran tinggi Papua nyaris nihil kasus; puncak konsisten di bulan Mei, turun di Juni, dan tren 2025 lebih rendah dari 2024.",
+  "",
+  [
+   "6.02"
+  ]
+ ],
+ [
+  6,
+  "Berdasarkan grafik batang kasus DBD per provinsi s.d. Juni 2025 dan tren Jan–Jun 2024 vs 2025, manakah pernyataan yang akurat?",
+  [
+   "Lima besar: Jabar (17.281), Jatim (10.290), Bali (6.443), Jateng (6.279), Lampung (4.858); turun ±49%",
+   "Lima besar: Jatim (17.281), Jabar (10.290), Jateng (6.443), Bali (6.279), Lampung (4.858); naik ±49%",
+   "Jawa Barat menyumbang 15% (10.290 kasus), sedangkan total Jan–Jun naik dari 89.845 ke 175.212",
+   "Bali menempati peringkat pertama (26%) diikuti Jawa Tengah (15%) dan Jawa Timur (10%)",
+   "Total Jan–Jun 2025 tetap sama dengan 2024 yakni sekitar 175.212 kasus tanpa penurunan"
+  ],
+  "Grafik batang hal. 26: Jawa Barat 17.281 (26%), Jawa Timur 10.290 (15%), Bali 6.443 (10%), Jawa Tengah 6.279 (9%), Lampung 4.858 (7%); perbandingan Jan–Jun 2024 vs 2025 turun ±49% (175.212 → 89.845 kasus).",
+  "",
+  [
+   "6.03"
+  ]
+ ],
+ [
+  6,
+  "Bagaimana mekanisme suhu menjelaskan pola penularan DBD dan kapan intervensi 3M Plus serta 1R1J paling tepat diintensifkan?",
+  [
+   "Pada 33°C Aedes menggigit tiap 2 hari (vs 5,5 hari di 18°C); intensifkan sejak awal musim hujan",
+   "Pada 18°C Aedes menggigit tiap 2 hari (vs 5,5 hari di 33°C); intensifkan saat puncak Mei",
+   "Suhu tidak memengaruhi frekuensi gigitan Aedes; 3M Plus cukup dilakukan setelah KLB terjadi",
+   "Pada 33°C nyamuk Aedes mati sehingga penularan berhenti; 1R1J hanya untuk dataran tinggi",
+   "Nyamuk Aedes menggigit tiap 5,5 hari di suhu 33°C; intervensi baru dimulai di bulan Juni"
+  ],
+  "Pada suhu 33°C nyamuk Aedes menggigit tiap 2 hari dibandingkan tiap 5,5 hari pada suhu 18°C, mempercepat penularan terutama di musim hujan. Karenanya, 3M Plus dan 1 Rumah 1 Jumantik (1R1J) harus diintensifkan sejak awal musim hujan, bukan menunggu kasus melonjak.",
+  "",
+  [
+   "6.04"
+  ]
+ ],
+ [
+  6,
+  "Puskesmas Anda berencana menggerakkan kader 1 Rumah 1 Jumantik (1R1J) dan 3M Plus secara besar-besaran pada bulan Mei saat kasus DBD biasanya sudah mencapai puncak. Evaluasi paling tepat terhadap rencana tersebut adalah...",
+  [
+   "Terlambat; 3M Plus dan 1R1J seharusnya diintensifkan sejak awal musim hujan sebelum lonjakan",
+   "Sudah ideal karena intervensi vektor baru efektif bila kasus telah mencapai angka tertinggi",
+   "Tidak perlu dilakukan karena suhu hangat justru menurunkan frekuensi gigitan nyamuk Aedes",
+   "Sebaiknya ditunda sampai bulan Juli ketika kasus mulai turun agar beban kader lebih ringan",
+   "Cukup dilaksanakan di dataran tinggi bersuhu 18°C karena risiko penularannya paling cepat"
+  ],
+  "Puncak DBD konsisten di Mei; menggerakkan 3M Plus dan 1R1J baru di Mei sudah terlambat. Intervensi harus diintensifkan sejak awal musim hujan sebelum populasi vektor dan kasus melonjak.",
+  "Tim promosi kesehatan puskesmas menjadwalkan puncak kampanye 3M Plus dan gerakan 1R1J pada pertengahan bulan Mei dengan alasan saat itulah kasus DBD paling banyak dilaporkan.",
+  [
+   "6.04"
+  ]
+ ],
+ [
+  6,
+  "Mengapa penurunan kasus DBD sebesar ±49% pada Jan–Jun 2025 (89.845 vs 175.212 pada 2024) harus ditafsirkan secara hati-hati?",
+  [
+   "Bisa mencerminkan dampak vaksinasi/Wolbachia, tetapi bisa juga akibat keterlambatan lapor",
+   "Penurunan sebesar 49% secara statistik mustahil terjadi pada penyakit tular vektor",
+   "Angka 2025 hanya mencakup kasus di Pulau Jawa tanpa menyertakan Provinsi Bali dan Lampung",
+   "Vaksinasi dengue dan Wolbachia belum pernah digunakan sehingga pasti 100% salah hitung",
+   "Penurunan tersebut otomatis membuktikan bahwa Indonesia sudah bebas endemik DBD"
+  ],
+  "Penurunan 2025 bisa merupakan keberhasilan intervensi nyata (vaksinasi dengue, teknologi Wolbachia), namun harus diwaspadai kemungkinan keterlambatan pelaporan (reporting lag) di sejumlah daerah.",
+  "",
+  [
+   "6.05"
+  ]
+ ],
+ [
+  6,
+  "Bagaimana gambaran profil epidemiologi Mpox Global 2025–2026 menurut WHO Situation Report #67 (Juni 2026)?",
+  [
+   "1.000+ kasus baru/bulan, status darurat global berlaku, penularan seksual & rumah tangga, CFR ±0,3–0,5%",
+   "Kurang dari 50 kasus/bulan, status darurat dicabut sejak 2025, hanya menular lewat nyamuk, CFR 15%",
+   "10.000+ kasus/hari, hanya menyerang anak sekolah dasar, penularan lewat air minum, CFR 5%",
+   "1.000+ kasus/tahun, terbatas di satu negara saja, tanpa penularan rumah tangga, CFR 0%",
+   "500 kasus/bulan, hanya memengaruhi pria tanpa wanita, status endemik ringan, CFR 10%"
+  ],
+  "WHO SitRep #67 (Juni 2026) mencatat 1.000+ kasus baru terkonfirmasi tiap bulan, status darurat kesehatan global masih berlaku, penularan dalam jejaring seksual (pria & wanita) serta dalam satu rumah tangga, dengan CFR rendah dan stabil (±0,3–0,5%).",
+  "",
+  [
+   "6.06"
+  ]
+ ],
+ [
+  6,
+  "Manakah temuan distribusi Tempat yang tepat pada studi kasus Mpox Global 2025–2026?",
+  [
+   "Madagaskar wabah clade Ib (2.117 kasus, 7 kematian); travel-related Eropa; Qatar rekombinan Ib/IIb",
+   "Qatar mengalami 2.117 kasus clade Ia; Madagaskar bebas kasus; Spanyol melaporkan rekombinan Ib/IIb",
+   "Kasus travel-related hanya ditemukan di Indonesia; Madagaskar melaporkan nol kematian hingga Juni 2026",
+   "Prancis dan Portugal menjadi episentrum awal clade Ib dengan lebih dari 10.000 kematian",
+   "Seluruh kasus di Madagaskar berasal dari rekombinan Ib/IIb yang menular lewat vektor nyamuk"
+  ],
+  "Distribusi Tempat Mpox 2025–2026 (hal. 27): Madagaskar mengalami wabah clade Ib sejak Des 2025 (2.117 kasus, 7 kematian per 14 Juni 2026); kasus travel-related di Spanyol, Prancis, Portugal; kasus indeks Qatar berupa rekombinan Ib/IIb.",
+  "",
+  [
+   "6.07"
+  ]
+ ],
+ [
+  6,
+  "Berdasarkan grafik garis kasus konfirmasi mpox global per bulan (Nov'25–Mei'26, WHO SitRep #60–#67), pola pergerakan apa yang tampak?",
+  [
+   "Menurun dari 1.400 (Nov'25) ke 1.000 (Mei'26), sempat naik sedikit di Mar'26 (1.180)",
+   "Meningkat tajam terus-menerus dari 1.000 (Nov'25) hingga mencapai 1.400 pada Mei'26",
+   "Stabil datar tepat di angka 1.258 setiap bulan dari November 2025 hingga Mei 2026",
+   "Turun drastis ke nol pada Februari 2026 lalu melonjak kembali menjadi 2.117 pada Mei 2026",
+   "Naik puncak pada Januari 2026 (1.500) lalu turun tajam ke bawah 200 kasus global di Mei 2026"
+  ],
+  "Grafik garis hal. 28: Nov'25 (1.400) → Des'25 (1.300) → Jan'26 (1.258) → Feb'26 (1.142) → Mar'26 (1.180, naik sedikit) → Apr'26 (1.066) → Mei'26 (1.000), dengan Afrika <200 kasus/minggu sejak awal 2026.",
+  "",
+  [
+   "6.08"
+  ]
+ ],
+ [
+  6,
+  "Mengapa tren kasus mpox global yang menurun pada 2026 tetap dikatakan 'bisa menipu'?",
+  [
+   "Angka global yang turun berkat DRC-Guinea-Liberia menutupi lonjakan Madagaskar & potensi under-reporting",
+   "Karena grafik global WHO tidak menyertakan kasus dari benua Afrika sama sekali",
+   "Karena angka global hanya menghitung kematian tanpa menyertakan kasus yang sembuh",
+   "Karena seluruh penurunan di DRC, Guinea, dan Liberia disebabkan oleh kesalahan rumus CFR",
+   "Karena kasus mpox sebenarnya sudah meningkat sepuluh kali lipat di setiap negara Eropa"
+  ],
+  "Satu angka agregat global bisa menutupi lonjakan lokal: respons efektif di episentrum awal (DRC, Guinea, Liberia) menurunkan kurva global, padahal Madagaskar mengalami wabah baru clade Ib. Selain itu, penurunan surveilans memicu under-reporting sehingga tren turun harus diuji: nyata atau artefak data.",
+  "",
+  [
+   "6.09"
+  ]
+ ],
+ [
+  6,
+  "Seorang pengambil keputusan mengusulkan penghentian pemantauan mpox di wilayahnya karena kurva rata-rata global WHO terus menurun dari 1.400 ke 1.000 kasus/bulan. Argumen epidemiologis paling tepat untuk mengoreksi usulan tersebut adalah...",
+  [
+   "Tren agregat global dapat menutupi lonjakan lokal baru dan penurunan surveilans memicu under-reporting",
+   "Kurva global WHO selalu tertinggal lima tahun sehingga tidak relevan untuk kebijakan saat ini",
+   "Status darurat kesehatan global WHO baru dicabut jika CFR penyakit melebihi 5%",
+   "Pemantauan penyakit menular tidak boleh dihentikan sebelum seluruh penduduk dunia divaksinasi",
+   "Angka 1.000 kasus per bulan secara otomatis berarti setiap kecamatan pasti mengalami KLB"
+  ],
+  "Studi kasus Mpox membuktikan bahwa pola global dan lokal bisa berlawanan arah (global turun, Madagaskar melonjak tajam), dan melemahkan surveilans justru menciptakan under-reporting (artefak data).",
+  "Dalam rapat koordinasi lintas sektor, seorang pejabat mengusulkan penghentian surveilans aktif mpox karena grafik global WHO menunjukkan tren penurunan konsisten sejak November 2025.",
+  [
+   "6.09"
+  ]
+ ],
+ [
+  6,
+  "Apa implikasi kebijakan utama dari ditemukannya varian rekombinan clade Ib/IIb pada kasus mpox travel-related (kasus indeks Qatar)?",
+  [
+   "Menegaskan perlunya surveilans genomik (genomic surveillance) lintas negara",
+   "Menunjukkan bahwa pemeriksaan klinis tanpa tes laboratorium sudah cukup memadai",
+   "Membuktikan bahwa penutupan seluruh bandara internasional adalah satu-satunya solusi",
+   "Menandakan bahwa virus mpox telah berubah menjadi penyakit tidak menular",
+   "Menghapus kebutuhan pelacakan kontak rumah tangga pada kasus konfirmasi"
+  ],
+  "Temuan rekombinan Ib/IIb pada kasus travel-related (kasus indeks Qatar) menegaskan pentingnya genomic surveillance lintas negara untuk memantau evolusi dan pergerakan varian patogen.",
+  "",
+  [
+   "6.10"
+  ]
+ ]
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+</script>
+</body>
+</html>
