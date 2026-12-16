@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:210;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Public? - Pengantar Ilmu Kesehatan Masyarakat (Dr. dr. Agung S. Dwi Laksana, M.Sc.PH)</title>
+<meta name="claude:search" content="Halaman belajar interaktif Pengantar Ilmu Kesehatan Masyarakat: materi ringkas per bab tentang sejarah kesmas dunia dan Indonesia, definisi dan pilar IKM, faktor derajat kesehatan, serta pelayanan kesehatan. Pengguna membaca materi lalu mengerjakan bank soal pilihan ganda dalam mode Latihan atau Ujian berwaktu. Tampilan bersih bernuansa biru dengan tema terang dan gelap; mirip kuis flashcard atau tryout.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Public?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Pengantar Ilmu Kesehatan Masyarakat · Departemen Ilmu Kesehatan Masyarakat/Ilmu Kedokteran Komunitas · Dr. dr. Agung S. Dwi Laksana, M.Sc.PH · Fakultas Kedokteran Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Sejarah Dunia</h2>
+<p class="def">Perkembangan kesehatan masyarakat dibagi menjadi dua periode: <strong>periode sebelum ilmu pengetahuan</strong> (prescientific period) dan <strong>periode sesudah ilmu pengetahuan</strong> (scientific period).</p>
+<p>Sebelum kedua periode itu, bahan menelusuri akar upaya kesehatan ke mitologi Yunani. Dua tokohnya melahirkan dua aliran yang sama-sama disebut <strong>upaya kesehatan</strong>.</p>
+
+<h3>Akar dalam mitologi Yunani</h3>
+<table>
+<tr><th></th><th>Asclepius</th><th>Higeia</th></tr>
+<tr><th scope="row">Upaya</th><td>Mengobati penyakit, prosedur pembedahan</td><td>Hidup seimbang, makanan bergizi, cukup istirahat dan olahraga</td></tr>
+<tr><th scope="row">Aliran</th><td><strong>Kuratif</strong></td><td><strong>Promotif dan preventif</strong></td></tr>
+<tr><th scope="row">Sasaran</th><td>Individu</td><td>Masyarakat</td></tr>
+<tr><th scope="row">Sifat</th><td>Reaktif</td><td>Proaktif</td></tr>
+<tr><th scope="row">Cara pandang</th><td>Cenderung melihat sistem biologis manusia</td><td>Melihat aspek biologis, psikologis, dan sosial</td></tr>
+</table>
+
+<h3>Periode sebelum ilmu pengetahuan</h3>
+<table>
+<tr><th>Masa</th><th>Ciri</th></tr>
+<tr><td>Kebudayaan Babylonia, Mesir, Yunani, Roma</td><td>Penanggulangan masalah kesehatan masyarakat dan penyakit; peraturan pembuangan air limbah/drainase dan pengaturan air minum; pembangunan latrine umum, pembuatan sumur, pelaporan binatang piaraan, peninjauan tempat-tempat umum</td></tr>
+<tr><td>Abad 1-7</td><td>Penyakit menular berjangkit → perhatian pada lingkungan, terutama <strong>hygiene dan sanitasi lingkungan</strong></td></tr>
+<tr><td>Abad 14</td><td>Penyakit menular makin merajalela; wabah pes (<em>The Black Death</em>) dengan 6 juta orang meninggal (angka menurut bahan); wabah kolera dan tifus; <strong>1 dari 5 orang</strong> meninggal karena penyakit menular</td></tr>
+</table>
+<p>Gambaran umum periode ini:</p>
+<ul>
+<li>Masyarakat belum terlalu memahami arti pentingnya kesehatan dalam kehidupan sehari-hari.</li>
+<li>Sudah ada peraturan tertulis yang mengatur pembuangan limbah kotoran.</li>
+<li>Masyarakat makin menyadari pentingnya kesehatan masyarakat setelah timbul berbagai penyakit menular, tetapi upaya pemecahan masalah secara menyeluruh belum dilakukan.</li>
+</ul>
+<p class="awas">Tujuan awal peraturan pembuangan limbah kotoran <strong>bukan untuk kesehatan</strong>, melainkan karena limbah menimbulkan bau tidak sedap.</p>
+
+<h3>Periode sesudah ilmu pengetahuan</h3>
+<p>Ditandai bangkitnya ilmu pengetahuan pada <strong>akhir abad ke-18</strong>. Masalah penyakit dipandang sebagai masalah yang kompleks sehingga pendekatannya <strong>komprehensif dan multisektoral</strong>.</p>
+<ol class="flow">
+<li>Masalah penyakit kompleks</li>
+<li>Penyebab penyakit dan vaksin ditemukan<small>vaksin sebagai pencegah</small></li>
+<li>Penyelidikan kesmas secara ilmiah<small>pendidikan tenaga kesehatan profesional</small></li>
+<li>Departemen kesehatan dibentuk<small>pelayanan penduduk dan pengawasan sanitasi</small></li>
+</ol>
+<table>
+<tr><th>Tokoh</th><th>Sumbangan menurut bahan</th></tr>
+<tr><td>Louis Pasteur</td><td>Vaksin (bahan menulis: vaksin pencegah cacar)</td></tr>
+<tr><td>Joseph Lister</td><td>Asam karbol untuk sterilisasi ruang operasi</td></tr>
+<tr><td>William Morton</td><td>Ether sebagai anestesi pada waktu operasi</td></tr>
+</table>
+<p class="awas">Bahan menulis Pasteur menemukan vaksin pencegah cacar. Secara sejarah, vaksin cacar dikenalkan Edward Jenner; Pasteur dikenal lewat vaksin rabies dan antraks. Ejaan nama di bahan (Lous, Josep, Marton) dikoreksi menjadi Louis, Joseph, Morton.</p>
+<p>Penyelidikan dan upaya kesehatan masyarakat secara ilmiah mulai digalakkan. Pendidikan tenaga kesehatan profesional dikembangkan oleh seorang <strong>pedagang wiski dari Baltimore</strong>, Amerika, dengan berdirinya universitas. Pemerintah Amerika membentuk departemen kesehatan untuk menyelenggarakan pelayanan kesehatan bagi penduduk serta perbaikan dan pengawasan sanitasi lingkungan.</p>
+<table>
+<tr><th>Tahun</th><th>Peristiwa</th></tr>
+<tr><td>1845</td><td>Mulai dibentuk departemen kesehatan di Amerika</td></tr>
+<tr><td>1893</td><td>Mulai didirikan fakultas kedokteran di Amerika</td></tr>
+<tr><td>1908</td><td>FK mulai didirikan di Eropa dan Kanada</td></tr>
+</table>
+<p class="klinis">Kesehatan masyarakat sudah diperhatikan dalam kurikulum FK: sejak <strong>tahun kedua</strong>, mahasiswa mulai melakukan kegiatan penerapan ilmu di masyarakat.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Sejarah Indonesia</h2>
+<p class="def"><strong>Puskesmas</strong> (Rapat Kerja Kesehatan Nasional 1968) adalah unit pelayanan kesehatan yang memberikan pelayanan <strong>kuratif dan preventif</strong> secara terpadu, menyeluruh, dan mudah dijangkau, dalam wilayah kerja <strong>kecamatan atau sebagian kecamatan</strong> di kotamadya/kabupaten.</p>
+<p>Linimasa di bawah menunjukkan jalan panjang dari upaya kolonial sampai Puskesmas.</p>
+
+<h3>Masa kolonial</h3>
+<table>
+<tr><th>Tahun</th><th>Peristiwa</th></tr>
+<tr><td>Abad ke-16</td><td>Pemerintah Belanda memberantas cacar dan kolera yang sangat ditakuti; berawal dari <strong>wabah kolera</strong>, Belanda melakukan upaya kesehatan masyarakat</td></tr>
+<tr><td>1807</td><td>Masa Gubernur Jenderal Daendels: pelatihan dukun bayi dalam praktik persalinan untuk menurunkan angka kematian bayi; tidak berlangsung lama karena <strong>langkanya tenaga pelatih</strong></td></tr>
+<tr><td>1888</td><td>Pusat laboratorium kedokteran di <strong>Bandung</strong>, lalu berkembang di Medan, Semarang, Surabaya, Yogyakarta; menunjang pemberantasan malaria, lepra, cacar, gizi, dan sanitasi</td></tr>
+<tr><td>1925</td><td><strong>Hydrich</strong>, petugas kesehatan pemerintah Belanda, mengembangkan daerah percontohan propaganda (pendidikan) penyuluhan kesehatan di <strong>Purwokerto, Banyumas</strong>, karena tingginya angka kematian dan kesakitan</td></tr>
+<tr><td>1927</td><td>STOVIA (sekolah pendidikan dokter pribumi) menjadi sekolah kedokteran, lalu menjadi <strong>FKUI</strong> sejak berdirinya UI tahun 1947; berandil besar menghasilkan dokter pengembang kesmas Indonesia</td></tr>
+<tr><td>1930</td><td>Pendaftaran dukun bayi sebagai penolong dan perawatan persalinan</td></tr>
+<tr><td>1935</td><td>Pemberantasan pes karena epidemi, dengan <strong>penyemprotan DDT dan vaksinasi massal</strong></td></tr>
+</table>
+<p class="klinis">Purwokerto, Banyumas, tercatat dalam sejarah kesmas Indonesia: pada 1925 Hydrich menjadikannya daerah percontohan penyuluhan kesehatan.</p>
+<p>Upaya terhadap dukun bayi muncul berulang:</p>
+<ol class="flow">
+<li>1807<small>pelatihan dukun bayi (Daendels)</small></li>
+<li>1930<small>pendaftaran dukun bayi</small></li>
+<li>1952<small>pelatihan intensif dukun bayi</small></li>
+</ol>
+
+<h3>Bandung Plan dan lahirnya Puskesmas</h3>
+<p>Tahun <strong>1951</strong> diperkenalkan konsep Bandung (<strong>Bandung Plan</strong>) oleh Dr. Y. Leimena dan dr. Patah (dikenal sebagai <strong>Patah-Leimena</strong>). Intinya: dalam pelayanan kesehatan masyarakat, <strong>aspek kuratif dan preventif tidak dapat dipisahkan</strong>. Konsep ini kemudian diadopsi WHO dan diyakini menjadi gagasan sistem pelayanan kesehatan tingkat primer berupa unit fungsional Dinas Kesehatan Kabupaten di tiap kecamatan, yang dikembangkan sejak 1969/1970 dan disebut <strong>Puskesmas</strong>.</p>
+<table>
+<tr><th>Tahun</th><th>Peristiwa</th></tr>
+<tr><td>1952</td><td>Pelatihan intensif dukun bayi</td></tr>
+<tr><td>1956</td><td>Dr. Y. Sulianti mendirikan <strong>Proyek Bekasi</strong>: proyek percontohan/model pelayanan pengembangan kesmas dan pusat pelatihan, model keterpaduan pelayanan kesehatan pedesaan dan pelayanan medis</td></tr>
+<tr><td>1967</td><td>Seminar program kesmas terpadu menyepakati Puskesmas <strong>tipe A, B, dan C</strong></td></tr>
+<tr><td>1968</td><td>Rapat Kerja Kesehatan Nasional: Puskesmas sebagai sistem pelayanan kesehatan terpadu, dikembangkan Depkes menjadi Pusat Pelayanan Kesehatan Masyarakat</td></tr>
+</table>
+
+<h3>Perkembangan Puskesmas</h3>
+<ol class="flow">
+<li>1967<small>tipe A, B, C</small></li>
+<li>1969<small>2 tipe: A dan B</small></li>
+<li>1979<small>1 tipe, stratifikasi 3</small></li>
+</ol>
+<table>
+<tr><th>Tahun</th><th>Peristiwa</th></tr>
+<tr><td>1969</td><td>Puskesmas disepakati 2 tipe: <strong>tipe A dikepalai dokter</strong>, <strong>tipe B dikelola paramedis</strong>. Masa Pelita 1 (1969-1974): program Puskesmas dimulai di sejumlah kecamatan dari sejumlah kabupaten di tiap provinsi</td></tr>
+<tr><td>1979</td><td>Hanya satu tipe Puskesmas, dikepalai dokter, dengan stratifikasi 3 (sangat baik, rata-rata, standar). Dilengkapi piranti manajerial: <strong>Micro Planning</strong> untuk perencanaan dan <strong>Lokakarya Mini (LokMin)</strong> untuk pengorganisasian kegiatan dan pengembangan kerja sama tim</td></tr>
+<tr><td>1984</td><td>Program paket terpadu kesehatan dan keluarga berencana di Puskesmas: <strong>KIA, KB, gizi, penanggulangan diare, imunisasi</strong></td></tr>
+<tr><td>Awal 1990-an</td><td>Puskesmas menjadi kesatuan organisasi kesehatan fungsional: pusat pengembangan kesmas yang juga <strong>memberdayakan peran serta masyarakat</strong>, selain memberi pelayanan menyeluruh dan terpadu dalam bentuk kegiatan pokok</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Konsep dan Lingkup</h2>
+<p class="def"><strong>Ilmu kesehatan masyarakat</strong> adalah ilmu atau seni yang bertujuan mencegah penyakit, memperpanjang umur, dan meningkatkan efisiensi hidup masyarakat melalui upaya kelompok-kelompok masyarakat yang terkoordinasi, perbaikan kesehatan lingkungan, pencegahan dan pemberantasan penyakit menular, serta pendidikan kesehatan untuk masyarakat/perorangan.</p>
+<p>Bahan juga memuat beberapa batasan lain:</p>
+<table>
+<tr><th>Sumber</th><th>Batasan</th></tr>
+<tr><td>UU No. 36 Tahun 2009, Pasal 1 butir 1</td><td><strong>Kesehatan</strong> adalah keadaan sehat, baik secara <strong>fisik, mental, spiritual maupun sosial</strong>, yang memungkinkan setiap orang untuk hidup <strong>produktif secara sosial dan ekonomis</strong></td></tr>
+<tr><td>Ikatan Dokter Amerika (1948)</td><td>Kesehatan masyarakat adalah ilmu dan seni memelihara, melindungi, dan meningkatkan kesehatan masyarakat melalui <strong>usaha-usaha pengorganisasian masyarakat</strong></td></tr>
+</table>
+<p>Dari batasan tersebut, cakupan IKM meluas dari sekadar sanitasi, teknik sanitasi, ilmu kedokteran kuratif, ilmu kedokteran pencegahan, sampai dengan <strong>ilmu sosial</strong>.</p>
+
+<h3>Arti kesehatan masyarakat menurut Winslow (1920)</h3>
+<p>Public health adalah <em>science and art</em> untuk:</p>
+<ol>
+<li>Mencegah penyakit</li>
+<li>Memperpanjang umur</li>
+<li>Meningkatkan kesehatan dan efisiensi melalui <strong>upaya komunitas yang terorganisir</strong> untuk:
+<ul>
+<li>sanitasi lingkungan;</li>
+<li>pengendalian infeksi menular;</li>
+<li>pendidikan individu tentang kebersihan pribadi;</li>
+<li>pengorganisasian layanan medis dan keperawatan untuk diagnosis dini dan pengobatan pencegahan penyakit;</li>
+<li>pengembangan mekanisme sosial yang menjamin setiap orang memiliki standar hidup memadai untuk menjaga kesehatan, sehingga setiap warga negara dapat mewujudkan hak lahirnya berupa <strong>kesehatan dan umur panjang</strong>.</li>
+</ul></li>
+</ol>
+
+<h3>Ruang lingkup</h3>
+<ol class="flow">
+<li>Mulanya 2 disiplin<small>ilmu bio-medis (medikal biologi) dan ilmu sosial</small></li>
+<li>Kini multidisiplin<small>biologi, kedokteran, kimia, fisika, lingkungan, sosiologi, antropologi, psikologi, pendidikan, dan sebagainya</small></li>
+</ol>
+
+<h3>Pilar utama IKM</h3>
+<ul>
+<li><strong>Epidemiologi</strong>: <em>the basic science of public health</em></li>
+<li>Biostatistik/statistik kesehatan</li>
+<li>Kesehatan lingkungan</li>
+<li>Pendidikan kesehatan dan ilmu perilaku</li>
+<li>Administrasi kesehatan masyarakat</li>
+<li>Gizi masyarakat</li>
+<li>Kesehatan kerja</li>
+</ul>
+
+<h3>Kesehatan masyarakat sebagai seni</h3>
+<p>Dalam praktiknya kesehatan masyarakat mempunyai bentangan yang luas karena penyebab masalah kesehatan masyarakat <strong>multikausal</strong>, sehingga pemecahannya harus <strong>multidisiplin</strong>.</p>
+<p>Upaya yang dikategorikan sebagai seni atau penerapan IKM:</p>
+<ul>
+<li>Pemberantasan penyakit, baik menular maupun tidak menular</li>
+<li>Perbaikan sanitasi lingkungan</li>
+<li>Perbaikan lingkungan pemukiman</li>
+<li>Pemberantasan vektor</li>
+<li>Pendidikan (penyuluhan) kesehatan masyarakat</li>
+<li>Pelayanan kesehatan ibu dan anak</li>
+<li>Pengawasan sanitasi tempat-tempat umum</li>
+<li>Pembinaan gizi masyarakat</li>
+<li>Pengawasan obat dan minuman</li>
+<li>Pembinaan peran serta masyarakat, dan sebagainya</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Faktor dan Pelayanan</h2>
+<p class="def"><strong>Pelayanan kesehatan</strong> sebagai faktor derajat kesehatan adalah pelayanan yang <strong>paripurna dan integratif</strong> antara promotif, preventif, kuratif, dan rehabilitatif.</p>
+<p>Bahan memuat dua daftar faktor yang berbeda. Jangan tertukar.</p>
+
+<h3>Faktor yang berpengaruh pada kesehatan masyarakat</h3>
+<ul>
+<li>Takhayul</li>
+<li>Apatisme masyarakat</li>
+<li>Keadaan politis</li>
+<li>Sosial budaya</li>
+<li>Personil</li>
+<li>Anggaran yang tidak memadai</li>
+<li>Pelayanan kesehatan yang buruk</li>
+</ul>
+
+<h3>Faktor yang memengaruhi derajat kesehatan</h3>
+<p>Empat faktor mengelilingi derajat kesehatan:</p>
+<table>
+<tr><th>Faktor</th><th>Komponen</th><th>Penjelasan bahan</th></tr>
+<tr><td><strong>Lingkungan</strong></td><td>Fisik, biologis, sosio kultural</td><td>Lingkungan fisik: kesehatan dipengaruhi kualitas sanitasi lingkungan tempat manusia berada; banyak penyakit bersumber dari buruknya sanitasi. Lingkungan sosial berkaitan dengan kondisi perekonomian</td></tr>
+<tr><td><strong>Perilaku</strong></td><td>Sikap, gaya hidup</td><td>Gaya hidup individu/masyarakat sangat memengaruhi derajat kesehatan</td></tr>
+<tr><td><strong>Penduduk</strong></td><td>Herediter</td><td>Faktor genetik sangat berpengaruh karena ada penyakit yang diturunkan</td></tr>
+<tr><td><strong>Pelayanan kesehatan</strong></td><td>Promotif, preventif, kuratif, rehabilitatif</td><td>Semakin mudah akses terhadap pelayanan kesehatan, derajat kesehatan masyarakat semakin baik</td></tr>
+</table>
+<p class="klinis">Ketersediaan air bersih di suatu daerah memengaruhi derajat kesehatan karena air adalah kebutuhan pokok dan manusia selalu berinteraksi dengan air sehari-hari. Semakin miskin individu/masyarakat, semakin sulit akses untuk mendapatkan derajat kesehatan yang baik.</p>
+<p>Contoh faktor perilaku: masyarakat yang mengalami <strong>transisi dari tradisional menuju modern</strong> mengalami perubahan gaya hidup yang akan memengaruhi derajat kesehatannya.</p>
+<p class="awas">Faktor hereditas <strong>sulit diintervensi</strong> karena merupakan bawaan dari lahir; bila dapat diintervensi, harga yang dibayar sangat mahal. Bahan mencontohkan leukemia sebagai penyakit yang diturunkan; sebagian besar leukemia sebenarnya tidak diwariskan, jadi pahami contoh ini sebagai penyederhanaan.</p>
+
+<h3>Sasaran kesehatan masyarakat</h3>
+<p>Terpelihara dan meningkatnya:</p>
+<ul>
+<li>status kesehatan individu dan keluarga;</li>
+<li>status kesehatan komunitas;</li>
+<li>status gizi masyarakat;</li>
+<li>status kesehatan jiwa masyarakat.</li>
+</ul>
+
+<h3>Pelayanan kesehatan masyarakat dan perorangan</h3>
+<table>
+<tr><th>Pelayanan kesehatan masyarakat</th><th>Pelayanan kesehatan perorangan</th></tr>
+<tr><td>Pengendalian penyakit menular</td><td>Promosi kesehatan</td></tr>
+<tr><td>Sanitasi</td><td>Pencegahan penyakit dan kecelakaan</td></tr>
+<tr><td>Kesehatan ibu dan anak</td><td>Penyembuhan atau pelayanan diagnostik dan pengobatan</td></tr>
+<tr><td>Perawatan kesehatan masyarakat</td><td>Rehabilitasi</td></tr>
+<tr><td>Penyuluhan kesehatan masyarakat</td><td></td></tr>
+<tr><td>Statistik vital</td><td></td></tr>
+</table>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k1a-pengantar-ikm',bab:['Sejarah Dunia','Sejarah Indonesia','Konsep dan Lingkup','Faktor dan Pelayanan']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1: Sejarah Dunia =====
+[1,'Dalam mitologi Yunani yang dibahas, tokoh yang menjadi asal aliran promotif dan preventif adalah...',['Higeia','Asclepius','Winslow','Lister','Pasteur'],'Higeia melambangkan hidup seimbang, makanan bergizi, serta cukup istirahat dan olahraga, yang melahirkan aliran promotif dan preventif. Asclepius adalah pasangannya dalam mitologi yang sama, tetapi mewakili pengobatan dan pembedahan (kuratif).','',['1.01']],
+[1,'Pola kerja dokter ini paling sesuai dengan tradisi tokoh dan aliran...',['Asclepius, aliran kuratif','Higeia, aliran kuratif','Higeia, aliran promotif-preventif','Asclepius, aliran promotif-preventif','Winslow, aliran promotif-preventif'],'Mengobati penyakit dan prosedur pembedahan adalah upaya yang bersumber dari Asclepius dan menjadi aliran kuratif. Higeia justru mewakili hidup seimbang dan gizi, yaitu aliran promotif-preventif.','Seorang dokter di klinik desa menghabiskan hampir seluruh waktunya untuk mengobati pasien yang datang dan melakukan tindakan bedah minor. Ia jarang keluar klinik.',['1.01']],
+[1,'Ciri aliran kuratif menurut bahan adalah...',['Sasaran individu, bersifat reaktif','Sasaran masyarakat, bersifat proaktif','Sasaran individu, bersifat proaktif','Sasaran masyarakat, bersifat reaktif','Sasaran keluarga, bersifat proaktif'],'Aliran kuratif menyasar individu, bersifat reaktif (bertindak setelah sakit), dan cenderung melihat sistem biologis. Sasaran masyarakat dan sifat proaktif adalah ciri aliran promotif-preventif.','',['1.02']],
+[1,'Ciri pendekatan yang tampak pada tim ini adalah...',['Proaktif, sasaran masyarakat, aspek biopsikososial','Reaktif, sasaran individu, aspek biologis saja','Proaktif, sasaran individu, aspek biologis saja','Reaktif, sasaran masyarakat, aspek biopsikososial','Reaktif, sasaran seluruh masyarakat, aspek biopsikososial'],'Tim bergerak sebelum ada kasus (proaktif), menyasar satu desa (masyarakat), dan melihat gizi, stres, serta jaringan sosial (biologis, psikologis, sosial). Itu ciri aliran promotif-preventif, bukan kuratif yang reaktif dan individual.','Sebuah tim kesehatan merancang program sebelum ada kasus penyakit: mereka memetakan kebiasaan makan, beban stres, dan jaringan sosial seluruh warga satu desa.',['1.02']],
+[1,'Periode sesudah ilmu pengetahuan (scientific period) ditandai bangkitnya ilmu pengetahuan pada...',['Akhir abad ke-18','Abad ke-14','Abad ke-1 sampai ke-7','Awal abad ke-16','Akhir abad ke-20'],'Bahan membagi perkembangan kesmas menjadi periode sebelum dan sesudah ilmu pengetahuan; yang kedua dimulai dengan bangkitnya ilmu pengetahuan pada akhir abad ke-18. Abad ke-14 justru masa wabah pes pada periode sebelum ilmu pengetahuan.','',['1.03','1.10']],
+[1,'Kebudayaan Babylonia, Mesir, Yunani, dan Roma pada periode sebelum ilmu pengetahuan sudah memiliki...',['Peraturan pembuangan air limbah dan air minum','Vaksinasi massal dan penyemprotan insektisida','Departemen kesehatan dan fakultas kedokteran','Laboratorium kedokteran dan pusat pelatihan','Sterilisasi ruang operasi dan anestesi ether'],'Kebudayaan kuno itu sudah mengatur pembuangan air limbah/drainase dan air minum, membangun latrine umum dan sumur, serta meninjau tempat umum. Departemen kesehatan dan FK baru muncul pada periode ilmu pengetahuan (1845 dan seterusnya).','',['1.04']],
+[1,'Berjangkitnya penyakit menular pada abad 1-7 membuat perhatian kesehatan terarah terutama pada...',['Hygiene dan sanitasi lingkungan','Pengobatan dan prosedur pembedahan','Penemuan vaksin dan penyebab penyakit','Pendidikan tenaga kesehatan profesional','Pelatihan dukun bayi dan persalinan'],'Menurut bahan, penyakit menular pada abad 1-7 mengarahkan perhatian ke lingkungan, terutama hygiene dan sanitasi. Penemuan vaksin dan penyebab penyakit baru terjadi pada periode ilmu pengetahuan.','',['1.05']],
+[1,'Pada abad ke-14, proporsi orang yang meninggal karena penyakit menular menurut bahan adalah...',['1 dari 5 orang','1 dari 2 orang','1 dari 10 orang','1 dari 20 orang','1 dari 3 orang'],'Abad ke-14 ditandai wabah pes (The Black Death), kolera, dan tifus, dengan 1 dari 5 orang meninggal karena penyakit menular. Angka 6 juta pada bahan adalah jumlah korban pes, bukan proporsi.','',['1.06']],
+[1,'Pada periode sebelum ilmu pengetahuan, kesadaran akan pentingnya kesehatan masyarakat baru meningkat setelah...',['Timbulnya berbagai macam penyakit menular','Ditemukannya vaksin sebagai pencegah penyakit','Berdirinya fakultas kedokteran pertama','Dibentuknya departemen kesehatan','Disusunnya peraturan air minum'],'Awalnya masyarakat belum memahami arti penting kesehatan; kesadaran tumbuh setelah timbul berbagai penyakit menular, walau pemecahan masalah secara menyeluruh belum dilakukan. Vaksin, FK, dan departemen kesehatan adalah ciri periode berikutnya.','',['1.07','1.09']],
+[1,'Menurut bahan, alasan awal adanya aturan tertulis pembuangan limbah kotoran pada masa itu adalah...',['Limbah menimbulkan bau tidak sedap','Limbah terbukti menularkan penyakit kolera','Limbah mencemari sumber air minum','Limbah menjadi sarang vektor pes','Limbah dilarang oleh dewan dokter'],'Bahan menegaskan tujuan awal peraturan itu bukan kesehatan, melainkan karena limbah berbau tidak sedap. Hubungan limbah dengan penularan penyakit belum dipahami pada periode sebelum ilmu pengetahuan.','Sebuah kota kuno membuat aturan tertulis agar kotoran dibuang jauh dari permukiman. Catatan kota menyebut aturan itu lahir dari keluhan warga.',['1.08']],
+[1,'Pada periode ilmu pengetahuan, masalah penyakit dipandang kompleks sehingga pendekatannya bersifat...',['Komprehensif dan multisektoral','Kuratif dan berpusat pada rumah sakit','Reaktif dan sektoral per penyakit','Biologis dan berfokus pada individu','Preventif dan terbatas satu sektor'],'Karena masalah penyakit dipandang kompleks, pendekatannya komprehensif dan multisektoral. Pilihan sektoral atau individual bertentangan dengan pandangan bahwa masalahnya melibatkan banyak sisi.','',['1.11']],
+[1,'Ciri periode ilmu pengetahuan yang disebut berulang dalam bahan adalah...',['Ditemukannya penyebab penyakit dan vaksin','Dibangunnya latrine umum dan sumur umum','Munculnya aturan pembuangan limbah kotoran','Merajalelanya wabah pes, kolera, dan tifus','Dilaporkannya binatang piaraan ke penguasa'],'Penemuan penyebab penyakit dan vaksin sebagai pencegah disebut di dua slide periode ilmu pengetahuan. Latrine, aturan limbah, pelaporan binatang, dan wabah pes adalah ciri periode sebelum ilmu pengetahuan.','',['1.12']],
+[1,'Tokoh yang dikaitkan bahan dengan penemuan vaksin sebagai pencegah penyakit pada periode ilmu pengetahuan adalah...',['Louis Pasteur','Joseph Lister','William Morton','Winslow','Hydrich'],'Bahan mengaitkan Pasteur dengan vaksin (tertulis vaksin pencegah cacar). Catatan: secara sejarah vaksin cacar dikenalkan Edward Jenner, sedangkan Pasteur dikenal lewat vaksin rabies dan antraks. Lister dan Morton berkaitan dengan ruang operasi.','',['1.13']],
+[1,'Tokoh dalam bahan yang dikaitkan dengan cara ini adalah...',['Joseph Lister','Louis Pasteur','William Morton','Winslow','Hydrich'],'Lister memakai asam karbol untuk sterilisasi ruang operasi. Morton juga terkait ruang operasi, tetapi lewat ether sebagai anestesi, bukan sterilisasi.','Seorang ahli bedah abad ke-19 mendapati banyak pasiennya meninggal karena infeksi luka setelah operasi. Ia lalu memakai asam karbol untuk membersihkan ruang operasi.',['1.14']],
+[1,'Menurut bahan, William Morton dikenal karena memperkenalkan...',['Ether sebagai anestesi operasi','Asam karbol untuk sterilisasi','Vaksin sebagai pencegah penyakit','DDT untuk penyemprotan vektor','Kuinin untuk pengobatan malaria'],'Morton memperkenalkan ether sebagai anestesi pada waktu operasi. Asam karbol adalah sumbangan Lister, pengecoh yang paling sering tertukar karena sama-sama terkait ruang operasi.','',['1.15']],
+[1,'Urutan peristiwa periode ilmu pengetahuan menurut bahan yang benar adalah...',['Depkes Amerika 1845, FK Amerika 1893, FK Eropa-Kanada 1908','FK Amerika 1845, Depkes Amerika 1893, FK Eropa-Kanada 1908','FK Eropa-Kanada 1845, FK Amerika 1893, Depkes Amerika 1908','Depkes Amerika 1845, FK Eropa-Kanada 1893, FK Amerika 1908','FK Amerika 1845, FK Eropa-Kanada 1893, Depkes Amerika 1908'],'Bahan: 1845 departemen kesehatan di Amerika, 1893 FK di Amerika, 1908 FK di Eropa dan Kanada. Departemen kesehatan mendahului pendirian FK menurut linimasa bahan.','',['1.16']],
+[1,'Pada periode ilmu pengetahuan, pemerintah Amerika membentuk departemen kesehatan dengan tugas...',['Melayani penduduk dan mengawasi sanitasi','Mendirikan universitas tenaga kesehatan','Melatih dukun bayi dan tenaga persalinan','Meneliti vaksin dan penyebab penyakit','Mengatur kurikulum fakultas kedokteran'],'Departemen kesehatan Amerika menyelenggarakan pelayanan kesehatan bagi penduduk serta perbaikan dan pengawasan sanitasi lingkungan. Pendirian universitas untuk tenaga kesehatan dikaitkan dengan seorang pedagang wiski, bukan pemerintah.','',['1.17']],
+[1,'Pengembangan pendidikan tenaga kesehatan profesional di Amerika, menurut bahan, dipelopori oleh...',['Seorang pedagang wiski dari Baltimore','Seorang dokter militer dari Boston','Pemerintah federal Amerika Serikat','Ikatan Dokter Amerika tahun 1948','Seorang petugas kesehatan pemerintah Belanda'],'Bahan menyebut pendidikan tenaga kesehatan profesional dikembangkan oleh seorang pedagang wiski dari Baltimore dengan berdirinya universitas. Pemerintah Amerika berperan lewat departemen kesehatan, bukan pendirian universitas itu.','',['1.18']],
+[1,'Menurut bahan, masuknya praktik seperti ini ke kurikulum FK terjadi pada...',['Periode sesudah ilmu pengetahuan','Periode sebelum ilmu pengetahuan','Masa kebudayaan Babylonia dan Mesir','Masa wabah pes pada abad ke-14','Masa penyakit menular abad 1-7'],'Pada periode ilmu pengetahuan, kesehatan masyarakat sudah diperhatikan dalam kurikulum FK: tahun kedua mahasiswa mulai menerapkan ilmu di masyarakat. Periode sebelumnya belum mengenal pendidikan kedokteran formal seperti itu.','Mahasiswa kedokteran tahun kedua di sebuah FK diwajibkan turun ke desa binaan untuk mendata dan membantu mengatasi masalah kesehatan warga.',['1.19']],
+
+// ===== Bab 2: Sejarah Indonesia =====
+[2,'Upaya kesehatan masyarakat oleh pemerintah Belanda pada abad ke-16 menurut bahan berawal dari wabah...',['Kolera','Pes','Malaria','Lepra','Tifus'],'Belanda memberantas cacar dan kolera yang sangat ditakuti, dan upaya kesehatan masyarakatnya berawal dari wabah kolera. Pes baru diberantas besar-besaran pada 1935.','',['2.01']],
+[2,'Pelatihan dukun bayi pada masa Daendels (1807) tidak berlangsung lama karena...',['Langkanya tenaga pelatih','Penolakan dari para dukun','Kurangnya anggaran kolonial','Wabah kolera yang merebak','Larangan dari pemerintah pusat'],'Pelatihan itu bertujuan menurunkan angka kematian bayi, tetapi terhenti karena langkanya tenaga pelatih. Bahan tidak menyebut penolakan dukun atau anggaran sebagai penyebab.','',['2.02']],
+[2,'Laboratorium kedokteran yang berdiri tahun 1888 di Bandung menunjang pemberantasan...',['Malaria, lepra, cacar, gizi, sanitasi','Pes, kolera, tifus, diare, dan sanitasi','Kolera, tifus, pes, diare, cacar','Malaria, pes, tifus, diare, polio','Lepra, kolera, pes, tifus, polio'],'Laboratorium Bandung (lalu Medan, Semarang, Surabaya, Yogyakarta) menunjang pemberantasan malaria, lepra, cacar, gizi, dan sanitasi. Pes ditangani lewat program tersendiri pada 1935.','',['2.03']],
+[2,'Kegiatan utama di daerah percontohan tersebut adalah...',['Propaganda (pendidikan) penyuluhan kesehatan','Pelatihan intensif dukun bayi dalam persalinan','Penyemprotan DDT dan vaksinasi massal','Pendirian laboratorium kedokteran','Pendirian Puskesmas tipe A dan tipe B'],'Hydrich mengembangkan daerah percontohan propaganda (pendidikan) penyuluhan kesehatan di Purwokerto, Banyumas, karena tingginya angka kematian dan kesakitan. DDT dan vaksinasi massal adalah program pemberantasan pes 1935.','Seorang mahasiswa FK Unsoed membuat poster sejarah lokal: pada 1925 seorang petugas kesehatan pemerintah Belanda menjadikan Purwokerto, Banyumas, sebagai daerah percontohan.',['2.04']],
+[2,'STOVIA, sekolah pendidikan dokter pribumi, pada akhirnya berubah menjadi...',['FKUI, sejak berdirinya UI tahun 1947','Laboratorium kedokteran pusat di Bandung','Pusat pelatihan Proyek Bekasi 1956','Departemen kesehatan Hindia Belanda','Sekolah percontohan di Purwokerto'],'Pada 1927 STOVIA berubah menjadi sekolah kedokteran, lalu menjadi FKUI sejak UI berdiri 1947. Sekolah ini berandil besar menghasilkan dokter pengembang kesmas Indonesia.','',['2.05']],
+[2,'Urutan upaya terkait dukun bayi di Indonesia menurut bahan adalah...',['Pelatihan 1807, pendaftaran 1930, pelatihan intensif 1952','Pendaftaran 1807, pelatihan 1930, pelatihan intensif 1952','Pelatihan 1807, pelatihan intensif 1930, pendaftaran 1952','Pelatihan intensif 1807, pendaftaran 1930, pelatihan 1952','Pendaftaran 1807, pelatihan intensif 1930, pelatihan 1952'],'Linimasa bahan: pelatihan dukun bayi masa Daendels (1807), pendaftaran dukun bayi sebagai penolong persalinan (1930), dan pelatihan intensif (1952). Pelatihan intensif datang paling akhir.','',['2.06','2.09']],
+[2,'Program pemberantasan pes tahun 1935 dilakukan dengan...',['Penyemprotan DDT dan vaksinasi massal','Pelatihan dukun bayi dan penyuluhan','Perbaikan sanitasi dan air bersih','Isolasi pasien dan karantina kapal di pelabuhan','Pembangunan latrine dan sumur umum'],'Pada 1935 terjadi epidemi pes, dan pemberantasannya dilakukan dengan penyemprotan DDT dan vaksinasi massal. Penyuluhan adalah ciri percontohan Hydrich 1925.','',['2.07']],
+[2,'Inti konsep Bandung Plan (1951) oleh Leimena dan Patah adalah...',['Aspek kuratif dan preventif tidak dapat dipisahkan','Aspek kuratif didahulukan daripada preventif','Aspek preventif diserahkan kepada masyarakat','Aspek promotif dipisahkan dari pelayanan medis kuratif','Aspek rehabilitatif menjadi tugas rumah sakit'],'Bandung Plan menegaskan bahwa dalam pelayanan kesehatan masyarakat aspek kuratif dan preventif tidak dapat dipisahkan. Gagasan ini diadopsi WHO dan menjadi cikal bakal Puskesmas.','',['2.08']],
+[2,'Koreksi yang sesuai bahan adalah...',['Bandung Plan diadopsi WHO dan menjadi cikal bakal Puskesmas','Proyek Bekasi diadopsi WHO dan menjadi cikal bakal Puskesmas','Konsep Hydrich diadopsi WHO dan menjadi cikal bakal Puskesmas','Rakerkesnas 1968 meniru model WHO untuk membentuk Puskesmas','STOVIA mengusulkan model Puskesmas kepada WHO tahun 1927'],'Arah adopsinya terbalik: konsep Bandung Plan (1951) dari Leimena dan Patah yang diadopsi WHO, dan diyakini menjadi gagasan Puskesmas. Proyek Bekasi (1956) adalah model keterpaduan pelayanan, bukan konsep yang diadopsi WHO.','Dalam diskusi kelompok, seorang mahasiswa menyatakan bahwa Puskesmas adalah gagasan WHO yang kemudian ditiru Indonesia.',['2.08']],
+[2,'Proyek Bekasi (1956) yang didirikan Dr. Y. Sulianti merupakan model keterpaduan antara...',['Pelayanan kesehatan pedesaan dan pelayanan medis','Pendidikan dokter dan pelatihan dukun bayi','Laboratorium kedokteran dan rumah sakit kota','Program KB dan pelayanan gizi balita di desa-desa','Pelayanan kuratif dan rehabilitasi medis'],'Proyek Bekasi adalah proyek percontohan pengembangan kesmas dan pusat pelatihan yang memadukan pelayanan kesehatan pedesaan dengan pelayanan medis. KB dan gizi baru dipaketkan di Puskesmas pada 1984.','',['2.10']],
+[2,'Seminar tahun 1967 menyepakati sistem Puskesmas yang terdiri atas...',['Tipe A, B, dan C','Tipe A dan B','Satu tipe, 3 strata','Tipe I, II, dan III','Tipe kota dan desa'],'Seminar 1967 merumuskan program kesmas terpadu dan menyepakati Puskesmas tipe A, B, dan C. Dua tipe (A dan B) baru disepakati pada 1969, dan satu tipe dengan 3 strata pada 1979.','',['2.11']],
+[2,'Pada 1969 Puskesmas disepakati menjadi dua tipe, yaitu...',['Tipe A dikepalai dokter, tipe B dikelola paramedis','Tipe A dikelola paramedis, tipe B dikepalai dokter','Tipe A di kota besar, tipe B di wilayah kecamatan','Tipe A untuk rawat inap, tipe B untuk rawat jalan','Tipe A untuk kuratif, tipe B untuk upaya preventif'],'Tahun 1969 Puskesmas disepakati 2 tipe: A dikepalai dokter dan B dikelola paramedis, dan program Puskesmas dimulai pada Pelita 1 (1969-1974). Kebalikannya (A paramedis) adalah pengecoh yang paling sering tertukar.','',['2.13']],
+[2,'Perubahan Puskesmas tahun 1979 menurut bahan adalah...',['Satu tipe dikepalai dokter, stratifikasi 3','Dua tipe, A oleh dokter dan B oleh paramedis','Tiga tipe, yaitu tipe A, tipe B, dan tipe C','Satu tipe dikelola paramedis, stratifikasi 2','Dua tipe, masing-masing dengan stratifikasi 3'],'Sejak 1979 tidak dibedakan lagi A atau B: hanya satu tipe yang dikepalai dokter, dengan stratifikasi 3 (sangat baik, rata-rata, standar). Dua tipe A dan B adalah keputusan 1969.','',['2.14']],
+[2,'Piranti manajerial Puskesmas (sejak 1979) yang sesuai dengan kegiatan ini adalah...',['Lokakarya Mini','Micro Planning','Bandung Plan','Rakerkesnas','Proyek Bekasi'],'Lokakarya Mini (LokMin) dipakai untuk pengorganisasian kegiatan dan pengembangan kerja sama tim. Micro Planning adalah piranti untuk perencanaan, bukan pengorganisasian.','Kepala Puskesmas mengumpulkan seluruh staf setiap bulan untuk membagi tugas kegiatan dan membangun kerja sama tim lintas program.',['2.15']],
+[2,'Program paket terpadu kesehatan dan KB di Puskesmas tahun 1984 mencakup...',['KIA, KB, gizi, penanggulangan diare, imunisasi','KIA, KB, sanitasi, kesehatan jiwa, imunisasi','KIA, KB, gizi, kesehatan kerja, statistik vital','Gizi, sanitasi, malaria, lepra, kesehatan sekolah','KIA, gizi, imunisasi, pes, dan kesehatan jiwa'],'Paket terpadu 1984 terdiri atas KIA, KB, gizi, penanggulangan diare, dan imunisasi. Statistik vital dan sanitasi termasuk daftar pelayanan kesehatan masyarakat, bukan paket 1984.','',['2.16']],
+[2,'Perubahan peran Puskesmas pada awal 1990-an adalah menjadi...',['Pusat pengembangan kesmas yang memberdayakan peran serta masyarakat','Rumah sakit rujukan tingkat kecamatan di setiap kabupaten kota','Unit pelatihan dukun bayi di setiap wilayah kerja kecamatan','Laboratorium kesehatan daerah untuk menangani semua penyakit menular','Satu tipe Puskesmas dengan stratifikasi tiga tingkat mutu'],'Awal 1990-an Puskesmas menjadi organisasi kesehatan fungsional dan pusat pengembangan kesmas yang memberdayakan peran serta masyarakat, selain pelayanan menyeluruh dan terpadu. Satu tipe dengan 3 strata adalah keputusan 1979.','',['2.17']],
+[2,'Menurut Rakerkesnas 1968, Puskesmas adalah unit yang memberikan pelayanan...',['Kuratif dan preventif secara terpadu','Kuratif saja secara berjenjang','Preventif saja secara terpisah','Rehabilitatif dan kuratif berbasis rujukan','Promotif saja melalui penyuluhan'],'Rakerkesnas 1968 menyepakati Puskesmas sebagai unit pelayanan kuratif dan preventif secara terpadu, menyeluruh, dan mudah dijangkau. Ini melanjutkan gagasan Bandung Plan bahwa kuratif dan preventif tidak dapat dipisahkan.','',['2.12']],
+[2,'Menurut rumusan 1968, wilayah kerja satu Puskesmas yang dibangun adalah...',['Kecamatan atau sebagian kecamatan','Satu kabupaten atau satu kotamadya','Satu provinsi atau karesidenan','Satu desa atau satu kelurahan','Satu kawedanan atau distrik'],'Puskesmas melayani wilayah kerja kecamatan atau sebagian kecamatan di kotamadya/kabupaten. Kabupaten adalah wilayah Dinas Kesehatan yang membawahi Puskesmas, bukan wilayah kerja satu Puskesmas.','Sebuah kecamatan di Kabupaten Banyumas belum memiliki fasilitas yang melayani pengobatan sekaligus pencegahan dan mudah dijangkau warganya. Pemerintah merencanakan satu Puskesmas baru.',['2.12']],
+
+// ===== Bab 3: Konsep dan Lingkup =====
+[3,'Menurut UU No. 36 Tahun 2009 Pasal 1 butir 1, kesehatan adalah keadaan sehat secara...',['Fisik, mental, spiritual, dan sosial','Fisik, mental, dan sosial','Fisik, biologis, dan ekonomis','Fisik, mental, intelektual, dan budaya','Biologis, psikologis, dan sosial'],'UU 36/2009 menyebut empat dimensi: fisik, mental, spiritual, dan sosial, yang memungkinkan hidup produktif secara sosial dan ekonomis. Pilihan tanpa spiritual mirip rumusan lain yang sering tertukar. (Catatan: UU 36/2009 kini telah digantikan UU 17/2023; soal ini mengikuti bahan.)','',['3.01']],
+[3,'Menurut definisi UU 36/2009 dalam bahan, unsur yang paling jelas belum terpenuhi pada orang ini adalah...',['Hidup produktif secara sosial dan ekonomis','Memiliki jaminan kesehatan dari negara','Rutin memeriksakan diri ke fasilitas kesehatan','Tinggal di lingkungan dengan sanitasi baik','Bebas dari penyakit yang diturunkan genetik'],'Definisi UU 36/2009 tidak berhenti pada bebas penyakit; sehat berarti memungkinkan hidup produktif secara sosial dan ekonomis. Jaminan kesehatan atau sanitasi tidak termasuk unsur definisi itu.','Seorang pegawai berusia 40 tahun tidak memiliki penyakit fisik, tetapi sudah berbulan-bulan tidak mampu bekerja dan menarik diri dari pergaulan.',['3.01']],
+[3,'Definisi Ikatan Dokter Amerika (1948) menyebut kesmas sebagai ilmu dan seni memelihara, melindungi, dan meningkatkan kesehatan masyarakat melalui...',['Usaha-usaha pengorganisasian masyarakat','Usaha-usaha pengobatan perorangan','Penelitian di laboratorium kedokteran','Pembangunan rumah sakit rujukan','Pengembangan teknologi kedokteran modern'],'Kuncinya adalah pengorganisasian masyarakat, karena sasaran kesmas adalah masyarakat, bukan perorangan. Pengobatan perorangan lebih dekat ke aliran kuratif.','',['3.02']],
+[3,'Dari definisi-definisi kesmas, bahan menyimpulkan bahwa cakupan IKM meluas...',['Dari sanitasi sampai ilmu sosial','Dari biologi sel sampai genetika','Dari kuratif sampai rehabilitatif','Dari anatomi sampai farmakologi','Dari statistik sampai ekonomi'],'Bahan menyimpulkan cakupan IKM meluas dari sanitasi, teknik sanitasi, kedokteran kuratif, kedokteran pencegahan, sampai ilmu sosial. Kuratif sampai rehabilitatif adalah rentang jenis pelayanan, bukan cakupan ilmu.','',['3.03']],
+[3,'Menurut bahan, tujuan IKM sebagai ilmu atau seni adalah...',['Mencegah penyakit, memperpanjang umur, meningkatkan efisiensi hidup','Mengobati penyakit, memperpanjang umur, menurunkan biaya hidup','Mencegah penyakit, menyembuhkan pasien, meningkatkan pendapatan','Mengobati pasien, melakukan bedah, memulihkan fungsi tubuh pasien','Mendiagnosis penyakit, merujuk pasien, mencatat data statistik penduduk'],'Pengertian IKM menyebut tiga tujuan: mencegah penyakit, memperpanjang umur, dan meningkatkan efisiensi hidup masyarakat. Mengobati penyakit adalah ciri aliran kuratif, bukan tujuan IKM.','',['3.04']],
+[3,'Rangkaian kegiatan ini paling tepat digolongkan sebagai...',['Upaya IKM melalui kelompok masyarakat terkoordinasi','Pelayanan kesehatan perorangan tingkat lanjutan','Pendekatan kuratif dengan sasaran individu pasien di klinik','Upaya rehabilitasi yang berbasis rumah sakit','Penelitian dasar di laboratorium kedokteran'],'Pengertian IKM menyebut upaya kelompok masyarakat yang terkoordinasi, perbaikan kesehatan lingkungan, pemberantasan penyakit menular, dan pendidikan kesehatan; semuanya tampak di sini. Tidak ada pengobatan individu sehingga bukan pendekatan kuratif.','Sebuah kelurahan membentuk kelompok warga yang terkoordinasi untuk kerja bakti saluran air, pemberantasan sarang nyamuk, dan penyuluhan perilaku hidup bersih di posyandu.',['3.04']],
+[3,'Pada definisi Winslow (1920), sarana untuk meningkatkan kesehatan dan efisiensi adalah...',['Upaya komunitas yang terorganisir','Pelayanan dokter keluarga perorangan','Pembangunan rumah sakit pemerintah','Penemuan obat dan vaksin baru','Peraturan pemerintah yang ketat'],'Winslow mendefinisikan public health sebagai science and art mencegah penyakit, memperpanjang umur, dan meningkatkan kesehatan serta efisiensi melalui upaya komunitas yang terorganisir. Pelayanan perorangan tidak menjadi sarana utama dalam definisi ini.','',['3.05']],
+[3,'Unsur definisi Winslow yang paling jelas tampak pada langkah kepala dinas ini adalah...',['Upaya komunitas terorganisir untuk sanitasi dan kebersihan','Pengobatan perorangan oleh dokter spesialis di rumah sakit','Intervensi faktor herediter melalui skrining genetik warga','Pembangunan laboratorium kedokteran di tingkat kabupaten','Penambahan jumlah dokter di setiap fasilitas pelayanan'],'Langkahnya menggerakkan komunitas (RT/RW) untuk sanitasi lingkungan, pendidikan kebersihan pribadi, dan diagnosis dini; itulah upaya komunitas terorganisir versi Winslow. Ia sengaja tidak menambah dokter, jadi pengecoh penambahan tenaga keliru.','Seorang kepala dinas kesehatan ingin menurunkan kasus diare. Ia tidak menambah dokter, tetapi menggerakkan RT/RW untuk menjaga sumber air, mengajarkan cuci tangan, dan menemukan kasus sedini mungkin.',['3.05','3.06']],
+[3,'Upaya komunitas yang terorganisir menurut Winslow mencakup hal berikut, KECUALI...',['Pembangunan rumah sakit','Sanitasi lingkungan','Pengendalian infeksi menular','Pendidikan kebersihan pribadi','Pengembangan mekanisme sosial'],'Winslow menyebut sanitasi lingkungan, pengendalian infeksi menular, pendidikan kebersihan pribadi, pengorganisasian layanan medis dan keperawatan untuk diagnosis dini, serta mekanisme sosial. Pembangunan rumah sakit rujukan tidak ada dalam daftar itu.','',['3.06']],
+[3,'Dalam definisi Winslow, pengembangan mekanisme sosial bertujuan agar setiap warga negara dapat mewujudkan hak lahirnya berupa...',['Kesehatan dan umur panjang','Pendidikan dan pekerjaan layak','Pelayanan medis tanpa biaya','Jaminan sosial dan pensiun','Rumah layak dan air bersih'],'Mekanisme sosial menjamin standar hidup memadai sehingga setiap warga negara dapat mewujudkan hak lahirnya berupa kesehatan dan umur panjang. Pilihan lain mungkin terkait kesejahteraan, tetapi bukan rumusan Winslow.','',['3.07']],
+[3,'Sebagai ilmu, kesehatan masyarakat mulanya terdiri atas dua disiplin, yaitu...',['Ilmu bio-medis dan ilmu sosial','Ilmu kedokteran dan ilmu hukum','Epidemiologi dan biostatistik','Ilmu kimia dan ilmu fisika','Ilmu gizi dan ilmu perilaku'],'Mulanya IKM terdiri atas ilmu bio-medis (medikal biologi) dan ilmu sosial, lalu berkembang menjadi multidisiplin. Epidemiologi dan biostatistik adalah pilar utama, bukan dua disiplin asal.','',['3.08']],
+[3,'Kelompok disiplin yang seluruhnya disebut bahan sebagai bagian IKM yang multidisiplin adalah...',['Sosiologi, antropologi, psikologi','Hukum, ekonomi, antropologi','Teknik sipil, psikologi, dan kimia','Arsitektur, biologi, fisika','Sejarah, pendidikan, geografi'],'Bahan menyebut biologi, kedokteran, kimia, fisika, lingkungan, sosiologi, antropologi, psikologi, dan pendidikan. Pilihan lain mencampurkan disiplin yang tidak disebut, seperti hukum, teknik sipil, atau geografi.','',['3.09']],
+[3,'Berikut termasuk tujuh pilar utama IKM menurut bahan, KECUALI...',['Kedokteran klinik','Gizi masyarakat','Kesehatan kerja','Administrasi kesmas','Biostatistik'],'Tujuh pilar: epidemiologi, biostatistik, kesehatan lingkungan, pendidikan kesehatan dan ilmu perilaku, administrasi kesmas, gizi masyarakat, dan kesehatan kerja. Kedokteran klinik tidak termasuk pilar IKM.','',['3.10']],
+[3,'Pilar IKM yang disebut sebagai the basic science of public health adalah...',['Epidemiologi','Biostatistik','Kesehatan lingkungan','Administrasi kesmas','Ilmu perilaku'],'Bahan menyorot epidemiologi sebagai the basic science of public health. Biostatistik sering menyertai epidemiologi, tetapi tidak diberi sebutan itu.','',['3.11']],
+[3,'Langkah tim ini sejalan dengan kedudukan epidemiologi dalam bahan, yaitu...',['Ilmu dasar kesehatan masyarakat','Cabang ilmu kedokteran kuratif','Pengganti peran biostatistik','Ilmu yang khusus untuk wabah','Bagian dari ilmu perilaku kesehatan'],'Menghitung siapa yang sakit, di mana, dan kapan sebelum intervensi adalah kerja epidemiologi, yang oleh bahan disebut ilmu dasar (basic science) kesmas. Epidemiologi adalah pilar tersendiri, bukan bagian ilmu perilaku atau pengganti biostatistik.','Kasus diare meningkat di sebuah kecamatan. Sebelum menyusun intervensi, tim Puskesmas lebih dulu menghitung siapa yang sakit, di mana, dan kapan kasus muncul.',['3.11']],
+[3,'Kesehatan masyarakat dipandang sebagai seni karena bentangan praktiknya luas. Menurut bahan, alasannya adalah...',['Penyebabnya multikausal, jadi pemecahannya multidisiplin','Penyebabnya tunggal, jadi pemecahannya satu disiplin','Penyebabnya biologis, jadi pemecahannya kuratif','Penyebabnya genetik, jadi pemecahannya sangat mahal','Penyebabnya politis, jadi pemecahannya lewat regulasi negara'],'Bahan menyatakan penyebab masalah kesmas multikausal sehingga pemecahannya harus multidisiplin. Penyebab biologis dan pemecahan kuratif adalah cara pandang sempit aliran kuratif.','',['3.12']],
+[3,'Implikasi kasus ini bagi pemecahannya menurut bahan adalah...',['Perlu pendekatan multidisiplin karena penyebabnya multikausal','Cukup ditangani dokter karena masalahnya terutama biologis','Perlu menunggu penelitian genetik karena sifatnya herediter','Perlu menambah rumah sakit karena akses pelayanannya sangat buruk','Perlu fokus pada gizi karena gizi penyebab satu-satunya'],'Masalahnya melibatkan gizi, air, ekonomi, dan budaya sekaligus (multikausal), sehingga pemecahannya perlu multidisiplin. Menganggap gizi sebagai penyebab tunggal mengabaikan faktor lain yang tampak pada kasus.','Kasus anak pendek (stunting) di sebuah desa berkaitan dengan pola makan, ketersediaan air bersih, pendapatan keluarga, dan kepercayaan setempat tentang makanan bayi.',['3.12']],
+[3,'Kegiatan ini termasuk upaya penerapan (seni) IKM berupa...',['Pengawasan sanitasi tempat-tempat umum','Perbaikan lingkungan pemukiman warga','Pemberantasan vektor penyakit menular di desa','Pengawasan obat dan minuman beredar','Pembinaan peran serta masyarakat'],'Pasar, terminal, dan tempat ibadah adalah tempat-tempat umum, sehingga kegiatan ini adalah pengawasan sanitasi tempat-tempat umum. Perbaikan pemukiman menyasar lingkungan tempat tinggal, bukan fasilitas umum.','Petugas kesehatan kabupaten melakukan pemeriksaan rutin kebersihan pasar, terminal, dan tempat ibadah.',['3.13']],
+
+// ===== Bab 4: Faktor dan Pelayanan =====
+[4,'Dua faktor berpengaruh pada kesehatan masyarakat yang tampak dalam kasus ini adalah...',['Takhayul dan apatisme masyarakat','Keadaan politis dan anggaran yang kurang','Personil dan pelayanan buruk','Herediter dan gaya hidup warga','Sanitasi dan kondisi ekonomi'],'Kepercayaan pada roh halus adalah takhayul, dan ketidakpedulian warga adalah apatisme masyarakat; keduanya ada dalam daftar faktor yang berpengaruh pada kesmas. Herediter dan gaya hidup berasal dari daftar lain (faktor derajat kesehatan).','Program imunisasi di sebuah desa gagal karena warga percaya penyakit anak disebabkan roh halus, dan sebagian besar warga tidak peduli pada undangan posyandu.',['4.01']],
+[4,'Empat faktor yang memengaruhi derajat kesehatan masyarakat menurut bahan adalah...',['Lingkungan, perilaku, herediter, pelayanan kesehatan','Lingkungan, perilaku, takhayul, anggaran kesehatan','Perilaku, politik, personil, pelayanan kesehatan','Lingkungan, gizi, herediter, anggaran kesehatan','Sosial budaya, apatisme, herediter, sanitasi lingkungan'],'Derajat kesehatan dipengaruhi faktor lingkungan, perilaku, penduduk (herediter), dan pelayanan kesehatan. Takhayul, politik, personil, dan anggaran berasal dari daftar faktor yang berpengaruh pada kesmas, yang berbeda.','',['4.02']],
+[4,'Perbedaan derajat kesehatan kedua desa terutama dijelaskan oleh faktor...',['Penduduk (herediter)','Lingkungan fisik','Perilaku dan gaya hidup','Pelayanan kesehatan','Lingkungan sosio kultural'],'Ketika lingkungan, perilaku, dan pelayanan setara, sisa pembedanya adalah faktor penduduk, yaitu herediter (penyakit yang diturunkan). Ketiga faktor lain sudah dibuat sama dalam kasus.','Dua desa bertetangga memiliki sanitasi, pola hidup, dan akses Puskesmas yang setara, tetapi satu desa memiliki banyak keluarga dengan penyakit bawaan yang diturunkan.',['4.02']],
+[4,'Faktor perilaku yang memengaruhi derajat kesehatan terdiri atas...',['Sikap dan gaya hidup','Fisik dan biologis','Sosio kultural dan ekonomi','Promotif dan preventif','Takhayul dan apatisme'],'Faktor perilaku terdiri atas sikap dan gaya hidup. Fisik, biologis, dan sosio kultural adalah komponen faktor lingkungan, sedangkan promotif dan preventif adalah komponen pelayanan kesehatan.','',['4.03']],
+[4,'Lingkungan sebagai faktor derajat kesehatan meliputi komponen...',['Fisik, biologis, sosio kultural','Fisik, sikap, gaya hidup','Biologis, herediter, dan genetik','Promotif, preventif, kuratif','Sosial, politis, anggaran'],'Faktor lingkungan meliputi fisik, biologis, dan sosio kultural. Sikap dan gaya hidup adalah komponen faktor perilaku, dan herediter adalah faktor penduduk.','',['4.03']],
+[4,'Pelayanan kesehatan sebagai faktor derajat kesehatan adalah pelayanan paripurna dan integratif antara...',['Promotif, preventif, kuratif, rehabilitatif','Promotif, preventif, kuratif, dan rujukan','Preventif, kuratif, diagnostik, paliatif','Promotif, kuratif, rujukan, dan paliatif','Preventif, kuratif, rehabilitatif, dan rujukan'],'Bahan menyebut pelayanan yang paripurna dan integratif antara promotif, preventif, kuratif, dan rehabilitatif. Rujukan dan paliatif tidak disebut dalam rumusan ini.','',['4.04']],
+[4,'Ketersediaan air bersih disebut bahan memengaruhi derajat kesehatan karena...',['Air kebutuhan pokok yang selalu berinteraksi dengan manusia','Air bersih menurunkan faktor risiko penyakit herediter','Air bersih menjadi syarat utama berdirinya Puskesmas','Air bersih mengubah gaya hidup tradisional menjadi modern','Air bersih meningkatkan anggaran kesehatan pemerintah daerah'],'Air adalah kebutuhan pokok dan manusia selalu berinteraksi dengannya sehari-hari; banyak penyakit bersumber dari buruknya sanitasi lingkungan fisik. Faktor herediter tidak dipengaruhi air bersih.','',['4.05']],
+[4,'Komponen faktor lingkungan yang paling berperan pada kasus ini adalah...',['Lingkungan sosial (kondisi perekonomian)','Lingkungan fisik (kualitas sanitasi)','Lingkungan biologis (agen penyakit)','Faktor penduduk (sifat herediter)','Faktor perilaku (sikap keluarga terhadap sakit)'],'Lingkungan sosial berkaitan dengan kondisi perekonomian: semakin miskin, semakin sulit akses ke derajat kesehatan yang baik. Hambatannya adalah ongkos, bukan sikap keluarga terhadap sakit.','Sebuah keluarga buruh harian tidak membawa anaknya yang demam tinggi ke fasilitas kesehatan karena tidak punya uang untuk ongkos transportasi.',['4.06']],
+[4,'Contoh pengaruh perilaku/gaya hidup terhadap derajat kesehatan yang diberikan bahan adalah...',['Transisi masyarakat tradisional ke modern','Ketersediaan air bersih di suatu daerah','Penyakit yang diturunkan secara genetik','Kemiskinan yang menghambat akses pelayanan','Kemudahan akses ke pelayanan kesehatan'],'Bahan mencontohkan masyarakat yang bertransisi dari tradisional ke modern sehingga gaya hidupnya berubah dan memengaruhi derajat kesehatan. Air bersih dan kemiskinan adalah contoh faktor lingkungan.','',['4.07']],
+[4,'Faktor hereditas disebut bahan sulit diintervensi karena...',['Merupakan bawaan lahir dan mahal bila diintervensi','Tidak berpengaruh besar pada derajat kesehatan','Bergantung penuh pada kondisi ekonomi keluarga','Berasal dari buruknya kualitas sanitasi lingkungan','Ditentukan oleh sikap dan gaya hidup individu'],'Hereditas adalah bawaan dari lahir; bila dapat diintervensi, harga yang dibayar sangat mahal. Bahan justru menyebut faktor genetik sangat berpengaruh pada derajat kesehatan.','',['4.09']],
+[4,'Contoh penyakit yang diturunkan secara genetik menurut bahan adalah...',['Leukemia','Kolera','Malaria','Tifus','Tuberkulosis'],'Bahan mencontohkan leukemia untuk faktor penduduk (herediter); pengecoh lainnya adalah penyakit menular. Catatan: sebagian besar leukemia sebenarnya tidak diwariskan, jadi contoh di bahan adalah penyederhanaan.','',['4.08']],
+[4,'Menurut bahan, dampak yang diharapkan pada derajat kesehatan desa tersebut adalah...',['Membaik karena akses pelayanan semakin mudah','Tetap karena faktor herediter lebih dominan','Membaik karena gaya hidup tradisional terjaga','Tetap karena kualitas sanitasi tidak berubah','Menurun karena warga bergantung pada obat'],'Bahan menyatakan semakin mudah akses individu/masyarakat terhadap pelayanan kesehatan, derajat kesehatan masyarakat semakin baik. Faktor lain tidak disebut menghapus pengaruh akses ini.','Pemerintah daerah membuka Puskesmas pembantu dan layanan keliling di desa terpencil yang sebelumnya berjarak tiga jam perjalanan dari fasilitas terdekat.',['4.10']],
+[4,'Sasaran kesehatan masyarakat menurut bahan adalah terpelihara dan meningkatnya status berikut, KECUALI...',['Ekonomi rumah tangga','Kesehatan individu dan keluarga','Kesehatan komunitas','Gizi masyarakat','Kesehatan jiwa masyarakat'],'Empat sasaran kesmas: status kesehatan individu dan keluarga, kesehatan komunitas, gizi masyarakat, dan kesehatan jiwa masyarakat. Status ekonomi memengaruhi kesehatan (lingkungan sosial), tetapi bukan sasaran kesmas dalam bahan.','',['4.11']],
+[4,'Statistik vital dalam bahan digolongkan sebagai bagian dari...',['Pelayanan kesehatan masyarakat','Pelayanan kesehatan perorangan','Sasaran kesehatan masyarakat','Upaya penerapan (seni) IKM','Faktor derajat kesehatan'],'Statistik vital tercantum di daftar pelayanan kesehatan masyarakat bersama pengendalian penyakit menular, sanitasi, KIA, perawatan kesmas, dan penyuluhan. Jangan tertukar dengan biostatistik yang merupakan pilar IKM.','',['4.12']],
+[4,'Menurut pembagian pelayanan di bahan, kegiatan ini termasuk...',['Pelayanan kesehatan perorangan (rehabilitasi)','Pelayanan kesehatan masyarakat (perawatan kesmas)','Pelayanan kesehatan masyarakat (statistik vital)','Pelayanan kesehatan perorangan (promosi kesehatan)','Pelayanan kesehatan masyarakat (sanitasi)'],'Memulihkan fungsi satu pasien adalah rehabilitasi, salah satu pelayanan kesehatan perorangan. Promosi kesehatan juga pelayanan perorangan, tetapi tujuannya meningkatkan kesehatan, bukan memulihkan fungsi.','Seorang pasien pascastroke menjalani latihan fisioterapi rutin agar dapat kembali berjalan.',['4.13']],
+[4,'Pasangan jenis pelayanan dan contohnya yang sesuai bahan adalah...',['Masyarakat: pengendalian penyakit menular; perorangan: pencegahan kecelakaan','Masyarakat: pencegahan kecelakaan; perorangan: pengendalian penyakit menular','Masyarakat: rehabilitasi; perorangan: penyuluhan kesehatan masyarakat','Masyarakat: promosi kesehatan; perorangan: statistik vital penduduk','Masyarakat: penyembuhan dan diagnostik; perorangan: sanitasi lingkungan'],'Pengendalian penyakit menular adalah pelayanan kesehatan masyarakat, sedangkan pencegahan penyakit dan kecelakaan adalah pelayanan kesehatan perorangan. Pasangan lain menukar isi kedua daftar.','',['4.12','4.13']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
