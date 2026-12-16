@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:265;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Counted? — Demography and Health Index (Joko Mulyanto)</title>
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Counted?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Demography and Health Index · Department of Public Health and Community Medicine · Joko Mulyanto · Faculty of Medicine, Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Dasar dan Data</h2>
+<p class="def"><strong>Demografi</strong> adalah ilmu yang mempelajari ukuran, struktur, distribusi, dan perubahan populasi manusia.</p>
+<p>Dalam kedokteran dan kesehatan masyarakat, dokter klinis menghitung kasus (<strong>pembilang</strong>), sedangkan demografi menyediakan <strong>penyebut</strong> agar angka kasus memiliki makna.</p>
+
+<h3>Pembilang klinis vs penyebut populasi</h3>
+<table>
+<tr><th>Aspek</th><th>Pembilang (clinical medicine)</th><th>Penyebut (population health)</th></tr>
+<tr><th scope="row">Subjek</th><td>Pasien individu</td><td>Populasi berisiko (<em>population at risk</em>)</td></tr>
+<tr><th scope="row">Tindakan</th><td>Mendiagnosis, mengobati, menindaklanjuti</td><td>Mengukur seberapa sering dan pada siapa penyakit terjadi</td></tr>
+<tr><th scope="row">Batas / Kekuatan</th><td><strong>Batas:</strong> hanya melihat penyakit setelah sampai ke klinik</td><td><strong>Kekuatan:</strong> menemukan kelompok rentan sebelum menjadi pasien</td></tr>
+</table>
+<p class="klinis">Sebanyak <strong>10 kasus dengue</strong> belum banyak berarti sebelum kita tahu ukuran populasinya: 10 kasus dari 1.000 orang adalah masalah yang sangat berbeda dibandingkan 10 kasus dari 100.000 orang.</p>
+
+<h3>Tiga dimensi struktur populasi</h3>
+<table>
+<tr><th>Dimensi</th><th>Unsur yang dicatat</th><th>Makna bagi kesehatan</th></tr>
+<tr><th scope="row">Biologis</th><td>Distribusi umur dan jenis kelamin</td><td>Menentukan risiko dasar kesakitan dan kematian: bayi, perempuan usia reproduksi, dan lansia</td></tr>
+<tr><th scope="row">Sosial</th><td>Pendidikan, pekerjaan, pendapatan, etnis, status perkawinan</td><td>Menunjukkan ketimpangan dan determinan sosial kesehatan</td></tr>
+<tr><th scope="row">Geografis</th><td>Tempat tinggal: kota/desa, pulau, kabupaten</td><td>Berkaitan dengan paparan lingkungan dan akses terhadap fasilitas kesehatan</td></tr>
+</table>
+
+<h3>Empat sumber data kesehatan dan demografi</h3>
+<p>Kualitas suatu indeks kesehatan sangat bergantung pada kualitas data di baliknya. Ada empat sumber utama:</p>
+<table>
+<tr><th>Sumber</th><th>Contoh Indonesia</th><th>Cakupan dan catatan mutu</th></tr>
+<tr><th scope="row">Census</th><td>Sensus Penduduk (SP2020 + Long Form)</td><td>Menghitung seluruh penduduk setiap 10 tahun; memberi ukuran, distribusi, dan komposisi</td></tr>
+<tr><th scope="row">Registration</th><td>Registrasi vital (Dukcapil)</td><td>Pencatatan berkelanjutan atas kelahiran, kematian, perkawinan, dan perceraian; <strong>sering belum lengkap di Indonesia</strong></td></tr>
+<tr><th scope="row">Surveys</th><td>SUPAS, SKI, SDKI (mis. SUPAS 2025, SKI 2023)</td><td>Survei sampel di antara sensus untuk mengukur fertilitas, mortalitas, morbiditas, dan perilaku</td></tr>
+<tr><th scope="row">Service records</th><td>Puskesmas &amp; RS</td><td>Laporan rutin dan surveilans; penting untuk <em>community diagnosis</em> lokal, tetapi <strong>hanya mencakup orang yang menggunakan layanan</strong></td></tr>
+</table>
+<p class="awas">Jangan menyamakan data kunjungan Puskesmas atau RS dengan kondisi seluruh masyarakat. Karena hanya mencatat pengguna layanan, kelompok yang tidak datang ke fasilitas kesehatan bisa luput dari pengamatan.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Struktur dan Perubahan</h2>
+<p class="def"><strong>Persamaan populasi</strong> menyatakan perubahan jumlah penduduk dari waktu 1 ke waktu 2 sebagai <strong>P₂ = P₁ + (B − D) + (I − E)</strong>, dengan B = kelahiran, D = kematian, I = migrasi masuk (<em>in-migrants</em>), dan E = migrasi keluar (<em>out-migrants</em>).</p>
+<p>Kelahiran, kematian, dan migrasi menggerakkan ukuran dan struktur setiap populasi.</p>
+
+<h3>Laju pertumbuhan dan migrasi</h3>
+<table>
+<tr><th>Ukuran</th><th>Rumus</th><th>Keterangan</th></tr>
+<tr><th scope="row">Growth rate (r)</th><td>CBR − CDR + net migration rate</td><td><em>Natural increase</em> (CBR − CDR) ditambah migrasi neto; dinyatakan per 1.000 atau dalam persen (%)</td></tr>
+<tr><th scope="row">Net migration rate</th><td>(I − E) ÷ mid-year population × 1.000</td><td>Positif bila migrasi masuk lebih besar daripada migrasi keluar</td></tr>
+</table>
+<ul>
+<li><strong>Recent migration</strong>: pindah tempat tinggal dalam <strong>5 tahun terakhir</strong>.</li>
+<li><strong>Lifetime migration</strong>: tinggal di luar tempat kelahiran.</li>
+</ul>
+<p class="klinis">Data <strong>Indonesia, SUPAS 2025</strong> (BPS, rilis 5 Mei 2026): jumlah penduduk <strong>284,67 juta jiwa</strong> dengan laju pertumbuhan <strong>1,08% per tahun</strong> (2020–2025), sedikit turun dari <strong>1,10%</strong> pada Long Form SP2020.</p>
+
+<h3>Rasio komposisi umur dan jenis kelamin</h3>
+<table>
+<tr><th>Rasio</th><th>Rumus</th><th>Interpretasi</th></tr>
+<tr><th scope="row">Sex ratio</th><td>(Males ÷ Females) × 100</td><td>Jumlah laki-laki per 100 perempuan. Di atas 100 berarti lebih banyak laki-laki. Pada kelompok usia tua umumnya <strong>di bawah 100</strong> karena perempuan hidup lebih lama</td></tr>
+<tr><th scope="row">Dependency ratio</th><td>(Age 0–14 + Age 65+) ÷ Age 15–64 × 100</td><td>Jumlah penduduk tanggungan per 100 penduduk usia kerja; dapat dipecah menjadi rasio ketergantungan muda dan rasio ketergantungan tua</td></tr>
+</table>
+<p class="klinis">Pada <strong>2025</strong> (SUPAS 2025), <em>dependency ratio</em> Indonesia sebesar <strong>45,05</strong> (naik dari <strong>44,33</strong> pada 2020, sekitar 45 tanggungan per 100 penduduk usia kerja), dan proporsi penduduk usia <strong>60+ tahun mencapai 11,97%</strong> sehingga Indonesia telah memasuki fase <em>ageing-population</em>.</p>
+
+<h3>Membaca piramida penduduk</h3>
+<p>Piramida penduduk adalah grafik batang horizontal yang menampilkan persentase penduduk per kelompok umur (dari <strong>0–4</strong> di dasar hingga <strong>80+</strong> di puncak), dengan <strong>laki-laki di sisi kiri</strong> dan <strong>perempuan di sisi kanan</strong>. Bentuknya mencerminkan riwayat fertilitas dan mortalitas masa lalu.</p>
+<table>
+<tr><th>Bentuk</th><th>Ciri visual grafik</th><th>Makna demografis</th></tr>
+<tr><th scope="row">Expansive</th><td>Alas sangat lebar (0–4 tahun dominan), mengerucut tajam ke puncak yang sangat sempit (80+)</td><td>Fertilitas tinggi, mortalitas tinggi tetapi mulai menurun; populasi muda</td></tr>
+<tr><th scope="row">Stationary</th><td>Lebar batang relatif sejajar dari dasar hingga dewasa menengah, lalu menyempit perlahan di puncak</td><td>Fertilitas rendah dan mortalitas rendah; seimbang seiring waktu</td></tr>
+<tr><th scope="row">Constrictive</th><td>Alas sempit (0–4 tahun kecil), menggembung di usia menengah–tua, puncak 80+ relatif lebar</td><td>Fertilitas di bawah <em>replacement level</em>; populasi menua (<em>ageing population</em>)</td></tr>
+</table>
+
+<h3>Dari piramida ke prioritas Puskesmas</h3>
+<p>Bentuk piramida memberi petunjuk langsung ke kelompok sasaran mana Puskesmas harus memusatkan layanan:</p>
+<table>
+<tr><th>Tipe piramida</th><th>Bagian yang disorot &amp; kohort</th><th>Prioritas layanan Puskesmas</th></tr>
+<tr><th scope="row">Expansive</th><td><strong>Alas piramida</strong>: anak 0–14 tahun dan perempuan 15–49 tahun</td><td>Kesehatan ibu dan anak (KIA), imunisasi, gizi, dan keluarga berencana (KB)</td></tr>
+<tr><th scope="row">Constrictive</th><td><strong>Puncak piramida</strong>: penduduk usia 60+ tahun</td><td>Skrining dan pengendalian PTM (NCD), perawatan geriatri, perawatan jangka panjang, dan <em>home care</em></td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Transisi dan Beban</h2>
+<p class="def"><strong>Transisi demografi</strong> adalah pergeseran populasi dari angka kelahiran dan kematian yang tinggi menuju angka kelahiran dan kematian yang rendah; sedangkan <strong>transisi epidemiologi</strong> menjelaskan pergeseran pola penyebab kematian dari infeksi menuju penyakit degeneratif dan kronis.</p>
+<p>Perubahan ini tampak nyata dalam tiga generasi satu keluarga Indonesia.</p>
+<p class="klinis"><strong>Kisah tiga perempuan (Banyumas–Purwokerto):</strong> Mbah Sarinah (lahir 1950) melahirkan 6 anak di rumah dibantu dukun bayi, 2 meninggal sebelum usia 1 tahun karena diare dan campak. Putrinya, Bu Wati (lahir 1975), melahirkan 3 anak dengan bidan di Puskesmas, semuanya diimunisasi dan selamat, lalu ia ikut KB. Cucunya, Dewi (lahir 2000, perawat di Purwokerto), merencanakan 2 anak, sementara neneknya (76 tahun) minum obat hipertensi dan pernah stroke. Secara nasional, TFR Indonesia turun dari <strong>5,61 (1971)</strong> menjadi <strong>2,13 (2025)</strong> dan kematian bergeser dari bayi karena infeksi ke lansia karena penyakit kronis.</p>
+
+<h3>Lima tahap transisi demografi</h3>
+<p>Pada kurva <em>birth rate</em> dan <em>death rate</em> (per 1.000), penurunan kematian mendahului penurunan kelahiran sehingga terbuka celah lebar bernama <strong>natural increase (gap)</strong> pada Stage 2–3. Pada Stage 5, kurva kelahiran melintas di bawah kurva kematian (<strong>births &lt; deaths</strong>).</p>
+<ol class="flow">
+<li>Stage 1<small>Kelahiran tinggi, kematian tinggi; tumbuh lambat</small></li>
+<li>Stage 2<small>Kematian turun (sanitasi, vaksin); tumbuh cepat</small></li>
+<li>Stage 3<small>Kelahiran turun (pendidikan, kontrasepsi); tumbuh melambat</small></li>
+<li>Stage 4<small>Kelahiran rendah, kematian rendah; stabil atau lambat</small></li>
+<li>Stage 5<small>Kelahiran di bawah kematian; populasi menyusut</small></li>
+</ol>
+
+<h3>Empat era transisi epidemiologi</h3>
+<p>Era 1–3 dirumuskan oleh <strong>Omran (1971)</strong>, sedangkan Era 4 ditambahkan oleh <strong>Olshansky &amp; Ault (1986)</strong>:</p>
+<table>
+<tr><th>Era</th><th>Nama</th><th>Ciri utama</th></tr>
+<tr><th scope="row">Age 1</th><td>Pestilence and famine</td><td>Infeksi, malnutrisi, dan epidemi mendominasi; angka harapan hidup <strong>20–40 tahun</strong></td></tr>
+<tr><th scope="row">Age 2</th><td>Receding pandemics</td><td>Sanitasi, vaksin, dan antibiotik menekan kematian infeksi; angka harapan hidup naik cepat</td></tr>
+<tr><th scope="row">Age 3</th><td>Degenerative and man-made diseases</td><td>Penyakit jantung, stroke, kanker, diabetes, dan cedera menjadi penyebab utama kematian</td></tr>
+<tr><th scope="row">Age 4</th><td>Delayed degenerative diseases</td><td>Kematian akibat PTM bergeser ke usia lebih tua; penduduk hidup lebih lama dengan multipel kondisi kronis</td></tr>
+</table>
+
+<h3>Lima proposisi dan tiga determinan Omran</h3>
+<ol>
+<li><strong>Mortalitas menggerakkan perubahan populasi:</strong> penurunan kematian—bukan kenaikan kelahiran—yang memulai transisi.</li>
+<li><strong>Penyebab kematian bergeser jangka panjang:</strong> dari pandemi infeksi ke penyakit degeneratif dan buatan manusia.</li>
+<li><strong>Anak dan perempuan muda paling diuntungkan:</strong> keduanya semula paling berisiko terhadap infeksi dan persalinan.</li>
+<li><strong>Terkait perubahan demografi dan sosioekonomi:</strong> pendapatan, pendidikan, pangan, sanitasi, dan layanan kesehatan bergerak bersama.</li>
+<li><strong>Kecepatan dan pola berbeda antarnegara:</strong> terbagi menjadi tiga model (<em>classical</em>, <em>accelerated</em>, dan <em>delayed</em>).</li>
+</ol>
+<p>Tiga kelompok determinan menurut Omran:</p>
+<ul>
+<li><strong>Ecobiological:</strong> mikroba, vektor, lingkungan.</li>
+<li><strong>Socioeconomic:</strong> pendapatan, pangan, pendidikan.</li>
+<li><strong>Medical:</strong> sanitasi, vaksin, antibiotik.</li>
+</ul>
+
+<h3>Tiga model kecepatan transisi</h3>
+<table>
+<tr><th>Model</th><th>Contoh</th><th>Kecepatan</th><th>Pendorong utama turunnya mortalitas</th></tr>
+<tr><th scope="row">Classical (Western)</th><td>Inggris, Eropa Barat</td><td>Lambat, sekitar dua abad</td><td>Perbaikan standar hidup, pangan, dan sanitasi, sebagian besar sebelum obat modern</td></tr>
+<tr><th scope="row">Accelerated</th><td>Jepang, Eropa Timur</td><td>Cepat, dalam beberapa dekade</td><td>Kemajuan sosial-ekonomi bersama sanitasi dan kemajuan medis</td></tr>
+<tr><th scope="row">Contemporary (delayed)</th><td>Sebagian besar negara berpendapatan rendah-menengah, termasuk Indonesia</td><td>Mulai terlambat (setelah 1945), masih belum selesai</td><td>Impor teknologi kesmas dan medis (vaksin, antibiotik), sering mendahului pembangunan ekonomi</td></tr>
+</table>
+<p class="awas">Pada model <em>delayed</em>, kematian turun lebih cepat daripada kemiskinan. Akibatnya, penyakit infeksi belum benar-benar hilang ketika penyakit kronis datang, sehingga Indonesia menanggung keduanya sekaligus.</p>
+
+<h3>Transisi berkepanjangan dan terpolarisasi di Indonesia</h3>
+<p>Di luar kerangka Omran, Indonesia cocok dengan model <strong>protracted-polarised</strong> dari <strong>Frenk et al. (1991)</strong>:</p>
+<table>
+<tr><th>Ciri</th><th>Penjelasan dan contoh di Indonesia</th></tr>
+<tr><th scope="row">Overlap</th><td>Tahap tidak saling menggantikan; TB dan stroke sama-sama menjadi masalah utama pada saat bersamaan</td></tr>
+<tr><th scope="row">Counter-transition</th><td>Infeksi muncul kembali atau muncul baru: dengue, TB dengan HIV, dan COVID-19</td></tr>
+<tr><th scope="row">Protracted</th><td>Tahap campuran berlangsung puluhan tahun alih-alih berpindah bersih ke tahap berikutnya</td></tr>
+<tr><th scope="row">Polarisation</th><td>Wilayah dan kelompok sosial berada di tahap berbeda. Contoh MMR 2020 (BPS Long Form SP2020): <strong>Papua 565</strong> vs <strong>DKI Jakarta 48</strong> per 100.000 kelahiran hidup</td></tr>
+</table>
+
+<h3>Bukti GBD dan beban ganda Indonesia hari ini</h3>
+<p>Data <em>Global Burden of Disease</em> (GBD 1990–2019) menunjukkan beban infeksi menurun, namun <strong>tuberkulosis, diare, dan infeksi saluran napas bawah</strong> tetap menjadi sumber utama DALY. Di sisi lain, <strong>penyakit jantung iskemik, stroke, dan diabetes</strong> menjadi tiga penyebab utama DALY pada 2016, dengan laju kematian dan kesakitan kardiovaskular meningkat selama 1990–2019.</p>
+<p><strong>Lima faktor risiko utama (2019)</strong> yang menjadi sasaran Posbindu PTM dan layanan primer: tekanan darah tinggi, tembakau, pola makan tidak sehat, glukosa darah puasa tinggi, dan indeks massa tubuh (IMT) tinggi.</p>
+<table>
+<tr><th>Masalah lama yang bertahan</th><th>Masalah baru yang terus tumbuh</th></tr>
+<tr><td>Tuberkulosis (Indonesia salah satu beban TB tertinggi di dunia)</td><td>Hipertensi, diabetes, stroke, penyakit jantung</td></tr>
+<tr><td>Dengue, diare, dan pneumonia pada anak</td><td>Kanker dan penyakit ginjal kronis</td></tr>
+<tr><td>Stunting dan kematian ibu, tertinggi di provinsi-provinsi timur</td><td>Populasi menua: 11,97% berusia 60+ pada 2025</td></tr>
+</table>
+<p class="klinis"><strong>Implikasi beban ganda:</strong> Puskesmas yang sama harus menjalankan imunisasi dan layanan kesehatan ibu sekaligus skrining serta tindak lanjut pasien PTM kronis, sering kali dengan staf dan anggaran yang sama.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Fertilitas dan Morbiditas</h2>
+<p class="def"><strong>Fertility</strong> adalah jumlah kelahiran hidup aktual, berbeda dari <strong>fecundity</strong> yang merupakan kapasitas biologis untuk bereproduksi. <strong>Net Reproduction Rate (NRR) = 1</strong> berarti setiap generasi tepat menggantikan dirinya sendiri.</p>
+<p>Indeks fertilitas disusun dari ukuran kasar hingga ukuran yang semakin tajam menyaring penyebutnya.</p>
+
+<h3>Indeks fertilitas: dari kasar ke terperinci</h3>
+<table>
+<tr><th>Indeks</th><th>Rumus</th><th>Keterangan</th></tr>
+<tr><th scope="row">Crude Birth Rate (CBR)</th><td>Live births in a year ÷ mid-year population × 1.000</td><td>Sederhana, tetapi penyebut masih mencakup laki-laki dan anak-anak</td></tr>
+<tr><th scope="row">General Fertility Rate (GFR)</th><td>Live births ÷ women aged 15–49 (mid-year) × 1.000</td><td>Hanya memakai perempuan yang dapat melahirkan sebagai penyebut</td></tr>
+<tr><th scope="row">Age-Specific Fertility Rate (ASFR)</th><td>Births to women aged x ÷ women aged x × 1.000</td><td>Biasanya per kelompok 5 tahunan: 15–19, 20–24 … 45–49</td></tr>
+<tr><th scope="row">Total Fertility Rate (TFR)</th><td>5 × Σ ASFR ÷ 1.000</td><td>Rata-rata anak per perempuan sepanjang masa reproduksinya; <strong>replacement level ≈ 2,1</strong></td></tr>
+</table>
+
+<h3>Indeks morbiditas: seberapa banyak kesakitan</h3>
+<table>
+<tr><th>Indeks</th><th>Rumus</th><th>Kegunaan</th></tr>
+<tr><th scope="row">Incidence rate</th><td>New cases in a period ÷ population at risk × k</td><td>Mengukur risiko terkena penyakit; dipakai untuk penyakit akut dan penyelidikan penyebab</td></tr>
+<tr><th scope="row">Attack rate</th><td>New cases in an outbreak ÷ population at risk at start × 100%</td><td>Insidensi untuk periode wabah/KLB singkat dan terdefinisi (mis. keracunan makanan)</td></tr>
+<tr><th scope="row">Point prevalence</th><td>All cases at one time ÷ population at that time × k</td><td>Beban kesakitan pada satu titik waktu (mis. hipertensi pada hari skrining)</td></tr>
+<tr><th scope="row">Period prevalence</th><td>All cases during a period ÷ average population × k</td><td>Kasus lama ditambah kasus baru sepanjang satu periode (mis. satu tahun)</td></tr>
+</table>
+<p class="awas">Hubungan kunci: <strong>Prevalence ≈ Incidence × average Duration</strong>. Kesintasan (<em>survival</em>) yang lebih baik pada penyakit kronis akan <strong>menaikkan prevalensi</strong> meskipun insidensi tidak berubah—jadi naiknya prevalensi tidak selalu berarti penularan atau kejadian baru meningkat.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Mortalitas dan KIA</h2>
+<p class="def"><strong>Indeks mortalitas</strong> mengukur tingkat, risiko, keparahan, atau proporsi kematian dalam populasi; khusus mortalitas ibu dan anak merupakan indikator paling sensitif terhadap mutu sistem kesehatan.</p>
+<p>Setiap indeks mortalitas memiliki penyebut dan konstanta pengali sendiri yang menjawab pertanyaan berbeda.</p>
+
+<h3>Indeks mortalitas umum</h3>
+<table>
+<tr><th>Indeks</th><th>Rumus</th><th>Kegunaan</th></tr>
+<tr><th scope="row">Crude Death Rate (CDR)</th><td>Deaths in a year ÷ mid-year population × 1.000</td><td>Tingkat kematian keseluruhan; dipengaruhi struktur umur</td></tr>
+<tr><th scope="row">Age-Specific Death Rate (ASDR)</th><td>Deaths aged x ÷ mid-year population aged x × 1.000</td><td>Membandingkan risiko kematian antarkelompok umur</td></tr>
+<tr><th scope="row">Cause-Specific Death Rate</th><td>Deaths from cause c ÷ mid-year population × 100.000</td><td>Mengurutkan penyebab kematian</td></tr>
+<tr><th scope="row">Case Fatality Rate (CFR)</th><td>Deaths from disease ÷ cases of that disease × 100%</td><td>Mengukur <strong>keparahan</strong> suatu penyakit</td></tr>
+<tr><th scope="row">Proportional Mortality Ratio (PMR)</th><td>Deaths from cause c ÷ all deaths × 100%</td><td>Menunjukkan <strong>porsi kematian</strong>, bukan risiko kematian</td></tr>
+</table>
+<p class="awas">Populasi yang lebih tua akan memiliki <strong>CDR lebih tinggi</strong> meskipun layanan kesehatannya baik. Untuk membandingkan mortalitas antarwilayah secara adil, gunakan <strong>age-standardised rates</strong>.</p>
+
+<h3>Model Three Delays dan makna MMR</h3>
+<p>Satu kematian ibu menambah satu angka pada pembilang MMR, tetapi di baliknya sering terdapat rangkaian kegagalan dari keluarga, transportasi, hingga fasilitas kesehatan. Inilah kerangka <strong>Three Delays</strong> (Thaddeus &amp; Maine, 1994).</p>
+<ol class="flow">
+<li>Delay 1 · Deciding<small>Menunda keputusan mencari pertolongan</small></li>
+<li>Delay 2 · Reaching<small>Hambatan transportasi &amp; rujukan ke faskes</small></li>
+<li>Delay 3 · Receiving care<small>Keterlambatan layanan adekuat di faskes</small></li>
+</ol>
+<p class="klinis"><strong>Kasus Ibu Ani:</strong> Melahirkan di rumah pukul 02.00 lalu mengalami perdarahan. <em>Delay 1</em>: keluarga menunggu suami pulang dan khawatir biaya (1 jam berlalu). <em>Delay 2</em>: tak ada mobil dan jalan banjir; pikap tetangga butuh 2 jam ke Puskesmas yang kemudian merujuknya. <em>Delay 3</em>: rumah sakit harus menunggu darah; Ibu Ani meninggal pukul 06.00, empat jam setelah persalinan. Karena merangkum ketiga kegagalan ini, <strong>MMR mengukur keseluruhan sistem kesehatan</strong>.</p>
+
+<h3>Indeks mortalitas ibu dan anak</h3>
+<table>
+<tr><th>Indeks</th><th>Rumus</th><th>Indonesia 2025 (SUPAS)</th></tr>
+<tr><th scope="row">Infant Mortality Rate (IMR / AKB)</th><td>Deaths &lt;1 year ÷ live births in the same year × 1.000</td><td>14,12</td></tr>
+<tr><th scope="row">Neonatal Mortality Rate (NMR)</th><td>Deaths aged 0–27 days ÷ live births × 1.000</td><td>Tidak dilaporkan di rilis SUPAS</td></tr>
+<tr><th scope="row">Perinatal Mortality Rate</th><td>(Stillbirths ≥28 weeks + deaths &lt;7 days) ÷ (live births + stillbirths) × 1.000</td><td>Tidak dilaporkan di rilis SUPAS</td></tr>
+<tr><th scope="row">Under-5 Mortality Rate (AKABA)</th><td>Deaths &lt;5 years ÷ live births × 1.000</td><td>16,38</td></tr>
+<tr><th scope="row">Maternal Mortality Ratio (MMR / AKI)</th><td>Maternal deaths ÷ live births × 100.000</td><td>144</td></tr>
+</table>
+<p class="awas">Perhatikan dua jebakan rumus: (1) <strong>Perinatal Mortality Rate</strong> memakai penyebut <em>live births + stillbirths</em>, bukan kelahiran hidup saja; (2) <strong>MMR</strong> dikalikan <strong>100.000</strong>, sedangkan IMR, NMR, perinatal, dan AKABA dikalikan <strong>1.000</strong>.</p>
+
+<h3>Tren data Indonesia 2020 → 2025</h3>
+<p>Perbandingan Long Form SP2020 (2023) dengan SUPAS 2025 (2026) menunjukkan kelahiran dan kematian menurun sementara populasi menua:</p>
+<table>
+<tr><th>Indikator</th><th>2020 (LF SP2020)</th><th>2025 (SUPAS 2025)</th><th>Catatan</th></tr>
+<tr><th scope="row">TFR</th><td>2,18</td><td>2,13</td><td>Mendekati <em>replacement level</em> (≈ 2,1)</td></tr>
+<tr><th scope="row">IMR (per 1.000 LH)</th><td>16,85</td><td>14,12</td><td>Menurun</td></tr>
+<tr><th scope="row">MMR (per 100.000 LH)</th><td>189</td><td>144</td><td>Turun, tetapi masih <strong>jauh di atas target SDG 70</strong></td></tr>
+<tr><th scope="row">Dependency ratio</th><td>44,33</td><td>45,05</td><td>Naik seiring penuaan penduduk</td></tr>
+</table>
+<p>Angka tambahan SUPAS 2025: populasi <strong>284,67 juta</strong>, <strong>CBR 16,18 per 1.000</strong>, <strong>AKABA 16,38 per 1.000 kelahiran hidup</strong>, dan <strong>11,97%</strong> berusia 60+. Kematian ibu dan anak tetap tertinggi di <strong>Indonesia timur</strong>.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>DALY dan Diagnosis</h2>
+<p class="def"><strong>Summary measures of population health</strong> menggabungkan kematian dan kesakitan menjadi satu ukuran ringkas—terbagi atas <strong>health expectancies</strong> (AHH, HALE; makin tinggi makin baik) dan <strong>health gaps</strong> (YLL, YLD, DALY; makin rendah makin baik).</p>
+<p>Satu angka mortalitas saja tidak cukup menggambarkan kesehatan masyarakat, terutama ketika banyak orang bertahan hidup dengan penyakit kronis.</p>
+
+<h3>Health expectancies, health gaps, dan QALY</h3>
+<table>
+<tr><th>Kelompok</th><th>Ukuran</th><th>Definisi dan arah ideal</th></tr>
+<tr><th scope="row">Health expectancies (makin tinggi makin baik)</th><td><strong>Life expectancy (AHH)</strong></td><td>Rata-rata tahun hidup bayi baru lahir pada angka kematian saat ini; dibangun dari data mortalitas</td></tr>
+<tr><th scope="row">Health expectancies (makin tinggi makin baik)</th><td><strong>Healthy life expectancy (HALE)</strong></td><td>Rata-rata tahun hidup yang diharapkan dalam kondisi sehat penuh; menambahkan komponen morbiditas</td></tr>
+<tr><th scope="row">Health gaps (makin rendah makin baik)</th><td><strong>YLL, YLD, DALY</strong></td><td><strong>YLL</strong> = <em>years of life lost</em> (kematian dini); <strong>YLD</strong> = <em>years lived with disability</em>; <strong>DALY = YLL + YLD</strong> (total beban penyakit; 1 DALY = 1 tahun hidup sehat yang hilang)</td></tr>
+<tr><th scope="row">Evaluasi ekonomi</th><td><strong>QALY</strong></td><td>Tahun hidup berbobot kualitas (<strong>1 = sehat penuh, 0 = mati</strong>) yang diperoleh dari suatu intervensi</td></tr>
+</table>
+
+<h3>Rumus detail YLL dan YLD</h3>
+<table>
+<tr><th>Komponen</th><th>Rumus</th><th>Arti variabel</th></tr>
+<tr><th scope="row">YLL</th><td>YLL = N × L</td><td>N = jumlah kematian; L = angka harapan hidup standar pada usia kematian</td></tr>
+<tr><th scope="row">YLD</th><td>YLD = P × DW</td><td>P = kasus prevalen; DW = <em>disability weight</em> dari 0 (sehat penuh) sampai 1 (mati). Metode lama: <strong>I × DW × L</strong></td></tr>
+</table>
+<p class="klinis"><strong>Contoh hitungan DALY:</strong> Seorang pria meninggal akibat stroke pada usia 60 tahun, ketika angka harapan hidup standar pada usia 60 adalah 25 tahun → <strong>YLL = 25</strong>. Orang lain hidup 1 tahun dengan bobot disabilitas 0,3 → <strong>YLD = 0,3</strong>. Total keduanya = <strong>25,3 DALY</strong>.</p>
+<p>Satu satuan DALY menyatukan kerugian akibat kematian dini dan disabilitas. Namun, keberhasilan menyelamatkan nyawa pasien penyakit kronis justru menggeser komposisi beban tersebut.</p>
+<p class="awas"><strong>Mengapa beban tetap meningkat?</strong> Seperti pada <strong>kasus Pak Darto</strong> (58 tahun, pengemudi ojek dengan hipertensi yang tak pernah diperiksa di Posbindu, selamat dari stroke di RS tetapi lengan dan tungkai kanan lemah sehingga tak bisa bekerja dan putrinya berhenti kerja untuk merawatnya), pengobatan yang lebih baik <strong>mengubah YLL menjadi YLD</strong>. Angka kematian turun, tetapi kebutuhan perawatan meningkat. Hanya pencegahan (deteksi dini hipertensi) yang menghindari keduanya.</p>
+
+<h3>Contoh hitungan terpadu: Kecamatan X (2025)</h3>
+<p>Data hipotetis Kecamatan X: populasi tengah tahun <strong>50.000</strong>; perempuan usia 15–49 tahun <strong>13.000</strong>; kelahiran hidup <strong>800</strong>; semua kematian <strong>300</strong>; kematian bayi (&lt;1 tahun) <strong>12</strong>; kematian neonatal (0–27 hari) <strong>8</strong>; kematian ibu <strong>1</strong>.</p>
+<table>
+<tr><th>Indeks</th><th>Perhitungan</th><th>Hasil</th></tr>
+<tr><th scope="row">CBR</th><td>800 ÷ 50.000 × 1.000</td><td>16,0 ‰</td></tr>
+<tr><th scope="row">CDR</th><td>300 ÷ 50.000 × 1.000</td><td>6,0 ‰</td></tr>
+<tr><th scope="row">Natural increase</th><td>16,0 − 6,0</td><td>10 ‰ = 1,0%</td></tr>
+<tr><th scope="row">GFR</th><td>800 ÷ 13.000 × 1.000</td><td>61,5 ‰</td></tr>
+<tr><th scope="row">IMR</th><td>12 ÷ 800 × 1.000</td><td>15,0 per 1.000 LH</td></tr>
+<tr><th scope="row">NMR</th><td>8 ÷ 800 × 1.000</td><td>10,0 per 1.000 LH</td></tr>
+<tr><th scope="row">MMR</th><td>1 ÷ 800 × 100.000</td><td>125 per 100.000 LH</td></tr>
+</table>
+
+<h3>Dari diagnosis klinis ke community diagnosis</h3>
+<p class="klinis"><strong>Kasus dr. Rina (3 bulan pertama di Puskesmas):</strong> Bulan 1, ruang tunggu penuh lansia hipertensi sehingga ia mengira hipertensi masalah terbesar. Bulan 2, saat menghitung indeks per desa, ia menemukan <strong>Desa Sukamaju</strong> mengalami 6 kematian bayi dari 150 kelahiran hidup (<strong>IMR 40 per 1.000</strong>, sekitar tiga kali angka kecamatan). Bulan 3, di lapangan ternyata sebagian besar kematian neonatal terjadi akibat persalinan di rumah yang jauh; bersama bidan dan kader ia memulai perencanaan persalinan (<em>birth planning</em>) dan ambulans desa. <strong>Catatan klinik menunjukkan siapa yang datang; indeks populasi menunjukkan siapa yang terlewat.</strong></p>
+<table>
+<tr><th>Aspek</th><th>Clinical diagnosis</th><th>Community diagnosis</th></tr>
+<tr><th scope="row">Subjek</th><td>Satu pasien</td><td>Populasi suatu wilayah</td></tr>
+<tr><th scope="row">Data</th><td>Anamnesis, pemeriksaan fisik, laboratorium, pencitraan</td><td>Sensus, registrasi vital, survei, laporan Puskesmas, surveilans</td></tr>
+<tr><th scope="row">Tujuan</th><td>Mengobati penyakit pasien</td><td>Menemukan masalah prioritas dan merencanakan program</td></tr>
+</table>
+<p>Tiga kegunaan praktis indeks dalam <em>community diagnosis</em>:</p>
+<ul>
+<li><strong>Plan services:</strong> data kelahiran dan penuaan memprediksi kebutuhan ruang bersalin, imunisasi, dan klinik PTM.</li>
+<li><strong>Target:</strong> membandingkan antardesa untuk menemukan kelompok dengan indeks terburuk.</li>
+<li><strong>Evaluate:</strong> melacak indeks yang sama setiap tahun untuk menilai apakah program berhasil.</li>
+</ul>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k8-demography-health-index',bab:['Dasar dan Data','Struktur dan Perubahan','Transisi dan Beban','Fertilitas dan Morbiditas','Mortalitas dan KIA','DALY dan Diagnosis']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1: Dasar dan Data =====
+[1,'Peran utama demografi dalam kesehatan populasi dibandingkan kedokteran klinis adalah menyediakan…',['Penyebut berupa populasi berisiko','Pembilang berupa jumlah pasien klinik','Diagnosis klinis untuk setiap individu','Daftar obat untuk terapi di Puskesmas','Hasil pemeriksaan laboratorium pasien'],'Kedokteran klinis berfokus pada pembilang (kasus individu yang datang berobat), sedangkan demografi menyediakan penyebut berupa populasi berisiko agar frekuensi penyakit dapat diukur. Diagnosis dan terapi individu adalah peran klinis.','',['1.01']],
+[1,'Berdasarkan peran demografi dalam bahan, langkah yang paling tepat dilakukan kepala Puskesmas ini adalah…',['Menghitung kasus terhadap populasi berisiko','Menambah tempat tidur rawat inap segera','Membandingkan jumlah obat yang terpakai','Mencatat nama pasien yang datang berulang','Menghitung total kunjungan harian klinik'],'Mengetahui 10 kasus belum bermakna sebelum dibandingkan dengan penyebut (populasi berisiko): 10 dari 1.000 orang jauh lebih gawat daripada 10 dari 100.000 orang. Menghitung kunjungan klinik tidak memberi gambaran risiko populasi.','Dua desa sama-sama melaporkan 10 kasus demam berdarah dengue dalam sebulan, padahal jumlah penduduk kedua desa berbeda jauh. Kepala Puskesmas ingin menilai desa mana yang risikonya lebih tinggi.',['1.01','1.02']],
+[1,'Demografi secara resmi didefinisikan sebagai ilmu yang mempelajari…',['Ukuran, struktur, distribusi, dan perubahan populasi','Diagnosis, terapi, dan tindak lanjut pasien klinik','Penyebab, gejala, dan pengobatan penyakit menular','Anggaran, tenaga, dan fasilitas kesehatan daerah','Perilaku, budaya, dan kebiasaan makan masyarakat'],'Demografi mempelajari empat aspek populasi manusia: ukuran, struktur, distribusi, dan perubahannya. Diagnosis dan terapi merupakan ranah kedokteran klinis.','',['1.03']],
+[1,'Dimensi struktur populasi yang menunjukkan ketimpangan dan determinan sosial kesehatan adalah dimensi…',['Sosial (pendidikan, pekerjaan, pendapatan)','Biologis (distribusi umur dan kelamin)','Geografis (kota, desa, dan kepulauan)','Klinis (riwayat sakit dan pengobatan)','Vital (kelahiran, kematian, perkawinan)'],'Dimensi sosial mencakup pendidikan, pekerjaan, pendapatan, etnis, dan status perkawinan yang mencerminkan ketimpangan serta determinan sosial kesehatan. Dimensi biologis menentukan risiko dasar menurut umur dan jenis kelamin.','',['1.04']],
+[1,'Perbedaan utama antara Sensus Penduduk dan survei antar-sensus (SUPAS, SKI, SDKI) adalah…',['Sensus menghitung semua penduduk tiap 10 tahun, survei memakai sampel','Sensus hanya mencatat kelahiran, survei hanya mencatat kematian','Sensus dilakukan oleh Puskesmas, survei dilakukan oleh rumah sakit','Sensus mencatat pengguna layanan, survei menghitung seluruh penduduk','Sensus berlangsung terus-menerus, survei dilakukan tiap 10 tahun'],'Sensus Penduduk menghitung seluruh penduduk setiap 10 tahun (misalnya SP2020 + Long Form), sedangkan SUPAS, SKI, dan SDKI mengambil sampel di antara sensus. Pencatatan berkelanjutan adalah ciri registrasi vital, bukan sensus.','',['1.05']],
+[1,'Kelemahan utama registrasi vital (Dukcapil) di Indonesia yang ditekankan bahan adalah…',['Pencatatannya sering belum lengkap','Hanya dilakukan setiap sepuluh tahun','Hanya mencakup pasien di rumah sakit','Tidak mencatat kelahiran dan kematian','Hanya mengambil sampel kecil penduduk'],'Registrasi vital mencatat kelahiran, kematian, perkawinan, dan perceraian secara berkelanjutan, tetapi di Indonesia cakupannya sering belum lengkap. Periode 10 tahunan adalah ciri sensus, bukan registrasi vital.','',['1.06']],
+[1,'Keterbatasan data ini jika dipakai untuk menilai masalah seluruh kecamatan adalah…',['Hanya mencakup warga yang datang ke layanan','Hanya dikumpulkan setiap sepuluh tahun sekali','Tidak mencatat jenis penyakit pasien yang datang','Tidak berguna bagi diagnosis komunitas lokal','Hanya mengukur jumlah kelahiran dan perceraian'],'Catatan layanan (Puskesmas dan RS) sangat berguna untuk diagnosis komunitas lokal, tetapi hanya mencakup penduduk yang memanfaatkan fasilitas kesehatan. Kelompok yang tidak berobat tidak terekam.','Seorang dokter muda hanya menggunakan rekap kunjungan poli Puskesmas untuk menyimpulkan bahwa warga di wilayah kerjanya bebas dari masalah kematian bayi.',['1.07']],
+
+// ===== Bab 2: Struktur dan Perubahan =====
+[2,'Rumus persamaan populasi untuk menghitung jumlah penduduk pada waktu 2 (P₂) adalah…',['P₁ + (B − D) + (I − E)','P₁ + (B + D) − (I + E)','P₁ + (B − I) + (D − E)','P₁ − (B − D) + (I − E)','P₁ + (B + I) + (D + E)'],'Perubahan penduduk merupakan penjumlahan penduduk awal (P₁), pertumbuhan alami (B − D), dan migrasi neto (I − E). Menjumlahkan kelahiran dengan kematian keliru karena kematian mengurangi populasi.','',['2.01']],
+[2,'Jumlah penduduk Kabupaten Maju pada akhir tahun menurut persamaan populasi adalah…',['101.000 jiwa','102.000 jiwa','100.200 jiwa','99.000 jiwa','103.000 jiwa'],'Langkah: P₂ = P₁ + (B − D) + (I − E) = 100.000 + (2.000 − 800) + (300 − 500) = 100.000 + 1.200 − 200 = 101.000 jiwa. Pengecoh 102.000 lupa mengurangkan migrasi keluar yang lebih besar daripada migrasi masuk.','Pada awal tahun, Kabupaten Maju berpenduduk 100.000 jiwa. Sepanjang tahun tercatat 2.000 kelahiran, 800 kematian, 300 penduduk masuk, dan 500 penduduk keluar.',['2.01']],
+[2,'Jika suatu wilayah memiliki CBR 18‰, CDR 6‰, dan net migration rate −2‰, laju pertumbuhan (r) wilayah itu adalah…',['10‰ (1,0%)','14‰ (1,4%)','12‰ (1,2%)','22‰ (2,2%)','8‰ (0,8%)'],'Langkah: r = CBR − CDR + net migration rate = 18 − 6 + (−2) = 10‰ atau 1,0%. Nilai 12‰ hanya menghitung natural increase (CBR − CDR) tanpa memasukkan migrasi neto.','',['2.02']],
+[2,'Perbedaan antara recent migration dan lifetime migration adalah…',['Recent pindah 5 tahun terakhir; lifetime tinggal di luar tempat lahir','Recent pindah 1 tahun terakhir; lifetime pindah dalam 5 tahun terakhir','Recent pindah antarnegara; lifetime pindah antardesa dalam kabupaten','Recent tinggal di luar tempat lahir; lifetime pindah 5 tahun terakhir','Recent hanya menghitung warga kota; lifetime hanya warga desa'],'Recent migration berarti berpindah dalam 5 tahun terakhir, sedangkan lifetime migration berarti saat ini tinggal di luar tempat kelahiran. Opsi keempat menukar kedua definisi tersebut.','',['2.03']],
+[2,'Menurut data SUPAS 2025 (BPS), jumlah penduduk Indonesia dan laju pertumbuhan tahunannya (2020–2025) adalah…',['284,67 juta jiwa; tumbuh 1,08% per tahun','284,67 juta jiwa; tumbuh 1,10% per tahun','270,20 juta jiwa; tumbuh 1,08% per tahun','284,67 juta jiwa; tumbuh 2,13% per tahun','250,00 juta jiwa; tumbuh 1,45% per tahun'],'SUPAS 2025 mencatat 284,67 juta penduduk Indonesia dengan pertumbuhan 1,08% per tahun, turun dari 1,10% pada LF SP2020. Angka 2,13 adalah TFR, bukan laju pertumbuhan.','',['2.04']],
+[2,'Pada kelompok usia lanjut, sex ratio umumnya berada di bawah 100 karena…',['Perempuan memiliki usia harapan hidup lebih panjang','Bayi perempuan lahir lebih banyak daripada bayi laki-laki','Laki-laki lebih jarang tercatat dalam sensus penduduk','Perempuan lanjut usia lebih jarang melakukan migrasi','Rumus sex ratio membagi perempuan terhadap laki-laki'],'Sex ratio = (laki-laki ÷ perempuan) × 100; di usia lanjut nilainya turun di bawah 100 karena perempuan hidup lebih lama sehingga jumlah perempuan melebihi laki-laki. Rumus tidak pernah membagi perempuan dengan laki-laki.','',['2.05']],
+[2,'Sex ratio Kecamatan Harapan berdasarkan data tersebut adalah…',['95 laki-laki per 100 perempuan','105 laki-laki per 100 perempuan','90 laki-laki per 100 perempuan','49 laki-laki per 100 perempuan','110 laki-laki per 100 perempuan'],'Langkah: Sex ratio = (19.000 ÷ 20.000) × 100 = 0,95 × 100 = 95 laki-laki per 100 perempuan. Angka 105 muncul jika pembilang dan penyebut terbalik.','Sebuah kecamatan berpenduduk 19.000 laki-laki dan 20.000 perempuan pada pertengahan tahun.',['2.05']],
+[2,'Penyebut pada rumus dependency ratio adalah jumlah penduduk kelompok umur…',['15–64 tahun','0–14 tahun','65+ tahun','15–49 tahun','0–64 tahun'],'Dependency ratio = (Age 0–14 + Age 65+) ÷ Age 15–64 × 100, sehingga penyebutnya adalah penduduk usia kerja (15–64 tahun). Kelompok 15–49 tahun adalah penyebut GFR, bukan dependency ratio.','',['2.06']],
+[2,'Dependency ratio desa tersebut adalah…',['50 per 100 penduduk usia kerja','40 per 100 penduduk usia kerja','33 per 100 penduduk usia kerja','60 per 100 penduduk usia kerja','25 per 100 penduduk usia kerja'],'Langkah: jumlah tanggungan = 2.000 + 500 = 2.500; usia kerja = 5.000; dependency ratio = (2.500 ÷ 5.000) × 100 = 50. Angka 40 muncul jika hanya memasukkan kelompok anak 0–14 tahun (rasio ketergantungan muda).','Data penduduk Desa Mekar menunjukkan 2.000 jiwa berusia 0–14 tahun, 5.000 jiwa berusia 15–64 tahun, dan 500 jiwa berusia 65 tahun ke atas.',['2.06']],
+[2,'Data SUPAS 2025 yang menandakan Indonesia telah memasuki fase ageing-population adalah…',['Proporsi usia 60+ mencapai 11,97%','Dependency ratio turun menjadi 44,33','Laju pertumbuhan naik menjadi 1,10%','Proporsi usia 0–14 mencapai 45,05%','Sex ratio nasional turun di bawah 90'],'Indonesia memasuki fase ageing-population karena proporsi penduduk usia 60+ tahun mencapai 11,97% pada 2025, disertai kenaikan dependency ratio dari 44,33 (2020) menjadi 45,05 (2025).','',['2.07']],
+[2,'Pada konvensi grafik piramida penduduk, posisi jenis kelamin dan urutan kelompok umur yang benar adalah…',['Laki-laki kiri, perempuan kanan; 0–4 bawah ke 80+ atas','Perempuan kiri, laki-laki kanan; 0–4 bawah ke 80+ atas','Laki-laki kiri, perempuan kanan; 80+ bawah ke 0–4 atas','Laki-laki atas, perempuan bawah; 0–4 kiri ke 80+ kanan','Perempuan kiri, laki-laki kanan; 80+ bawah ke 0–4 atas'],'Secara baku, piramida penduduk menempatkan laki-laki di kiri, perempuan di kanan, dengan kelompok umur termuda (0–4) di dasar dan tertua (80+) di puncak.','',['2.08']],
+[2,'Bentuk piramida penduduk yang memiliki alas sempit, menggembung di tengah-atas, dan puncak relatif lebar adalah…',['Constrictive (fertilitas di bawah replacement)','Expansive (fertilitas dan mortalitas tinggi)','Stationary (fertilitas dan mortalitas seimbang)','Progressive (pertumbuhan anak sangat cepat)','Transitional (kematian bayi masih dominan)'],'Piramida constrictive berciri alas sempit akibat fertilitas di bawah replacement level dan puncak relatif lebar karena penuaan penduduk. Piramida expansive justru beralas sangat lebar dan mengerucut tajam.','',['2.09']],
+[2,'Bentuk piramida yang paling sesuai dengan gambaran wilayah tersebut adalah…',['Stationary (fertilitas rendah, mortalitas rendah)','Expansive (fertilitas tinggi, populasi muda)','Constrictive (fertilitas di bawah replacement)','Regressive (kematian melebihi kelahiran)','Piramide dasar lebar (kelahiran sangat tinggi)'],'Lebar batang yang hampir sama dari usia anak hingga dewasa menengah lalu menyempit perlahan di usia tua merupakan ciri piramida stationary, yang menandakan fertilitas dan mortalitas sama-sama rendah serta seimbang.','Grafik struktur penduduk sebuah kabupaten memperlihatkan lebar batang kelompok umur 0–4 hingga 40–44 hampir sama rata, lalu baru menyempit perlahan mulai usia 60–64 ke atas.',['2.09']],
+[2,'Untuk wilayah dengan piramida expansive, sasaran kohort dan prioritas layanan Puskesmas adalah…',['Anak 0–14 & WUS 15–49: KIA, imunisasi, gizi, KB','Lansia 60+ tahun: skrining PTM dan geriatri','Usia kerja 15–64: kesehatan kerja dan K3','Anak 0–14 & lansia 60+: perawatan jangka panjang','Perempuan 45–64: rehabilitasi pascastroke'],'Piramida expansive menyorot bagian alas (kohort 0–14 tahun dan perempuan 15–49 tahun) sehingga prioritas Puskesmas adalah KIA, imunisasi, gizi, dan KB. Skrining PTM dan geriatri adalah prioritas piramida constrictive.','',['2.10']],
+[2,'Prioritas layanan Puskesmas yang paling sesuai untuk piramida penduduk desa ini adalah…',['Skrining PTM, geriatri, perawatan jangka panjang, home care','Imunisasi dasar lengkap, gizi balita, dan KB','Pelatihan dukun bayi dan ruang bersalin tambahan','Pemberantasan diare anak dan skrining stunting','Layanan kesehatan remaja dan konseling pranikah'],'Piramida constrictive menyorot bagian puncak (kohort 60+ tahun), sehingga fokus Puskesmas bergeser ke skrining dan pengendalian PTM (NCD), layanan geriatri, perawatan jangka panjang, serta home care.','Sebuah kecamatan urban memiliki piramida penduduk berbentuk constrictive dengan proporsi warga usia 60+ tahun yang terus membesar.',['2.11']],
+
+// ===== Bab 3: Transisi dan Beban =====
+[3,'Pelajaran utama dari kisah tiga generasi keluarga Mbah Sarinah (1950–2000) adalah…',['TFR turun dari 5,61 ke 2,13; kematian bergeser ke penyakit kronis','TFR naik dari 2,13 ke 5,61; kematian bergeser ke infeksi bayi','Persalinan di rumah meningkat; penyakit kronis mulai menghilang','Angka kematian bayi tetap tinggi; hipertensi hanya terjadi di kota','Imunisasi menurunkan fertilitas tanpa mengubah penyebab kematian'],'Kisah Mbah Sarinah, Bu Wati, dan Dewi menggambarkan transisi Indonesia: TFR turun dari 5,61 (1971) menjadi 2,13 (2025), sementara kematian bergeser dari bayi akibat infeksi (diare, campak) ke lansia akibat penyakit kronis (hipertensi, stroke).','',['3.01']],
+[3,'Urutan pemicu perubahan pada Stage 2 dan Stage 3 transisi demografi adalah…',['Stage 2 kematian turun (sanitasi, vaksin); Stage 3 kelahiran turun (pendidikan, KB)','Stage 2 kelahiran turun (pendidikan, KB); Stage 3 kematian turun (sanitasi, vaksin)','Stage 2 keduanya naik cepat; Stage 3 keduanya turun bersamaan','Stage 2 kelahiran di bawah kematian; Stage 3 keduanya kembali stabil','Stage 2 migrasi meningkat tajam; Stage 3 kematian bayi meningkat'],'Pada Stage 2, angka kematian turun lebih dulu berkat sanitasi dan vaksin (pertumbuhan cepat); baru pada Stage 3 angka kelahiran turun karena pendidikan dan kontrasepsi sehingga pertumbuhan melambat.','',['3.02']],
+[3,'Tahap transisi demografi yang sedang dialami negara pada kasus tersebut adalah…',['Stage 2 (kematian turun, pertumbuhan cepat)','Stage 1 (kelahiran dan kematian masih tinggi)','Stage 3 (kelahiran turun, pertumbuhan melambat)','Stage 4 (kelahiran dan kematian sama rendah)','Stage 5 (kelahiran berada di bawah kematian)'],'Penurunan angka kematian akibat sanitasi dan vaksin sementara angka kelahiran masih tetap tinggi menghasilkan pertumbuhan penduduk sangat cepat—ciri khas Stage 2.','Sebuah negara baru memperluas vaksinasi dasar dan air bersih sehingga angka kematiannya merosot tajam, namun angka kelahirannya masih tinggi dan jumlah penduduk melonjak cepat.',['3.02']],
+[3,'Pada grafik kurva transisi demografi, celah natural increase (gap) dan kondisi births < deaths masing-masing tampak pada…',['Natural increase terbesar di Stage 2–3; births < deaths di Stage 5','Natural increase terbesar di Stage 1; births < deaths di Stage 4','Natural increase terbesar di Stage 4; births < deaths di Stage 1','Natural increase terbesar di Stage 5; births < deaths di Stage 2','Natural increase konstan di semua tahap; births < deaths di Stage 3'],'Karena kurva death rate turun lebih dulu di Stage 2 sementara birth rate baru menyusul di Stage 3, celah natural increase paling lebar di Stage 2–3; di Stage 5 kurva birth rate melintas di bawah death rate sehingga populasi menyusut.','',['3.03']],
+[3,'Pada empat era transisi epidemiologi, era dengan angka harapan hidup 20–40 tahun adalah…',['Age 1: Pestilence and famine','Age 2: Receding pandemics','Age 3: Degenerative and man-made diseases','Age 4: Delayed degenerative diseases','Age 5: Protracted and polarised transition'],'Pada Age 1 (Pestilence and famine), infeksi, malnutrisi, dan epidemi mendominasi sehingga angka harapan hidup hanya 20–40 tahun. Pada Age 2 angka harapan hidup mulai naik cepat.','',['3.04']],
+[3,'Era transisi epidemiologi yang paling menggambarkan situasi negara tersebut adalah…',['Age 4: Delayed degenerative diseases','Age 1: Pestilence and famine','Age 2: Receding pandemics','Age 3: Degenerative and man-made diseases','Tahap counter-transition penyakit menular'],'Kematian akibat PTM yang bergeser ke usia lebih tua disertai penduduk yang hidup lebih lama dengan multipel penyakit kronis merupakan ciri khas Age 4 (Delayed degenerative diseases) dari Olshansky & Ault.','Di sebuah negara maju, sebagian besar pasien penyakit jantung dan diabetes kini bertahan hidup hingga usia 80-an dengan beberapa kondisi kronis sekaligus, dan kematian akibat PTM bergeser ke usia sangat lanjut.',['3.04']],
+[3,'Pembagian pengembang konsep era transisi epidemiologi dalam bahan adalah…',['Age 1–3 oleh Omran (1971); Age 4 oleh Olshansky & Ault (1986)','Age 1–2 oleh Omran (1971); Age 3–4 oleh Frenk et al. (1991)','Age 1–3 oleh Frenk et al. (1991); Age 4 oleh Omran (1971)','Age 1–4 seluruhnya dirumuskan oleh Omran (1971)','Age 1–3 oleh Thaddeus & Maine (1994); Age 4 oleh Omran (1971)'],'Omran (1971) merumuskan tiga era pertama (Age 1–3), sedangkan Olshansky & Ault (1986) menambahkan Age 4 (Delayed degenerative diseases). Frenk et al. (1991) merumuskan model protracted-polarised.','',['3.05']],
+[3,'Menurut lima proposisi Omran, faktor yang memulai transisi dan kelompok yang paling diuntungkan adalah…',['Penurunan mortalitas; anak dan perempuan muda','Kenaikan fertilitas; laki-laki usia kerja','Migrasi perkotaan; penduduk usia lanjut','Penurunan fertilitas; bayi baru lahir saja','Kemajuan industri; seluruh kelompok secara merata'],'Proposisi 1 menegaskan penurunan kematian (bukan kenaikan kelahiran) yang memulai transisi, dan proposisi 3 menyebut anak serta perempuan muda paling diuntungkan karena semula paling berisiko terhadap infeksi dan persalinan.','',['3.06']],
+[3,'Pengelompokan tiga determinan transisi epidemiologi menurut Omran adalah…',['Ecobiological, socioeconomic, dan medical','Biological, geographical, dan behavioural','Demographic, political, dan environmental','Clinical, statistical, dan administrative','Genetic, nutritional, dan occupational'],'Omran mengelompokkan determinan menjadi ecobiological (mikroba, vektor, lingkungan), socioeconomic (pendapatan, pangan, pendidikan), dan medical (sanitasi, vaksin, antibiotik). Biological-social-geographical adalah dimensi struktur populasi.','',['3.07']],
+[3,'Pendorong utama penurunan mortalitas pada model Classical (Western) dibandingkan Contemporary (delayed) adalah…',['Classical: standar hidup & sanitasi sebelum obat modern; delayed: impor vaksin & antibiotik','Classical: impor antibiotik setelah 1945; delayed: perbaikan pangan selama dua abad','Classical: kemajuan medis cepat dalam dekade; delayed: penurunan kemiskinan lebih dulu','Classical: program KB nasional; delayed: perubahan struktur umur perkotaan','Classical: vaksinasi massal; delayed: sanitasi pedesaan sebelum obat modern'],'Model Classical (Inggris, Eropa Barat) berlangsung lambat (~2 abad) didorong standar hidup, pangan, dan sanitasi sebelum obat modern; model Contemporary/delayed (termasuk Indonesia) dimulai setelah 1945 lewat impor teknologi kesmas dan medis mendahului pembangunan ekonomi.','',['3.08']],
+[3,'Model kecepatan transisi epidemiologi Omran yang cocok dengan riwayat negara tersebut adalah…',['Accelerated (seperti Jepang dan Eropa Timur)','Classical/Western (seperti Inggris dan Eropa Barat)','Contemporary/delayed (seperti sebagian besar LMIC)','Protracted-polarised (seperti model Frenk et al.)','Counter-transition (kembalinya penyakit infeksi lama)'],'Transisi cepat dalam beberapa dekade yang digerakkan serentak oleh kemajuan sosial-ekonomi, sanitasi, dan kemajuan medis adalah model Accelerated (contoh: Jepang dan Eropa Timur).','Sebuah negara menyelesaikan penurunan kematian infeksi dan pergeseran ke penyakit degeneratif hanya dalam beberapa dekade karena kemajuan ekonomi, sanitasi, dan teknologi medis berjalan beriringan.',['3.08']],
+[3,'Alasan model contemporary (delayed) menyebabkan Indonesia menanggung beban ganda penyakit adalah…',['Kematian turun lebih cepat daripada kemiskinan sehingga infeksi belum hilang','Penyakit kronis muncul terlebih dahulu sebelum penyakit infeksi dikenal','Angka kelahiran meningkat tajam setelah teknologi vaksin diperkenalkan','Sanitasi pedesaan membaik jauh lebih cepat daripada layanan rumah sakit','Populasi lansia menyusut sebelum penyakit degeneratif sempat berkembang'],'Pada model delayed, teknologi medis menurunkan kematian lebih cepat daripada pengentasan kemiskinan, sehingga infeksi belum lenyap ketika penyakit kronis mulai naik.','',['3.09']],
+[3,'Empat ciri model protracted-polarised dari Frenk et al. (1991) adalah…',['Overlap, counter-transition, protracted, polarisation','Classical, accelerated, delayed, protracted','Expansive, stationary, constrictive, polarised','Pestilence, receding, degenerative, delayed','Deciding, reaching, receiving, polarisation'],'Frenk et al. (1991) menjelaskan transisi di negara seperti Indonesia lewat empat ciri: overlap, counter-transition, protracted, dan polarisation. Opsi lain mencampurkan istilah Omran, piramida, atau Three Delays.','',['3.10']],
+[3,'Ciri model protracted-polarised yang paling jelas ditunjukkan oleh data MMR antarprovinsi tersebut adalah…',['Polarisation (wilayah berada di tahap berbeda)','Counter-transition (infeksi lama muncul kembali)','Overlap (infeksi dan PTM terjadi bersamaan)','Protracted (tahap campuran berlangsung singkat)','Accelerated (transisi selesai beberapa dekade)'],'Perbedaan tajam antara Papua (565) dan DKI Jakarta (48) per 100.000 kelahiran hidup menunjukkan polarisation: wilayah dan kelompok sosial berbeda duduk pada tahap transisi yang berbeda.','Data BPS Long Form SP2020 mencatat MMR Papua sebesar 565 per 100.000 kelahiran hidup, sedangkan DKI Jakarta sebesar 48 per 100.000 kelahiran hidup.',['3.10','3.11']],
+[3,'Menurut bukti Global Burden of Disease (GBD) Indonesia, tiga penyebab utama DALY pada 2016 adalah…',['Penyakit jantung iskemik, stroke, dan diabetes','Tuberkulosis, diare, dan pneumonia anak','Hipertensi, kanker paru, dan penyakit ginjal kronis','Dengue, malaria, dan infeksi saluran napas bawah','Stroke, tuberkulosis, dan kematian maternal'],'GBD mencatat penyakit jantung iskemik, stroke, dan diabetes sebagai tiga penyebab utama DALY 2016, sementara TB, diare, dan infeksi saluran napas bawah tetap menjadi sumber utama DALY dari kelompok infeksi.','',['3.12']],
+[3,'Berikut merupakan lima faktor risiko utama di Indonesia (GBD 2019) yang menjadi sasaran Posbindu PTM, KECUALI…',['Polusi air minum rumah tangga','Tekanan darah tinggi','Konsumsi tembakau','Glukosa darah puasa tinggi','Indeks massa tubuh tinggi'],'Lima faktor risiko utama GBD 2019 dalam bahan adalah tekanan darah tinggi, tembakau, pola makan tidak sehat, glukosa darah puasa tinggi, dan IMT tinggi. Polusi air minum tidak termasuk lima daftar tersebut.','',['3.13']],
+[3,'Tantangan operasional utama bagi Puskesmas akibat beban ganda penyakit di Indonesia saat ini adalah…',['Menjalankan KIA/imunisasi sekaligus skrining PTM dengan staf dan anggaran sama','Menutup layanan imunisasi anak agar seluruh dana dialihkan ke klinik lansia','Menghentikan program TB karena seluruh beban sudah bergeser ke penyakit jantung','Memindahkan seluruh skrining hipertensi dari Posbindu ke rumah sakit rujukan','Mengurangi jumlah bidan karena angka kematian ibu sudah di bawah target SDG'],'Karena masalah lama (TB, infeksi anak, stunting, kematian ibu) bertahan sementara masalah baru (PTM dan penuaan 11,97% usia 60+) tumbuh, Puskesmas yang sama harus melayani keduanya dengan staf dan anggaran yang sama.','',['3.14']],
+
+// ===== Bab 4: Fertilitas dan Morbiditas =====
+[4,'Perbedaan yang tepat antara fertility dan fecundity adalah…',['Fertility adalah kelahiran hidup aktual; fecundity adalah kapasitas biologis','Fertility adalah kapasitas biologis; fecundity adalah kelahiran hidup aktual','Fertility menghitung semua kehamilan; fecundity menghitung kelahiran hidup','Fertility dipakai untuk laki-laki; fecundity khusus untuk perempuan','Fertility memakai konstanta 100.000; fecundity memakai konstanta 1.000'],'Fertility merujuk pada kelahiran hidup yang benar-benar terjadi, sedangkan fecundity adalah kemampuan biologis untuk bereproduksi. NRR = 1 berarti setiap generasi menggantikan dirinya sendiri.','',['4.01']],
+[4,'Kelemahan Crude Birth Rate (CBR) sebagai ukuran fertilitas adalah…',['Penyebutnya masih mencakup laki-laki dan anak-anak','Pembilangnya mencakup lahir mati dan keguguran','Konstanta pengalinya terlalu besar yaitu 100.000','Rumusnya memerlukan data umur tiap kelompok 5 tahun','Tidak dapat dihitung dari data penduduk tengah tahun'],'CBR = kelahiran hidup ÷ populasi tengah tahun × 1.000; sederhana, tetapi penyebutnya menyertakan laki-laki dan anak-anak yang tidak mungkin melahirkan.','',['4.02']],
+[4,'Jika dalam setahun tercatat 400 kelahiran hidup dan terdapat 10.000 perempuan usia 15–49 tahun (tengah tahun), maka General Fertility Rate (GFR) adalah…',['40 per 1.000 perempuan usia 15–49','25 per 1.000 perempuan usia 15–49','4 per 1.000 perempuan usia 15–49','400 per 1.000 perempuan usia 15–49','20 per 1.000 perempuan usia 15–49'],'Langkah: GFR = (400 ÷ 10.000) × 1.000 = 0,04 × 1.000 = 40 per 1.000 perempuan usia 15–49 tahun. GFR memperbaiki CBR karena hanya memakai perempuan usia reproduksi sebagai penyebut.','',['4.03']],
+[4,'Rumus Age-Specific Fertility Rate (ASFR) biasanya dihitung untuk kelompok umur perempuan…',['Kelompok 5 tahunan dari 15–19 hingga 45–49','Kelompok 10 tahunan dari 10–19 hingga 50–59','Kelompok tunggal dari 0–14 hingga 65+','Kelompok 5 tahunan dari 20–24 hingga 55–59','Seluruh penduduk perempuan dari 0 hingga 80+'],'ASFR = kelahiran pada perempuan usia x ÷ jumlah perempuan usia x × 1.000, lazimnya dihitung per kelompok 5 tahunan: 15–19, 20–24, hingga 45–49 tahun.','',['4.04']],
+[4,'Makna Total Fertility Rate (TFR) dan nilai replacement level-nya menurut bahan adalah…',['Rata-rata anak per perempuan sepanjang masa reproduksi; replacement ≈ 2,1','Rata-rata anak per keluarga dalam satu tahun kalender; replacement ≈ 1,0','Jumlah kelahiran hidup per 1.000 penduduk tengah tahun; replacement ≈ 2,1','Persentase perempuan yang melahirkan sebelum usia 30; replacement ≈ 2,5','Rasio kelahiran hidup terhadap jumlah kematian bayi; replacement ≈ 1,5'],'TFR = 5 × Σ ASFR ÷ 1.000 menyatakan rata-rata jumlah anak per perempuan sepanjang masa reproduksinya, dengan replacement level sekitar 2,1. Angka 1 adalah nilai penggantian untuk NRR, bukan TFR.','',['4.05']],
+[4,'Jika jumlah seluruh ASFR (Σ ASFR) kelompok 5 tahunan di suatu daerah adalah 440 per 1.000 perempuan, maka TFR daerah tersebut adalah…',['2,2 anak per perempuan','4,4 anak per perempuan','1,1 anak per perempuan','2,0 anak per perempuan','0,44 anak per perempuan'],'Langkah: TFR = 5 × Σ ASFR ÷ 1.000 = 5 × 440 ÷ 1.000 = 2.200 ÷ 1.000 = 2,2 anak per perempuan (sedikit di atas replacement level 2,1). Lupa mengalikan 5 menghasilkan 0,44.','Sebuah tim survei kesehatan menjumlahkan tujuh nilai ASFR kelompok 5 tahunan (15–19 hingga 45–49) di suatu kabupaten dan memperoleh Σ ASFR = 440 per 1.000.',['4.05']],
+[4,'Indeks morbiditas yang mengukur risiko terkena penyakit dan paling tepat untuk penyakit akut serta penyelidikan penyebab adalah…',['Incidence rate','Point prevalence','Period prevalence','Proportional mortality ratio','Case fatality rate'],'Incidence rate (kasus baru ÷ populasi berisiko × k) mengukur risiko terjadinya kasus baru sehingga dipakai untuk penyakit akut dan penyelidikan penyebab. Prevalensi mengukur beban total kasus lama dan baru.','',['4.06']],
+[4,'Indeks yang paling tepat digunakan dan nilainya pada kejadian tersebut adalah…',['Attack rate sebesar 25%','Point prevalence sebesar 25%','Period prevalence sebesar 20%','Case fatality rate sebesar 25%','Incidence rate sebesar 40 per 1.000'],'Langkah: untuk wabah singkat dan terdefinisi (keracunan makanan), gunakan attack rate = (kasus baru ÷ populasi berisiko awal) × 100% = (30 ÷ 120) × 100% = 25%. CFR hanya dihitung jika ada kematian.','Sebanyak 120 tamu menghadiri resepsi pernikahan dan menyantap hidangan katering. Dalam 12 jam, 30 tamu mengalami muntah dan diare akut tanpa ada korban meninggal.',['4.07']],
+[4,'Perbedaan mendasar antara point prevalence dan period prevalence adalah…',['Point: semua kasus pada satu saat; period: kasus lama + baru selama satu periode','Point: hanya kasus baru saat skrining; period: hanya kasus lama dalam setahun','Point: penyebut populasi berisiko awal; period: penyebut jumlah kelahiran hidup','Point: dipakai untuk wabah akut; period: dipakai untuk mengukur keparahan','Point: memakai populasi rata-rata; period: memakai populasi awal'],'Point prevalence mengukur beban pada satu titik waktu (mis. hari skrining hipertensi), sedangkan period prevalence menghitung kasus lama ditambah kasus baru sepanjang suatu periode (mis. satu tahun) dibagi populasi rata-rata.','',['4.08']],
+[4,'Berdasarkan rumus Prevalence ≈ Incidence × average Duration, jika insidensi tetap tetapi kesintasan penyakit kronis membaik, maka prevalensi akan…',['Meningkat karena durasi penyakit lebih panjang','Menurun karena pasien tidak lagi dirawat','Tetap sama karena insidensi tidak berubah','Menjadi nol karena pengobatan berhasil baik','Berubah hanya jika jumlah kematian meningkat'],'Jika kesintasan membaik, rata-rata durasi pasien hidup bersama penyakit kronis menjadi lebih panjang; karena P ≈ I × D, prevalensi meningkat meski insidensi tidak berubah.','',['4.09']],
+[4,'Interpretasi epidemiologis yang paling tepat terhadap fenomena di Puskesmas tersebut adalah…',['Prevalensi naik karena durasi hidup pasien lebih panjang','Insidensi diabetes meningkat dua kali lipat dalam setahun','Program terapi gagal menurunkan risiko penyakit baru','Data skrining keliru karena tidak memakai attack rate','Angka kematian diabetes meningkat bersamaan dengan terapi'],'Obat yang lebih baik membuat pasien diabetes bertahan hidup lebih lama (durasi meningkat), sehingga prevalensi (P ≈ I × D) naik meski jumlah kasus baru per tahun tetap.','Sejak terapi diabetes di Puskesmas membaik, pasien hidup jauh lebih lama. Jumlah kasus baru per tahun stabil, tetapi persentase warga penyandang diabetes dalam catatan tahunan justru naik tajam.',['4.09']],
+
+// ===== Bab 5: Mortalitas dan KIA =====
+[5,'Indeks mortalitas yang paling tepat untuk membandingkan risiko kematian antarkelompok umur adalah…',['Age-Specific Death Rate (ASDR)','Crude Death Rate (CDR)','Proportional Mortality Ratio (PMR)','Case Fatality Rate (CFR)','Cause-Specific Death Rate'],'ASDR (kematian usia x ÷ populasi tengah tahun usia x × 1.000) dirancang khusus untuk membandingkan risiko kematian antarkelompok umur. CDR adalah angka kasar seluruh populasi yang dipengaruhi struktur umur.','',['5.01']],
+[5,'Indeks yang mengukur keparahan (severity) suatu penyakit dan indeks yang hanya menunjukkan porsi kematian (bukan risiko) secara berurutan adalah…',['Case Fatality Rate (CFR) dan Proportional Mortality Ratio (PMR)','Cause-Specific Death Rate dan Crude Death Rate (CDR)','Proportional Mortality Ratio (PMR) dan Case Fatality Rate (CFR)','Age-Specific Death Rate (ASDR) dan Case Fatality Rate (CFR)','Crude Death Rate (CDR) dan Cause-Specific Death Rate'],'CFR (kematian akibat penyakit ÷ kasus penyakit itu × 100%) mengukur keparahan penyakit, sedangkan PMR (kematian akibat sebab c ÷ semua kematian × 100%) hanya menunjukkan pangsa kematian, bukan risiko kematian.','',['5.02']],
+[5,'Case Fatality Rate (CFR) dan Proportional Mortality Ratio (PMR) penyakit X di wilayah tersebut berturut-turut adalah…',['CFR 10% dan PMR 20%','CFR 20% dan PMR 10%','CFR 5% dan PMR 20%','CFR 10% dan PMR 50%','CFR 20% dan PMR 5%'],'Langkah: CFR = (kematian penyakit X ÷ kasus penyakit X) × 100% = (20 ÷ 200) × 100% = 10%. PMR = (kematian penyakit X ÷ semua kematian) × 100% = (20 ÷ 100) × 100% = 20%. Opsi kedua menukar keduanya.','Dalam setahun di sebuah kabupaten tercatat 200 kasus penyakit X dengan 20 kematian akibat penyakit X, sementara total kematian dari semua sebab berjumlah 100 orang.',['5.02']],
+[5,'Mengapa CDR saja tidak cukup untuk membandingkan mutu kesehatan dua wilayah yang struktur umurnya berbeda?',['Populasi lebih tua punya CDR lebih tinggi meski layanan baik','Populasi lebih muda punya CDR lebih tinggi daripada populasi tua','CDR hanya menghitung kematian akibat penyakit tidak menular','CDR tidak memasukkan penduduk laki-laki dalam penyebutnya','CDR dikalikan 100.000 sehingga nilainya tampak lebih besar'],'Penduduk lanjut usia secara alami memiliki risiko kematian lebih tinggi, sehingga wilayah berpenduduk tua akan mencatat CDR lebih tinggi meski layanan kesehatannya baik. Perbandingan adil memerlukan age-standardised rates.','',['5.03']],
+[5,'Kesimpulan yang paling tepat mengenai perbandingan kedua kota tersebut adalah…',['Perlu age-standardised rates karena Kota A lebih tua','Layanan kesehatan Kota A lebih buruk dibandingkan Kota B','CDR Kota B terlalu rendah karena registrasi tidak lengkap','Kota A mengalami wabah penyakit menular yang tersembunyi','Perbandingan harus memakai PMR agar bebas pengaruh umur'],'Proporsi lansia yang tinggi di Kota A otomatis menaikkan CDR-nya walaupun layanan kesehatannya bagus. Untuk membandingkan mortalitas kedua kota secara objektif, gunakan age-standardised rates.','Kota A memiliki rumah sakit lengkap tetapi 22% warganya berusia lanjut, dengan CDR 9‰. Kota B didominasi pekerja muda dan memiliki CDR 5‰.',['5.03']],
+[5,'Urutan kerangka Three Delays (Thaddeus & Maine, 1994) dalam kematian maternal adalah…',['Delay 1 Deciding → Delay 2 Reaching → Delay 3 Receiving care','Delay 1 Reaching → Delay 2 Deciding → Delay 3 Receiving care','Delay 1 Receiving care → Delay 2 Reaching → Delay 3 Deciding','Delay 1 Screening → Delay 2 Referral → Delay 3 Follow-up','Delay 1 Transport → Delay 2 Financing → Delay 3 Surgery'],'Model Three Delays berurutan dari keterlambatan mengambil keputusan mencari pertolongan (Deciding), mencapai fasilitas (Reaching), hingga menerima layanan adekuat di fasilitas (Receiving care).','',['5.04']],
+[5,'Berdasarkan model Three Delays, hambatan yang dialami keluarga pada kasus tersebut berturut-turut adalah…',['Delay 1 (Deciding) dan Delay 3 (Receiving care)','Delay 1 (Deciding) dan Delay 2 (Reaching)','Delay 2 (Reaching) dan Delay 3 (Receiving care)','Hanya Delay 2 (Reaching) tanpa keterlambatan lain','Hanya Delay 3 (Receiving care) di rumah sakit'],'Menunggu izin kepala keluarga selama dua jam adalah Delay 1 (Deciding), sedangkan ruang operasi yang belum siap dan ketiadaan darah di rumah sakit adalah Delay 3 (Receiving care). Perjalanan hanya 15 menit sehingga tidak ada Delay 2.','Seorang ibu mengalami perdarahan pascapersalinan di rumah. Keluarga menunggu dua jam hingga kepala keluarga pulang. Ambulans desa tiba cepat dalam 15 menit, tetapi di RS tindakan tertunda karena stok darah kosong.',['5.04']],
+[5,'Batas usia kematian pada Infant Mortality Rate (IMR/AKB) dan Under-5 Mortality Rate (AKABA) adalah…',['IMR <1 tahun; AKABA <5 tahun (keduanya per 1.000 LH)','IMR 0–27 hari; AKABA <1 tahun (keduanya per 1.000 LH)','IMR <1 tahun; AKABA <5 tahun (keduanya per 100.000 LH)','IMR <7 hari; AKABA <5 tahun (per 1.000 penduduk)','IMR <1 tahun; AKABA 1–5 tahun (per 1.000 penduduk)'],'IMR menghitung kematian usia <1 tahun dan AKABA menghitung kematian usia <5 tahun, keduanya dibagi kelahiran hidup (LH) dan dikalikan 1.000. Batas 0–27 hari adalah NMR.','',['5.05']],
+[5,'IMR (AKB) dan AKABA pada kecamatan tersebut berturut-turut adalah…',['IMR 15 per 1.000 LH dan AKABA 20 per 1.000 LH','IMR 15 per 1.000 LH dan AKABA 5 per 1.000 LH','IMR 20 per 1.000 LH dan AKABA 15 per 1.000 LH','IMR 15 per 100.000 LH dan AKABA 20 per 100.000 LH','IMR 10 per 1.000 LH dan AKABA 15 per 1.000 LH'],'Langkah: kematian <5 tahun mencakup kematian bayi <1 tahun (15) ditambah anak 1–4 tahun (5) = 20. Maka IMR = 15/1.000 × 1.000 = 15, dan AKABA = 20/1.000 × 1.000 = 20 per 1.000 LH.','Dalam satu tahun di Kecamatan Sentosa tercatat 1.000 kelahiran hidup, 15 kematian bayi (<1 tahun), dan 5 kematian anak usia 1–4 tahun.',['5.05']],
+[5,'Definisi Neonatal Mortality Rate (NMR) menurut bahan adalah…',['Kematian usia 0–27 hari ÷ kelahiran hidup × 1.000','Kematian usia <7 hari ÷ kelahiran hidup × 1.000','Kematian usia <1 tahun ÷ kelahiran hidup × 1.000','Kematian usia 0–27 hari ÷ populasi tengah tahun × 1.000','Kematian usia 28 hari–1 tahun ÷ kelahiran hidup × 1.000'],'NMR menghitung kematian bayi usia 0–27 hari dibagi jumlah kelahiran hidup dikali 1.000. Kematian <7 hari digunakan bersama lahir mati pada Perinatal Mortality Rate.','',['5.06']],
+[5,'Ciri khusus rumus Perinatal Mortality Rate dibandingkan indeks kematian anak lainnya adalah…',['Penyebutnya mencakup kelahiran hidup ditambah stillbirths','Pembilangnya hanya menghitung kematian usia 0–27 hari','Konstanta pengalinya adalah 100.000 bukan 1.000','Penyebutnya memakai jumlah perempuan usia 15–49 tahun','Hanya menghitung lahir mati di bawah usia gestasi 28 minggu'],'Perinatal Mortality Rate = (stillbirths ≥28 minggu + kematian <7 hari) ÷ (live births + stillbirths) × 1.000. Karena lahir mati masuk pembilang, ia juga harus dimasukkan dalam penyebut.','',['5.07']],
+[5,'Rumus Maternal Mortality Ratio (MMR/AKI) dan konstanta pengalinya yang benar adalah…',['Kematian ibu ÷ kelahiran hidup × 100.000','Kematian ibu ÷ kelahiran hidup × 1.000','Kematian ibu ÷ perempuan 15–49 tahun × 100.000','Kematian ibu ÷ semua kematian × 100%','Kematian ibu ÷ populasi tengah tahun × 100.000'],'MMR = kematian ibu ÷ kelahiran hidup × 100.000. Memakai konstanta 1.000 atau penyebut perempuan usia reproduksi adalah kekeliruan yang paling sering terjadi.','',['5.08']],
+[5,'Jika suatu kabupaten mencatat 2 kematian ibu dari 1.000 kelahiran hidup dalam setahun, maka MMR kabupaten tersebut adalah…',['200 per 100.000 kelahiran hidup','2 per 1.000 kelahiran hidup','20 per 100.000 kelahiran hidup','500 per 100.000 kelahiran hidup','100 per 100.000 kelahiran hidup'],'Langkah: MMR = (2 ÷ 1.000) × 100.000 = 0,002 × 100.000 = 200 per 100.000 kelahiran hidup. Perhatikan satuan baku MMR selalu per 100.000 kelahiran hidup.','',['5.08']],
+[5,'Gambaran tren indikator Indonesia 2020 → 2025 (LF SP2020 ke SUPAS 2025) yang sesuai bahan adalah…',['TFR 2,18→2,13; IMR 16,85→14,12; MMR 189→144 (target SDG 70)','TFR 2,13→2,18; IMR 14,12→16,85; MMR 144→189 (target SDG 70)','TFR 2,18→2,13; IMR 16,85→14,12; MMR 144→70 (target tercapai)','TFR 5,61→2,13; IMR 16,85→14,12; dependency ratio turun ke 44,33','TFR 2,18→2,13; MMR 189→144; kematian ibu tertinggi di Jawa Barat'],'Pada 2020→2025, TFR turun (2,18→2,13), IMR turun (16,85→14,12), MMR turun (189→144, masih jauh di atas target SDG 70), dependency ratio naik (44,33→45,05), dan kematian ibu-anak tertinggi di Indonesia timur.','',['5.09']],
+
+// ===== Bab 6: DALY dan Diagnosis =====
+[6,'Perbedaan utama antara Life Expectancy (AHH) dan Healthy Life Expectancy (HALE) adalah…',['AHH dari mortalitas saja; HALE menambahkan komponen morbiditas','AHH makin rendah makin baik; HALE makin tinggi makin baik','AHH mengukur beban penyakit hilang; HALE mengukur biaya terapi','AHH hanya untuk bayi <1 tahun; HALE hanya untuk lansia 60+','AHH memakai bobot disabilitas; HALE hanya memakai data kematian'],'Keduanya termasuk health expectancies (makin tinggi makin baik), tetapi AHH dibangun dari data mortalitas, sedangkan HALE menambahkan data morbiditas untuk menghitung tahun hidup dalam sehat penuh.','',['6.01']],
+[6,'Makna dari selisih antara angka AHH dan HALE di provinsi tersebut adalah…',['Rata-rata 9 tahun hidup dijalani dengan disabilitas atau sakit','Rata-rata 9 tahun harapan hidup hilang akibat kematian dini','Angka kematian bayi di provinsi itu sebesar 9 per 1.000 LH','Program pencegahan PTM berhasil menambah 9 tahun sehat','Selisih tersebut menunjukkan nilai QALY sebesar 9 tahun'],'Karena AHH mengukur total harapan hidup (73 tahun) dan HALE mengukur tahun hidup dalam sehat penuh (64 tahun), selisih 9 tahun mencerminkan tahun hidup yang dijalani dengan morbiditas/disabilitas.','Sebuah laporan kesehatan provinsi mencatat Life Expectancy (AHH) sebesar 73 tahun dan Healthy Life Expectancy (HALE) sebesar 64 tahun.',['6.01']],
+[6,'Komponen penyusun DALY dan arah nilai idealnya adalah…',['DALY = YLL + YLD; makin rendah makin baik','DALY = YLL − YLD; makin tinggi makin baik','DALY = AHH − HALE; makin tinggi makin baik','DALY = YLL + QALY; makin rendah makin baik','DALY = YLD × DW; makin tinggi makin baik'],'DALY termasuk health gaps (makin rendah makin baik) yang menjumlahkan tahun hilang akibat kematian dini (YLL) dan tahun hidup dengan disabilitas (YLD); 1 DALY berarti 1 tahun hidup sehat hilang.','',['6.02']],
+[6,'Jika suatu penyakit menyumbang 120 YLL dan 80 YLD pada sebuah kabupaten, maka total beban penyakitnya adalah…',['200 DALY (makin rendah makin baik)','40 DALY (makin rendah makin baik)','200 QALY (makin tinggi makin baik)','200 HALE (makin tinggi makin baik)','80 DALY (hanya menghitung disabilitas)'],'Langkah: DALY = YLL + YLD = 120 + 80 = 200 DALY. Karena DALY adalah health gap (tahun sehat yang hilang), nilai yang lebih rendah berarti beban penyakit lebih kecil.','',['6.02']],
+[6,'Penggunaan utama dan skala bobot kualitas pada QALY adalah…',['Evaluasi ekonomi intervensi; skala 1 = sehat penuh, 0 = mati','Surveilans wabah akut; skala 0 = sehat penuh, 1 = mati','Perbandingan mortalitas wilayah; skala 1 = sehat, 10 = mati','Pengukuran fertilitas populasi; skala 0 = sehat, 1 = sakit','Penghitungan rasio ketergantungan; skala 1 = muda, 0 = tua'],'QALY (Quality-Adjusted Life Year) terutama dipakai dalam evaluasi ekonomi untuk menghitung tahun hidup berbobot kualitas yang diperoleh dari intervensi, dengan skala 1 = sehat penuh dan 0 = mati (kebalikan skala DW pada YLD).','',['6.03']],
+[6,'Pesan utama dari kisah Pak Darto (58 tahun, selamat dari stroke tetapi mengalami kelemahan tubuh permanen) adalah…',['Pengobatan mengubah YLL menjadi YLD; pencegahan menghindari keduanya','Pengobatan menghilangkan seluruh DALY tanpa meninggalkan beban baru','YLD tidak berpengaruh pada beban keluarga selama pasien selamat','Deteksi dini hipertensi hanya menurunkan YLD tetapi bukan YLL','Layanan rumah sakit yang cepat membuat Posbindu tidak diperlukan'],'Tindakan cepat RS menyelamatkan nyawa Pak Darto sehingga mencegah YLL, tetapi disabilitas pascastroke menimbulkan YLD dan beban pengasuhan; hanya pencegahan (cek tensi dini) yang menghindari YLL sekaligus YLD.','',['6.04']],
+[6,'Dampak yang paling mungkin terjadi pada profil beban penyakit (DALY) di kabupaten tersebut adalah…',['YLL menurun, YLD meningkat, dan kebutuhan perawatan tumbuh','YLL meningkat, YLD menurun, dan kebutuhan perawatan turun','YLL dan YLD keduanya langsung turun mendekati nol','Angka kematian naik bersamaan dengan naiknya angka HALE','Prevalensi penyakit jantung turun karena durasi memendek'],'Perbaikan tata laksana kegawatan menurunkan kematian dini (YLL turun), tetapi lebih banyak penyintas hidup dengan penyakit kronis sehingga YLD dan kebutuhan perawatan jangka panjang justru meningkat.','Sebuah kabupaten membuka unit kegawatan jantung baru sehingga lebih banyak pasien serangan jantung berhasil diselamatkan, namun program skrining faktor risiko di layanan primer belum berjalan.',['6.04']],
+[6,'Pada rumus YLD = P × DW, rentang nilai disability weight (DW) dan rumus metode lamanya adalah…',['DW 0 (sehat penuh) sampai 1 (mati); metode lama I × DW × L','DW 1 (sehat penuh) sampai 0 (mati); metode lama N × L','DW 0 (mati) sampai 1 (sehat penuh); metode lama P × L','DW 0 (sehat penuh) sampai 10 (mati); metode lama I × L','DW 1 (sehat penuh) sampai 100 (mati); metode lama N × DW'],'Pada YLD, DW bernilai 0 untuk sehat penuh hingga 1 untuk mati (kebalikan QALY), dan rumus berbasis prevalensi P × DW menggantikan metode lama berbasis insidensi I × DW × L.','',['6.05']],
+[6,'Total DALY dari kedua warga tersebut adalah…',['20,4 DALY','24,0 DALY','19,6 DALY','20,0 DALY','10,4 DALY'],'Langkah: YLL = N × L = 1 × 20 = 20; YLD = P × DW = 1 × 0,4 = 0,4; total DALY = 20 + 0,4 = 20,4 DALY. Angka 24,0 salah menempatkan desimal pada DW 0,4.','Di suatu wilayah, seorang warga meninggal akibat stroke pada usia 65 tahun ketika angka harapan hidup standar pada usia tersebut adalah 20 tahun. Warga lain hidup 1 tahun dengan disabilitas pascastroke berbobot DW = 0,4.',['6.05']],
+[6,'Pada contoh hitungan Kecamatan X (populasi 50.000; lahir hidup 800; semua kematian 300; kematian bayi 12; kematian ibu 1), pasangan nilai CBR, IMR, dan MMR yang benar adalah…',['CBR 16,0‰; IMR 15,0/1.000 LH; MMR 125/100.000 LH','CBR 6,0‰; IMR 15,0/1.000 LH; MMR 125/100.000 LH','CBR 16,0‰; IMR 10,0/1.000 LH; MMR 12,5/100.000 LH','CBR 61,5‰; IMR 15,0/1.000 LH; MMR 125/100.000 LH','CBR 16,0‰; IMR 12,0/1.000 LH; MMR 100/100.000 LH'],'Langkah: CBR = 800/50.000 × 1.000 = 16,0‰; IMR = 12/800 × 1.000 = 15,0/1.000 LH; MMR = 1/800 × 100.000 = 125/100.000 LH. Angka 6,0‰ adalah CDR, 61,5‰ adalah GFR, dan 10,0 adalah NMR.','',['6.06']],
+[6,'Pelajaran utama dari pengalaman dr. Rina yang menemukan IMR 40/1.000 di Desa Sukamaju meski ruang tunggunya penuh lansia hipertensi adalah…',['Catatan klinik menunjukkan siapa yang datang; indeks populasi menunjukkan siapa yang terlewat','Data ruang tunggu klinik sudah cukup untuk menetapkan seluruh prioritas desa','Hipertensi lansia bukan masalah nyata bila angka kematian bayi masih tinggi','Kematian neonatal hanya dapat dicegah dengan menambah klinik hipertensi','Indeks populasi tidak perlu dihitung per desa karena angka kecamatan cukup'],'Catatan kunjungan klinik hanya merekam pasien yang datang (who comes), sedangkan indeks populasi per desa mengungkap masalah tersembunyi pada kelompok yang tidak mengakses layanan (who is missing)—itulah inti community diagnosis.','',['6.07']],
+[6,'Perbedaan tujuan antara clinical diagnosis dan community diagnosis adalah…',['Clinical: mengobati penyakit satu pasien; community: menemukan prioritas & merencanakan program','Clinical: merencanakan program wilayah; community: mengobati penyakit satu pasien','Clinical: mengumpulkan data sensus; community: memeriksa laboratorium individu','Clinical: membandingkan indeks antardesa; community: menentukan dosis obat harian','Clinical: mengevaluasi program tahunan; community: melakukan pencitraan pasien'],'Clinical diagnosis menyasar satu pasien (data anamnesis, pemeriksaan, lab, pencitraan) untuk mengobati penyakitnya, sedangkan community diagnosis menyasar populasi wilayah (sensus, registrasi vital, survei, laporan Puskesmas, surveilans) untuk menemukan masalah prioritas dan merencanakan program.','',['6.08']],
+[6,'Aktivitas yang dilakukan tim Puskesmas tersebut merupakan penerapan diagnosis klinis atau community diagnosis?',['Community diagnosis menggunakan data populasi dan surveilans','Clinical diagnosis karena melibatkan dokter Puskesmas langsung','Clinical diagnosis karena ada pemeriksaan tekanan darah pasien','Audit laboratorium karena menggunakan angka kematian bayi','Registrasi vital karena hanya mencatat kelahiran dan kematian'],'Menyasar populasi seluruh kecamatan memakai data survei, laporan Puskesmas, dan surveilans untuk menetapkan prioritas program merupakan ciri khas community diagnosis, bukan clinical diagnosis perorangan.','Tim Puskesmas mengumpulkan data sensus desa, laporan bidan, dan surveilans gizi dari seluruh wilayah kecamatan untuk menentukan dua program prioritas tahun depan.',['6.08']],
+[6,'Kegunaan indeks dalam community diagnosis yang tampak pada langkah kepala Puskesmas ini adalah…',['Target (menemukan desa terburuk) dan Evaluate (melacak hasil tahunan)','Plan services saja tanpa ada unsur evaluasi program','Clinical diagnosis individu dan terapi darurat pasien','Registrasi vital penduduk dan pemetaan migrasi neto','Perhitungan QALY untuk menentukan harga obat klinik'],'Membandingkan antardesa untuk menemukan kelompok dengan indeks terburuk adalah fungsi Target, sedangkan melacak indeks yang sama setiap tahun untuk menilai keberhasilan program adalah fungsi Evaluate.','Kepala Puskesmas membandingkan IMR seluruh desa untuk memusatkan program ambulans desa di dua desa terburuk, lalu memantau ulang IMR kedua desa itu setiap tahun guna menilai keberhasilan program.',['6.09']]
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
