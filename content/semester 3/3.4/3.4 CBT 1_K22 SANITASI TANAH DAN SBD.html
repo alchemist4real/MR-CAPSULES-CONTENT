@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:32;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Grounded? — Sanitasi Tanah dan Soil-Borne Disease (dr. Dwi Arini Ernawati, M.P.H)</title>
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Grounded?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Sanitasi Tanah dan Soil-Borne Disease · Blok 3.4 Public Health · dr. Dwi Arini Ernawati, M.P.H</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Gambaran di Indonesia</h2>
+<p>Penyakit tular tanah (<em>soil-borne disease</em>) di Indonesia sebagian besar dapat dicegah, tetapi tetap muncul selama cakupan sanitasi layak, perilaku hidup bersih, dan ketajaman diagnosis klinis belum merata antarwilayah.</p>
+
+<h3>Data Terkini di Indonesia</h3>
+<table>
+<tr><th>Topik</th><th>Angka Utama</th><th>Keterangan dan Konteks</th></tr>
+<tr><td>Kecacingan (STH)</td><td>28%</td><td>Rata-rata prevalensi di 181 kabupaten/kota; variasi antardaerah sangat lebar (2,5–62%).</td></tr>
+<tr><td>Antraks</td><td>3 meninggal</td><td>KLB Gunungkidul 2023: puluhan warga positif setelah memotong dan memakan sapi mati; kasus bersifat berulang.</td></tr>
+<tr><td>Melioidosis</td><td>±20.000 kasus/tahun</td><td>Perkiraan berdasarkan model; kasus terkonfirmasi jauh lebih sedikit karena kurang terdiagnosis.</td></tr>
+<tr><td>Tetanus</td><td>2016 (&lt;1/1.000)</td><td>Eliminasi tetanus maternal–neonatal dideklarasikan WHO (&lt;1 kasus per 1.000 kelahiran hidup) dan harus dipertahankan.</td></tr>
+<tr><td>Toksoplasmosis</td><td>2–63%</td><td>Seroprevalensi pada manusia bervariasi antarwilayah; surveilans rutin belum terprogram.</td></tr>
+<tr><td>Konteks sanitasi</td><td>83,6% layak</td><td>Rumah tangga bersanitasi layak (BPS 2024); praktik BABS turun dari 35,5% (2010) menjadi 3,2% (2024).</td></tr>
+</table>
+
+<h3>Mengapa Indonesia Rentan</h3>
+<ul>
+<li><strong>Iklim tropis dan lembap</strong> mendukung telur dan larva cacing bertahan lama di tanah.</li>
+<li><strong>Kesenjangan sanitasi antarwilayah</strong> masih tajam: pada 2025, Papua Pegunungan baru mencapai 16,3% rumah tangga bersanitasi layak.</li>
+<li><strong>Pekerjaan agraris dan peternakan</strong> meningkatkan kontak harian penduduk dengan tanah dan hewan ternak.</li>
+<li><strong>Kurang terdiagnosis di layanan kesehatan</strong>: 57% tenaga kesehatan yang disurvei belum pernah mendengar melioidosis.</li>
+</ul>
+
+<p class="awas">Meski secara nasional rumah tangga bersanitasi layak sudah mencapai 83,6%, ketimpangan wilayah seperti di Papua Pegunungan (16,3%) dan rendahnya kewaspadaan terhadap melioidosis membuat beban penyakit tular tanah tetap tinggi.</p>
+
+<h3>Peran Dokter dan Layanan Primer</h3>
+<ul>
+<li><strong>Mengenali</strong> tanda klinis khas: anemia dan gangguan tumbuh anak (kecacingan), <em>eschar</em> hitam tanpa nyeri (antraks), serta pneumonia atau sepsis pada penderita diabetes (melioidosis).</li>
+<li><strong>Mencegah</strong> melalui imunisasi, promosi jamban sehat, pemakaian alas kaki, cuci tangan pakai sabun, dan pemberian obat cacing.</li>
+<li><strong>Melaporkan</strong> kasus antraks dan kejadian luar biasa (KLB) ke dinas kesehatan.</li>
+<li><strong>Mengedukasi</strong> masyarakat mengenai STBM dan sanitasi lingkungan.</li>
+</ul>
+
+<p class="klinis">Pada KLB antraks Gunungkidul 2023, penularan berulang dipicu kebiasaan memotong dan mengonsumsi daging sapi yang mati mendadak; dokter layanan primer berperan mengenali <em>eschar</em> hitam tanpa nyeri sekaligus segera melapor ke dinas kesehatan.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Tanah dan Tekstur</h2>
+<p class="def"><strong>Tanah</strong> adalah lapisan permukaan bumi hasil pelapukan batuan dan bahan organik, tersusun atas mineral, bahan organik, air, dan udara.</p>
+
+<p>Tanah sehat menopang kehidupan, sedangkan tanah tercemar dapat menjadi perantara agen penyakit. Tanah memiliki tiga sifat utama:</p>
+<ul>
+<li><strong>Terbentuk perlahan</strong> melalui pelapukan batuan oleh iklim, organisme, relief, dan waktu.</li>
+<li><strong>Berlapis (horizon)</strong> dengan warna, tekstur, dan kandungan bahan organik berbeda pada tiap lapisan.</li>
+<li><strong>Penuh kehidupan</strong> berupa mikroorganisme yang menguraikan limbah, meskipun sebagian bersifat patogen.</li>
+</ul>
+
+<h3>Profil Horizon Tanah (Atas ke Bawah)</h3>
+<ol class="flow">
+<li>Horizon O<small>Serasah dan humus (lapisan teratas)</small></li>
+<li>Horizon A<small>Tanah atas (<em>topsoil</em>)</small></li>
+<li>Horizon B<small>Tanah bawah (<em>subsoil</em>)</small></li>
+<li>Horizon C<small>Bahan induk lapuk</small></li>
+<li>Horizon R<small>Batuan dasar (paling bawah)</small></li>
+</ol>
+
+<h3>Komposisi Ideal dan Fungsi Tanah</h3>
+<p>Secara perkiraan, komposisi ideal tanah terdiri atas empat komponen utama:</p>
+<ol class="flow rank">
+<li>Mineral<small>45%</small></li>
+<li>Air<small>25%</small></li>
+<li>Udara<small>25%</small></li>
+<li>Bahan organik<small>5%</small></li>
+</ol>
+
+<p>Dalam ekosistem dan kesehatan lingkungan, tanah menjalankan empat fungsi pokok:</p>
+<ul>
+<li><strong>Media tumbuh tanaman</strong> sebagai sumber pangan dan unsur hara.</li>
+<li><strong>Penyaring air</strong> yang menyaring dan menyimpan air tanah.</li>
+<li><strong>Habitat mikroorganisme</strong> yang menguraikan bahan organik.</li>
+<li><strong>Tempat penguraian limbah</strong> yang di sisi lain juga dapat menampung pencemar.</li>
+</ul>
+
+<h3>Jenis Tanah Menurut Tekstur dan Permeabilitas</h3>
+<table>
+<tr><th>Jenis</th><th>Ukuran Partikel &amp; Ciri Utama</th><th>Implikasi Sanitasi dan Kesehatan</th></tr>
+<tr><td><strong>Pasir</strong></td><td>Partikel kasar (0,05–2 mm); pori besar; permeabilitas tinggi.</td><td>Air dan pencemar (mis. tinja) cepat meresap ke air tanah; jarak jamban ke sumur perlu lebih jauh.</td></tr>
+<tr><td><strong>Debu</strong></td><td>Partikel sedang (0,002–0,05 mm); tekstur halus; daya ikat air sedang.</td><td>Mudah terbawa air dan angin sehingga ikut menyebarkan pencemar permukaan.</td></tr>
+<tr><td><strong>Liat</strong></td><td>Partikel sangat halus (&lt;0,002 mm); pori sangat kecil; permeabilitas rendah; menahan air.</td><td>Air tertahan dan mudah tergenang; tanah lembap menjadi tempat bertahan telur, larva cacing, dan vektor.</td></tr>
+<tr><td><strong>Lempung</strong></td><td>Campuran pasir, debu, dan liat yang seimbang; drainase baik; subur.</td><td>Paling baik sebagai media tanam; penyaringan dan penguraian pencemar relatif efektif.</td></tr>
+</table>
+
+<p class="awas">Prinsip permeabilitas: <strong>semakin tinggi permeabilitas tanah, semakin cepat pencemar mencapai air tanah.</strong> Pada tanah berpasir, pori besar membuat resapan tinja cepat menembus lapisan air tanah, sedangkan pada tanah liat pori sangat kecil menahan air di permukaan sehingga genangan lembap menjaga telur dan larva cacing.</p>
+
+<p>Menurut pembentukannya, jenis tanah di Indonesia meliputi <strong>aluvial, latosol, andosol, podsolik, regosol, dan grumusol</strong>. Apa pun jenis pembentukannya, tekstur dan struktur tanah tetap menentukan kemudahan pencemar bergerak.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Sanitasi Tanah</h2>
+<p class="def"><strong>Sanitasi tanah</strong> adalah upaya mengendalikan pencemaran tanah dan faktor tanah yang dapat menjadi media penularan penyakit.</p>
+
+<h3>Enam Sumber Pencemar Tanah</h3>
+<table>
+<tr><th>Sumber Pencemar</th><th>Dampak terhadap Tanah dan Kesehatan</th></tr>
+<tr><td><strong>Tinja dan urin</strong></td><td>Sumber utama telur cacing, bakteri, dan protozoa patogen.</td></tr>
+<tr><td><strong>Sampah domestik</strong></td><td>Mencemari tanah dan menjadi tempat berkembang biak vektor.</td></tr>
+<tr><td><strong>Limbah cair dan SPAL buruk</strong></td><td>Genangan menjaga kelembapan yang mendukung kelangsungan larva dan vektor.</td></tr>
+<tr><td><strong>Pestisida dan pupuk kimia</strong></td><td>Residu menumpuk di tanah dan masuk ke rantai makanan.</td></tr>
+<tr><td><strong>Limbah B3 dan industri</strong></td><td>Logam berat dan zat toksik mencemari tanah serta air tanah.</td></tr>
+<tr><td><strong>Ternak dan bangkai</strong></td><td>Memasukkan spora antraks dan patogen zoonosis lain ke tanah.</td></tr>
+</table>
+
+<h3>Jamban Sehat dan Jarak dari Sumber Air</h3>
+<p>Tinja yang meresap ke tanah dan air tanah membawa telur cacing serta bakteri ke sumber air dan lingkungan sekitar. Karena itu, tata letak sumur dan jamban harus memperhitungkan jarak sekaligus arah aliran air tanah:</p>
+<ol class="flow">
+<li>Sumur di hulu<small>Ditempatkan di hulu aliran air tanah</small></li>
+<li>Jarak ±10 m+<small>Jarak horizontal minimal ±10 m dari jamban</small></li>
+<li>Jamban &amp; tangki septik<small>Ditempatkan di hilir arah aliran air tanah</small></li>
+<li>Resapan ke hilir<small>Resapan dari tangki septik menjauhi sumur</small></li>
+</ol>
+
+<p>Lima syarat <strong>jamban sehat</strong> yang harus dipenuhi:</p>
+<ul>
+<li>Menggunakan kloset <strong>leher angsa</strong> untuk mencegah bau dan masuknya serangga.</li>
+<li>Bangunan <strong>tertutup</strong> dengan lantai kedap dan mudah dibersihkan.</li>
+<li>Memiliki <strong>tangki septik kedap</strong> atau cubluk yang aman.</li>
+<li>Berjarak <strong>±10 m atau lebih</strong> dari sumber air, dengan sumur berada di <strong>hulu</strong> aliran air tanah.</li>
+<li>Tersedia <strong>air dan sabun</strong> untuk cuci tangan.</li>
+</ul>
+
+<p class="awas">Jarak ±10 m saja tidak cukup bila sumur berada di hilir aliran air tanah atau pada tanah berpasir dengan permeabilitas tinggi—sumur harus selalu berada di hulu dan jaraknya diperjauh pada tanah berpasir.</p>
+
+<h3>Upaya Sanitasi Tanah Lainnya</h3>
+<ul>
+<li><strong>Pengelolaan sampah</strong>: pilah sampah, komposkan sampah organik, buang residu ke TPS/TPA saniter, dan hindari penimbunan terbuka.</li>
+<li><strong>Pengelolaan limbah cair (SPAL)</strong>: alirkan dan olah limbah cair untuk mencegah genangan di sekitar rumah.</li>
+<li><strong>Alas kaki dan higiene</strong>: pakai alas kaki serta cuci tangan pakai sabun setelah kontak dengan tanah.</li>
+<li><strong>Lantai rumah kedap</strong>: gunakan semen atau keramik (tidak berlantai tanah) agar mudah dibersihkan.</li>
+<li><strong>Pestisida dan limbah B3</strong>: gunakan sesuai aturan, simpan dengan aman, dan olah limbah B3 sesuai ketentuan.</li>
+<li><strong>Pengendalian hewan</strong>: vaksinasi ternak, pisahkan kandang dari hunian, dan kubur bangkai dengan aman.</li>
+</ul>
+
+<h3>Pencegahan Terpadu: STBM 5 Pilar</h3>
+<ol class="flow">
+<li>1 · Stop BABS<small>Stop buang air besar sembarangan</small></li>
+<li>2 · CTPS<small>Cuci tangan pakai sabun</small></li>
+<li>3 · PAMMRT<small>Pengelolaan air minum &amp; makanan RT</small></li>
+<li>4 · PSRT<small>Pengamanan sampah rumah tangga</small></li>
+<li>5 · PLCRT<small>Pengamanan limbah cair rumah tangga</small></li>
+</ol>
+
+<p class="klinis">Tiga pesan kunci pencegahan terpadu: (1) sanitasi tanah memutus rantai tinja atau hewan sakit → tanah → manusia; (2) jamban sehat, alas kaki, dan CTPS mencegah sebagian besar penyakit tular tanah; (3) tetanus, antraks, melioidosis, dan toksoplasmosis tetap memerlukan imunisasi, perawatan luka, dan kontrol hewan.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Cacing Tular Tanah</h2>
+<p class="def"><strong>Soil-borne disease</strong> adalah penyakit yang agennya hidup atau bertahan di tanah, menular lewat kontak (luka dan kulit), tertelan, atau terhirup.</p>
+
+<p>Secara umum, penularan penyakit tular tanah mengikuti rantai empat tahap berikut:</p>
+<ol class="flow">
+<li>Sumber<small>Tinja, ekskreta, bangkai hewan</small></li>
+<li>Tanah<small>Telur, larva, spora, atau ookista bertahan</small></li>
+<li>Kontak<small>Luka/kulit, tertelan, atau terhirup</small></li>
+<li>Manusia<small>Terinfeksi dan sakit</small></li>
+</ol>
+
+<p>Delapan penyakit yang dibahas terbagi dalam <strong>empat kelompok agen</strong>: <strong>Cacing (STH)</strong> (askariasis, trikuriasis, cacing tambang, strongiloidiasis), <strong>Bakteri berspora</strong> (tetanus, antraks), <strong>Bakteri tanah dan air</strong> (melioidosis), serta <strong>Protozoa</strong> (toksoplasmosis).</p>
+
+<h3>1. Askariasis (<em>Ascaris lumbricoides</em>)</h3>
+<ol class="flow">
+<li>Telur di tinja<small>Keluar bersama tinja penderita</small></li>
+<li>Matang di tanah<small>Menjadi infektif dalam 2–3 minggu</small></li>
+<li>Tertelan<small>Lewat tangan kotor atau sayur mentah</small></li>
+<li>Migrasi &amp; dewasa<small>Migrasi hati–paru, dewasa di usus halus</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: cacing gelang panjang 15–35 cm (nematoda usus terbesar pada manusia); telur bertahan lama di tanah lembap dan teduh; tidak menular langsung antarmanusia; paling sering mengenai anak usia sekolah.</li>
+<li><strong>Gejala &amp; dampak</strong>: batuk dan eosinofilia saat larva di paru (<strong>sindrom Löffler</strong>), nyeri perut, malnutrisi, gangguan tumbuh anak, dan <strong>obstruksi usus</strong> pada infeksi berat.</li>
+<li><strong>Diagnosis, terapi &amp; pencegahan</strong>: telur pada pemeriksaan tinja; terapi <strong>albendazol</strong> atau <strong>mebendazol</strong>; cegah dengan jamban sehat, tidak BABS, CTPS, cuci sayur, dan obat cacing berkala.</li>
+</ul>
+
+<h3>2. Trikuriasis (<em>Trichuris trichiura</em>)</h3>
+<ol class="flow">
+<li>Telur di tinja<small>Keluar bersama tinja</small></li>
+<li>Matang di tanah<small>Menjadi infektif dalam 2–4 minggu</small></li>
+<li>Tertelan<small>Lewat tangan atau makanan tercemar</small></li>
+<li>Dewasa di kolon<small>Menempel di mukosa sekum &amp; kolon</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: cacing cambuk panjang 3–5 cm; telur berbentuk <strong>tong dengan dua sumbat</strong>; matang di tanah lembap dan teduh; tertelan <strong>tanpa migrasi ke paru</strong>; sering bersamaan dengan infeksi <em>Ascaris</em>.</li>
+<li><strong>Gejala &amp; dampak</strong>: infeksi ringan sering tanpa gejala; infeksi sedang–berat menyebabkan diare atau disentri kronis, nyeri perut, anemia, serta <strong>prolaps rektum</strong> pada anak dengan infeksi berat.</li>
+<li><strong>Diagnosis, terapi &amp; pencegahan</strong>: telur pada pemeriksaan tinja; terapi <strong>albendazol</strong> atau <strong>mebendazol</strong>; cegah dengan jamban sehat, CTPS, cuci sayur, dan obat cacing berkala.</li>
+</ul>
+
+<h3>3. Cacing Tambang (<em>Ancylostoma duodenale</em> &amp; <em>Necator americanus</em>)</h3>
+<ol class="flow">
+<li>Telur di tinja<small>Keluar bersama tinja</small></li>
+<li>Larva filariform<small>Menetas di tanah lembap &amp; hangat</small></li>
+<li>Tembus kulit<small>Larva menembus kulit kaki telanjang</small></li>
+<li>Paru ke usus<small>Tertelan, mengisap darah di usus halus</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: cacing dewasa menempel di mukosa usus halus dan mengisap darah terus-menerus; larva filariform menembus kulit (terutama kaki telanjang), sementara <em>A. duodenale</em> juga dapat tertelan; berisiko tinggi pada petani dan pekerja kebun.</li>
+<li><strong>Gejala &amp; dampak</strong>: <strong><em>ground itch</em></strong> di tempat masuk larva, <strong>anemia defisiensi besi</strong> dan lemas, serta gangguan tumbuh kembang pada anak.</li>
+<li><strong>Diagnosis, terapi &amp; pencegahan</strong>: telur pada tinja; terapi <strong>albendazol</strong> atau <strong>mebendazol</strong> ditambah <strong>zat besi</strong> untuk anemia; cegah dengan alas kaki, sarung tangan, jamban sehat, dan obat cacing berkala.</li>
+</ul>
+
+<h3>4. Strongiloidiasis (<em>Strongyloides stercoralis</em>)</h3>
+<ol class="flow">
+<li>Larva di tinja<small>Keluar sebagai larva (bukan telur)</small></li>
+<li>Infektif di tanah<small>Juga punya siklus hidup bebas</small></li>
+<li>Tembus kulit<small>Menuju paru lalu ke usus halus</small></li>
+<li>Autoinfeksi<small>Bertahun-tahun; hiperinfeksi bila imun lemah</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: cacing sangat kecil (sekitar 2 mm), cacing betina hidup di mukosa usus halus; larva filariform menembus kulit; mampu <strong>autoinfeksi</strong> menahun dan memicu <strong>hiperinfeksi</strong> pada pasien imunokompromais.</li>
+<li><strong>Gejala &amp; dampak</strong>: ruam menjalar di kulit (<strong><em>larva currens</em></strong>), batuk, nyeri perut, diare, serta sepsis yang dapat fatal pada sindrom hiperinfeksi.</li>
+<li><strong>Diagnosis, terapi &amp; pencegahan</strong>: <strong>larva pada tinja segar</strong> (kultur khusus); terapi pilihan <strong>ivermektin</strong>; cegah dengan alas kaki, jamban sehat, dan skrining sebelum pemberian kortikosteroid di daerah endemis.</li>
+</ul>
+
+<p class="awas">Berbeda dari tiga STH lain yang didiagnosis dari telur di tinja dan diobati albendazol/mebendazol, <em>Strongyloides stercoralis</em> mengeluarkan larva di tinja segar, diterapi dengan <strong>ivermektin</strong>, dan wajib diskrining sebelum terapi kortikosteroid di daerah endemis untuk mencegah hiperinfeksi fatal.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Bakteri dan Protozoa</h2>
+<p>Selain empat cacing tular tanah (STH), empat penyakit tular tanah lain disebabkan oleh <strong>bakteri berspora</strong> (tetanus dan antraks), <strong>bakteri tanah dan air</strong> (melioidosis), serta <strong>protozoa</strong> (toksoplasmosis). Keempatnya tidak cukup dicegah hanya dengan jamban dan CTPS, melainkan menuntut imunisasi, perawatan luka, dan pengendalian hewan.</p>
+
+<h3>5. Tetanus (<em>Clostridium tetani</em>)</h3>
+<ol class="flow">
+<li>Spora di tanah<small>Ada di tanah, debu, dan feses hewan</small></li>
+<li>Masuk luka<small>Luka tusuk, kotor, bakar, atau tali pusat</small></li>
+<li>Tumbuh anaerob<small>Menghasilkan toksin tetanospasmin</small></li>
+<li>Kaku &amp; spasme<small>Spasme otot hingga gagal napas</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: basil Gram positif, anaerob, berspora sangat tahan di lingkungan; reservoir tanah dan saluran cerna hewan; masuk lewat luka tusuk, luka kotor, luka bakar, atau tali pusat tidak bersih (tetanus neonatorum); <strong>tidak menular antarmanusia</strong>.</li>
+<li><strong>Gejala &amp; dampak</strong>: inkubasi 3–21 hari; <strong>trismus</strong>, <strong><em>risus sardonicus</em></strong>, kaku leher, spasme otot, <strong>opistotonus</strong>, hingga gagal napas.</li>
+<li><strong>Pencegahan &amp; terapi</strong>: imunisasi <strong>DPT/Td</strong> lengkap, pembersihan luka, persalinan bersih, dan profilaksis <strong>TIG</strong> untuk luka berisiko; terapi meliputi TIG, <strong>metronidazol</strong>, kontrol spasme, dan perawatan suportif (ICU bila berat).</li>
+</ul>
+
+<h3>6. Antraks (<em>Bacillus anthracis</em>)</h3>
+<ol class="flow">
+<li>Ternak tertular<small>Herbivora menelan spora dari tanah</small></li>
+<li>Kontak manusia<small>Hewan sakit atau produknya</small></li>
+<li>Masuk tubuh<small>Lewat kulit, saluran cerna, atau paru</small></li>
+<li>Tiga bentuk klinis<small>Antraks kulit, cerna, atau inhalasi</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: basil Gram positif berspora, aerob; spora bertahan <strong>puluhan tahun</strong> di tanah; reservoir ternak herbivora (sapi, kambing, domba); menular lewat kontak kulit, makan daging hewan sakit kurang matang, atau menghirup spora (inhalasi, bentuk paling berat).</li>
+<li><strong>Gejala &amp; dampak</strong>: kulit berupa papul menjadi <strong><em>eschar</em> hitam tanpa nyeri</strong>; cerna berupa nyeri perut, muntah, dan diare berdarah; inhalasi berupa gejala mirip flu lalu cepat memburuk menjadi gagal napas.</li>
+<li><strong>Pencegahan &amp; terapi</strong>: vaksinasi ternak, <strong>jangan menyembelih atau membuka bangkai</strong> hewan mati mendadak, bangkai dikubur dalam oleh petugas, dan daging dimasak matang; terapi antibiotik (mis. <strong>siprofloksasin</strong> atau <strong>doksisiklin</strong>); <strong>wajib lapor</strong> ke dinas terkait sebagai zoonosis.</li>
+</ul>
+
+<p class="awas">Jangan menyembelih atau membuka bangkai hewan yang mati mendadak; bangkai harus dikubur dalam oleh petugas karena spora <em>Bacillus anthracis</em> bertahan puluhan tahun di tanah dan dapat memicu KLB berulang.</p>
+
+<h3>7. Melioidosis (<em>Burkholderia pseudomallei</em>)</h3>
+<ol class="flow">
+<li>Tanah &amp; air<small>Hidup di tanah dan air permukaan tropis</small></li>
+<li>Masuk tubuh<small>Luka kulit, inhalasi aerosol hujan, atau tertelan</small></li>
+<li>Kelompok rentan<small>Risiko tinggi: petani &amp; penderita diabetes</small></li>
+<li>Infeksi berat<small>Pneumonia, sepsis, abses multiorgan</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: basil Gram negatif endemik Asia Tenggara dan Australia utara; menular melalui luka kulit terkontaminasi tanah/air, menghirup debu atau aerosol saat hujan, atau tertelan air tercemar.</li>
+<li><strong>Gejala &amp; faktor risiko</strong>: inkubasi rata-rata sekitar <strong>9 hari (1–21 hari)</strong>; menyebabkan pneumonia, sepsis, dan abses di banyak organ; faktor risiko utama <strong>diabetes</strong>, alkoholisme, dan penyakit ginjal kronis.</li>
+<li><strong>Pencegahan &amp; terapi</strong>: alas kaki dan sarung tangan saat bekerja di sawah, rawat luka, hindari kontak saat hujan lebat, dan minum air matang; terapi dua fase berupa <strong>ceftazidime</strong> atau <strong>meropenem</strong> (fase intensif), dilanjutkan <strong>kotrimoksazol</strong> (fase eradikasi).</li>
+</ul>
+
+<h3>8. Toksoplasmosis (<em>Toxoplasma gondii</em>)</h3>
+<ol class="flow">
+<li>Feses kucing<small>Kucing mengeluarkan ookista</small></li>
+<li>Matang di tanah<small>Menjadi infektif dalam 1–5 hari</small></li>
+<li>Tertelan<small>Lewat tangan, sayur, atau air</small></li>
+<li>Risiko kehamilan<small>Penularan transplasental ke janin</small></li>
+</ol>
+<ul>
+<li><strong>Agen &amp; penularan</strong>: protozoa intraseluler dengan <strong>kucing sebagai hospes definitif</strong>; ookista bertahan berbulan-bulan di tanah lembap; menular lewat ookista (tanah, sayur, air), daging kurang matang (kista jaringan), dan <strong>transplasental</strong> dari ibu hamil ke janin.</li>
+<li><strong>Gejala &amp; dampak</strong>: sebagian besar tanpa gejala atau limfadenopati; pada imunokompromais menimbulkan <strong>ensefalitis</strong>; pada infeksi kongenital menyebabkan <strong>hidrosefalus</strong> dan <strong>korioretinitis</strong>.</li>
+<li><strong>Diagnosis, terapi &amp; pencegahan</strong>: diagnosis <strong>serologi (IgM/IgG)</strong>; terapi pada indikasi dengan <strong>pirimetamin dan sulfadiazin</strong>; cegah dengan CTPS setelah berkebun atau memegang kucing, cuci sayur, masak daging matang, serta ibu hamil menghindari membersihkan kotoran kucing.</li>
+</ul>
+
+<h3>Ringkasan Perbandingan Delapan Penyakit</h3>
+<table>
+<tr><th>Penyakit</th><th>Agen</th><th>Jalur Masuk</th><th>Kunci Pencegahan</th></tr>
+<tr><td>Askariasis</td><td><em>Ascaris lumbricoides</em></td><td>Telur tertelan</td><td>Jamban, CTPS, obat cacing</td></tr>
+<tr><td>Trikuriasis</td><td><em>Trichuris trichiura</em></td><td>Telur tertelan</td><td>Jamban, CTPS, obat cacing</td></tr>
+<tr><td>Cacing tambang</td><td><em>A. duodenale</em>, <em>N. americanus</em></td><td>Larva tembus kulit</td><td>Alas kaki, jamban</td></tr>
+<tr><td>Strongiloidiasis</td><td><em>Strongyloides stercoralis</em></td><td>Larva tembus kulit</td><td>Alas kaki; skrining imunosupresi</td></tr>
+<tr><td>Tetanus</td><td><em>Clostridium tetani</em></td><td>Spora lewat luka</td><td>Imunisasi, rawat luka</td></tr>
+<tr><td>Antraks</td><td><em>Bacillus anthracis</em></td><td>Kontak, cerna, inhalasi</td><td>Vaksin ternak, bangkai aman</td></tr>
+<tr><td>Melioidosis</td><td><em>B. pseudomallei</em></td><td>Luka, inhalasi, tertelan</td><td>Alas kaki, rawat luka</td></tr>
+<tr><td>Toksoplasmosis</td><td><em>Toxoplasma gondii</em></td><td>Ookista tertelan</td><td>CTPS, cuci sayur, daging matang</td></tr>
+</table>
+
+<p class="klinis">Pola umum kedelapan penyakit tular tanah: agen berasal dari tinja atau hewan, bertahan di tanah, lalu masuk ke tubuh manusia lewat kulit, mulut, atau saluran napas.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={
+  id:'k22-sanitasi-tanah-soil-borne',
+  bab:['Gambaran di Indonesia','Tanah dan Tekstur','Sanitasi Tanah','Cacing Tular Tanah','Bakteri dan Protozoa']
+};
+
+// [bab, pertanyaan, [BENAR, pengecoh×4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+  // === BAB 1: Gambaran di Indonesia (10 soal) ===
+  [1,'Berapa rata-rata prevalensi kecacingan (STH) di 181 kabupaten/kota Indonesia beserta rentang antardaerahnya?',[
+    '28% dengan rentang 2,5–62%',
+    '16,3% dengan rentang 3,2–35,5%',
+    '57% dengan rentang 2–63%',
+    '35,5% dengan rentang 2,5–28%',
+    '20% dengan rentang 16,3–83,6%'
+  ],'Survei Kemenkes RI mencatat rata-rata prevalensi STH sebesar 28% di 181 kabupaten/kota dengan variasi antardaerah 2,5–62%. Angka 2–63% adalah seroprevalensi toksoplasmosis, sedangkan 16,3% adalah cakupan sanitasi layak Papua Pegunungan.','',['1.01']],
+
+  [1,'Faktor pemicu utama KLB antraks berulang di Gunungkidul tahun 2023 yang menewaskan 3 warga adalah…',[
+    'Memotong dan memakan sapi mati',
+    'Meminum air sumur tanpa dimasak',
+    'Berjalan tanpa alas kaki di sawah',
+    'Membersihkan kotoran kucing rumah',
+    'Luka tusuk paku berkarat di kebun'
+  ],'KLB antraks Gunungkidul 2023 menimbulkan 3 kematian dan puluhan warga positif setelah memotong serta mengonsumsi daging sapi yang mati. Luka tusuk terkait tetanus, sedangkan berjalan tanpa alas kaki di sawah berisiko cacing tambang atau melioidosis.','',['1.02']],
+
+  [1,'Mengapa jumlah kasus melioidosis terkonfirmasi di Indonesia jauh lebih rendah daripada perkiraan model (±20.000 kasus/tahun)?',[
+    'Penyakit ini sering kurang terdiagnosis',
+    'Imunisasi massal telah memutus penularan',
+    'Bakterinya tidak bertahan di iklim tropis',
+    'Kasusnya hanya terjadi pada hewan ternak',
+    'Surveilans rutin sudah mengeliminasinya'
+  ],'Model memperkirakan ±20.000 kasus melioidosis per tahun di Indonesia, tetapi kasus terkonfirmasi jauh lebih sedikit karena kurang terdiagnosis. Diperkuat survei bahwa 57% tenaga kesehatan belum pernah mendengar melioidosis.','',['1.03']],
+
+  [1,'Kapan eliminasi tetanus maternal–neonatal di Indonesia dideklarasikan WHO dan berapa ambang batasnya?',[
+    'Tahun 2016 dengan <1/1.000 kelahiran hidup',
+    'Tahun 2024 dengan <3,2/1.000 kelahiran hidup',
+    'Tahun 2010 dengan <1/10.000 kelahiran hidup',
+    'Tahun 2023 dengan <2,5/1.000 kelahiran hidup',
+    'Tahun 2025 dengan <1/100 kelahiran hidup'
+  ],'WHO mendeklarasikan eliminasi tetanus maternal–neonatal di Indonesia pada 2016 dengan angka <1 kasus per 1.000 kelahiran hidup, dan status ini harus terus dipertahankan. Tahun 2024 merujuk data sanitasi BPS.','',['1.04']],
+
+  [1,'Bagaimana gambaran epidemiologi toksoplasmosis pada manusia di Indonesia menurut data terkini?',[
+    'Seroprevalensi 2–63% tanpa surveilans rutin',
+    'Prevalensi rata-rata 28% dengan KLB berulang',
+    'Diperkirakan ±20.000 kasus/tahun di sawah',
+    'Tereliminasi sejak 2016 dengan angka <1/1.000',
+    'Menurun dari 35,5% menjadi 3,2% pada 2024'
+  ],'Seroprevalensi toksoplasmosis pada manusia di Indonesia sangat bervariasi antarwilayah (2–63%) dan surveilans rutinnya belum terprogram. Penurunan 35,5% menjadi 3,2% merupakan tren praktik BABS.','',['1.05']],
+
+  [1,'Berapa cakupan rumah tangga bersanitasi layak di Indonesia menurut BPS 2024 dan tren praktik BABS sejak 2010?',[
+    '83,6% layak; BABS turun 35,5% ke 3,2%',
+    '62% layak; BABS turun 28% ke 2,5%',
+    '57% layak; BABS turun 63% ke 16,3%',
+    '83,6% layak; BABS turun 16,3% ke 2,5%',
+    '63% layak; BABS turun 35,5% ke 3,2%'
+  ],'Data BPS 2024 menunjukkan 83,6% rumah tangga bersanitasi layak, sementara BABS turun tajam dari 35,5% (2010) menjadi 3,2% (2024). Angka 16,3% adalah cakupan sanitasi layak di Papua Pegunungan tahun 2025.','',['1.06']],
+
+  [1,'Manakah yang BUKAN termasuk empat faktor utama kerentanan Indonesia terhadap penyakit tular tanah?',[
+    'Dominasi musim dingin yang membekukan spora',
+    'Iklim tropis dan lembap bagi telur serta larva',
+    'Kesenjangan sanitasi yang tajam antarwilayah',
+    'Tingginya pekerjaan agraris dan peternakan',
+    'Kurangnya kewaspadaan diagnosis tenaga kesehatan'
+  ],'Indonesia beriklim tropis dan lembap, bukan musim dingin. Keempat faktor kerentanan yang benar meliputi iklim tropis lembap, kesenjangan sanitasi (mis. Papua Pegunungan 16,3%), pekerjaan agraris/peternakan, dan rendahnya diagnosis melioidosis.','',['1.07']],
+
+  [1,'Faktor kerentanan spesifik apakah yang paling menonjol pada situasi puskesmas tersebut?',[
+    'Kesenjangan sanitasi dan rendahnya pengenalan melioidosis',
+    'Hilangnya status eliminasi tetanus maternal–neonatal',
+    'Tidak adanya program pemberian obat cacing nasional',
+    'Kegagalan penurunan angka BABS nasional sejak 2010',
+    'Tidak tersedianya surveilans serologi toksoplasmosis'
+  ],'Situasi tersebut mencerminkan dua faktor kerentanan utama di Indonesia: kesenjangan sanitasi antarwilayah (contoh Papua Pegunungan 16,3% pada 2025) dan rendahnya kewaspadaan nakes (57% belum pernah mendengar melioidosis).','Di sebuah kabupaten terpencil, cakupan jamban layak baru di bawah 20%, banyak warga bertani, dan para perawat puskesmas mengaku belum pernah mendengar penyakit melioidosis.',['1.07']],
+
+  [1,'Tindakan dokter layanan primer yang termasuk peran "Mengenali" pada penyakit tular tanah adalah…',[
+    'Mencurigai melioidosis pada pasien diabetes sepsis',
+    'Melaporkan KLB antraks ke dinas kesehatan setempat',
+    'Mengedukasi masyarakat mengenai lima pilar STBM',
+    'Memberikan imunisasi DPT/Td dan obat cacing berkala',
+    'Mendorong pembangunan jamban sehat di permukiman'
+  ],'Peran Mengenali mencakup deteksi tanda khas: anemia/gangguan tumbuh anak (cacing), eschar hitam tanpa nyeri (antraks), dan pneumonia/sepsis pada penderita diabetes (melioidosis). Opsi lain merupakan peran Melaporkan, Mengedukasi, atau Mencegah.','',['1.08']],
+
+  [1,'Berdasarkan empat peran dokter layanan primer, langkah pelaporan apa yang wajib segera dilakukan dokter tersebut?',[
+    'Melaporkan dugaan antraks dan KLB ke dinas kesehatan',
+    'Menunggu hasil survei prevalensi STH kabupaten keluar',
+    'Mencatat kasus hanya dalam laporan tahunan puskesmas',
+    'Meminta warga memotong sisa ternak sebelum mati sakit',
+    'Menunda pelaporan sampai seluruh warga bergejala demam'
+  ],'Salah satu peran kunci dokter layanan primer adalah Melaporkan kasus antraks dan KLB segera ke dinas kesehatan agar penanggulangan lintas sektor cepat berjalan. Menunda laporan atau memotong ternak sakit justru memperluas penularan.','Seorang dokter puskesmas menemukan tiga peternak dari dusun yang sama datang dengan luka koreng hitam tanpa nyeri di lengan setelah ikut menguliti sapi yang mati mendadak.',['1.08']],
+
+  // === BAB 2: Tanah dan Tekstur (15 soal) ===
+  [2,'Definisi tanah yang paling tepat menurut bahan kuliah adalah…',[
+    'Lapisan permukaan bumi hasil pelapukan batuan dan bahan organik',
+    'Batuan dasar padat di bawah lapisan air tanah yang kedap air',
+    'Campuran bahan kimia industri dan limbah cair di permukaan bumi',
+    'Lapisan serasah daun kering yang belum mengalami pelapukan',
+    'Endapan pasir sungai yang hanya tersusun atas mineral dan air'
+  ],'Tanah didefinisikan sebagai lapisan permukaan bumi hasil pelapukan batuan dan bahan organik yang tersusun atas mineral, bahan organik, air, dan udara. Serasah saja baru merupakan horizon O, bukan keseluruhan tanah.','',['2.01']],
+
+  [2,'Empat faktor yang berperan dalam pembentukan tanah secara perlahan melalui pelapukan batuan adalah…',[
+    'Iklim, organisme, relief, dan waktu',
+    'Mineral, air, udara, dan bahan organik',
+    'Pasir, debu, liat, dan lempung',
+    'Tinja, sampah, limbah cair, dan B3',
+    'Aluvial, latosol, andosol, dan regosol'
+  ],'Tanah terbentuk perlahan dari pelapukan batuan oleh empat faktor: iklim, organisme, relief, dan waktu. Mineral, air, udara, dan bahan organik adalah komposisi tanah, bukan faktor pembentuknya.','',['2.02']],
+
+  [2,'Urutan lima lapisan (horizon) tanah dari permukaan paling atas hingga paling bawah adalah…',[
+    'O → A → B → C → R',
+    'A → O → B → C → R',
+    'O → B → A → R → C',
+    'R → C → B → A → O',
+    'O → A → C → B → R'
+  ],'Dari atas ke bawah, profil horizon tanah berurutan: O (serasah dan humus), A (tanah atas/topsoil), B (tanah bawah/subsoil), C (bahan induk lapuk), dan R (batuan dasar). Horizon A selalu berada di bawah O dan di atas B.','',['2.03']],
+
+  [2,'Pada penggalian lubang pondasi tersebut, lapisan tanah yang tepat berada di bawah serasah humus (O) dan di atas subsoil (B) adalah…',[
+    'Horizon A (tanah atas atau topsoil)',
+    'Horizon C (bahan induk yang lapuk)',
+    'Horizon R (batuan dasar yang padat)',
+    'Horizon O (lapisan serasah permukaan)',
+    'Horizon B (lapisan tanah bawah padat)'
+  ],'Di antara horizon O (serasah dan humus) dan horizon B (tanah bawah/subsoil) terletak horizon A atau tanah atas (topsoil). Horizon C dan R berada lebih dalam di bawah horizon B.','Tim sanitasi menggali profil tanah di kebun untuk melihat struktur lapisan. Lapisan teratas berupa serasah dan humus gelap, sedangkan lapisan ketiga berupa tanah bawah yang lebih terang.',['2.03']],
+
+  [2,'Komposisi ideal tanah (perkiraan) secara berurutan untuk mineral, air, udara, dan bahan organik adalah…',[
+    '45% mineral, 25% air, 25% udara, 5% organik',
+    '50% mineral, 20% air, 20% udara, 10% organik',
+    '40% mineral, 30% air, 20% udara, 10% organik',
+    '45% mineral, 30% air, 20% udara, 5% organik',
+    '35% mineral, 25% air, 25% udara, 15% organik'
+  ],'Komposisi ideal tanah diperkirakan terdiri atas 45% mineral, 25% air, 25% udara, dan 5% bahan organik. Air dan udara masing-masing menempati seperempat volume tanah.','',['2.04']],
+
+  [2,'Fungsi tanah yang sekaligus berpotensi menjadikannya media penampung pencemar lingkungan adalah…',[
+    'Tempat penguraian limbah',
+    'Media tumbuh tanaman pangan',
+    'Penyaring dan penyimpan air',
+    'Habitat mikroorganisme tanah',
+    'Pembentuk batuan dasar baru'
+  ],'Salah satu dari empat fungsi tanah adalah tempat penguraian limbah, namun kapasitas ini juga membuat tanah dapat menampung pencemar bila beban limbah melebihi kemampuan penguraian.','',['2.05']],
+
+  [2,'Ukuran partikel dan sifat permeabilitas tanah pasir yang benar adalah…',[
+    'Partikel kasar 0,05–2 mm; permeabilitas tinggi',
+    'Partikel sedang 0,002–0,05 mm; permeabilitas sedang',
+    'Partikel sangat halus <0,002 mm; permeabilitas rendah',
+    'Campuran seimbang; permeabilitas paling lambat',
+    'Partikel kasar >2 mm; menahan air di permukaan'
+  ],'Tanah pasir memiliki partikel kasar berukuran 0,05–2 mm dengan pori besar sehingga permeabilitasnya tinggi. Ukuran <0,002 mm adalah ciri tanah liat, sedangkan 0,002–0,05 mm adalah debu.','',['2.06']],
+
+  [2,'Implikasi sanitasi paling penting saat merencanakan jamban dan sumur di desa berpasir tersebut adalah…',[
+    'Jarak jamban ke sumur perlu dibuat lebih jauh',
+    'Jamban boleh dibangun tepat di sebelah sumur',
+    'Risiko utama adalah genangan air berkepanjangan',
+    'Pencemar tertahan di permukaan tanpa meresap',
+    'Tangki septik tidak perlu dibuat kedap cairan'
+  ],'Karena tanah pasir berpori besar dan berpermeabilitas tinggi, pencemar seperti tinja cepat meresap ke air tanah sehingga jarak jamban ke sumur perlu diperjauh melebihi standar minimal biasa.','Sebuah desa pesisir berdiri di atas tanah berpasir kasar dengan sumur gali dangkal sebagai sumber air minum utama warga.',['2.06']],
+
+  [2,'Implikasi sanitasi utama dari tanah bertekstur debu (partikel 0,002–0,05 mm) adalah…',[
+    'Mudah terbawa air dan angin menyebarkan pencemar permukaan',
+    'Pori sangat besar sehingga tinja langsung mencapai air tanah',
+    'Paling efektif untuk menyaring dan menguraikan limbah cair',
+    'Sangat kedap sehingga mudah membentuk genangan berkepanjangan',
+    'Tidak dapat menahan air sedikit pun di lapisan topsoil'
+  ],'Tanah debu berpartikel sedang (0,002–0,05 mm) dengan daya ikat air sedang mudah terbawa aliran air dan tiupan angin sehingga ikut menyebarkan pencemar permukaan.','',['2.07']],
+
+  [2,'Ciri utama tanah liat yang menjadikannya berisiko terhadap penularan penyakit tular tanah adalah…',[
+    'Partikel <0,002 mm, permeabilitas rendah, mudah tergenang',
+    'Partikel 0,05–2 mm, pori besar, cepat meloloskan tinja',
+    'Campuran seimbang, drainase baik, menyaring pencemar efektif',
+    'Partikel 0,002–0,05 mm, mudah terbang terbawa angin kering',
+    'Kandungan humus 45%, cepat mengering setelah hujan deras'
+  ],'Tanah liat memiliki partikel sangat halus (<0,002 mm) dan permeabilitas rendah sehingga menahan air dan mudah tergenang; kondisi lembap ini menjaga telur, larva cacing, dan vektor bertahan.','',['2.08']],
+
+  [2,'Masalah kesehatan lingkungan yang paling mungkin menonjol di permukiman bertanah liat tersebut adalah…',[
+    'Genangan lembap mendukung telur, larva cacing, dan vektor',
+    'Peresapan kilat tinja menembus akuifer dalam hitungan menit',
+    'Penyebaran debu kering pencemar permukaan oleh tiupan angin',
+    'Drainase terlalu cepat sehingga tanah menjadi sangat kering',
+    'Penguraian limbah paling efektif dibanding jenis tanah lain'
+  ],'Tanah liat berpori sangat kecil dan menahan air, sehingga mudah tergenang; tanah yang terus lembap menjadi lingkungan ideal bagi kelangsungan telur, larva cacing, serta perkembangbiakan vektor.','Permukiman padat di lembah bertanah liat kerap mengalami genangan air berhari-hari di halaman rumah setiap selesai hujan, dan banyak anak bermain tanpa alas kaki.',['2.08']],
+
+  [2,'Jenis tanah menurut tekstur yang paling baik sebagai media tanam sekaligus relatif efektif menyaring dan menguraikan pencemar adalah…',[
+    'Lempung',
+    'Pasir',
+    'Liat',
+    'Debu',
+    'Regosol'
+  ],'Lempung adalah campuran pasir, debu, dan liat yang seimbang dengan drainase baik dan subur, sehingga paling baik untuk media tanam serta penyaringan dan penguraian pencemar. Regosol adalah klasifikasi menurut pembentukan.','',['2.09']],
+
+  [2,'Enam jenis tanah di Indonesia menurut pembentukannya mencakup aluvial, latosol, andosol, podsolik, regosol, dan…',[
+    'Grumusol',
+    'Lempung',
+    'Topsoil',
+    'Humus',
+    'Subsoil'
+  ],'Enam jenis tanah di Indonesia menurut pembentukannya adalah aluvial, latosol, andosol, podsolik, regosol, dan grumusol. Lempung adalah kelas tekstur, sedangkan topsoil/subsoil adalah nama horizon.','',['2.10']],
+
+  [2,'Hubungan langsung antara permeabilitas tanah dan pergerakan pencemar menuju air tanah adalah…',[
+    'Semakin tinggi permeabilitas, semakin cepat pencemar mencapai air tanah',
+    'Semakin tinggi permeabilitas, semakin lama air tertahan di permukaan',
+    'Semakin rendah permeabilitas, semakin cepat tinja masuk ke sumur dalam',
+    'Permeabilitas hanya menentukan warna horizon tanpa memengaruhi air tanah',
+    'Permeabilitas rendah mempercepat aliran vertikal pencemar ke akuifer'
+  ],'Prinsip dasar permeabilitas menyatakan: semakin tinggi permeabilitas tanah (seperti pada pasir berpori besar), semakin cepat air dan pencemar meresap mencapai lapisan air tanah.','',['2.11']],
+
+  [2,'Jika limbah cair rumah tangga tumpah di atas tanah pasir dibanding tanah liat, perbedaan pergerakan air yang terjadi adalah…',[
+    'Di pasir cepat meresap ke air tanah; di liat tertahan tergenang',
+    'Di pasir tertahan di permukaan; di liat cepat menembus air tanah',
+    'Keduanya meloloskan air dengan kecepatan sama ke lapisan akuifer',
+    'Di pasir menguap seluruhnya; di liat langsung tersaring sempurna',
+    'Di pasir membentuk lumpur lembap; di liat langsung menguap ke udara'
+  ],'Pori besar pada pasir meloloskan air dan pencemar lurus ke lapisan air tanah dengan cepat, sedangkan pori sangat kecil pada liat menahan air di permukaan sehingga membentuk genangan.','Dua rumah tangga membuang air cucian langsung ke tanah pekarangan: rumah A berdiri di tanah berpasir, sedangkan rumah B di tanah liat padat.',['2.11']],
+
+  // === BAB 3: Sanitasi Tanah (12 soal) ===
+  [3,'Pengertian sanitasi tanah yang paling sesuai dengan materi kuliah adalah…',[
+    'Upaya mengendalikan pencemaran tanah dan faktor tanah penular penyakit',
+    'Proses pemupukan kimia untuk meningkatkan kesuburan lahan pertanian',
+    'Penggalian horizon tanah hingga mencapai lapisan batuan dasar kedap',
+    'Pengobatan massal penduduk yang terinfeksi parasit usus dan bakteri',
+    'Pemindahan seluruh permukiman dari daerah berpasir ke tanah lempung'
+  ],'Sanitasi tanah adalah upaya mengendalikan pencemaran tanah dan faktor tanah yang dapat menjadi media penularan penyakit. Obat cacing adalah intervensi medis individu, bukan definisi sanitasi tanah.','',['3.01']],
+
+  [3,'Pasangan sumber pencemar tanah dan dampak utamanya yang tepat adalah…',[
+    'Limbah B3 dan industri — logam berat serta zat toksik mencemari tanah dan air tanah',
+    'Tinja dan urin — akumulasi residu pestisida dalam rantai makanan manusia',
+    'Pestisida dan pupuk kimia — sumber utama telur cacing dan spora antraks',
+    'Ternak dan bangkai — logam berat beracun meresap ke lapisan batuan dasar',
+    'Sampah domestik — satu-satunya sumber spora Clostridium tetani di rumah'
+  ],'Limbah B3 dan industri membawa logam berat dan zat toksik yang mencemari tanah serta air tanah. Tinja/urin adalah sumber utama telur cacing, bakteri, dan protozoa, sedangkan ternak/bangkai membawa spora antraks dan patogen zoonosis.','',['3.02']],
+
+  [3,'Penempatan posisi sumur dan jamban yang benar terhadap arah aliran air tanah adalah…',[
+    'Sumur di hulu aliran air tanah, jamban ±10 m atau lebih di hilir',
+    'Jamban di hulu aliran air tanah, sumur ±10 m atau lebih di hilir',
+    'Sumur dan tangki septik sejajar pada jarak 3 m agar mudah diakses',
+    'Tangki septik tepat di atas aliran masuk sumur untuk menyaring air',
+    'Arah aliran air tanah diabaikan asalkan lantai jamban sudah dikeramik'
+  ],'Sumur harus berada di hulu aliran air tanah dan berjarak ±10 m atau lebih dari jamban/tangki septik di hilir, sehingga resapan dari tangki septik terbawa aliran air tanah menjauhi sumur.','',['3.03']],
+
+  [3,'Meskipun jaraknya sudah 12 meter, mengapa tata letak sumur keluarga tersebut tetap berisiko tinggi tercemar?',[
+    'Sumur berada di hilir sehingga resapan tangki septik mengalir menuju sumur',
+    'Jarak minimal jamban ke sumur sehat seharusnya lebih dari 50 meter',
+    'Kloset leher angsa membuat tinja meresap lebih cepat ke lapisan tanah',
+    'Tangki septik kedap justru mempercepat rembesan limbah ke permukaan',
+    'Sumur gali tidak boleh dibuat di daerah yang memiliki aliran air tanah'
+  ],'Jarak ≥10 m harus selalu disertai penempatan sumur di hulu aliran air tanah. Jika sumur justru berada di hilir, aliran air tanah akan membawa resapan dari tangki septik langsung ke arah sumur.','Seorang warga membangun jamban bertangki septik berjarak 12 meter dari sumur galiannya, tetapi berdasarkan survei kontur, aliran air tanah bergerak dari arah jamban menuju sumur.',['3.03']],
+
+  [3,'Fungsi utama komponen kloset leher angsa pada syarat jamban sehat adalah…',[
+    'Mencegah keluarnya bau dan masuknya serangga',
+    'Mempercepat peresapan tinja langsung ke air tanah',
+    'Menggantikan kebutuhan tangki septik yang kedap',
+    'Menghilangkan kebutuhan air dan sabun cuci tangan',
+    'Menahan aliran air tanah agar tidak bergerak ke hilir'
+  ],'Pada lima syarat jamban sehat, kloset leher angsa berfungsi menahan bau dan mencegah serangga (seperti lalat) masuk ke tempat penampungan tinja. Tangki septik kedap dan air/sabun tetap wajib ada.','',['3.04']],
+
+  [3,'Dari kelima syarat jamban sehat, komponen yang belum terpenuhi pada fasilitas warga tersebut adalah…',[
+    'Tersedianya air dan sabun untuk cuci tangan',
+    'Kloset leher angsa pencegah bau dan serangga',
+    'Bangunan tertutup dengan lantai kedap dibersihkan',
+    'Tangki septik kedap yang aman dari kebocoran',
+    'Jarak ±10 m dengan sumur berada di bagian hulu'
+  ],'Lima syarat jamban sehat mencakup leher angsa, bangunan tertutup berlantai kedap, tangki septik kedap/cubluk aman, jarak ±10 m di hilir sumur, serta ketersediaan air dan sabun untuk cuci tangan.','Keluarga Pak Budi sudah memiliki jamban tertutup berlantai keramik dengan kloset leher angsa, tangki septik kedap, dan jarak 12 m di hilir sumur, namun tidak ada keran air atau sabun di dekat jamban.',['3.04']],
+
+  [3,'Mengapa kepemilikan dan penggunaan jamban sehat sangat penting dalam pencegahan penyakit tular tanah?',[
+    'Mencegah tinja yang meresap membawa telur cacing dan bakteri ke sumber air',
+    'Menghilangkan seluruh mikroorganisme pengurai bahan organik dari lapisan tanah',
+    'Mengubah tekstur tanah berpasir di sekitar rumah menjadi tanah lempung subur',
+    'Membunuh spora antraks yang berasal dari bangkai ternak herbivora di padang',
+    'Menggantikan seluruh kebutuhan imunisasi tetanus dan pengobatan melioidosis'
+  ],'Tinja yang meresap ke tanah dan air tanah membawa telur cacing serta bakteri ke sumber air dan lingkungan sekitar, sehingga jamban sehat memutus sumber pencemaran utama tersebut.','',['3.05']],
+
+  [3,'Upaya sanitasi lingkungan rumah untuk mencegah genangan limbah cair dan kontak langsung penghuni dengan tanah di dalam rumah adalah…',[
+    'Membangun SPAL yang baik serta lantai rumah kedap semen atau keramik',
+    'Menimbun sampah domestik secara terbuka di halaman belakang rumah',
+    'Menggunakan lantai tanah padat agar air cucian cepat meresap ke bawah',
+    'Menempatkan kandang ternak menyatu di dalam ruangan rumah tinggal',
+    'Menyimpan sisa pestisida pertanian bersama bahan pangan rumah tangga'
+  ],'SPAL mengalirkan dan mengolah limbah cair agar tidak tergenang, sedangkan lantai kedap (semen/keramik, bukan tanah) mudah dibersihkan dan mencegah kontak langsung dengan tanah tercemar.','',['3.06']],
+
+  [3,'Manakah rangkaian upaya sanitasi tanah yang tepat untuk pengendalian hewan dan bahan berbahaya?',[
+    'Vaksinasi ternak, kandang terpisah, kubur bangkai aman, dan olah B3 sesuai ketentuan',
+    'Buka bangkai ternak di halaman, bakar plastik terbuka, dan simpan pestisida di dapur',
+    'Lepas ternak bebas di sekitar sumur serta buang residu pestisida ke selokan rumah',
+    'Gunakan pestisida dosis berlipat untuk mematikan larva cacing di seluruh halaman',
+    'Kubur limbah B3 industri di lubang dangkal dekat kebun sayur rumah tangga'
+  ],'Pengendalian hewan mencakup vaksinasi ternak, kandang terpisah, dan penguburan bangkai secara aman, sementara pestisida serta limbah B3 harus dipakai, disimpan, dan diolah sesuai ketentuan.','',['3.07']],
+
+  [3,'Urutan STBM 5 Pilar dari pilar ke-1 hingga pilar ke-5 yang benar adalah…',[
+    'Stop BABS → CTPS → PAMMRT → PSRT → PLCRT',
+    'CTPS → Stop BABS → PSRT → PAMMRT → PLCRT',
+    'Stop BABS → PAMMRT → CTPS → PLCRT → PSRT',
+    'Stop BABS → CTPS → PSRT → PLCRT → PAMMRT',
+    'PAMMRT → Stop BABS → CTPS → PSRT → PLCRT'
+  ],'Lima pilar STBM secara berurutan adalah: (1) Stop BABS, (2) CTPS, (3) PAMMRT (air minum & makanan), (4) PSRT (sampah RT), dan (5) PLCRT (limbah cair RT).','',['3.08']],
+
+  [3,'Jika puskesmas ingin memprioritaskan penanggulangan genangan air bekas cucian dapur yang menggenang di halaman warga, pilar STBM yang tepat disasar adalah…',[
+    'Pilar 5 — PLCRT (Pengamanan limbah cair rumah tangga)',
+    'Pilar 1 — Stop BABS (Stop buang air besar sembarangan)',
+    'Pilar 2 — CTPS (Cuci tangan pakai sabun)',
+    'Pilar 3 — PAMMRT (Pengelolaan air minum dan makanan RT)',
+    'Pilar 4 — PSRT (Pengamanan sampah rumah tangga)'
+  ],'Genangan limbah cair dari dapur dan cucian rumah tangga ditangani melalui Pilar 5 STBM, yaitu PLCRT (Pengamanan Limbah Cair Rumah Tangga). PSRT (Pilar 4) berfokus pada sampah padat.','Hasil inspeksi sanitasi di RW 04 menunjukkan jamban warga sudah 100% leher angsa dan sampah diangkut rutin, tetapi air bekas cucian dapur banyak menggenang di tanah sekitar rumah.',['3.08']],
+
+  [3,'Berdasarkan pesan kunci pencegahan terpadu, kelompok penyakit tular tanah yang TIDAK cukup dicegah hanya dengan jamban, alas kaki, dan CTPS—melainkan perlu imunisasi, perawatan luka, dan kontrol hewan—adalah…',[
+    'Tetanus, antraks, melioidosis, dan toksoplasmosis',
+    'Askariasis, trikuriasis, cacing tambang, dan strongiloidiasis',
+    'Askariasis, tetanus, cacing tambang, dan trikuriasis',
+    'Trikuriasis, strongiloidiasis, antraks, dan askariasis',
+    'Cacing tambang, toksoplasmosis, trikuriasis, dan askariasis'
+  ],'Pesan kunci menekankan bahwa jamban sehat, alas kaki, dan CTPS mencegah sebagian besar penyakit (terutama STH), sedangkan tetanus, antraks, melioidosis, dan toksoplasmosis memerlukan imunisasi, perawatan luka, dan kontrol hewan.','',['3.09']],
+
+  // === BAB 4: Cacing Tular Tanah (16 soal) ===
+  [4,'Definisi soil-borne disease yang tepat adalah penyakit yang…',[
+    'Agennya hidup atau bertahan di tanah, menular lewat kontak, tertelan, atau terhirup',
+    'Agennya hanya ditularkan melalui gigitan nyamuk yang bertelur di genangan air bersih',
+    'Penularannya berlangsung langsung antarmanusia tanpa melalui media lingkungan',
+    'Hanya disebabkan oleh cacing usus nematoda yang menginfeksi anak usia sekolah dasar',
+    'Timbul semata-mata akibat keracunan logam berat dan residu pestisida dari tanah'
+  ],'Soil-borne disease adalah penyakit yang agennya hidup atau bertahan di tanah, lalu menular ke manusia melalui kontak (luka/kulit), tertelan, atau terhirup—mencakup cacing, bakteri, dan protozoa.','',['4.01']],
+
+  [4,'Urutan empat tahap alur umum penularan soil-borne disease adalah…',[
+    'Sumber → Tanah → Kontak → Manusia',
+    'Tanah → Sumber → Manusia → Kontak',
+    'Sumber → Kontak → Tanah → Manusia',
+    'Manusia → Kontak → Sumber → Tanah',
+    'Kontak → Tanah → Sumber → Manusia'
+  ],'Alur umum penularan dimulai dari Sumber (tinja, ekskreta, bangkai hewan) → Tanah (telur, larva, spora, atau ookista bertahan) → Kontak (luka/kulit, tertelan, terhirup) → Manusia (terinfeksi dan sakit).','',['4.02']],
+
+  [4,'Pengelompokan agen penyebab delapan soil-borne disease yang benar adalah…',[
+    'Cacing STH (4), bakteri berspora (2), bakteri tanah & air (1), protozoa (1)',
+    'Cacing STH (3), bakteri berspora (3), bakteri tanah & air (1), protozoa (1)',
+    'Cacing STH (4), bakteri berspora (1), bakteri tanah & air (2), protozoa (1)',
+    'Cacing STH (2), bakteri berspora (2), bakteri tanah & air (2), protozoa (2)',
+    'Cacing STH (4), bakteri berspora (2), virus tanah (1), protozoa (1)'
+  ],'Keempat kelompok agen terdiri atas Cacing STH (askariasis, trikuriasis, cacing tambang, strongiloidiasis), Bakteri berspora (tetanus, antraks), Bakteri tanah & air (melioidosis), dan Protozoa (toksoplasmosis).','',['4.03']],
+
+  [4,'Pada siklus hidup Ascaris lumbricoides, berapa lama telur menjadi infektif di tanah dan ke mana larva bermigrasi sebelum dewasa di usus halus?',[
+    '2–3 minggu di tanah; migrasi melalui hati–paru',
+    '1–5 hari di tanah; langsung menetap di sekum dan kolon',
+    '2–4 minggu di tanah; tanpa melewati fase migrasi paru',
+    '2–3 hari di tanah; menembus kulit kaki lalu ke ginjal',
+    'Puluhan tahun di tanah; menetap di jaringan otot lurik'
+  ],'Telur Ascaris keluar bersama tinja, menjadi infektif di tanah lembap dalam 2–3 minggu, tertelan lewat tangan/sayur, lalu bermigrasi ke hati–paru sebelum menjadi dewasa di usus halus.','',['4.04']],
+
+  [4,'Ciri khas Ascaris lumbricoides yang membedakannya dari cacing STH lainnya adalah…',[
+    'Cacing gelang panjang 15–35 cm, nematoda usus terbesar manusia',
+    'Cacing cambuk panjang 3–5 cm dengan telur berbentuk tong bersumbat',
+    'Cacing sangat kecil sekitar 2 mm dengan siklus hidup bebas di tanah',
+    'Cacing dewasa mengisap darah terus-menerus di mukosa usus halus',
+    'Menular langsung antarmanusia lewat kontak kulit tanpa fase tanah'
+  ],'Ascaris lumbricoides adalah cacing gelang berukuran 15–35 cm sekaligus nematoda usus terbesar pada manusia, tidak menular langsung antarmanusia, dan paling sering menginfeksi anak usia sekolah.','',['4.05']],
+
+  [4,'Komplikasi berat yang dapat timbul pada infeksi berat Askariasis beserta terapi pilihannya adalah…',[
+    'Obstruksi usus; terapi albendazol atau mebendazol',
+    'Prolaps rektum; terapi ivermektin dosis tunggal',
+    'Anemia defisiensi besi berat; terapi metronidazol',
+    'Sindrom hiperinfeksi sepsis; terapi doksisiklin',
+    'Ensefalitis nekrotikans; terapi pirimetamin–sulfadiazin'
+  ],'Askariasis berat dapat menyebabkan obstruksi usus (selain sindrom Löffler saat larva di paru, nyeri perut, dan malnutrisi), didiagnosis dari telur di tinja, dan diterapi dengan albendazol atau mebendazol.','',['4.06']],
+
+  [4,'Infeksi cacing tular tanah dan fenomena paru yang paling mungkin dialami anak tersebut adalah…',[
+    'Askariasis dengan sindrom Löffler saat migrasi larva di paru',
+    'Trikuriasis dengan migrasi larva berat ke parenkim paru',
+    'Tetanus saluran napas akibat spora yang tertelan bersama sayur',
+    'Toksoplasmosis akut akibat ookista matang yang menembus kulit',
+    'Cacing tambang karena telur tertelan langsung ke kolon distal'
+  ],'Batuk disertai eosinofilia saat larva bermigrasi di paru dikenal sebagai sindrom Löffler pada askariasis, yang sering mengenai anak usia sekolah dengan riwayat makan sayur mentah atau higiene tangan buruk. Trikuriasis tidak bermigrasi ke paru.','Seorang anak SD berusia 8 tahun sering makan lalapan mentah tanpa cuci tangan, kini mengeluh batuk, nyeri perut, berat badan sulit naik, dan pemeriksaan darah menunjukkan eosinofilia.',['4.06']],
+
+  [4,'Perbedaan kunci alur penularan Trichuris trichiura dibandingkan Ascaris lumbricoides adalah…',[
+    'Dewasa menetap di sekum dan kolon tanpa migrasi ke paru',
+    'Larva filariform menembus kulit kaki lalu menuju ke paru',
+    'Keluar bersama tinja dalam bentuk larva aktif bukan telur',
+    'Membutuhkan kucing sebagai hospes definitif sebelum menular',
+    'Menjadi infektif di tanah hanya dalam waktu 1–5 hari'
+  ],'Telur Trichuris matang di tanah dalam 2–4 minggu, tertelan lewat tangan atau makanan, lalu langsung berkembang menjadi dewasa di mukosa sekum dan kolon tanpa migrasi ke paru.','',['4.07']],
+
+  [4,'Ciri morfologi telur dan komplikasi berat khas pada anak dengan trikuriasis berat adalah…',[
+    'Telur berbentuk tong dengan dua sumbat; prolaps rektum',
+    'Telur berdinding tipis jernih; obstruksi usus halus total',
+    'Larva rabditiform bergerak aktif; sindrom hiperinfeksi sepsis',
+    'Ookista berspora dua; hidrosefalus dan korioretinitis',
+    'Telur berduri lateral; anemia defisiensi besi dan ground itch'
+  ],'Trichuris trichiura (cacing cambuk 3–5 cm) memiliki telur khas berbentuk tong dengan dua sumbat; infeksi berat pada anak menimbulkan diare/disentri kronis, anemia, hingga prolaps rektum.','',['4.08']],
+
+  [4,'Diagnosis dan tatalaksana baku untuk trikuriasis menurut bahan kuliah adalah…',[
+    'Penemuan telur pada tinja; terapi albendazol atau mebendazol',
+    'Kultur larva pada tinja segar; terapi ivermektin',
+    'Pemeriksaan serologi IgM/IgG; terapi pirimetamin dan sulfadiazin',
+    'Kultur darah aerob; terapi ceftazidime dilanjutkan kotrimoksazol',
+    'Usap luka Gram positif; terapi metronidazol dan profilaksis TIG'
+  ],'Seperti askariasis, trikuriasis didiagnosis dengan menemukan telur pada pemeriksaan tinja dan diterapi menggunakan albendazol atau mebendazol, disertai pencegahan jamban sehat, CTPS, cuci sayur, dan obat cacing berkala.','',['4.09']],
+
+  [4,'Urutan alur penularan cacing tambang (Ancylostoma duodenale dan Necator americanus) yang benar adalah…',[
+    'Telur di tinja → larva filariform di tanah → tembus kulit kaki → paru, tertelan, usus halus',
+    'Larva di tinja → ookista di tanah → tertelan sayur → sekum dan kolon tanpa ke paru',
+    'Telur di tinja → telur infektif di tanah → tertelan tangan kotor → hati, paru, kolon',
+    'Telur di tinja → spora di tanah → masuk luka tusuk → menghasilkan toksin di otot',
+    'Larva di tinja → dewasa bebas di tanah → terhirup aerosol hujan → abses multiorgan'
+  ],'Telur cacing tambang keluar bersama tinja, menetas menjadi larva filariform infektif di tanah lembap dan hangat, menembus kulit kaki telanjang, bermigrasi ke paru, tertelan, lalu mengisap darah di usus halus.','',['4.10']],
+
+  [4,'Selain pemberian albendazol atau mebendazol, tambahan tatalaksana penting pada pasien infeksi cacing tambang adalah…',[
+    'Suplementasi zat besi untuk mengatasi anemia defisiensi besi',
+    'Pemberian kortikosteroid sistemik untuk menekan ground itch',
+    'Pemberian metronidazol dan TIG untuk mencegah spasme otot',
+    'Pemberian kotrimoksazol fase eradikasi selama berbulan-bulan',
+    'Pemberian pirimetamin dan sulfadiazin untuk mencegah ensefalitis'
+  ],'Karena cacing tambang dewasa mengisap darah terus-menerus di mukosa usus halus dan menyebabkan anemia defisiensi besi, terapi albendazol/mebendazol harus dilengkapi pemberian zat besi.','',['4.11']],
+
+  [4,'Diagnosis yang paling mungkin beserta pencegahan primer paling langsung bagi pekerja kebun tersebut adalah…',[
+    'Infeksi cacing tambang; memakai alas kaki dan sarung tangan',
+    'Askariasis berat; menghindari membersihkan kotoran kucing',
+    'Trikuriasis kronis; mendapatkan imunisasi DPT/Td lengkap',
+    'Antraks kulit; mengubur bangkai ternak oleh petugas dinas',
+    'Melioidosis akut; menghindari konsumsi daging kurang matang'
+  ],'Gatal di kaki tempat masuk larva (ground itch) diikuti anemia defisiensi besi pada pekerja kebun tanpa alas kaki sangat khas untuk cacing tambang. Pencegahan utamanya adalah alas kaki, sarung tangan, jamban sehat, dan obat cacing berkala.','Seorang pekerja kebun karet yang biasa bekerja tanpa alas kaki mengeluh ruam gatal di sela jari kaki beberapa minggu lalu, kini tampak pucat, mudah lemas, dan Hb rendah dengan gambaran defisiensi besi.',['4.11']],
+
+  [4,'Keunikan siklus hidup Strongyloides stercoralis dibandingkan tiga cacing STH lainnya adalah…',[
+    'Keluar sebagai larva di tinja, punya siklus bebas, dan mampu autoinfeksi',
+    'Berukuran paling besar (15–35 cm) dan menyebabkan obstruksi usus',
+    'Telurnya berbentuk tong bersumbat dua dan tidak bermigrasi ke paru',
+    'Hanya menular jika memakan daging sapi yang dimasak kurang matang',
+    'Membutuhkan waktu 2–4 minggu sebagai telur di tanah sebelum menetas'
+  ],'Strongyloides stercoralis keluar bersama tinja dalam bentuk larva (bukan telur), memiliki siklus hidup bebas di tanah, serta mampu melakukan autoinfeksi menahun hingga hiperinfeksi pada imunokompromais.','',['4.12']],
+
+  [4,'Pemeriksaan penunjang dan obat pilihan utama untuk strongiloidiasis adalah…',[
+    'Larva pada tinja segar (kultur khusus); terapi ivermektin',
+    'Telur pada pemeriksaan tinja biasa; terapi mebendazol',
+    'Serologi IgM/IgG darah; terapi pirimetamin dan sulfadiazin',
+    'Apusan darah tepi; terapi siprofloksasin atau doksisiklin',
+    'Kultur dahak anaerob; terapi ceftazidime atau meropenem'
+  ],'Strongiloidiasis didiagnosis dengan menemukan larva pada tinja segar (kultur khusus) dan diterapi dengan ivermektin, berbeda dari tiga STH lain yang memakai albendazol/mebendazol.','',['4.13']],
+
+  [4,'Langkah pencegahan klinis paling krusial sebelum memulai kortikosteroid pada pasien tersebut adalah…',[
+    'Skrining strongiloidiasis untuk mencegah hiperinfeksi dan sepsis fatal',
+    'Pemberian profilaksis TIG untuk mencegah tetanus neonatorum',
+    'Vaksinasi ternak di sekitar rumah untuk mencegah spora antraks',
+    'Pemberian kotrimoksazol eradikasi untuk mencegah melioidosis',
+    'Pemeriksaan serologi IgG toksoplasma untuk mencegah prolaps rektum'
+  ],'Pada pasien dari daerah endemis yang akan menerima imunosupresi (seperti kortikosteroid), skrining Strongyloides stercoralis wajib dilakukan karena imunosupresi memicu sindrom hiperinfeksi dan sepsis yang dapat fatal.','Seorang pria dari daerah endemis kecacingan dengan riwayat sering bekerja tanpa alas kaki dan pernah mengalami ruam menjalar di kulit (larva currens) direncanakan mendapat terapi kortikosteroid jangka panjang.',['4.13']],
+
+  // === BAB 5: Bakteri dan Protozoa (17 soal) ===
+  [5,'Mekanisme patogenesis pada alur penularan tetanus setelah spora Clostridium tetani masuk ke luka kotor adalah…',[
+    'Tumbuh dalam kondisi anaerob lalu menghasilkan toksin tetanospasmin',
+    'Berkembang aerob di kulit lalu membentuk eschar hitam tanpa nyeri',
+    'Bermigrasi dari kulit ke paru lalu membentuk abses multiorgan berat',
+    'Menetas menjadi larva filariform lalu mengisap darah di usus halus',
+    'Membentuk kista jaringan di otak lalu memicu ensefalitis menahun'
+  ],'Spora Clostridium tetani dari tanah, debu, atau feses hewan masuk lewat luka tusuk/kotor/bakar atau tali pusat tidak bersih, tumbuh anaerob, dan menghasilkan tetanospasmin yang memicu kaku otot serta spasme.','',['5.01']],
+
+  [5,'Ciri bakteri dan manifestasi klinis klasik tetanus dengan masa inkubasi 3–21 hari adalah…',[
+    'Basil Gram positif anaerob berspora; trismus, risus sardonicus, opistotonus',
+    'Basil Gram negatif aerob; pneumonia berat, sepsis, abses multiorgan',
+    'Basil Gram positif aerob berspora; papul menjadi eschar hitam tanpa nyeri',
+    'Protozoa intraseluler; limfadenopati, hidrosefalus, dan korioretinitis',
+    'Nematoda kecil 2 mm; larva currens, diare kronis, dan sepsis hiperinfeksi'
+  ],'Clostridium tetani adalah basil Gram positif anaerob berspora yang tidak menular antarmanusia; setelah inkubasi 3–21 hari timbul trismus, risus sardonicus, kaku leher, spasme, opistotonus, hingga gagal napas.','',['5.02']],
+
+  [5,'Komponen tatalaksana kuratif tetanus yang tepat menurut bahan kuliah adalah…',[
+    'TIG, metronidazol, kontrol spasme, dan perawatan suportif (ICU bila berat)',
+    'Albendazol, suplementasi zat besi, dan skrining kortikosteroid berkala',
+    'Ceftazidime fase intensif dilanjutkan kotrimoksazol fase eradikasi',
+    'Pirimetamin dan sulfadiazin disertai pemantauan serologi IgM/IgG',
+    'Ivermektin dosis tunggal disertai penguburan bangkai oleh petugas'
+  ],'Terapi tetanus mencakup pemberian TIG (tetanus immune globulin), antibiotik metronidazol, kontrol spasme, dan perawatan suportif termasuk ICU bila berat.','',['5.03']],
+
+  [5,'Tindakan pencegahan langsung yang paling tepat untuk pasien luka tusuk kotor tersebut adalah…',[
+    'Pembersihan luka, lengkapi imunisasi Td, dan profilaksis TIG bila berisiko',
+    'Pemberian obat cacing albendazol dan edukasi memakai alas kaki saja',
+    'Pemberian siprofloksasin profilaksis dan pelaporan KLB zoonosis segera',
+    'Pemberian ivermektin oral untuk mencegah autoinfeksi pada luka kaki',
+    'Observasi di rumah saja karena tetanus hanya menular lewat tali pusat'
+  ],'Luka tusuk dalam yang terkontaminasi tanah berisiko tinggi tetanus; pencegahannya meliputi pembersihan luka, imunisasi DPT/Td lengkap, serta profilaksis TIG untuk luka berisiko.','Seorang petani datang ke IGD setelah telapak kakinya tertusuk paku berkarat di kandang sapi; luka tampak kotor dan pasien belum pernah mendapat booster tetanus dalam 15 tahun terakhir.',['5.03']],
+
+  [5,'Pada alur penularan antraks, bagaimana manusia tertular Bacillus anthracis dari lingkungan?',[
+    'Ternak herbivora tertular spora tanah, lalu manusia kontak hewan/produknya',
+    'Kucing mengeluarkan ookista di feses yang matang di tanah selama 1–5 hari',
+    'Spora masuk hanya lewat luka tusuk paku berkarat tanpa keterlibatan hewan',
+    'Larva filariform menetas dari tinja manusia lalu menembus kulit kaki',
+    'Menghirup aerosol air sawah saat hujan lebat tanpa kontak dengan ternak'
+  ],'Alur antraks dimulai saat ternak herbivora (sapi, kambing, domba) tertular spora dari tanah, lalu manusia kontak dengan hewan sakit atau produknya lewat kulit, saluran cerna, atau inhalasi.','',['5.04']],
+
+  [5,'Bentuk klinis antraks yang paling berat beserta gambaran khas antraks kulit adalah…',[
+    'Inhalasi paling berat (mirip flu lalu gagal napas); kulit berupa eschar hitam tanpa nyeri',
+    'Kulit paling berat (gagal napas cepat); cerna berupa ruam menjalar larva currens',
+    'Cerna paling berat (trismus dan opistotonus); kulit berupa vesikel sangat nyeri',
+    'Inhalasi paling berat (hidrosefalus); kulit berupa ground itch di sela jari kaki',
+    'Kulit paling berat (ensefalitis); cerna berupa prolaps rektum pada anak kecil'
+  ],'Bacillus anthracis (basil Gram positif berspora aerob, spora bertahan puluhan tahun) menimbulkan antraks kulit (papul → eschar hitam tanpa nyeri), cerna (nyeri perut, muntah, diare berdarah), dan inhalasi yang paling berat (mirip flu lalu gagal napas).','',['5.05']],
+
+  [5,'Pilihan antibiotik terapi antraks serta kewajiban kesehatan masyarakat yang menyertainya adalah…',[
+    'Siprofloksasin atau doksisiklin; wajib lapor ke dinas terkait (zoonosis)',
+    'Metronidazol dan TIG; tidak perlu dilaporkan karena tidak menular antarmanusia',
+    'Albendazol atau mebendazol; cukup diedukasi CTPS dan penggunaan jamban sehat',
+    'Ivermektin oral; wajib skrining sebelum pemberian terapi kortikosteroid',
+    'Pirimetamin dan sulfadiazin; cukup lakukan pemeriksaan serologi IgM/IgG'
+  ],'Antraks diterapi dengan antibiotik seperti siprofloksasin atau doksisiklin dan wajib dilaporkan ke dinas terkait sebagai penyakit zoonosis agar sumber penularan pada ternak segera dikendalikan.','',['5.06']],
+
+  [5,'Langkah pencegahan paling tepat yang harus segera diinstruksikan kepada warga dusun tersebut adalah…',[
+    'Larang menyembelih atau membuka bangkai; panggil petugas untuk mengubur dalam',
+    'Izinkan warga menyembelih cepat lalu membagikan dagingnya asalkan dicuci',
+    'Buang bangkai ke sungai terdekat agar tidak mencemari tanah pekarangan',
+    'Buka bangkai untuk memastikan penyebab kematian sebelum melapor ke dinas',
+    'Cukup berikan obat cacing massal kepada seluruh peternak di dusun tersebut'
+  ],'Untuk mencegah penyebaran spora antraks yang bertahan puluhan tahun di tanah, warga dilarang keras menyembelih atau membuka bangkai hewan mati mendadak; bangkai harus dikubur dalam oleh petugas, disertai vaksinasi ternak dan memasak daging matang.','Seekor sapi di daerah endemis antraks mati mendadak di kandang dengan perdarahan gelap dari hidung, dan beberapa warga berencana menyembelihnya agar tidak rugi.',['5.06']],
+
+  [5,'Tiga jalur masuk Burkholderia pseudomallei (penyebab melioidosis) ke tubuh manusia dari tanah dan air permukaan tropis adalah…',[
+    'Luka kulit terkontaminasi, inhalasi debu/aerosol saat hujan, dan tertelan air tercemar',
+    'Gigitan nyamuk malam, transfusi darah, dan kontak langsung antarmanusia',
+    'Konsumsi daging sapi sakit, spora tali pusat, dan kontak feses kucing',
+    'Telur tertelan dari sayur mentah, migrasi hati–paru, dan autoinfeksi usus',
+    'Hanya melalui gigitan hewan pengerat yang terinfeksi di gudang pangan'
+  ],'Burkholderia pseudomallei hidup di tanah dan air permukaan daerah tropis (endemik Asia Tenggara dan Australia utara) lalu masuk melalui luka kulit, inhalasi debu/aerosol saat hujan, atau tertelan air tercemar.','',['5.07']],
+
+  [5,'Ciri agen, masa inkubasi rata-rata, dan tiga faktor risiko utama melioidosis adalah…',[
+    'Basil Gram negatif; inkubasi rata-rata 9 hari (1–21 hari); diabetes, alkoholisme, PGK',
+    'Basil Gram positif anaerob; inkubasi 3–21 hari; luka tusuk dan persalinan tidak bersih',
+    'Basil Gram positif aerob; inkubasi puluhan tahun; menyembelih sapi mati mendadak',
+    'Protozoa intraseluler; inkubasi 1–5 hari; kehamilan dan membersihkan kotoran kucing',
+    'Nematoda usus; inkubasi 2–3 minggu; anak usia sekolah tanpa alas kaki di kebun'
+  ],'Melioidosis disebabkan basil Gram negatif Burkholderia pseudomallei dengan inkubasi rata-rata sekitar 9 hari (1–21 hari), terutama menyerang penderita diabetes, alkoholisme, dan penyakit ginjal kronis (PGK).','',['5.08']],
+
+  [5,'Regimen terapi dua fase yang baku untuk melioidosis adalah…',[
+    'Ceftazidime atau meropenem (intensif), dilanjutkan kotrimoksazol (eradikasi)',
+    'Siprofloksasin (intensif), dilanjutkan albendazol atau mebendazol (eradikasi)',
+    'Metronidazol dan TIG (intensif), dilanjutkan vaksinasi Td lengkap (eradikasi)',
+    'Ivermektin (intensif), dilanjutkan suplementasi zat besi oral (eradikasi)',
+    'Pirimetamin (intensif), dilanjutkan sulfadiazin dosis tunggal (eradikasi)'
+  ],'Melioidosis membutuhkan terapi dua tahap: ceftazidime atau meropenem pada fase intensif, kemudian dilanjutkan kotrimoksazol pada fase eradikasi untuk mencegah kekambuhan.','',['5.09']],
+
+  [5,'Penyakit tular tanah yang paling dicurigai dan edukasi pencegahan kerja yang tepat bagi petani tersebut adalah…',[
+    'Melioidosis; pakai alas kaki dan sarung tangan di sawah, rawat luka, hindari hujan lebat',
+    'Tetanus berat; hindari makan daging kurang matang dan vaksinasi ternak herbivora',
+    'Antraks inhalasi; hindari membersihkan kotak pasir kucing dan cuci sayur mentah',
+    'Strongiloidiasis; lakukan pemeriksaan serologi IgM/IgG sebelum bekerja di sawah',
+    'Trikuriasis berat; minum obat cacing berkala tanpa perlu merawat luka di kaki'
+  ],'Petani dengan diabetes yang mengalami luka terpapar tanah/air sawah saat musim hujan lalu jatuh dalam pneumonia dan sepsis sangat khas untuk melioidosis. Pencegahannya adalah alas kaki, sarung tangan, rawat luka, hindari kontak saat hujan lebat, dan minum air matang.','Seorang petani padi berusia 52 tahun dengan riwayat diabetes melitus memiliki luka gores di betis saat bekerja di sawah pada musim hujan lebat; 10 hari kemudian ia dirawat karena pneumonia berat dan sepsis.',['5.09']],
+
+  [5,'Hospes definitif Toxoplasma gondii dan lama pematangan ookista di tanah lembap hingga menjadi infektif adalah…',[
+    'Kucing sebagai hospes definitif; ookista matang di tanah dalam 1–5 hari',
+    'Sapi sebagai hospes definitif; spora matang di tanah dalam 2–3 minggu',
+    'Manusia sebagai hospes definitif; larva matang di tanah dalam 2–4 minggu',
+    'Kambing sebagai hospes definitif; ookista matang di tanah dalam 9–21 hari',
+    'Anjing sebagai hospes definitif; kista jaringan matang dalam puluhan tahun'
+  ],'Kucing adalah hospes definitif Toxoplasma gondii yang mengeluarkan ookista di feses; ookista matang di tanah dalam 1–5 hari dan dapat bertahan berbulan-bulan di tanah lembap.','',['5.10']],
+
+  [5,'Selain tertelan ookista dari tanah/sayur/air, dua jalur penularan lain toksoplasmosis serta komplikasi kongenital khasnya adalah…',[
+    'Daging kurang matang (kista jaringan) dan transplasental; hidrosefalus serta korioretinitis',
+    'Luka tusuk kotor dan inhalasi aerosol; trismus, opistotonus, serta gagal napas',
+    'Penetrasi kulit kaki dan autoinfeksi; anemia defisiensi besi serta larva currens',
+    'Kontak bangkai ternak dan inhalasi spora; eschar hitam serta diare berdarah',
+    'Luka di sawah dan air tercemar; pneumonia berat serta abses multiorgan'
+  ],'Toxoplasma gondii juga menular lewat daging kurang matang (kista jaringan) dan transplasental dari ibu hamil ke janin. Infeksi kongenital berisiko hidrosefalus dan korioretinitis, sedangkan pada imunokompromais menyebabkan ensefalitis.','',['5.11']],
+
+  [5,'Pemeriksaan diagnosis dan kombinasi terapi pada indikasi untuk toksoplasmosis adalah…',[
+    'Serologi (IgM/IgG); terapi pirimetamin dan sulfadiazin',
+    'Telur pada pemeriksaan tinja; terapi albendazol dan mebendazol',
+    'Larva pada tinja segar; terapi ivermektin dosis tunggal',
+    'Kultur pus anaerob; terapi ceftazidime dan kotrimoksazol',
+    'Pewarnaan Gram spora; terapi siprofloksasin dan doksisiklin'
+  ],'Toksoplasmosis didiagnosis melalui pemeriksaan serologi (IgM/IgG) dan pada indikasi diterapi dengan kombinasi pirimetamin serta sulfadiazin.','',['5.12']],
+
+  [5,'Edukasi pencegahan toksoplasmosis yang paling tepat diberikan kepada ibu hamil tersebut adalah…',[
+    'Hindari membersihkan kotoran kucing, CTPS setelah berkebun, cuci sayur, masak daging matang',
+    'Hentikan seluruh konsumsi daging seumur hidup dan berikan vaksinasi Td ulangan tiap bulan',
+    'Minum ivermektin profilaksis tiap trimester agar ookista tidak menembus kulit kaki',
+    'Ganti lantai kebun dengan tanah liat agar ookista tidak meresap ke dalam air tanah',
+    'Cukup memakai sarung tangan saat hujan lebat karena ookista hanya menular lewat aerosol'
+  ],'Ibu hamil dianjurkan menghindari membersihkan kotoran kucing, mencuci tangan pakai sabun setelah berkebun atau memegang kucing, mencuci sayur hingga bersih, dan memasak daging sampai matang sempurna.','Seorang ibu hamil trimester pertama gemar berkebun di pekarangan rumah, memelihara dua ekor kucing, dan sering mengonsumsi sate daging setengah matang.',['5.12']],
+
+  [5,'Pola umum yang merangkum rantai penularan kedelapan penyakit soil-borne disease adalah…',[
+    'Agen berasal dari tinja atau hewan, bertahan di tanah, lalu masuk lewat kulit atau mulut',
+    'Agen hanya berasal dari air hujan, mati di tanah kering, lalu masuk lewat gigitan serangga',
+    'Agen berasal dari manusia sakit, menular langsung lewat udara, tanpa bertahan di tanah',
+    'Agen hanya berupa cacing usus, bertahan di air sungai, lalu masuk lewat makanan kaleng',
+    'Agen berasal dari limbah B3 pabrik, bertahan di batuan dasar, lalu masuk lewat luka bakar'
+  ],'Ringkasan perbandingan delapan penyakit menegaskan pola umum: agen berasal dari tinja atau hewan, bertahan di tanah, lalu masuk ke tubuh manusia lewat kulit (luka atau menembus kulit) atau mulut (serta saluran napas pada antraks dan melioidosis).','',['5.13']]
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+</script>
+</body>
+</html>
