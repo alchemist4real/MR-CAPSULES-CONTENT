@@ -130,18 +130,19 @@ html, body {
   display: flex; justify-content: center;
 }
 .dock {
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 5px;
   background: var(--cream-2);
-  padding: 6px; border-radius: var(--r-pill);
-  width: min(380px, 92vw);
+  padding: 5px; border-radius: var(--r-pill);
+  width: min(480px, 94vw);
 }
 .dock-btn {
   border: 0; background: transparent; color: var(--ink2);
   font-family: var(--sans); font-weight: 800;
-  font-size: clamp(16px, 2.1vw, 19px);
-  padding: clamp(10px, 1.3dvh, 13px) 16px;
+  font-size: clamp(13.5px, 3.4vw, 18px);
+  padding: clamp(9px, 1.2dvh, 13px) clamp(8px, 1.8vw, 14px);
   border-radius: var(--r-pill); cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: clamp(5px, 1.2vw, 8px);
+  white-space: nowrap; min-width: 0;
   transition: 0.16s; width: 100%;
 }
 .dock-btn.active {
@@ -732,134 +733,356 @@ html, body {
   width: 100%; height: 100%;
 }
 
-/* Active Quiz: Desktop 2-column split (Q&A dominant ~71%, Frameless Mascot ~29%) */
+/* Active Quiz: Big Zoom-meeting bust mascot centered behind full-width readable text */
 .q-body {
-  display: grid;
-  grid-template-columns: minmax(0, 2.08fr) minmax(230px, 0.86fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "soal mascot"
-    "jawab mascot";
-  gap: clamp(10px, 1.5dvh, 16px) clamp(14px, 2vw, 24px);
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5dvh, 16px);
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .q-body > .kasus-card {
-  grid-area: soal;
-  min-height: 0;
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #1D3557;
+  border-color: #142640;
+  color: #FFFFFF;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+[data-theme="dark"] .q-body > .kasus-card {
+  background: #192B47;
+  border-color: #30496E;
+}
+.kasus-mascot-bg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(94%, 560px);
+  height: 96%;
+  z-index: 1;
+  opacity: 0.94;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+}
+.kasus-mascot-bg mascot-3d {
+  width: 100%;
+  height: 100%;
+}
+.kasus-scrim {
+  position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 90% at 50% 55%,
+    rgba(29, 53, 87, 0.50) 0%,
+    rgba(29, 53, 87, 0.68) 100%
+  );
+}
+[data-theme="dark"] .kasus-scrim {
+  background: radial-gradient(
+    ellipse 85% 90% at 50% 55%,
+    rgba(25, 43, 71, 0.54) 0%,
+    rgba(25, 43, 71, 0.72) 100%
+  );
+}
+.kasus-fg {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  padding: clamp(18px, 2.8dvh, 30px) clamp(20px, 3.4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 1.8dvh, 20px);
+  pointer-events: none;
+}
+.kasus-fg > * {
+  width: 100%;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.q-body > .kasus-card .kasus-scen {
+  color: #FFFFFF;
+  font-size: clamp(16px, 2.15vw, 21px);
+  line-height: 1.48;
+  text-shadow: 0 2px 12px rgba(10, 18, 32, 0.75);
+}
+.q-body > .kasus-card .kasus-scen strong {
+  color: #FFFFFF;
+}
+.q-body > .kasus-card .kasus-q {
+  color: var(--yellow);
+  font-size: clamp(19px, 2.65vw, 27px);
+  line-height: 1.28;
+  text-shadow: 0 2px 14px rgba(10, 18, 32, 0.85);
+}
+.q-body > .kasus-card .mini-tbl th {
+  background: rgba(255, 140, 59, 0.28);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.30);
+}
+.q-body > .kasus-card .mini-tbl td {
+  background: rgba(15, 29, 50, 0.90);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
 }
 .q-answers {
-  grid-area: jawab;
-  display: flex; flex-direction: column;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   position: relative;
   z-index: 3;
 }
-.q-mascot-panel {
-  grid-area: mascot;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  padding: 0;
+
+/* Result View: Full-bleed Hero Navy Card with Zoom-meeting bust mascot behind & balanced fill */
+.res-hero-card {
+  position: relative;
+  flex: 1 1 auto;
   min-height: 0;
-  position: relative;
-  background: transparent;
-  border: 0;
-  overflow: visible;
-  z-index: 1;
+  width: 100%;
+  background: #1D3557;
+  border-color: #142640;
+  color: #FFFFFF;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
 }
-/* Subtle Explicai-style curved backdrop dome anchored at the bottom of the desktop mascot column */
-.q-mascot-panel::before {
-  content: "";
+[data-theme="dark"] .res-hero-card {
+  background: #192B47;
+  border-color: #30496E;
+}
+.res-mascot-bg {
   position: absolute;
-  left: 6%; right: 6%; bottom: 0;
-  height: 54%;
-  background: var(--yellow-soft);
-  border-radius: 50% 50% 24px 24px / 64px 64px 24px 24px;
-  z-index: 0;
-  pointer-events: none;
-}
-.q-mascot-stage {
-  position: relative;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(94%, 600px);
+  height: 95%;
   z-index: 1;
+  opacity: 0.92;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+}
+.res-mascot-bg mascot-3d {
   width: 100%;
   height: 100%;
-  display: flex; align-items: flex-end; justify-content: center;
-  /* Ears & gestures breathe freely; bottom edge is pinned exactly at chest line */
-  clip-path: inset(-90px -50px 0px -50px);
 }
-.q-mascot-stage mascot-3d {
-  width: 100%; height: 100%;
+.res-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 88% at 50% 52%,
+    rgba(29, 53, 87, 0.48) 0%,
+    rgba(29, 53, 87, 0.72) 100%
+  );
 }
-
-/* Result View: Seamless frameless half-body beside score ring */
-.res-left {
-  overflow: visible;
+[data-theme="dark"] .res-scrim {
+  background: radial-gradient(
+    ellipse 85% 88% at 50% 52%,
+    rgba(25, 43, 71, 0.52) 0%,
+    rgba(25, 43, 71, 0.76) 100%
+  );
 }
-.res-hero-row {
-  display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.8vw, 18px);
+.res-fg {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
-  overflow: visible;
+  padding: clamp(20px, 3.6dvh, 38px) clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 2.4dvh, 26px);
+  pointer-events: none;
 }
-.res-mascot-stage {
-  width: clamp(130px, 19dvh, 178px);
-  height: clamp(142px, 21dvh, 196px);
+.res-center-block {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2dvh, 22px);
+  text-align: center;
+  pointer-events: auto;
+}
+.res-hero-card .ring {
+  width: clamp(142px, 23dvh, 206px);
+  height: clamp(142px, 23dvh, 206px);
+  background: conic-gradient(var(--yellow) calc(var(--pct, 0) * 1%), rgba(255, 255, 255, 0.18) 0);
+  box-shadow: 0 10px 30px rgba(10, 18, 32, 0.45);
+}
+.res-hero-card .ring-in {
+  background: #142640;
+  color: #FFFFFF;
+}
+.res-hero-card .ring-pct {
+  color: #FFFFFF;
+  font-size: clamp(32px, 5dvh, 46px);
+}
+.res-hero-card .ring-sub {
+  color: var(--yellow);
+  font-size: clamp(14px, 1.8dvh, 17px);
+}
+.res-hero-card .res-verdict {
+  color: #FFFFFF;
+  font-size: clamp(24px, 3.8vw, 40px);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgba(10, 18, 32, 0.85);
+}
+.res-bottom-block {
   flex: 0 0 auto;
-  overflow: visible;
-  display: flex; align-items: center; justify-content: center;
+  width: min(100%, 580px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6dvh, 16px);
+  pointer-events: auto;
 }
-.res-mascot-stage mascot-3d { width: 100%; height: 100%; }
+.res-hero-card .res-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 1.6vw, 16px);
+}
+.res-hero-card .stat-box {
+  background: rgba(15, 29, 50, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.20);
+  border-radius: 18px;
+  padding: clamp(10px, 1.6dvh, 16px);
+  text-align: center;
+}
+.res-hero-card .stat-v.ok { color: var(--yellow); }
+.res-hero-card .stat-v.bad { color: #FFFFFF; }
+.res-hero-card .stat-l { color: rgba(255, 255, 255, 0.78); }
+.res-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.4vw, 14px);
+}
+.res-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding: clamp(12px, 1.8dvh, 16px) 14px;
+}
+.res-btn-light {
+  background: #FFFFFF;
+  color: #161518;
+  border-color: #FFFFFF;
+}
+.res-btn-light:hover {
+  background: var(--cream);
+}
+.res-btn-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.res-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
 
-/* Mobile Layout: Half-body mascot peeks smoothly right between Soal & Jawaban */
+/* Mobile Layout: 50:50 Question vs Answers, laptop-style 3+2 big tiles */
 @media (max-width: 860px) {
   .q-body {
+    display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      "soal"
-      "mascot"
-      "jawab";
-    gap: 8px;
-    overflow-y: auto;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
   }
   .q-body > .kasus-card {
-    min-height: 118px;
-    padding: 12px 14px;
-    gap: 8px;
-  }
-  .q-mascot-panel {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: center;
-    height: clamp(136px, 21dvh, 176px);
-    min-height: 132px;
-    margin-bottom: -8px;
-    flex-shrink: 0;
-  }
-  .q-mascot-panel::before {
-    left: 50%; right: auto;
-    transform: translateX(-50%);
-    width: clamp(200px, 58vw, 280px);
-    height: 76%;
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  }
-  .q-mascot-stage {
-    width: clamp(195px, 56vw, 270px);
+    min-height: 0;
     height: 100%;
-    clip-path: inset(-60px -45px 0px -45px);
+  }
+  .kasus-mascot-bg {
+    width: min(96%, 360px);
+    height: 94%;
+    opacity: 0.88;
+  }
+  .kasus-fg {
+    padding: 14px 16px;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .q-answers {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
   .q-answers .opts-grid {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
   }
-  .q-answers .opt,
+  .q-answers .opt {
+    grid-column: span 2;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 10px 11px;
+    gap: 6px;
+    border-radius: 18px;
+  }
   .q-answers .opt:nth-child(4),
   .q-answers .opt:nth-child(5) {
-    grid-column: auto;
-    min-height: 46px;
-    padding: 8px 12px;
+    grid-column: span 3;
   }
-  .res-mascot-stage {
-    width: 110px; height: 122px;
+  .q-answers .opt .key {
+    width: 30px;
+    height: 30px;
+    font-size: 13.5px;
+  }
+  .q-answers .opt .otxt {
+    font-size: clamp(13.5px, 3.5vw, 17px);
+    line-height: 1.22;
+    word-break: break-word;
+  }
+  .q-answers .isian-wrap.show {
+    flex: 1 1 auto;
+    height: 100%;
+    justify-content: center;
+  }
+  .res-mascot-bg {
+    width: min(98%, 400px);
+    height: 92%;
+  }
+  .res-fg {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .res-hero-card .ring {
+    width: clamp(126px, 21dvh, 168px);
+    height: clamp(126px, 21dvh, 168px);
+  }
+  .res-actions {
+    gap: 8px;
   }
   .landing-arch {
     margin-top: clamp(14px, 2.8dvh, 30px);
@@ -869,6 +1092,562 @@ html, body {
     margin-top: calc(clamp(16px, 2.8dvh, 32px) * -1);
   }
 }
+
+/* ==================== STRICT NO-SCROLL & ANTI-OVERFLOW ==================== */
+html, body, .app, .stage, .view {
+  overflow: hidden !important;
+  max-width: 100vw;
+}
+.card, .m-card, .setup-card, .kasus-card, .res-hero-card {
+  overflow: hidden !important;
+}
+.kasus-fg {
+  overflow: hidden !important;
+}
+.m-card {
+  height: 100%;
+  min-height: 0;
+  gap: clamp(8px, 1.4dvh, 16px);
+  padding: clamp(14px, 2.2dvh, 26px) clamp(16px, 2.8vw, 32px);
+}
+.m-callouts {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.m-callouts .callout {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.m-callouts .callout-txt {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: clamp(12.5px, 1.45vw, 15.5px);
+  line-height: 1.38;
+}
+.formula-eq {
+  font-size: clamp(15px, 2.1vw, 23px);
+  overflow-wrap: anywhere;
+}
+.formula-sym {
+  font-size: clamp(12px, 1.35vw, 14.5px);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.setup-card {
+  height: 100%;
+  min-height: 0;
+  justify-content: space-between;
+  gap: clamp(8px, 1.4dvh, 16px);
+  padding: clamp(12px, 2dvh, 24px) clamp(14px, 2.5vw, 28px);
+}
+.setup-tile {
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(10px, 1.4dvh, 16px) clamp(12px, 1.8vw, 18px);
+}
+.pill-row {
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.q-body > .kasus-card .kasus-scen {
+  font-size: clamp(13.5px, 1.85vw, 19.5px);
+  line-height: 1.38;
+}
+.q-body > .kasus-card .kasus-q {
+  font-size: clamp(15.5px, 2.3vw, 24px);
+  line-height: 1.24;
+}
+.mini-tbl-wrap {
+  overflow: hidden;
+}
+.mini-tbl {
+  table-layout: fixed;
+  word-break: break-word;
+  font-size: clamp(11.5px, 1.35vw, 15px);
+}
+
+/* Filter bar inside Menu Modal */
+.picker-filter-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px clamp(16px, 2.6vw, 24px);
+  border-bottom: 1.5px solid var(--line);
+  background: var(--cream);
+}
+.picker-filter-bar .m-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: visible;
+}
+
+
+/* Desktop & Tablet Setup Bento Fill Polish */
+.setup-card {
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.08fr) auto;
+}
+.setup-tile {
+  justify-content: space-between;
+}
+#sScopePills {
+  flex: 1 1 auto;
+  align-content: stretch;
+  align-items: stretch;
+}
+#sScopePills .pill, #sScopePills .badge, #sScopePills .btn {
+  height: 100%;
+  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.setup-row3 .setup-tile .pill-row {
+  flex: 1 1 auto;
+  align-content: stretch;
+  align-items: stretch;
+}
+.setup-row3 > .setup-tile:nth-child(3) .pill-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.setup-row3 .setup-tile .pill {
+  height: 100%;
+  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* ==================== CALCULATOR VIEW ==================== */
+.calc-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.95fr);
+  gap: clamp(10px, 1.8vw, 20px);
+  overflow: hidden;
+}
+.calc-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5dvh, 14px);
+  padding: clamp(12px, 1.8dvh, 18px);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.calc-screen {
+  flex: 0 0 auto;
+  background: #1D3557;
+  border: 2px solid #142640;
+  border-radius: 18px;
+  padding: clamp(10px, 1.6dvh, 16px) clamp(14px, 2vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+[data-theme="dark"] .calc-screen {
+  background: #192B47;
+  border-color: #30496E;
+}
+.calc-screen-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+.calc-expr {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(12px, 1.4vw, 15px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calc-val {
+  font-size: clamp(26px, 4.4dvh, 42px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #FFFFFF;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.calc-hist-mob-btn {
+  display: none;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.calc-hist-mob-btn svg { width: 15px; height: 15px; stroke-width: 2.3; }
+.calc-mob-strip {
+  display: none;
+  gap: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.calc-mob-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 48%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.calc-pad {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1.1dvh, 10px);
+}
+.ck {
+  border: 2px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 16px;
+  font-size: clamp(16px, 2.3vw, 22px);
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  transition: transform 0.1s, background 0.12s, border-color 0.12s;
+  user-select: none;
+}
+.ck:hover { border-color: var(--ink); background: var(--yellow-soft); }
+.ck:active { transform: scale(0.96); }
+.ck.fn {
+  background: var(--cream-2);
+  font-size: clamp(13.5px, 1.7vw, 17px);
+}
+.ck.op {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: var(--blue);
+  font-size: clamp(19px, 2.6vw, 25px);
+}
+[data-theme="dark"] .ck.op {
+  color: var(--blue);
+}
+.ck.eq {
+  background: var(--yellow);
+  color: var(--ink-on-yellow);
+  border-color: var(--yellow-d);
+  font-size: clamp(20px, 2.8vw, 26px);
+}
+.ck.eq:hover { background: var(--yellow-d); border-color: var(--yellow-d); }
+
+.calc-hist-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.8dvh, 18px);
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.calc-hist-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calc-hist-title {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 900;
+  color: var(--ink);
+}
+.calc-hist-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.calc-hist-item {
+  width: 100%;
+  text-align: right;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.12s, background 0.12s;
+  flex-shrink: 0;
+}
+.calc-hist-item:hover {
+  border-color: var(--yellow);
+  background: var(--yellow-soft);
+}
+.calc-hist-e {
+  font-size: 12px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calc-hist-r {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.calc-hist-empty {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+  .calc-hist-panel {
+    display: none;
+  }
+  .calc-hist-mob-btn {
+    display: inline-flex;
+  }
+  .calc-mob-strip.has-items {
+    display: flex;
+  }
+  .calc-main {
+    padding: 10px;
+    gap: 8px;
+  }
+  .calc-screen {
+    padding: 10px 12px;
+  }
+  .calc-val {
+    font-size: clamp(24px, 4.2dvh, 34px);
+  }
+  .ck {
+    border-radius: 14px;
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+  .ck.fn {
+    font-size: clamp(12.5px, 3.4vw, 15px);
+  }
+  /* Setup Bento Fill on Mobile: 100% viewport fill, zero cramping, zero scroll */
+  .setup-card {
+    grid-template-rows: auto minmax(0, 1.05fr) minmax(0, 1.35fr) auto !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .setup-row3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 8px !important;
+  }
+  .setup-row3 > .setup-tile:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .setup-tile {
+    padding: 9px 11px !important;
+    border-radius: 16px;
+    gap: 6px !important;
+  }
+  .setup-row3 .setup-tile .pill-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .setup-row3 > .setup-tile:nth-child(3) .pill-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .setup-row3 .setup-tile .pill {
+    font-size: clamp(12px, 3.3vw, 14.5px);
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  #sScopePills {
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)) !important;
+    gap: 6px !important;
+    align-content: stretch;
+  }
+  #sScopePills .pill, #sScopePills .badge, #sScopePills .btn {
+    padding: 6px 6px !important;
+    font-size: clamp(11.5px, 3vw, 14px);
+    white-space: nowrap;
+  }
+  .sec-lbl {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .sec-lbl .seg button {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+  .mastery-num {
+    font-size: 18px;
+  }
+  .setup-cta {
+    padding-top: 6px;
+  }
+  #btnStartQuiz {
+    padding: 10px 24px !important;
+    font-size: 17px !important;
+  }
+  .tile-note {
+    display: none;
+  }
+  .m-card {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .m-callouts {
+    gap: 7px;
+  }
+  .m-callouts .callout {
+    padding: 9px 11px;
+  }
+  .m-callouts .callout-txt {
+    -webkit-line-clamp: 3;
+    font-size: 12.5px;
+  }
+  .formula-box {
+    padding: 10px 12px;
+  }
+  .kasus-fg {
+    padding: 12px 14px;
+    gap: 6px;
+  }
+  .q-body > .kasus-card .kasus-scen {
+    font-size: clamp(12.5px, 3.3vw, 15.5px);
+    line-height: 1.32;
+  }
+  .q-body > .kasus-card .kasus-q {
+    font-size: clamp(14.5px, 3.8vw, 18px);
+    line-height: 1.22;
+  }
+}
+
+
+/* Clickable Notes position/filter badge */
+.m-pos-btn {
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+  white-space: nowrap;
+}
+.m-pos-btn:hover {
+  border-color: var(--ink);
+  background: var(--yellow-soft);
+}
+
+/* Integrated Formulas Modal Filter Bar */
+.picker-filter-bar {
+  background: var(--card) !important;
+  padding: 10px clamp(16px, 2.6vw, 24px) 12px !important;
+  gap: 10px !important;
+}
+.picker-filter-bar .seg {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.picker-filter-bar .seg button {
+  width: 100%;
+  text-align: center;
+}
+.picker-filter-bar .m-filters:empty {
+  display: none;
+}
+.chk-item.is-current {
+  border-color: var(--yellow) !important;
+  background: var(--yellow-soft) !important;
+}
+
+/* Intuitive Scope All & Custom clean readout (no fake non-clickable badges) */
+.scope-summary-box {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(10px, 1.4dvh, 14px) clamp(14px, 2vw, 18px);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+}
+.scope-summary-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.scope-summary-main {
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 900;
+  color: var(--ink);
+}
+.scope-summary-sub {
+  font-size: clamp(11.5px, 1.3vw, 13.5px);
+  font-weight: 700;
+  color: var(--mute);
+}
+.scope-summary-btn {
+  flex: 0 0 auto;
+  width: auto !important;
+  height: auto !important;
+  padding: 8px 16px !important;
+  font-size: clamp(12.5px, 1.4vw, 14.5px) !important;
+}
+
 </style>
 </head>
 <body>
@@ -931,21 +1710,13 @@ html, body {
 
     <!-- ==================== VIEW 1: MATERI ==================== -->
     <section class="view" id="viewMateri" aria-label="Materi">
-      <div class="m-top">
-        <div class="seg" role="tablist" aria-label="Filter">
-          <button type="button" id="mModeK" class="active">Lectures</button>
-          <button type="button" id="mModeBab">Topics</button>
-        </div>
-        <div class="m-filters" id="mFilterRow"></div>
-      </div>
-
       <article class="card m-card" id="mCard">
         <div class="m-head">
           <div>
             <h1 class="m-title" id="mTitle">—</h1>
             <div class="m-meta" id="mMeta"></div>
           </div>
-          <div class="m-pos" id="mPos">1 / 44</div>
+          <button type="button" class="m-pos m-pos-btn" id="mPos" title="Browse & Filter Formulas">All · 1 / 44</button>
         </div>
 
         <div class="formula-box">
@@ -1004,6 +1775,7 @@ html, body {
               <button type="button" id="sScopeAll" class="active">All</button>
               <button type="button" id="sScopeK">Lectures</button>
               <button type="button" id="sScopeBab">Topics</button>
+              <button type="button" id="sScopeCustom">Custom</button>
             </div>
           </div>
           <div class="pill-row" id="sScopePills"></div>
@@ -1067,17 +1839,16 @@ html, body {
 
       <div class="q-body">
         <div class="card kasus-card">
-          <div class="kasus-scen" id="qScen">—</div>
-          <div class="mini-tbl-wrap" id="qTableWrap" style="display:none"></div>
-          <div class="kasus-q" id="qPrompt">—</div>
-        </div>
-
-        <aside class="q-mascot-panel" id="qMascotPanel" aria-label="Maskot Rocket Raccoon">
-          <div class="q-mascot-stage">
+          <div class="kasus-mascot-bg" id="qMascotPanel" aria-label="Maskot Rocket Raccoon">
             <mascot-3d id="quizMascot" state="thinking" outfit="classic" camera-mode="bust" fps="60" boil="true" outline="true" track-cursor="true" auto-spin="false"></mascot-3d>
           </div>
-
-        </aside>
+          <div class="kasus-scrim" aria-hidden="true"></div>
+          <div class="kasus-fg">
+            <div class="kasus-scen" id="qScen">—</div>
+            <div class="mini-tbl-wrap" id="qTableWrap" style="display:none"></div>
+            <div class="kasus-q" id="qPrompt">—</div>
+          </div>
+        </div>
 
         <div class="q-answers">
           <div class="opts-grid" id="qOpts"></div>
@@ -1100,47 +1871,97 @@ html, body {
 
     <!-- ==================== VIEW 4: RESULT ==================== -->
     <section class="view" id="viewResult" aria-label="Hasil">
-      <div class="res-grid">
-        <div class="card res-left">
-          <div class="res-hero-row">
+      <div class="card res-hero-card">
+        <div class="res-mascot-bg" aria-label="Maskot Rocket Raccoon">
+          <mascot-3d id="resultMascot" state="idle" outfit="classic" camera-mode="bust" fps="60" boil="true" outline="true" track-cursor="true" auto-spin="false"></mascot-3d>
+        </div>
+        <div class="res-scrim" aria-hidden="true"></div>
+        <div class="res-fg">
+          <div class="res-center-block">
             <div class="ring" id="resRing" style="--pct:0">
               <div class="ring-in">
                 <div class="ring-pct" id="resPct">0%</div>
                 <div class="ring-sub" id="resFrac">0 / 10</div>
               </div>
             </div>
-            <div class="res-mascot-stage">
-              <mascot-3d id="resultMascot" state="idle" outfit="classic" camera-mode="full" fps="60" boil="true" outline="true" track-cursor="true" auto-spin="false"></mascot-3d>
-            </div>
+            <div class="res-verdict" id="resVerdict">—</div>
           </div>
-          <div class="res-verdict" id="resVerdict">—</div>
-          <div class="res-stats">
-            <div class="stat-box"><div class="stat-v" style="color:var(--blue)" id="resOk">0</div><div class="stat-l">Right</div></div>
-            <div class="stat-box"><div class="stat-v" id="resBad">0</div><div class="stat-l">Wrong</div></div>
-          </div>
-          <div style="display:flex;gap:10px;width:100%">
-            <button type="button" class="btn" id="btnResSetup" style="flex:1">Setup</button>
-            <button type="button" class="btn btn-yellow" id="btnResAgain" style="flex:1">Again</button>
-          </div>
-        </div>
 
-        <div class="card res-right">
-          <div class="rev-head">
-            <strong style="font-family:var(--serif);font-size:clamp(18px,2.2vw,23px)">Review</strong>
-            <div class="m-nav">
-              <button type="button" class="btn btn-icon" id="revPrev" aria-label="Sebelumnya" style="width:40px;height:40px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <span class="m-pos" id="revPos">1 / 10</span>
-              <button type="button" class="btn btn-icon" id="revNext" aria-label="Berikutnya" style="width:40px;height:40px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
+          <div class="res-bottom-block">
+            <div class="res-stats">
+              <div class="stat-box"><div class="stat-v ok" id="resOk">0</div><div class="stat-l">Right</div></div>
+              <div class="stat-box"><div class="stat-v bad" id="resBad">0</div><div class="stat-l">Wrong</div></div>
+            </div>
+            <div class="res-actions">
+              <button type="button" class="btn res-btn-light" id="btnOpenReview">Review</button>
+              <button type="button" class="btn res-btn-ghost" id="btnResSetup">Setup</button>
+              <button type="button" class="btn btn-yellow" id="btnResAgain">Again</button>
             </div>
           </div>
-          <div class="rev-body" id="revBody"></div>
         </div>
       </div>
     </section>
+    <!-- ==================== VIEW 5: CALCULATOR ==================== -->
+    <section class="view" id="viewCalc" aria-label="Kalkulator">
+      <div class="calc-grid">
+        <div class="card calc-main">
+          <div class="calc-screen">
+            <div class="calc-screen-top">
+              <span class="calc-expr" id="calcExpr">&nbsp;</span>
+              <button type="button" class="calc-hist-mob-btn" id="btnCalcHistModal" title="History" aria-label="History">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              </button>
+            </div>
+            <div class="calc-val" id="calcVal">0</div>
+            <div class="calc-mob-strip" id="calcMobStrip"></div>
+          </div>
+          <div class="calc-pad" id="calcPad">
+            <button type="button" class="ck fn" data-k="C">C</button>
+            <button type="button" class="ck fn" data-k="BS" aria-label="Backspace">⌫</button>
+            <button type="button" class="ck fn" data-k="(">(</button>
+            <button type="button" class="ck fn" data-k=")">)</button>
+
+            <button type="button" class="ck" data-k="7">7</button>
+            <button type="button" class="ck" data-k="8">8</button>
+            <button type="button" class="ck" data-k="9">9</button>
+            <button type="button" class="ck op" data-k="/">÷</button>
+
+            <button type="button" class="ck" data-k="4">4</button>
+            <button type="button" class="ck" data-k="5">5</button>
+            <button type="button" class="ck" data-k="6">6</button>
+            <button type="button" class="ck op" data-k="*">×</button>
+
+            <button type="button" class="ck" data-k="1">1</button>
+            <button type="button" class="ck" data-k="2">2</button>
+            <button type="button" class="ck" data-k="3">3</button>
+            <button type="button" class="ck op" data-k="-">−</button>
+
+            <button type="button" class="ck" data-k="0">0</button>
+            <button type="button" class="ck" data-k=".">.</button>
+            <button type="button" class="ck fn" data-k="SQRT">√</button>
+            <button type="button" class="ck op" data-k="+">+</button>
+
+            <button type="button" class="ck fn" data-k="X100">×100</button>
+            <button type="button" class="ck fn" data-k="X1000">×1k</button>
+            <button type="button" class="ck fn" data-k="ANS">ANS</button>
+            <button type="button" class="ck eq" data-k="=">=</button>
+          </div>
+        </div>
+
+        <aside class="card calc-hist-panel" aria-label="Riwayat Operasi">
+          <div class="calc-hist-head">
+            <span class="calc-hist-title">History</span>
+            <button type="button" class="btn btn-icon" id="btnClearCalcHist" title="Clear History" aria-label="Clear History" style="width:36px;height:36px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </div>
+          <div class="calc-hist-list" id="calcHistList">
+            <div class="calc-hist-empty">No history yet</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
   </main>
 
   <!-- BOTTOM PILL NAVIGATION DOCK -->
@@ -1153,6 +1974,10 @@ html, body {
       <button class="dock-btn" id="tabLatihan" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         Quiz
+      </button>
+      <button class="dock-btn" id="tabCalc" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg>
+        Calc
       </button>
     </nav>
   </footer>
@@ -1210,6 +2035,14 @@ html, body {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
+    <div class="picker-filter-bar" id="pickerFilterBar">
+      <div class="seg" role="tablist" aria-label="Group & Filter">
+        <button type="button" id="mModeAll" class="active">All</button>
+        <button type="button" id="mModeK">Lectures</button>
+        <button type="button" id="mModeBab">Topics</button>
+      </div>
+      <div class="m-filters" id="mFilterRow"></div>
+    </div>
     <div class="modal-body" id="pickerBody"></div>
     <div class="modal-foot" id="pickerFoot">
       <div class="m-nav">
@@ -1220,6 +2053,46 @@ html, body {
     </div>
   </div>
 </div>
+
+<!-- ==================== MODAL: REVIEW HASIL ==================== -->
+<div class="overlay" id="reviewOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="reviewModalTitle">Review</div>
+      <div class="m-nav">
+        <button type="button" class="btn btn-icon" id="revPrev" aria-label="Sebelumnya" style="width:40px;height:40px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="m-pos" id="revPos">1 / 10</span>
+        <button type="button" class="btn btn-icon" id="revNext" aria-label="Berikutnya" style="width:40px;height:40px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon" id="btnCloseReview" aria-label="Tutup" style="width:40px;height:40px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body" id="revBody"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: RIWAYAT KALKULATOR ==================== -->
+<div class="overlay" id="calcHistOverlay" role="dialog" aria-modal="true" aria-labelledby="calcHistModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="calcHistModalTitle">History</div>
+      <div class="m-nav">
+        <button type="button" class="btn" id="btnClearCalcHistMob" style="padding:8px 14px;font-size:13px">Clear</button>
+        <button type="button" class="btn btn-icon" id="btnCloseCalcHist" aria-label="Tutup" style="width:40px;height:40px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body" id="calcHistModalBody"></div>
+  </div>
+</div>
+
+
 
 <script>
 // =========================================================================
@@ -3598,11 +4471,11 @@ const FORMULA_DETAILS = {
 
   const S = {
     tab: "materi",
-    mMode: "K",
+    mMode: "ALL",
     mFilter: "ALL",
     mIdx: 0,
     sScope: "ALL",
-    sSelK: new Set(KULIAH_LIST),
+    sSelK: new Set(KULIAH_LIST), sSelBab: new Set(BAB_LIST.map(b => b.id)),
     sSelIds: new Set(FORMULAS.map(f => f.id)),
     sAnswerMode: "pg",
     sMode: "latihan",
@@ -3627,12 +4500,15 @@ const FORMULA_DETAILS = {
 
   // ==================== VIEW SWITCHING ====================
   const showView = name => {
-    ["viewLanding", "viewMateri", "viewSetup", "viewQuiz", "viewResult"].forEach(v => $(v).classList.remove("active"));
+    ["viewLanding", "viewMateri", "viewSetup", "viewQuiz", "viewResult", "viewCalc"].forEach(v => $(v)?.classList.remove("active"));
     $(name).classList.add("active");
     $("appRoot").classList.toggle("is-landing", name === "viewLanding");
     $("tabMateri").classList.toggle("active", name === "viewMateri");
-    $("tabLatihan").classList.toggle("active", name !== "viewMateri" && name !== "viewLanding");
+    $("tabLatihan").classList.toggle("active", name === "viewSetup" || name === "viewQuiz" || name === "viewResult");
+    $("tabCalc").classList.toggle("active", name === "viewCalc");
     $("peekBar").classList.remove("show");
+    $("reviewOverlay")?.classList.remove("open");
+    $("calcHistOverlay")?.classList.remove("open");
     if (window.RocketDirector) window.RocketDirector.onViewChanged(name);
   };
 
@@ -3648,19 +4524,31 @@ const FORMULA_DETAILS = {
   $("btnLandingList").addEventListener("click", () => openPickerModal("jump"));
   $("btnLandingTheme").addEventListener("click", toggleTheme);
   $("tabMateri").addEventListener("click", () => { S.tab = "materi"; showView("viewMateri"); renderMateri(); });
-  $("tabLatihan").addEventListener("click", () => { S.tab = "latihan"; showView("viewSetup"); renderSetup(); });
+  $("tabLatihan").addEventListener("click", () => {
+    S.tab = "latihan";
+    if (S.quiz && !S.quiz.finished) { showView("viewQuiz"); }
+    else { showView("viewSetup"); renderSetup(); }
+  });
+  $("tabCalc").addEventListener("click", () => { S.tab = "calc"; showView("viewCalc"); });
   $("btnTheme").addEventListener("click", toggleTheme);
 
   // ==================== MATERI LOGIC ====================
   const getMateriList = () => {
-    if (S.mFilter === "ALL") return FORMULAS;
+    if (S.mMode === "ALL" || S.mFilter === "ALL") return FORMULAS;
     if (S.mMode === "K") return FORMULAS.filter(f => f.kuliah.includes(S.mFilter));
     return FORMULAS.filter(f => f.bag === Number(S.mFilter));
   };
 
   const renderMateriFilters = () => {
-    $("mModeK").classList.toggle("active", S.mMode === "K");
-    $("mModeBab").classList.toggle("active", S.mMode === "Bab");
+    $("mModeAll")?.classList.toggle("active", S.mMode === "ALL");
+    $("mModeK")?.classList.toggle("active", S.mMode === "K");
+    $("mModeBab")?.classList.toggle("active", S.mMode === "Bab");
+    const row = $("mFilterRow");
+    if (!row) return;
+    if (S.mMode === "ALL") {
+      row.innerHTML = "";
+      return;
+    }
     const items = S.mMode === "K"
       ? [{ id: "ALL", lbl: "All", cnt: FORMULAS.length }, ...KULIAH_LIST.map(k => ({
           id: k, lbl: k, cnt: FORMULAS.filter(f => f.kuliah.includes(k)).length
@@ -3668,11 +4556,16 @@ const FORMULA_DETAILS = {
       : [{ id: "ALL", lbl: "All", cnt: FORMULAS.length }, ...BAB_LIST.map(b => ({
           id: String(b.id), lbl: `Ch ${b.id}`, cnt: FORMULAS.filter(f => f.bag === b.id).length
         }))];
-    $("mFilterRow").innerHTML = items.map(it =>
+    row.innerHTML = items.map(it =>
       `<button type="button" class="pill ${S.mFilter === it.id ? "active" : ""}" data-mf="${it.id}">${esc(it.lbl)}<span class="cnt">${it.cnt}</span></button>`
     ).join("");
-    $("mFilterRow").querySelectorAll("[data-mf]").forEach(btn => {
-      btn.addEventListener("click", () => { S.mFilter = btn.dataset.mf; S.mIdx = 0; renderMateri(); });
+    row.querySelectorAll("[data-mf]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        S.mFilter = btn.dataset.mf;
+        S.mIdx = 0;
+        renderMateri();
+        if ($("pickerOverlay").classList.contains("open") && pickerMode === "jump") renderPickerList();
+      });
     });
   };
 
@@ -3683,7 +4576,10 @@ const FORMULA_DETAILS = {
     if (S.mIdx < 0) S.mIdx = list.length - 1;
     const f = list[S.mIdx];
     $("mTitle").textContent = f.nama;
-    $("mPos").textContent = `${S.mIdx + 1} / ${list.length}`;
+    const scopeTag = (S.mMode === "ALL" || S.mFilter === "ALL")
+      ? "All"
+      : (S.mMode === "K" ? S.mFilter : `Ch ${S.mFilter}`);
+    $("mPos").textContent = `${scopeTag} · ${S.mIdx + 1}/${list.length}`;
     const det = getDet(f);
     $("mRumus").textContent = f.rumus;
     $("mSimbol").textContent = det.simbol || "";
@@ -3697,8 +4593,17 @@ const FORMULA_DETAILS = {
     ].join("");
   };
 
-  $("mModeK").addEventListener("click", () => { S.mMode = "K"; S.mFilter = "ALL"; S.mIdx = 0; renderMateri(); });
-  $("mModeBab").addEventListener("click", () => { S.mMode = "Bab"; S.mFilter = "ALL"; S.mIdx = 0; renderMateri(); });
+  const setMateriMode = mode => {
+    S.mMode = mode;
+    S.mFilter = "ALL";
+    S.mIdx = 0;
+    renderMateri();
+    if ($("pickerOverlay").classList.contains("open") && pickerMode === "jump") renderPickerList();
+  };
+  $("mModeAll").addEventListener("click", () => setMateriMode("ALL"));
+  $("mModeK").addEventListener("click", () => setMateriMode("K"));
+  $("mModeBab").addEventListener("click", () => setMateriMode("Bab"));
+  $("mPos").addEventListener("click", () => openPickerModal("jump"));
   $("mPrev").addEventListener("click", () => { S.mIdx--; renderMateri(); });
   $("mNext").addEventListener("click", () => { S.mIdx++; renderMateri(); });
 
@@ -3736,30 +4641,63 @@ const FORMULA_DETAILS = {
 
   // Picker Modal (Daftar / Pilih Rumus)
   let pickerMode = "jump";
-  const openPickerModal = mode => {
-    pickerMode = mode;
-    $("pickerTitle").textContent = mode === "jump" ? "All 44 Formulas" : "Pick Stuff";
-    $("pickerFoot").style.display = mode === "select" ? "flex" : "none";
-    $("pickerBody").innerHTML = BAB_LIST.map(b => {
-      const items = FORMULAS.filter(f => f.bag === b.id);
-      return `<div class="picker-group">
-        <div class="picker-gtitle">${esc(b.nama)} (${items.length})</div>
-        <div class="picker-items">
-          ${items.map(f => mode === "jump"
-            ? `<button type="button" class="chk-item" data-jump="${f.id}" style="text-align:left;justify-content:space-between">
+  const renderPickerList = () => {
+    const mode = pickerMode;
+    const curList = getMateriList();
+    const curFormulaId = curList[S.mIdx]?.id || null;
+
+    if (mode === "jump") {
+      $("pickerTitle").textContent = `Formulas (${curList.length})`;
+      let groups = [];
+      if (S.mMode === "K") {
+        const ks = S.mFilter === "ALL" ? KULIAH_LIST : [S.mFilter];
+        groups = ks.map(k => ({
+          title: `Lecture ${k}`,
+          items: FORMULAS.filter(f => f.kuliah.includes(k))
+        })).filter(g => g.items.length > 0);
+      } else {
+        const poolSet = new Set(curList.map(f => f.id));
+        groups = BAB_LIST.map(b => ({
+          title: b.nama,
+          items: FORMULAS.filter(f => f.bag === b.id && poolSet.has(f.id))
+        })).filter(g => g.items.length > 0);
+      }
+      $("pickerBody").innerHTML = groups.map(g => `
+        <div class="picker-group">
+          <div class="picker-gtitle">${esc(g.title)} (${g.items.length})</div>
+          <div class="picker-items">
+            ${g.items.map(f => `
+              <button type="button" class="chk-item ${f.id === curFormulaId ? "is-current" : ""}" data-jump="${f.id}" style="text-align:left;justify-content:space-between">
                 <span>${esc(f.nama)}</span><span class="badge blue" style="font-size:11px">${f.kuliah.join(",")}</span>
-              </button>`
-            : `<label class="chk-item"><input type="checkbox" data-pick="${f.id}" ${S.sSelIds.has(f.id) ? "checked" : ""}><span>${esc(f.nama)}</span></label>`
-          ).join("")}
+              </button>
+            `).join("")}
+          </div>
         </div>
-      </div>`;
-    }).join("");
+      `).join("");
+    } else {
+      $("pickerTitle").textContent = `Custom Pick (${S.sSelIds.size})`;
+      $("pickerBody").innerHTML = BAB_LIST.map(b => {
+        const items = FORMULAS.filter(f => f.bag === b.id);
+        return `<div class="picker-group">
+          <div class="picker-gtitle">${esc(b.nama)} (${items.length})</div>
+          <div class="picker-items">
+            ${items.map(f => `<label class="chk-item"><input type="checkbox" data-pick="${f.id}" ${S.sSelIds.has(f.id) ? "checked" : ""}><span>${esc(f.nama)}</span></label>`).join("")}
+          </div>
+        </div>`;
+      }).join("");
+    }
 
     if (mode === "jump") {
       $("pickerBody").querySelectorAll("[data-jump]").forEach(btn => {
         btn.addEventListener("click", () => {
-          S.mFilter = "ALL";
-          S.mIdx = FORMULAS.findIndex(f => f.id === btn.dataset.jump);
+          const curList = getMateriList();
+          const foundIdx = curList.findIndex(f => f.id === btn.dataset.jump);
+          if (foundIdx >= 0) {
+            S.mIdx = foundIdx;
+          } else {
+            S.mFilter = "ALL";
+            S.mIdx = FORMULAS.findIndex(f => f.id === btn.dataset.jump);
+          }
           $("pickerOverlay").classList.remove("open");
           showView("viewMateri");
           renderMateri();
@@ -3770,9 +4708,18 @@ const FORMULA_DETAILS = {
         chk.addEventListener("change", () => {
           if (chk.checked) S.sSelIds.add(chk.dataset.pick);
           else S.sSelIds.delete(chk.dataset.pick);
+          $("pickerTitle").textContent = `Custom Pick (${S.sSelIds.size})`;
         });
       });
     }
+  };
+
+  const openPickerModal = mode => {
+    pickerMode = mode;
+    $("pickerFoot").style.display = mode === "select" ? "flex" : "none";
+    $("pickerFilterBar").style.display = mode === "jump" ? "flex" : "none";
+    if (mode === "jump") renderMateriFilters();
+    renderPickerList();
     $("pickerOverlay").classList.add("open");
   };
 
@@ -3798,6 +4745,7 @@ const FORMULA_DETAILS = {
   const getSetupPool = () => {
     if (S.sScope === "ALL") return FORMULAS;
     if (S.sScope === "K") return FORMULAS.filter(f => f.kuliah.some(k => S.sSelK.has(k)));
+    if (S.sScope === "BAB") return FORMULAS.filter(f => S.sSelBab.has(f.bag));
     return FORMULAS.filter(f => S.sSelIds.has(f.id));
   };
 
@@ -3810,10 +4758,17 @@ const FORMULA_DETAILS = {
     $("sScopeAll").classList.toggle("active", S.sScope === "ALL");
     $("sScopeK").classList.toggle("active", S.sScope === "K");
     $("sScopeBab").classList.toggle("active", S.sScope === "BAB");
+    $("sScopeCustom").classList.toggle("active", S.sScope === "CUSTOM");
 
     const pills = $("sScopePills");
     if (S.sScope === "ALL") {
-      pills.innerHTML = `<span class="badge blue">44 Formulas</span><span class="badge">7 Lectures</span><span class="badge">9 Topics</span>`;
+      pills.innerHTML = `
+        <div class="scope-summary-box">
+          <div class="scope-summary-txt">
+            <span class="scope-summary-main">All 44 Formulas Included</span>
+            <span class="scope-summary-sub">7 Lectures · 9 Topics ready to mix</span>
+          </div>
+        </div>`;
     } else if (S.sScope === "K") {
       pills.innerHTML = KULIAH_LIST.map(k => {
         const cnt = FORMULAS.filter(f => f.kuliah.includes(k)).length;
@@ -3826,20 +4781,27 @@ const FORMULA_DETAILS = {
           renderSetup();
         });
       });
-    } else {
+    } else if (S.sScope === "BAB") {
       pills.innerHTML = BAB_LIST.map(b => {
-        const bIds = FORMULAS.filter(f => f.bag === b.id).map(f => f.id);
-        const selCnt = bIds.filter(id => S.sSelIds.has(id)).length;
-        return `<button type="button" class="pill ${selCnt > 0 ? "active" : ""}" data-sb="${b.id}">Ch ${b.id}<span class="cnt">${selCnt}</span></button>`;
-      }).join("") + `<button type="button" class="btn btn-blue" id="btnOpenSpecific" style="padding:8px 16px;font-size:15px">Pick (${S.sSelIds.size})</button>`;
+        const cnt = FORMULAS.filter(f => f.bag === b.id).length;
+        return `<button type="button" class="pill ${S.sSelBab.has(b.id) ? "active" : ""}" data-sb="${b.id}">Ch ${b.id}<span class="cnt">${cnt}</span></button>`;
+      }).join("");
       pills.querySelectorAll("[data-sb]").forEach(b => {
         b.addEventListener("click", () => {
-          const bIds = FORMULAS.filter(f => f.bag === Number(b.dataset.sb)).map(f => f.id);
-          const allIn = bIds.every(id => S.sSelIds.has(id));
-          bIds.forEach(id => allIn ? S.sSelIds.delete(id) : S.sSelIds.add(id));
+          const bid = Number(b.dataset.sb);
+          if (S.sSelBab.has(bid)) S.sSelBab.delete(bid); else S.sSelBab.add(bid);
           renderSetup();
         });
       });
+    } else {
+      pills.innerHTML = `
+        <div class="scope-summary-box">
+          <div class="scope-summary-txt">
+            <span class="scope-summary-main">${S.sSelIds.size} / ${FORMULAS.length} Selected</span>
+            <span class="scope-summary-sub">Hand-pick exact formulas to drill</span>
+          </div>
+          <button type="button" class="btn btn-primary scope-summary-btn" id="btnOpenSpecific">Choose</button>
+        </div>`;
       $("btnOpenSpecific").addEventListener("click", () => openPickerModal("select"));
     }
 
@@ -3863,6 +4825,7 @@ const FORMULA_DETAILS = {
   $("sScopeAll").addEventListener("click", () => { S.sScope = "ALL"; renderSetup(); });
   $("sScopeK").addEventListener("click", () => { S.sScope = "K"; renderSetup(); });
   $("sScopeBab").addEventListener("click", () => { S.sScope = "BAB"; renderSetup(); });
+  $("sScopeCustom").addEventListener("click", () => { S.sScope = "CUSTOM"; renderSetup(); });
 
   $("sAnswerPills").querySelectorAll("[data-ans]").forEach(b => {
     b.addEventListener("click", () => {
@@ -3984,7 +4947,7 @@ const FORMULA_DETAILS = {
   const startQuiz = (pool, mode, target, answerMode = S.sAnswerMode) => {
     S.quiz = {
       pool, mode, target, answerMode, idx: 0, score: 0,
-      queue: U.shuf(pool), history: [], cur: null, answered: false
+      queue: U.shuf(pool), history: [], cur: null, answered: false, finished: false
     };
     showView("viewQuiz");
     if (window.RocketDirector) window.RocketDirector.onQuizStart(mode, answerMode);
@@ -4177,6 +5140,7 @@ const FORMULA_DETAILS = {
 
   // ==================== RESULT & REVIEW ====================
   const finishQuiz = () => {
+    if (S.quiz) S.quiz.finished = true;
     $("fbOverlay").classList.remove("open");
     $("peekBar").classList.remove("show");
     const q = S.quiz, total = q.history.length;
@@ -4223,9 +5187,21 @@ const FORMULA_DETAILS = {
     `;
   };
 
+  $("btnOpenReview").addEventListener("click", () => {
+    renderReview();
+    $("reviewOverlay").classList.add("open");
+  });
+  $("btnCloseReview").addEventListener("click", () => $("reviewOverlay").classList.remove("open"));
+  $("reviewOverlay").addEventListener("click", e => {
+    if (e.target.id === "reviewOverlay") $("reviewOverlay").classList.remove("open");
+  });
   $("revPrev").addEventListener("click", () => { S.revIdx--; renderReview(); });
   $("revNext").addEventListener("click", () => { S.revIdx++; renderReview(); });
-  $("btnResSetup").addEventListener("click", () => { showView("viewSetup"); renderSetup(); });
+  $("btnResSetup").addEventListener("click", () => {
+    $("reviewOverlay").classList.remove("open");
+    showView("viewSetup");
+    renderSetup();
+  });
   $("btnResAgain").addEventListener("click", () => {
     if (S.quiz) startQuiz(S.quiz.pool, S.quiz.mode, S.quiz.target, S.quiz.answerMode);
   });
@@ -4239,6 +5215,8 @@ const FORMULA_DETAILS = {
     if (k === "escape") {
       $("sampleOverlay").classList.remove("open");
       $("pickerOverlay").classList.remove("open");
+      $("reviewOverlay").classList.remove("open");
+      $("calcHistOverlay").classList.remove("open");
       return;
     }
     if ($("viewLanding").classList.contains("active")) {
@@ -4267,6 +5245,243 @@ const FORMULA_DETAILS = {
       else if (e.key === "ArrowLeft") $("revPrev").click();
     }
   });
+
+
+  // ==================== CALCULATOR ENGINE & HISTORY ====================
+  const CALC_HIST_KEY = "phm_calc_hist_v1";
+  const calc = {
+    expr: "",
+    display: "0",
+    lastAns: 0,
+    justEvaluated: false,
+    history: (() => {
+      try { return JSON.parse(localStorage.getItem(CALC_HIST_KEY) || "[]"); } catch (e) { return []; }
+    })()
+  };
+
+  const saveCalcHist = () => {
+    try { localStorage.setItem(CALC_HIST_KEY, JSON.stringify(calc.history.slice(0, 30))); } catch (e) {}
+  };
+
+  const fmtCalcNum = n => {
+    if (!Number.isFinite(n)) return "Error";
+    const abs = Math.abs(n);
+    if (abs !== 0 && (abs >= 1e11 || abs < 1e-6)) return n.toPrecision(7).replace(/\.?0+e/, "e");
+    const rounded = Math.round(n * 1e8) / 1e8;
+    return String(rounded);
+  };
+
+  const prettyExpr = s =>
+    String(s || "")
+      .replace(/\*/g, "×")
+      .replace(/\//g, "÷")
+      .replace(/-/g, "−");
+
+  const safeEvalCalc = raw => {
+    const cleaned = String(raw || "").replace(/[^0-9+\-*/().\s]/g, "").trim();
+    if (!cleaned) return NaN;
+    // Balance unclosed parentheses automatically
+    const opens = (cleaned.match(/\(/g) || []).length;
+    const closes = (cleaned.match(/\)/g) || []).length;
+    const balanced = cleaned + ")".repeat(Math.max(0, opens - closes));
+    const fn = new Function(`"use strict"; return (${balanced});`);
+    const val = fn();
+    return typeof val === "number" && Number.isFinite(val) ? val : NaN;
+  };
+
+  const renderCalc = () => {
+    $("calcExpr").textContent = calc.expr ? prettyExpr(calc.expr) : "\u00A0";
+    $("calcVal").textContent = calc.display;
+  };
+
+  const renderCalcHistory = () => {
+    const list = calc.history;
+    const makeHtml = (items, limit) => {
+      const slice = limit ? items.slice(0, limit) : items;
+      if (!slice.length) return `<div class="calc-hist-empty">No history yet</div>`;
+      return slice.map((h, i) => `
+        <button type="button" class="calc-hist-item" data-hi="${i}">
+          <span class="calc-hist-e">${esc(prettyExpr(h.expr))} =</span>
+          <span class="calc-hist-r">${esc(h.res)}</span>
+        </button>
+      `).join("");
+    };
+    const bindClicks = container => {
+      container.querySelectorAll("[data-hi]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = calc.history[Number(btn.dataset.hi)];
+          if (!item) return;
+          calc.expr = item.res;
+          calc.display = item.res;
+          calc.justEvaluated = true;
+          renderCalc();
+          $("calcHistOverlay")?.classList.remove("open");
+        });
+      });
+    };
+
+    const panelList = $("calcHistList");
+    if (panelList) {
+      panelList.innerHTML = makeHtml(list, 6);
+      bindClicks(panelList);
+    }
+    const mobBody = $("calcHistModalBody");
+    if (mobBody) {
+      mobBody.innerHTML = makeHtml(list, 30);
+      bindClicks(mobBody);
+    }
+    const strip = $("calcMobStrip");
+    if (strip) {
+      if (list.length) {
+        strip.classList.add("has-items");
+        strip.innerHTML = list.slice(0, 2).map((h, i) =>
+          `<button type="button" class="calc-mob-chip" data-hi="${i}">${esc(prettyExpr(h.expr))} = ${esc(h.res)}</button>`
+        ).join("");
+        bindClicks(strip);
+      } else {
+        strip.classList.remove("has-items");
+        strip.innerHTML = "";
+      }
+    }
+  };
+
+  const pressCalcKey = k => {
+    if (k === "C") {
+      calc.expr = "";
+      calc.display = "0";
+      calc.justEvaluated = false;
+      renderCalc();
+      return;
+    }
+    if (k === "BS") {
+      if (calc.justEvaluated) {
+        calc.expr = "";
+        calc.display = "0";
+        calc.justEvaluated = false;
+      } else {
+        calc.expr = calc.expr.slice(0, -1);
+        calc.display = calc.expr ? prettyExpr(calc.expr) : "0";
+      }
+      renderCalc();
+      return;
+    }
+    if (k === "ANS") {
+      const aStr = fmtCalcNum(calc.lastAns);
+      calc.expr = calc.justEvaluated ? aStr : calc.expr + aStr;
+      calc.display = prettyExpr(calc.expr);
+      calc.justEvaluated = false;
+      renderCalc();
+      return;
+    }
+    if (k === "SQRT") {
+      const src = calc.expr || calc.display;
+      const v = safeEvalCalc(src);
+      if (Number.isFinite(v) && v >= 0) {
+        const res = fmtCalcNum(Math.sqrt(v));
+        calc.history.unshift({ expr: `√(${src})`, res });
+        if (calc.history.length > 30) calc.history.pop();
+        saveCalcHist();
+        calc.lastAns = Number(res);
+        calc.expr = res;
+        calc.display = res;
+        calc.justEvaluated = true;
+        renderCalc();
+        renderCalcHistory();
+      } else {
+        calc.display = "Error";
+        calc.justEvaluated = true;
+        renderCalc();
+      }
+      return;
+    }
+    if (k === "X100" || k === "X1000") {
+      const mul = k === "X100" ? "*100" : "*1000";
+      const base = calc.expr || String(calc.lastAns || 0);
+      const exprToEval = `(${base})${mul}`;
+      const v = safeEvalCalc(exprToEval);
+      if (Number.isFinite(v)) {
+        const res = fmtCalcNum(v);
+        calc.history.unshift({ expr: exprToEval, res });
+        if (calc.history.length > 30) calc.history.pop();
+        saveCalcHist();
+        calc.lastAns = Number(res);
+        calc.expr = res;
+        calc.display = res;
+        calc.justEvaluated = true;
+        renderCalc();
+        renderCalcHistory();
+      }
+      return;
+    }
+    if (k === "=") {
+      if (!calc.expr) return;
+      const v = safeEvalCalc(calc.expr);
+      if (Number.isFinite(v)) {
+        const res = fmtCalcNum(v);
+        calc.history.unshift({ expr: calc.expr, res });
+        if (calc.history.length > 30) calc.history.pop();
+        saveCalcHist();
+        calc.lastAns = Number(res);
+        calc.display = res;
+        calc.expr = res;
+        calc.justEvaluated = true;
+        renderCalc();
+        renderCalcHistory();
+      } else {
+        calc.display = "Error";
+        calc.justEvaluated = true;
+        renderCalc();
+      }
+      return;
+    }
+
+    const isOp = ["+", "-", "*", "/"].includes(k);
+    if (calc.justEvaluated) {
+      if (isOp) {
+        calc.expr = String(calc.lastAns) + k;
+      } else {
+        calc.expr = k === "." ? "0." : k;
+      }
+      calc.justEvaluated = false;
+    } else {
+      if (isOp && !calc.expr) calc.expr = "0" + k;
+      else if (isOp && /[+\-*/]$/.test(calc.expr)) calc.expr = calc.expr.slice(0, -1) + k;
+      else calc.expr += k;
+    }
+    calc.display = prettyExpr(calc.expr);
+    renderCalc();
+  };
+
+  $("calcPad")?.querySelectorAll("[data-k]").forEach(btn => {
+    btn.addEventListener("click", () => pressCalcKey(btn.dataset.k));
+  });
+  const clearCalcHistory = () => {
+    calc.history = [];
+    saveCalcHist();
+    renderCalcHistory();
+  };
+  $("btnClearCalcHist")?.addEventListener("click", clearCalcHistory);
+  $("btnClearCalcHistMob")?.addEventListener("click", clearCalcHistory);
+  $("btnCalcHistModal")?.addEventListener("click", () => {
+    renderCalcHistory();
+    $("calcHistOverlay").classList.add("open");
+  });
+  $("btnCloseCalcHist")?.addEventListener("click", () => $("calcHistOverlay").classList.remove("open"));
+  $("calcHistOverlay")?.addEventListener("click", e => {
+    if (e.target.id === "calcHistOverlay") $("calcHistOverlay").classList.remove("open");
+  });
+
+  document.addEventListener("keydown", e => {
+    if (!$("viewCalc")?.classList.contains("active")) return;
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (/^[0-9+\-*/().]$/.test(e.key)) { e.preventDefault(); pressCalcKey(e.key); }
+    else if (e.key === "Enter" || e.key === "=") { e.preventDefault(); pressCalcKey("="); }
+    else if (e.key === "Backspace") { e.preventDefault(); pressCalcKey("BS"); }
+    else if (e.key === "Escape") { e.preventDefault(); pressCalcKey("C"); }
+  });
+
+  renderCalc();
+  renderCalcHistory();
 
   renderMateri();
   renderSetup();
