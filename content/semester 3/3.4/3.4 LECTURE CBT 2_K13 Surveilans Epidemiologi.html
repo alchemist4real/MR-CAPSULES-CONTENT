@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:210;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Vigilant? — Surveilans Epidemiologi</title>
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Vigilant?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Surveilans Epidemiologi · Blok 3.4 IKM/IKK · FK Unsoed</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Konsep Dasar</h2>
+<p class="def">Surveilans epidemiologi (Kemenkes RI: PMK No. 45/2014; KMK No. 1479/2003) adalah pengamatan yang <strong>sistematis dan terus-menerus</strong> terhadap data dan informasi kejadian penyakit atau masalah kesehatan beserta kondisi yang memengaruhinya, untuk <strong>mengarahkan tindakan pengendalian dan penanggulangan</strong> yang efektif dan efisien.</p>
+<p>Definisi CDC &amp; ATSDR: <em>the ongoing systematic collection, analysis, and interpretation of outcome-specific data for use in the planning, implementation, and evaluation of public health practice</em>. Sebuah sistem surveilans mencakup kapasitas fungsional untuk mengumpulkan dan menganalisis data, serta <strong>diseminasi informasi tepat waktu</strong> kepada pihak yang dapat melakukan pencegahan dan pengendalian yang efektif.</p>
+
+<h3>Kasus pemantik: Selasa pagi di Puskesmas</h3>
+<p>Dokter jaga mendapati anak-anak dari <strong>satu RW yang sama</strong> datang dengan diare cair akut selama 3 hari terakhir: <strong>2 kasus (hari 1) → 3 kasus (hari 2) → 4 kasus (hari 3)</strong>. Tidak ada yang melapor ke Dinas Kesehatan; semua hanya tercatat di buku register. Pertanyaannya: apakah ini KLB, siapa yang harus tahu dan secepat apa, serta sistem apa yang seharusnya membunyikan alarm? (Kasus fiktif untuk pembelajaran; diselesaikan di bab SKDR.)</p>
+
+<h3>Analogi dan elemen kunci</h3>
+<div class="tw"><table>
+<tr><th>Analogi</th><th>Padanan dalam surveilans</th></tr>
+<tr><td>CCTV kota</td><td>Pengumpulan data: mengamati terus-menerus, bukan sesaat</td></tr>
+<tr><td>Alarm kebakaran</td><td>Sinyal / ambang batas: berbunyi saat kasus melewati batas</td></tr>
+<tr><td>Pemadam</td><td>Tindakan / respons: alarm tanpa pemadam tak ada gunanya</td></tr>
+</table></div>
+<ul>
+<li><strong>Terus-menerus</strong>: inilah pembeda surveilans dari <strong>survei</strong> (sekali waktu).</li>
+<li><strong>Sistematik</strong>: terstandarisasi agar dapat dibandingkan.</li>
+<li>Pengumpulan data, analisis, interpretasi.</li>
+<li>Diseminasi informasi kepada siapa pun yang dapat melakukan pengendalian dan pencegahan efektif.</li>
+<li><strong>Berhubungan dengan tindakan (<em>information for action</em>)</strong>: dipakai untuk perencanaan, implementasi, dan evaluasi kegiatan kesehatan masyarakat.</li>
+</ul>
+
+<h3>Perjalanan singkat surveilans</h3>
+<div class="tw"><table>
+<tr><th>Tahun</th><th>Tonggak</th></tr>
+<tr><td>1854</td><td><strong>John Snow</strong> memetakan kasus kolera di London dan menemukan sumbernya (<em>Broad Street pump</em>) — cikal bakal surveilans berbasis lokasi/spasial.</td></tr>
+<tr><td>1950-an</td><td>CDC (USA) membangun sistem surveilans penyakit menular nasional pasca Perang Dunia II.</td></tr>
+<tr><td>1980</td><td>Surveilans global yang kuat mendukung deklarasi <strong>eradikasi cacar (smallpox)</strong> oleh WHO — bukti kekuatan surveilans lintas negara.</td></tr>
+<tr><td>2005</td><td><strong>International Health Regulations (IHR)</strong> memperluas cakupan surveilans dan kewajiban negara mendeteksi, menilai, dan merespons kejadian yang berpotensi berdampak global.</td></tr>
+<tr><td>2020–2022</td><td>Pandemi COVID-19 mempercepat surveilans digital (dashboard real-time), pelacakan kontak, dan surveilans genomik.</td></tr>
+<tr><td>2023–2026 dst.</td><td>Integrasi AI, big data, machine learning, dan pendekatan One Health.</td></tr>
+</table></div>
+<p>Evolusi pendekatan surveilans:</p>
+<ol class="flow">
+<li>Berbasis kasus &amp; lokasi<small>pemetaan manual, laporan kasus, investigasi lapangan</small></li>
+<li>Berbasis sistem &amp; laboratorium<small>pelaporan rutin, data agregat, laboratorium referensi</small></li>
+<li>Berbasis global &amp; terintegrasi<small>jejaring internasional, standar bersama, pertukaran informasi</small></li>
+<li>Berbasis digital &amp; real-time<small>mobile app, dashboard, pelacakan kontak digital</small></li>
+<li>Berbasis kecerdasan &amp; One Health<small>AI/ML, surveilans genomik, One Health</small></li>
+</ol>
+<p>Surveilans terus berevolusi mengikuti teknologi dan ancaman baru, tetapi tujuannya tetap: <strong>data menjadi aksi</strong>. Dampaknya: deteksi dini dan respons cepat, keputusan berbasis bukti, pencegahan wabah dan pengendalian penyakit yang lebih efektif, serta perlindungan kesehatan masyarakat dan ketahanan sistem kesehatan.</p>
+
+<h3>Siklus surveilans: dari data ke aksi</h3>
+<div class="tw"><table>
+<tr><th>Langkah</th><th>Contoh pada kasus diare</th></tr>
+<tr><td>1. Pengumpulan data</td><td>Register puskesmas: 9 kasus diare, 1 RW</td></tr>
+<tr><td>2. Pengolahan</td><td>Tabulasi per hari, RT, usia</td></tr>
+<tr><td>3. Analisis</td><td>Kasus naik 3 hari berturut-turut</td></tr>
+<tr><td>4. Interpretasi</td><td>Memenuhi kriteria KLB? Ada sumber bersama?</td></tr>
+<tr><td>5. Diseminasi</td><td>Lapor Dinkes, umpan balik ke Puskesmas</td></tr>
+<tr><td>6. Tindakan</td><td>Penyelidikan &amp; perbaikan sanitasi</td></tr>
+</table></div>
+<p>Hasil tindakan dipantau lagi sehingga siklus berulang: inilah <strong><em>surveillance for action</em></strong>. Informasi harus sampai ke pihak yang bertindak (diseminasi → tindakan); surveilans tidak sekadar mencatat untuk arsip.</p>
+
+<h3>Enam tujuan surveilans</h3>
+<div class="tw"><table>
+<tr><th>Tujuan</th><th>Isi</th></tr>
+<tr><td>Deteksi dini</td><td>Mengenali KLB atau perubahan pola penyakit sesegera mungkin</td></tr>
+<tr><td>Memantau tren</td><td>Menggambarkan besaran, distribusi, dan faktor risiko</td></tr>
+<tr><td>Dasar kebijakan</td><td>Bukti untuk perencanaan, prioritas, dan evaluasi program</td></tr>
+<tr><td>Respons &amp; aksi</td><td>Mengarahkan pengendalian dan alokasi sumber daya</td></tr>
+<tr><td>Evaluasi intervensi</td><td>Menilai efektivitas program pencegahan &amp; pengendalian</td></tr>
+<tr><td>Kewaspadaan global</td><td>Mendukung pelaporan lintas wilayah/negara (IHR, <em>Global Outbreak Alert and Response Network</em> = GOARN)</td></tr>
+</table></div>
+
+<h3>Dari mana data berasal?</h3>
+<div class="tw"><table>
+<tr><th>Sumber</th><th>Contoh</th></tr>
+<tr><td>Fasyankes</td><td>Laporan kasus Puskesmas, RS, klinik</td></tr>
+<tr><td>Laboratorium</td><td>Konfirmasi etiologi &amp; resistensi</td></tr>
+<tr><td>Registrasi vital</td><td>Kelahiran, kematian, sebab kematian</td></tr>
+<tr><td>Sentinel &amp; survei</td><td>Laporan sentinel, survei populasi/komunitas</td></tr>
+<tr><td>Media digital</td><td>Pencarian internet, media sosial, mobilitas</td></tr>
+<tr><td>Laporan masyarakat</td><td>Rumor &amp; investigasi KLB (<em>event-based</em>)</td></tr>
+<tr><td>Hewan &amp; lingkungan</td><td>Pendekatan One Health</td></tr>
+<tr><td>Data program</td><td>Imunisasi, farmasi, distribusi obat</td></tr>
+</table></div>
+<p class="awas">Pesan WhatsApp warga ("banyak anak sakit di satu desa") tidak boleh diabaikan karena informal: itu <strong>sinyal event-based yang perlu diverifikasi</strong>. Verifikasilah yang menentukan kebenarannya.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Jenis Surveilans</h2>
+<h3>Pasif vs aktif</h3>
+<p class="def"><strong>Surveilans pasif</strong>: fasyankes melapor rutin ke jenjang di atasnya (contoh: laporan mingguan/bulanan penyakit menular). <strong>Surveilans aktif</strong>: petugas mendatangi sumber data secara proaktif (contoh: surveilans AFP, penyelidikan KLB).</p>
+<div class="tw"><table>
+<tr><th>Karakteristik (gambaran umum)</th><th>Pasif</th><th>Aktif</th></tr>
+<tr><td>Biaya</td><td>Rendah</td><td>Tinggi</td></tr>
+<tr><td>Kelengkapan data</td><td>Rendah</td><td>Tinggi</td></tr>
+<tr><td>Ketepatan waktu</td><td>Rendah</td><td>Tinggi</td></tr>
+<tr><td>Cakupan luas</td><td>Tinggi</td><td>Sedang</td></tr>
+</table></div>
+<p class="klinis">Laporan rutin mingguan penyakit prioritas dari semua puskesmas = <strong>pasif</strong> (inilah basis SKDR). Dinkes menelepon puskesmas satu per satu setiap hari saat dugaan KLB difteri = <strong>aktif</strong>. Sepuluh RS terpilih memantau <em>influenza-like illness</em> sepanjang tahun = <strong>sentinel</strong>.</p>
+
+<h3>Enam pendekatan lainnya</h3>
+<div class="tw"><table>
+<tr><th>Pendekatan</th><th>Kata kunci</th><th>Penjelasan</th></tr>
+<tr><td>Sentinel</td><td>Lokasi terpilih</td><td>Fasilitas representatif untuk pemantauan mendalam (mis. ILI, HIV)</td></tr>
+<tr><td>Sindromik</td><td>Gejala, bukan diagnosis</td><td>Memantau kumpulan gejala sebelum diagnosis pasti</td></tr>
+<tr><td>Berbasis populasi</td><td>Estimasi beban</td><td>Sampel/registri populasi untuk estimasi yang akurat</td></tr>
+<tr><td>Berbasis kejadian</td><td>Sinyal informal</td><td>Laporan masyarakat, media, dan sumber informal</td></tr>
+<tr><td>Berbasis laboratorium</td><td>Konfirmasi patogen</td><td>Bergantung pada karakterisasi di lab rujukan</td></tr>
+<tr><td>Genomik</td><td>Urutan genom</td><td>Memantau mutasi, varian, dan penularan molekuler</td></tr>
+</table></div>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Regulasi &amp; KLB</h2>
+<p class="def"><strong>Kejadian Luar Biasa (KLB)</strong> adalah timbulnya atau meningkatnya kesakitan dan/atau kematian yang <strong>bermakna secara epidemiologi</strong> pada suatu daerah dan waktu tertentu, yang dapat menjurus ke <strong>wabah</strong>.</p>
+
+<h3>Kerangka regulasi di Indonesia</h3>
+<div class="tw"><table>
+<tr><th>Tahun</th><th>Regulasi</th><th>Isi</th></tr>
+<tr><td>2003</td><td>KMK 1479/2003</td><td>Sistem surveilans epidemiologi penyakit menular &amp; tidak menular terpadu</td></tr>
+<tr><td>2004</td><td>KMK 949/2004</td><td>Pedoman Sistem Kewaspadaan Dini KLB (SKD-KLB)</td></tr>
+<tr><td>2010</td><td>Permenkes 1501/2010</td><td>Jenis penyakit menular tertentu yang dapat menimbulkan wabah &amp; upaya penanggulangannya (Pasal 6: kriteria KLB)</td></tr>
+<tr><td>2014</td><td>Permenkes 45/2014</td><td>Penyelenggaraan Surveilans Kesehatan — <strong>payung hukum utama</strong></td></tr>
+<tr><td>2023</td><td>Pedoman Algoritma Respons SKDR</td><td>Pembaruan algoritma respons SKDR</td></tr>
+</table></div>
+
+<h3>Kapan disebut KLB?</h3>
+<div class="tw"><table>
+<tr><th>Kriteria</th><th>Penjelasan</th></tr>
+<tr><td>Penyakit baru muncul</td><td>Penyakit menular tertentu yang sebelumnya tidak ada / tidak dikenal di daerah itu</td></tr>
+<tr><td>Naik 3 periode berturut</td><td>Peningkatan kesakitan terus-menerus selama 3 kurun waktu (jam/hari/minggu)</td></tr>
+<tr><td>Naik ≥2 kali lipat</td><td>Peningkatan kejadian dua kali atau lebih dibanding periode sebelumnya</td></tr>
+</table></div>
+<p>Ada kriteria lain, misalnya terhadap rata-rata bulanan dan CFR (sumber: Permenkes 1501/2010 Pasal 6).</p>
+<p class="klinis">Kasus pemantik: diare 2 → 3 → 4 kasus pada 3 hari berturut-turut di satu RW sudah memenuhi pola "naik 3 periode berturut" — sinyal yang wajib dilaporkan, bukan sekadar dicatat di register.</p>
+
+<h3>Alur pelaporan berjenjang</h3>
+<ol class="flow">
+<li>Fasyankes<small>Puskesmas / RS / Klinik</small></li>
+<li>Dinkes Kabupaten/Kota</li>
+<li>Dinkes Provinsi</li>
+<li>Kemenkes RI</li>
+<li>WHO / IHR<small>jejaring global</small></li>
+</ol>
+<p>Data mengalir <strong>naik</strong>; umpan balik dan kebijakan mengalir <strong>turun</strong>.</p>
+
+<h3>Peran dokter: sensor pertama sistem</h3>
+<div class="tw"><table>
+<tr><th>Langkah</th><th>Isi</th></tr>
+<tr><td>1. Curiga</td><td>Kenali pola tak biasa atau klaster kasus</td></tr>
+<tr><td>2. Catat</td><td>Lengkap dan akurat: identitas, onset, alamat</td></tr>
+<tr><td>3. Lapor</td><td>Segera ke jenjang di atasnya</td></tr>
+<tr><td>4. Konfirmasi</td><td>Spesimen / rujuk laboratorium</td></tr>
+<tr><td>5. Tindak</td><td>Tata laksana, edukasi, dukung penyelidikan</td></tr>
+</table></div>
+<p class="awas">Dokter di garis depan adalah sensor pertama: tanpa pelaporan dokter, sistem secanggih apa pun tidak punya data.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>SKDR</h2>
+<p class="def"><strong>SKDR (Sistem Kewaspadaan Dini dan Respons)</strong> adalah sistem surveilans berbasis sindrom yang memungkinkan deteksi dini, penilaian risiko, dan respons cepat terhadap KLB dan kejadian kesehatan masyarakat.</p>
+
+<h3>Alarm dini mingguan</h3>
+<ul>
+<li><strong>24 penyakit prioritas</strong> dipantau setiap minggu.</li>
+<li>Ilustrasi: kasus diare mingguan berkisar 4–8 kasus (minggu 1–8), di bawah garis ambang batas (±11). Pada <strong>minggu 9</strong> kasus melonjak ke 15 (lalu 21 di minggu 10) dan <strong>melewati ambang</strong> → sinyal <em>alert</em> otomatis muncul.</li>
+<li>Alert diikuti <strong>verifikasi &amp; respons</strong>: cek rumor, penyelidikan epidemiologi, tindak lanjut.</li>
+<li>Penyakit potensial KLB yang dipantau antara lain diare akut, ISPA, campak, DBD, malaria.</li>
+</ul>
+
+<h3>Dengan SKDR vs tanpa SKDR</h3>
+<div class="tw"><table>
+<tr><th>Aspek</th><th>Dengan SKDR</th><th>Tanpa SKDR</th></tr>
+<tr><td>Pendekatan</td><td>Berbasis sindrom, real-time, proaktif</td><td>Berbasis kasus, periodik, reaktif</td></tr>
+<tr><td>Kecepatan deteksi</td><td>Cepat (jam–hari)</td><td>Lambat (hari–minggu)</td></tr>
+<tr><td>Kelengkapan data</td><td>Tinggi dan terstandar</td><td>Rendah dan tidak konsisten</td></tr>
+<tr><td>Koordinasi</td><td>Terintegrasi lintas sektor &amp; wilayah</td><td>Minim koordinasi</td></tr>
+<tr><td>Dampak</td><td>KLB terkendali, beban penyakit menurun</td><td>KLB meluas, beban penyakit meningkat</td></tr>
+</table></div>
+<p>Alur dengan SKDR: fasyankes → input data sindrom → <strong>analisis otomatis &amp; peringatan dini</strong> → verifikasi &amp; penilaian risiko → respons cepat &amp; tindakan pengendalian → evaluasi &amp; umpan balik. Alur tanpa SKDR: fasyankes → pencatatan manual → pelaporan berkala → analisis lambat → tindakan terlambat → dampak meluas. Ambang batas otomatis mempercepat deteksi sinyal (hasil yang diharapkan: deteksi KLB dari hitungan hari menjadi jam), dan respons yang lebih cepat membatasi penyebaran.</p>
+
+<h3>Cara kerja SKDR (ilustrasi deteksi dini KLB)</h3>
+<div class="tw"><table>
+<tr><th>Tahap</th><th>Isi</th></tr>
+<tr><td>1. Pengumpulan data</td><td>Petugas melaporkan kasus penyakit potensial KLB setiap hari melalui aplikasi/web SKDR</td></tr>
+<tr><td>2. Transmisi data</td><td>Data dikirim otomatis ke server SKDR (Kemenkes &amp; Dinkes Prov/Kab/Kota), dapat dipantau berjenjang</td></tr>
+<tr><td>3. Analisis &amp; deteksi dini</td><td>Algoritme <em>time series, threshold, aberration</em> mendeteksi peningkatan tidak wajar (alert)</td></tr>
+<tr><td>4. Verifikasi cepat</td><td>Petugas epidemiologi verifikasi lapangan &amp; konfirmasi kasus <strong>dalam ≤24 jam</strong>; pastikan adanya KLB dan besaran masalah</td></tr>
+<tr><td>5. Peringatan &amp; komunikasi risiko</td><td>Berjenjang: Puskesmas – Dinkes Kab/Kota – Dinkes Prov – Kemenkes</td></tr>
+<tr><td>6. Respons cepat</td><td>Investigasi, penanganan kasus, imunisasi, promosi kesehatan, pengendalian faktor risiko, pemantauan</td></tr>
+</table></div>
+<p class="klinis">Skenario KLB diare akut di Kabupaten X: 25 Puskesmas mengirim data harian lewat SKDR; pada <strong>hari ke-7</strong> sistem memberi alert otomatis; tim verifikasi ≤24 jam (konfirmasi kasus, wawancara, sampel bila perlu, identifikasi faktor risiko) dan menyatakan KLB di 2 kecamatan. Respons: tata laksana kasus, pengendalian lingkungan (WASH), KIE &amp; promosi kesehatan, surveilans aktif, pemantauan harian.</p>
+<div class="tw"><table>
+<tr><th>Indikator (ilustrasi)</th><th>Dengan SKDR</th><th>Tanpa SKDR</th><th>Selisih</th></tr>
+<tr><td>Waktu deteksi KLB</td><td>2–3 hari</td><td>10–14 hari</td><td>7–11 hari lebih cepat</td></tr>
+<tr><td>Total kasus selama KLB</td><td>320</td><td>1.250</td><td>74% lebih sedikit</td></tr>
+<tr><td>Lama KLB hingga terkendali</td><td>14 hari</td><td>45 hari</td><td>31 hari lebih cepat</td></tr>
+</table></div>
+<p>Fitur utama SKDR: pelaporan harian real-time dari fasyankes, analisis otomatis &amp; alert dini, dashboard &amp; pemetaan kasus, verifikasi cepat &amp; tindak lanjut, komunikasi risiko berjenjang, monitoring &amp; evaluasi berkelanjutan.</p>
+
+<h3>Menyelesaikan kasus Puskesmas</h3>
+<div class="tw"><table>
+<tr><th>Langkah</th><th>Isi</th><th>Konsep</th></tr>
+<tr><td>1. Sinyal muncul</td><td>Kasus diare melewati ambang SKDR</td><td>SKDR &amp; ambang batas</td></tr>
+<tr><td>2. Verifikasi</td><td>Dinkes memverifikasi rumor &amp; kebenaran sinyal</td><td>Surveilans aktif</td></tr>
+<tr><td>3. Penyelidikan epidemiologi</td><td>Identifikasi kasus, sumber penularan, faktor risiko</td><td>Orang · tempat · waktu</td></tr>
+<tr><td>4. Respons &amp; pengendalian</td><td>PHBS, sanitasi, logistik kesehatan</td><td><em>Surveillance for action</em></td></tr>
+<tr><td>5. Pelaporan &amp; evaluasi</td><td>Lapor berjenjang, evaluasi untuk kesiapsiagaan</td><td>Atribut sistem</td></tr>
+</table></div>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Kerangka IHR</h2>
+<p class="def">IHR (2005) bertujuan mencegah, melindungi, mengendalikan, dan memberikan respons kesehatan masyarakat secara cepat terhadap risiko yang dapat menyebar secara internasional. Sistem surveilansnya diarahkan untuk deteksi dini kejadian yang berpotensi menjadi <strong>PHEIC</strong> (<em>Public Health Emergency of International Concern</em>).</p>
+<p>Tujuan sistem surveilans IHR: deteksi dini kejadian berpotensi PHEIC; penilaian &amp; pemantauan risiko berkelanjutan; notifikasi tepat waktu dan berbagi informasi secara transparan ke WHO; respons cepat dan terkoordinasi nasional &amp; global; meminimalkan dampak kesehatan, sosial, ekonomi; memperkuat <strong>kapasitas inti</strong> (Annex 1A). Dasar hukum: IHR (2005) edisi ke-3 (2022) dan WHO Monitoring and Evaluation Framework for IHR (2022). Pelaporan nasional terhubung ke jejaring global (WHO), sehingga setiap negara perlu kapasitas mendeteksi dan merespons.</p>
+
+<h3>Siklus sistem surveilans IHR</h3>
+<ol class="flow">
+<li>Sumber data → Deteksi<small>multi-sumber terpadu; identifikasi sinyal/kejadian</small></li>
+<li>Verifikasi<small>validasi kejadian, konfirmasi, penilaian awal</small></li>
+<li>Penilaian risiko<small>potensi dampak &amp; penyebaran</small></li>
+<li>Notifikasi<small>≤24 jam ke National IHR Focal Point dan WHO</small></li>
+<li>Respons<small>tindakan segera, koordinasi &amp; komunikasi risiko</small></li>
+</ol>
+<p>Mekanisme notifikasi: fasilitas/unit surveilans → <strong>National IHR Focal Point (24/7)</strong> → <strong>WHO IHR Contact Point (24/7)</strong> → negara anggota lain (jika relevan). Batas waktu notifikasi ke WHO: <strong>≤24 jam sejak penilaian awal</strong>.</p>
+
+<h3>Sumber data, prinsip, dan kapasitas inti</h3>
+<div class="tw"><table>
+<tr><th>Komponen</th><th>Isi</th></tr>
+<tr><td>Sumber data terintegrasi</td><td>Fasilitas kesehatan (RS, Puskesmas, lab); masyarakat (komunitas, sekolah, tempat kerja); laboratorium; <em>event-based surveillance</em>/EWARS (media, hotline); zoonosis &amp; kesehatan hewan; lingkungan, makanan, air</td></tr>
+<tr><td>Prinsip utama</td><td>Berbasis risiko; komprehensif &amp; inklusif (One Health); terintegrasi &amp; interoperabel; transparan &amp; akuntabel; partisipatif; kontinu &amp; berkelanjutan</td></tr>
+<tr><td>Kapasitas inti (Annex 1A)</td><td>Legislasi &amp; kebijakan, koordinasi nasional, surveilans, respons, laboratorium, manajemen kedaruratan, komunikasi risiko, pintu masuk (<em>Points of Entry</em>)</td></tr>
+<tr><td>Kolaborasi multisektor</td><td>Kesehatan manusia, kesehatan hewan, lingkungan, pertanian &amp; pangan, lintas sektor lainnya</td></tr>
+<tr><td>Prinsip pendukung</td><td>Berbasis bukti &amp; risiko; etika, kerahasiaan, perlindungan data; SDM &amp; infrastruktur memadai; teknologi &amp; inovasi; monitoring &amp; evaluasi berkelanjutan</td></tr>
+</table></div>
+
+<h3>Keterkaitan dengan pasal IHR</h3>
+<div class="tw"><table>
+<tr><th>Fungsi</th><th>Dasar</th></tr>
+<tr><td>Deteksi dini &amp; penilaian risiko</td><td>Pasal 5–7</td></tr>
+<tr><td>Notifikasi cepat ke WHO</td><td>Pasal 6</td></tr>
+<tr><td>Respons tersinkronisasi nasional &amp; internasional</td><td>Pasal 8–13</td></tr>
+<tr><td>Penguatan kapasitas inti</td><td>Annex 1A</td></tr>
+<tr><td>Transparansi, komunikasi risiko, partisipasi</td><td>Pasal 44</td></tr>
+</table></div>
+
+<h3>Input → proses → output → hasil</h3>
+<div class="tw"><table>
+<tr><th>Tahap</th><th>Isi</th></tr>
+<tr><td>Input</td><td>Fasilitas kesehatan, masyarakat, media/event-based, surveilans veteriner &amp; lingkungan</td></tr>
+<tr><td>Proses</td><td>Pengumpulan data → validasi &amp; verifikasi → analisis &amp; interpretasi → diseminasi &amp; komunikasi</td></tr>
+<tr><td>Output</td><td>Informasi kesehatan, sinyal kejadian, rekomendasi tindakan, peringatan dini (<em>early warning</em>)</td></tr>
+<tr><td>Hasil akhir</td><td>Deteksi dini, respons cepat, pengendalian efektif, perlindungan kesehatan masyarakat — mencegah dan mengurangi dampak PHEIC</td></tr>
+</table></div>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Atribut Sistem</h2>
+<p class="def">Atribut sistem surveilans adalah ciri yang menentukan mutu sistem; dinilai melalui evaluasi berkala agar mutu sistem terjaga.</p>
+<h3>Sembilan atribut sistem yang baik</h3>
+<div class="tw"><table>
+<tr><th>Kelompok</th><th>Atribut</th><th>Makna</th></tr>
+<tr><td rowspan="3">Mudah dijalankan</td><td>Kesederhanaan</td><td>Struktur &amp; operasional mudah</td></tr>
+<tr><td>Fleksibilitas</td><td>Beradaptasi dengan ancaman baru</td></tr>
+<tr><td>Akseptabilitas</td><td>Petugas &amp; masyarakat mau berpartisipasi aktif</td></tr>
+<tr><td rowspan="4">Akurat &amp; mewakili</td><td>Kualitas data</td><td>Lengkap &amp; valid</td></tr>
+<tr><td>Sensitivitas</td><td>Mendeteksi kasus/KLB nyata</td></tr>
+<tr><td>Nilai prediktif positif</td><td>Sinyal yang benar</td></tr>
+<tr><td>Representativeness</td><td>Mewakili orang, tempat, waktu</td></tr>
+<tr><td rowspan="2">Cepat &amp; andal</td><td>Ketepatan waktu</td><td>Dari kejadian ke tindakan</td></tr>
+<tr><td>Stabilitas</td><td>Beroperasi tanpa gangguan</td></tr>
+</table></div>
+<p class="klinis">Puskesmas enggan melapor karena formulir terlalu rumit → atribut yang bermasalah adalah <strong>kesederhanaan</strong>, yang akhirnya menurunkan <strong>akseptabilitas</strong>.</p>
+
+<h3>Atribut menurut kerangka IHR (2005)</h3>
+<p>Infografik WHO/IHR merangkum atribut yang sejalan, dengan beberapa istilah tambahan:</p>
+<ul>
+<li><strong>Sederhana</strong> (simplicity): mudah dipahami, prosedur jelas, tidak membebani pengguna.</li>
+<li><strong>Fleksibel</strong>: dapat disesuaikan dengan kebutuhan program dan perubahan risiko.</li>
+<li><strong>Dapat diterima</strong> (acceptability): diterima petugas dan masyarakat karena relevan dan bermanfaat.</li>
+<li><strong>Sensitif</strong>: mampu mendeteksi sebagian besar kasus atau kejadian.</li>
+<li><strong>Spesifik</strong> (specificity): mampu membedakan kasus/kejadian yang relevan secara akurat.</li>
+<li><strong>Akurat</strong>: data valid, dapat diandalkan, dan mencerminkan kondisi sebenarnya.</li>
+<li><strong>Tepat guna</strong> (usefulness): informasi relevan, dapat ditindaklanjuti, dan mendukung keputusan kesehatan masyarakat.</li>
+<li><strong>Stabil</strong>: berjalan konsisten dan berkelanjutan dengan sumber daya memadai.</li>
+<li><strong>Representatif</strong>: data mencerminkan situasi kesehatan populasi dan wilayah yang dituju.</li>
+</ul>
+<p>Contoh penerapan: sistem yang tepat waktu memungkinkan deteksi lonjakan kasus dalam 24 jam; akurasi dan validasi data meningkatkan kepercayaan dan kualitas keputusan; informasi tepat guna mendorong tindakan cepat di lapangan; data representatif memastikan tidak ada wilayah/populasi yang terlewat. Ringkasnya, <strong>sistem surveilans yang baik = informasi yang tepat, tepat waktu, dan tepat guna</strong>.</p>
+
+<h3>Sensitivitas vs nilai prediktif positif</h3>
+<div class="tw"><table>
+<tr><th>Atribut</th><th>Rumus sederhana</th><th>Contoh</th></tr>
+<tr><td>Sensitivitas</td><td>KLB terdeteksi ÷ seluruh KLB nyata</td><td>Dari 10 KLB nyata, 8 terdeteksi → 8/10 = <strong>80%</strong></td></tr>
+<tr><td>Nilai prediktif positif (NPP/PPV)</td><td>Sinyal yang benar KLB ÷ seluruh sinyal</td><td>Dari 40 sinyal, 8 benar-benar KLB → 8/40 = <strong>20%</strong></td></tr>
+</table></div>
+<p class="awas">Sistem yang baik menyeimbangkan keduanya: jangan sampai KLB terlewat (sensitivitas rendah), tetapi jangan pula membanjiri petugas dengan alarm palsu (NPP rendah).</p>
+<p>Latihan dari bahan: sistem mendeteksi 6 dari 8 KLB nyata → sensitivitas 6/8 = 75%. Dari 25 alert SKDR, 5 adalah KLB sesungguhnya → NPP 5/25 = 20%.</p>
+</section>
+
+<section class="ch" data-ch="7">
+<h2>Era Digital &amp; AI</h2>
+<p class="def"><strong>Digital epidemiology</strong> adalah penggunaan data digital dari berbagai sumber secara real-time untuk memantau dan menganalisis tren kesehatan populasi. <strong>Surveilans modern</strong> adalah sistem pengamatan kesehatan masyarakat yang terus-menerus, sistematis, dan terintegrasi, menggunakan berbagai sumber data dan teknologi canggih untuk deteksi dini, analisis, dan respons cepat.</p>
+
+<h3>Bukti utama dari slide</h3>
+<div class="tw"><table>
+<tr><th>Topik</th><th>Temuan</th></tr>
+<tr><td>Jejak data digital</td><td>Pencarian internet, media sosial, mobilitas, dan rekam medis elektronik mendeteksi wabah lebih cepat; <strong>tetap pelengkap</strong> data konvensional dan harus diverifikasi</td></tr>
+<tr><td>AI mendeteksi lebih awal</td><td>Model ML pada rekam medis elektronik: <strong>33% wabah</strong> terdeteksi lebih awal, <em>lead time</em> <strong>1–24 hari</strong> (Goncalves et al., 2025)</td></tr>
+<tr><td>Prediksi puncak wabah</td><td><strong>2–6 minggu di muka</strong>: pencarian daring + data klasik untuk wabah pernapasan (kolaborasi CDC)</td></tr>
+<tr><td>Bukti sistematis</td><td>AI meningkatkan sensitivitas deteksi dini (Villanueva-Miranda 2025); ML dipakai pada surveilans, diagnosis, prognosis (Cheah 2025)</td></tr>
+</table></div>
+
+<h3>Big data</h3>
+<p>Sumber data digital: rekam medis elektronik (diagnosis, gejala, hasil lab), data klaim asuransi (pola penyakit &amp; utilisasi layanan), media sosial &amp; internet search (gejala, sentimen publik), perangkat wearable &amp; IoT (detak jantung, suhu, aktivitas), data geospasial &amp; lingkungan (cuaca, polusi), data genomik &amp; laboratorium (sekuensing, resistensi antimikroba), data mobilitas &amp; transportasi.</p>
+<ol class="flow">
+<li>Kumpulkan data<small>real-time &amp; multi-sumber</small></li>
+<li>Integrasi &amp; penyimpanan<small>cloud &amp; data lake</small></li>
+<li>Analisis &amp; visualisasi<small>advanced analytics</small></li>
+<li>Interpretasi &amp; prediksi<small>modeling &amp; AI</small></li>
+<li>Respons &amp; intervensi<small>dashboard &amp; alert</small></li>
+</ol>
+<p>Siklus intelijensia kesehatan digital: data → informasi → wawasan → keputusan → aksi → evaluasi. Contoh pemanfaatan: indeks sinyal digital (media sosial &amp; pencarian) naik lebih awal daripada laporan klinis; data mobilitas memetakan risiko penyebaran; model AI memprediksi kenaikan kasus dan kebutuhan tempat tidur untuk perencanaan kapasitas.</p>
+<p>Manfaat: deteksi dini lebih cepat, pemantauan real-time 24/7 tanpa batas geografis, keputusan berbasis data, efisiensi sumber daya, personalisasi intervensi sesuai risiko populasi, kebijakan berbasis bukti. Teknologi kunci: AI &amp; ML, <em>Natural Language Processing</em> (NLP), cloud computing &amp; data lake, visualisasi &amp; dashboard, GIS, IoT, blockchain (keamanan data), surveilans genomik. Arahnya menuju <strong>Kesehatan Masyarakat 4.0</strong>: surveilans yang proaktif, prediktif, dan partisipatif.</p>
+
+<h3>AI/ML dalam surveilans</h3>
+<div class="tw"><table>
+<tr><th>Istilah</th><th>Pengertian</th></tr>
+<tr><td>AI (<em>Artificial Intelligence</em>)</td><td>Memungkinkan komputer belajar dari data dan membuat keputusan</td></tr>
+<tr><td>ML (<em>Machine Learning</em>)</td><td>Cabang AI yang memakai algoritma untuk belajar dari pola data tanpa diprogram secara eksplisit</td></tr>
+</table></div>
+<p>AI/ML penting karena volume data kesehatan sangat besar dan kompleks, pola penyakit berubah cepat dan sering tersembunyi, diperlukan deteksi dini dan prediksi yang akurat, serta keputusan harus berbasis bukti. Cara kerjanya: kumpulkan data → bersihkan &amp; integrasikan → analisis AI/ML (model) → insight &amp; prediksi → tindakan &amp; intervensi. Aplikasinya: deteksi dini wabah, prediksi penyebaran &amp; beban penyakit, klasifikasi &amp; stratifikasi risiko (kelompok/wilayah berisiko tinggi).</p>
+<div class="tw"><table>
+<tr><th>Contoh global</th><th>Cara</th><th>Hasil</th></tr>
+<tr><td>BlueDot (Kanada)</td><td>AI memindai berita, data perjalanan, iklim</td><td>Mendeteksi COVID-19 di Wuhan 9 hari sebelum pengumuman resmi</td></tr>
+<tr><td>HealthMap (Boston Children's Hospital)</td><td>AI &amp; NLP memantau data online multibahasa real-time</td><td>&gt;100 kejadian kesehatan global per tahun</td></tr>
+<tr><td>Google Flu Trends</td><td>ML memprediksi aktivitas influenza dari pencarian internet</td><td>Model generasi baru berkorelasi lebih baik</td></tr>
+<tr><td>US CDC – NHSN &amp; ESSENCE</td><td>ML untuk deteksi anomali &amp; prediksi beban layanan</td><td>Mendukung keputusan operasional &amp; alokasi sumber daya</td></tr>
+<tr><td>GISAID + AI</td><td>AI mempercepat analisis genom SARS-CoV-2 &amp; varian</td><td>Waktu analisis 50–70% lebih cepat</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Dampak (rangkuman studi 2019–2024)</th><th>AI/ML</th><th>Konvensional</th></tr>
+<tr><td>Waktu deteksi wabah (rata-rata)</td><td>2,1 minggu</td><td>7,3 minggu (selisih 5,2 minggu)</td></tr>
+<tr><td>Akurasi prediksi</td><td>85%</td><td>60% (15–30% lebih akurat)</td></tr>
+<tr><td>Waktu respons</td><td>24 jam</td><td>60 jam (20–40% lebih cepat)</td></tr>
+<tr><td>Penggunaan sumber daya</td><td>75%</td><td>100% (10–25% lebih efisien)</td></tr>
+</table></div>
+<p>Jalur implementasi: kesiapan data (standarisasi, kualitas, interoperabilitas) → infrastruktur digital → pengembangan model sesuai epidemiologi lokal → validasi &amp; evaluasi (akurasi, bias, kinerja) → integrasi ke sistem surveilans nasional (SKDR) → monitoring &amp; update → etika &amp; tata kelola. Prinsip etik AI dalam kesehatan: privasi &amp; kerahasiaan, keadilan &amp; bebas bias, transparansi &amp; <em>explainability</em>, keamanan &amp; ketahanan sistem, akuntabilitas.</p>
+<p class="awas">AI membantu deteksi dan prediksi lebih awal, tetapi <strong>tidak menggantikan epidemiolog</strong>: verifikasi tetap dilakukan oleh manusia.</p>
+
+<h3>Surveilans modern</h3>
+<div class="tw"><table>
+<tr><th>Unsur</th><th>Isi</th></tr>
+<tr><td>Tujuan utama</td><td>Deteksi dini kejadian kesehatan masyarakat; memantau tren &amp; beban penyakit; mengidentifikasi faktor risiko &amp; determinan; memandu keputusan berbasis data; mengevaluasi intervensi</td></tr>
+<tr><td>Komponen</td><td>Sumber data multipel (tradisional &amp; non-tradisional); teknologi &amp; digitalisasi; analitik &amp; AI; integrasi &amp; interoperabilitas; kolaborasi &amp; partisipasi</td></tr>
+<tr><td>Contoh sumber data</td><td>Laporan fasyankes, laboratorium, farmasi &amp; apotek, media sosial &amp; web, mobilitas &amp; transportasi, sensor lingkungan, wearables &amp; aplikasi kesehatan</td></tr>
+<tr><td>Teknologi pendukung</td><td>Big data; AI; GIS (pemetaan spasial untuk identifikasi klaster dan <em>hotspot</em>); IoT (pengumpulan data otomatis dari perangkat terhubung); cloud computing; mobile &amp; web platform</td></tr>
+<tr><td>Prinsip</td><td>Proaktif (mencari sebelum terjadi), berbasis data, terintegrasi lintas sektor &amp; program, partisipatif, etis &amp; aman, adaptif</td></tr>
+<tr><td>Contoh penerapan</td><td>Deteksi dini KLB penyakit menular, pemantauan PTM, kewaspadaan zoonosis, surveilans berbasis masyarakat (CBS), peringatan dini bencana kesehatan, monitoring program</td></tr>
+</table></div>
+<p>Siklus surveilans modern: pengumpulan data → <strong>validasi &amp; kualitas data</strong> (akurat, lengkap, tepat waktu) → analisis &amp; interpretasi → diseminasi &amp; komunikasi → tindakan &amp; respons → <strong>evaluasi</strong> untuk perbaikan berkelanjutan. Intinya tetap: data, informasi, aksi.</p>
+</section>
+
+<section class="ch" data-ch="8">
+<h2>One Health &amp; Genomik</h2>
+<p class="def"><strong>One Health</strong> adalah pendekatan terpadu dan kolaboratif yang mengakui keterkaitan antara kesehatan manusia, hewan, tumbuhan, dan lingkungan untuk mencapai kesehatan yang optimal dan berkelanjutan.</p>
+<p>Surveilans One Health mengintegrasikan sektor <strong>manusia–hewan–lingkungan</strong>, karena <strong>mayoritas penyakit infeksi baru bersifat zoonotik</strong>. Contoh sinyal zoonotik: <strong>Nipah, Mpox, West Nile</strong>.</p>
+
+<h3>Keterkaitan One Health</h3>
+<div class="tw"><table>
+<tr><th>Aspek</th><th>Isi</th></tr>
+<tr><td>Faktor risiko bersama</td><td>Perubahan iklim, perubahan tata guna lahan, intensifikasi peternakan, perdagangan &amp; pergerakan global, perilaku manusia</td></tr>
+<tr><td>Dampak bersama</td><td>Penyakit zoonosis, resistensi antimikroba, KLB, keamanan pangan, hilangnya keanekaragaman hayati</td></tr>
+<tr><td>Tujuan</td><td>Deteksi dini ancaman, pencegahan &amp; pengendalian bersama, respons cepat berbasis bukti, kesehatan berkelanjutan</td></tr>
+<tr><td>Prinsip</td><td>Kolaborasi, kesetaraan, komunikasi, koordinasi, kapasitas bersama</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Sektor sumber data</th><th>Contoh</th></tr>
+<tr><td>Manusia</td><td>Fasyankes, laboratorium, pelaporan penyakit menular, sentinel, surveilans KLB</td></tr>
+<tr><td>Hewan</td><td>Unit kesehatan hewan, laboratorium veteriner, surveilans zoonosis, penyakit hewan menular</td></tr>
+<tr><td>Lingkungan</td><td>Kualitas air, udara, tanah, limbah; iklim/cuaca; bencana alam</td></tr>
+<tr><td>Tumbuhan &amp; pangan</td><td>Hama/penyakit tumbuhan, keamanan pangan, residu pestisida</td></tr>
+<tr><td>Vektor/reservoir</td><td>Surveilans vektor (nyamuk, kutu, tikus), reservoir penyakit</td></tr>
+</table></div>
+<p>Siklus surveilans One Health berpusat pada <strong>platform One Health</strong> yang terpadu, interoperabel, dan real-time: pengumpulan data terpadu → deteksi dini &amp; peringatan (analisis sinyal, EWARS) → analisis risiko &amp; interpretasi (sumber, jalur penularan, dampak) → respons terpadu &amp; koordinasi (rencana respons One Health, penanggulangan KLB) → diseminasi &amp; komunikasi lintas sektor. Kolaborasi multisektor melibatkan kesehatan (Kemenkes, Dinkes, fasyankes), peternakan (Kementan, Dinas Peternakan, dokter hewan, lab veteriner), lingkungan hidup (KLHK, Dinas Lingkungan), pertanian &amp; pangan (Kementan, Dinas Pertanian, Balai Proteksi Tanaman, BPOM), riset &amp; akademisi, serta organisasi internasional.</p>
+
+<h3>Tata kelola: Quadripartite</h3>
+<p>Kerja sama empat lembaga: <strong>WHO</strong>, <strong>FAO</strong> (<em>Food and Agriculture Organization</em>), <strong>WOAH</strong> (<em>World Organisation for Animal Health</em>), dan <strong>UNEP</strong> (<em>United Nations Environment Programme</em>) dengan rencana aksi bersama.</p>
+<ol class="flow">
+<li>Quadripartite<small>WHO, FAO, WOAH, UNEP — rencana aksi bersama</small></li>
+<li>Tiga sektor<small>manusia (klinis &amp; lab), hewan (ternak &amp; satwa liar), lingkungan (air, tanah, iklim)</small></li>
+<li>Platform surveilans &amp; berbagi data terintegrasi<small>deteksi dini zoonosis &amp; resistensi antimikroba (AMR)</small></li>
+<li>Deteksi dini · kajian risiko · respons cepat<small>sinyal wabah lebih awal; kajian bersama lintas sektor; aksi lintas sektor</small></li>
+</ol>
+
+<h3>Surveilans genomik &amp; real-time sequencing</h3>
+<p class="def"><strong>Surveilans genomik</strong> adalah pemanfaatan data genom patogen untuk memahami dinamika penyakit menular: identifikasi &amp; karakterisasi varian, melacak rantai transmisi, deteksi dini varian baru, memantau resistensi antimikroba, dan menilai dampak intervensi &amp; vaksin.</p>
+<p>Genomik real-time melacak varian, resistensi antimikroba, dan sumber klaster. Relevansinya bagi klinisi: virulensi, respons terapi, dan kebijakan vaksinasi berbasis bukti molekuler.</p>
+<div class="tw"><table>
+<tr><th>Tahap alur</th><th>Isi</th></tr>
+<tr><td>1. Pengambilan sampel</td><td>Dari kasus, sentinel, lingkungan, hewan</td></tr>
+<tr><td>2. Ekstraksi asam nukleat</td><td>RNA/DNA berkualitas tinggi</td></tr>
+<tr><td>3. Library prep &amp; sekuensing</td><td>Real-time sequencing (mis. Oxford Nanopore, Illumina)</td></tr>
+<tr><td>4. Analisis bioinformatika</td><td>QC, perakitan genom, penentuan varian, analisis filogenetik</td></tr>
+<tr><td>5. Integrasi data &amp; interpretasi</td><td>Digabung dengan data epidemiologi, klinis, spasial</td></tr>
+<tr><td>6. Tindakan kesehatan publik</td><td>Peringatan dini, respons cepat, kebijakan &amp; komunikasi risiko</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Teknologi</th><th>NGS (Next-Generation Sequencing)</th><th>Real-time sequencing portabel</th></tr>
+<tr><td>Contoh alat</td><td>Illumina NextSeq 2000</td><td>Oxford Nanopore MinION Mk1C</td></tr>
+<tr><td>Waktu</td><td>1–2 hari</td><td>Hasil dalam jam</td></tr>
+<tr><td>Keunggulan</td><td>Akurasi tinggi, throughput/output besar</td><td>Cepat, fleksibel, portabel</td></tr>
+<tr><td>Cocok untuk</td><td>Laboratorium nasional/regional</td><td>Investigasi outbreak di lapangan</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Contoh penerapan global</th><th>Isi</th></tr>
+<tr><td>COVID-19</td><td>Mengidentifikasi varian Alpha, Delta, Omicron lebih awal; GISAID menampung &gt;15 juta genom SARS-CoV-2</td></tr>
+<tr><td>Influenza</td><td>WHO GISRS memantau evolusi virus; &gt;180 laboratorium di 110 negara berbagi data genom</td></tr>
+<tr><td>Tuberkulosis</td><td><em>Whole genome sequencing</em> (WGS) melacak transmisi TB resisten obat; deteksi outbreak 2–5x dibanding metode konvensional</td></tr>
+<tr><td>AMR</td><td>WGS mendeteksi gen resistensi lintas fasilitas &amp; negara; mendukung WHO GLASS</td></tr>
+</table></div>
+<p>Dari data ke keputusan: kurva proporsi varian memperlihatkan pergeseran varian dalam populasi; <strong>pohon filogenetik</strong> mengidentifikasi klaster, sumber infeksi, dan rantai transmisi; pemantauan mutasi kunci menilai dampak terhadap penularan, keparahan, dan vaksin; informasinya dipakai untuk penyesuaian kebijakan bepergian, target intervensi &amp; <em>lockdown</em> lokal, pembaruan vaksin &amp; diagnostik, dan komunikasi risiko.</p>
+<div class="tw"><table>
+<tr><th>Mutasi (protein spike)</th><th>Lokasi</th><th>Dampak potensial</th></tr>
+<tr><td>E484K</td><td>RBD</td><td>Evasi antibodi</td></tr>
+<tr><td>N501Y</td><td>RBD</td><td>Peningkatan infektivitas</td></tr>
+<tr><td>P681R</td><td>Furin site</td><td>Peningkatan transmisibilitas</td></tr>
+<tr><td>L452R</td><td>RBD</td><td>Resistensi antibodi</td></tr>
+</table></div>
+<p>Dampak yang dilaporkan: varian terdeteksi <strong>2–4 minggu lebih awal</strong> dibanding surveilans konvensional (CDC 2023); akurasi pelacakan sumber infeksi meningkat <strong>70–90%</strong>; waktu respons KLB berkurang <strong>30–60%</strong> berkat data real-time; intervensi tepat sasaran menurunkan kasus dan dampak ekonomi.</p>
+</section>
+
+<section class="ch" data-ch="9">
+<h2>Tantangan &amp; Etik</h2>
+<p class="def">Tantangan surveilans mencakup mutu data, sumber daya, dan keterhubungan sistem; isu etiknya mencakup kerahasiaan, persetujuan, transparansi, dan keadilan dalam pemakaian data.</p>
+<h3>Enam tantangan dan isu etik</h3>
+<div class="tw"><table>
+<tr><th>Isu</th><th>Bentuk masalah</th></tr>
+<tr><td>Kualitas data</td><td><em>Under-reporting</em>, duplikasi, keterlambatan</td></tr>
+<tr><td>Keterbatasan SDM</td><td>Beban kerja ganda petugas</td></tr>
+<tr><td>Interoperabilitas</td><td>Aplikasi terfragmentasi lintas program</td></tr>
+<tr><td>Kerahasiaan &amp; keamanan</td><td>Anonimitas kasus, risiko kebocoran</td></tr>
+<tr><td>Persetujuan &amp; transparansi</td><td>Tujuan harus jelas, khususnya untuk data non-klinis</td></tr>
+<tr><td>Keadilan</td><td>Hindari bias algoritma terhadap kelompok/wilayah</td></tr>
+</table></div>
+<p class="klinis">Bahan diskusi: bolehkah Dinkes memakai data lokasi ponsel warga untuk melacak klaster? Jawabannya bergantung pada syarat etik di tabel: tujuan jelas dan transparan (data non-klinis), anonimitas dan keamanan data terjaga, serta tidak bias terhadap kelompok/wilayah tertentu.</p>
+
+<h3>Tantangan pada teknologi baru</h3>
+<ul>
+<li><strong>Digital epidemiology &amp; big data</strong>: privasi &amp; keamanan data (lindungi data pribadi, patuhi UU PDP), kualitas &amp; standarisasi data (akurat, lengkap, interoperabel), bias algoritma &amp; keadilan, transparansi &amp; akuntabilitas, tata kelola &amp; kolaborasi multisektor.</li>
+<li><strong>Surveilans modern</strong>: kualitas dan integrasi data, privasi dan keamanan data, kesenjangan infrastruktur, kapasitas SDM, pendanaan berkelanjutan, kolaborasi lintas sektor.</li>
+<li><strong>Surveilans genomik</strong>: infrastruktur laboratorium &amp; bioinformatika, SDM terlatih (molekuler &amp; <em>data scientist</em>), standarisasi data &amp; interoperabilitas, berbagi data global &amp; privasi, pendanaan berkelanjutan.</li>
+</ul>
+<p>Pesan penutup: semua komponen — siklus berkelanjutan, jenis surveilans, SKDR, atribut kualitas, era digital, dan peran dokter (curiga, catat, lapor, konfirmasi, tindak) — saling melengkapi untuk satu inti: <strong>data, informasi, aksi</strong>.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'b34-k13-surveilans',bab:['Konsep Dasar','Jenis Surveilans','Regulasi & KLB','SKDR','Kerangka IHR','Atribut Sistem','Era Digital & AI','One Health & Genomik','Tantangan & Etik']};
+// [bab, pertanyaan, [BENAR, pengecoh×4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== BAB 1 KONSEP DASAR =====
+[1,'Menurut Kemenkes (PMK 45/2014), surveilans epidemiologi paling tepat digambarkan sebagai…',['Pengamatan sistematis dan terus-menerus yang mengarahkan tindakan pengendalian','Pencatatan kasus penyakit di register untuk keperluan arsip fasilitas kesehatan','Penelitian potong lintang sekali waktu untuk mengukur prevalensi penyakit','Pengumpulan data kesehatan tahunan untuk menyusun profil kesehatan daerah','Investigasi lapangan yang dilakukan hanya setelah wabah dinyatakan resmi'],'Definisi Kemenkes menekankan pengamatan sistematis dan terus-menerus yang berujung pada tindakan pengendalian dan penanggulangan. Pencatatan untuk arsip atau penelitian sekali waktu tidak memenuhi unsur kontinu dan berorientasi aksi.','',['1.02']],
+[1,'Unsur definisi surveilans yang paling dilanggar pada situasi ini adalah…',['Data tidak diarahkan menjadi tindakan pengendalian','Data tidak dikumpulkan secara terus-menerus','Data tidak dikumpulkan dari fasilitas kesehatan','Data tidak mencakup kondisi yang memengaruhi penyakit','Data tidak berasal dari laporan masyarakat'],'Register diisi setiap hari (terus-menerus dari fasyankes), tetapi data berhenti di buku dan tidak sampai ke pihak yang bertindak. Surveilans menurut definisi Kemenkes harus mengarahkan tindakan pengendalian.','Sebuah Puskesmas rajin mencatat setiap pasien diare di buku register harian selama bertahun-tahun. Data itu tidak pernah diolah, tidak dilaporkan ke Dinas Kesehatan, dan tidak pernah dipakai untuk keputusan apa pun.',['1.02']],
+[1,'Dalam analogi surveilans di kuliah, "alarm kebakaran" melambangkan…',['Sinyal atau ambang batas','Pengumpulan data terus-menerus','Tindakan dan respons','Diseminasi informasi','Interpretasi data'],'CCTV kota = pengumpulan data, alarm kebakaran = sinyal/ambang batas yang berbunyi saat kasus melewati batas, pemadam = tindakan/respons.','',['1.03']],
+[1,'Pesan analogi "alarm tanpa pemadam tak ada gunanya" paling sesuai dengan prinsip…',['Surveilans harus berujung pada tindakan atau respons','Surveilans harus memakai ambang batas yang sensitif','Surveilans harus mengamati secara terus-menerus','Surveilans harus mengumpulkan data dari banyak sumber','Surveilans harus memakai teknologi digital modern'],'Pemadam melambangkan tindakan/respons; sinyal yang tidak ditindaklanjuti tidak bermanfaat. Ini sama dengan prinsip information for action.','',['1.03','1.08']],
+[1,'Definisi CDC/ATSDR menyebut surveilans sebagai "ongoing systematic collection, analysis, and interpretation of outcome-specific data" yang dipakai untuk…',['Perencanaan, implementasi, dan evaluasi praktik kesehatan masyarakat','Penegakan diagnosis klinis pasien secara individual di rumah sakit','Penyusunan pedoman tata laksana klinis bagi dokter spesialis','Pengujian hipotesis etiologi melalui uji klinis acak terkontrol','Penentuan tarif layanan kesehatan dan klaim asuransi nasional'],'Definisi CDC/ATSDR menyatakan data dipakai untuk planning, implementation, and evaluation of public health practice — fokus pada kesehatan masyarakat, bukan diagnosis individual.','',['1.04']],
+[1,'Menurut CDC, selain kapasitas mengumpulkan dan menganalisis data, sistem surveilans juga harus mencakup…',['Diseminasi tepat waktu kepada pihak yang dapat bertindak','Penyimpanan data jangka panjang di server nasional','Publikasi hasil analisis di jurnal ilmiah bereputasi','Pelatihan klinis berkala bagi seluruh dokter umum','Pengadaan alat laboratorium canggih di setiap Puskesmas'],'CDC menekankan timely dissemination kepada persons who can undertake effective prevention and control activities.','',['1.05']],
+[1,'Elemen kunci yang membedakan surveilans dari survei adalah sifatnya yang…',['Terus-menerus','Berbasis sampel','Berbasis kuesioner','Berbasis laboratorium','Berbasis populasi'],'Bahan menulis "terus-menerus (bedakan dengan survei)": survei dilakukan sekali waktu, surveilans berlangsung kontinu.','',['1.06']],
+[1,'Kegiatan ini lebih tepat disebut survei daripada surveilans karena…',['Dilakukan sekali waktu, tidak berkelanjutan','Memakai sampel rumah tangga, bukan fasyankes','Diolah oleh peneliti, bukan petugas Dinkes','Tidak memakai sistem pelaporan elektronik','Hanya mengukur satu jenis penyakit menular'],'Ciri pembeda surveilans adalah kontinuitas. Pengukuran satu kali, betapapun rapi, adalah survei. Pemakaian sampel atau elektronik bukan pembeda utama.','Dinas Kesehatan mengadakan pengukuran status gizi balita di seluruh desa pada bulan Agustus 2026 dengan kuesioner standar. Setelah laporan selesai, kegiatan tidak diulang.',['1.06']],
+[1,'Elemen "sistematik" dalam definisi surveilans berarti data…',['Terstandarisasi agar dapat dibandingkan','Dikumpulkan setiap hari tanpa henti','Disebarkan ke semua pihak terkait','Dianalisis memakai perangkat lunak','Diambil dari sampel yang representatif'],'Sistematik = terstandarisasi, untuk perbandingan. "Tanpa henti" adalah elemen terus-menerus, bukan sistematik.','',['1.07']],
+[1,'Istilah "information for action" dalam definisi surveilans menegaskan bahwa…',['Informasi surveilans dipakai untuk merencanakan, menjalankan, dan mengevaluasi program','Informasi surveilans hanya boleh dibuka oleh petugas yang berwenang di Dinkes','Informasi surveilans harus selalu dikonfirmasi laboratorium sebelum dilaporkan','Informasi surveilans terutama dipakai untuk kepentingan penelitian akademik','Informasi surveilans disimpan sebagai bukti hukum bila terjadi sengketa'],'Surveilans berhubungan dengan tindakan: informasinya digunakan untuk perencanaan, implementasi, dan evaluasi kegiatan kesehatan masyarakat.','',['1.08']],
+[1,'Mengapa siklus surveilans disebut "surveillance for action" dan bersifat berulang?',['Hasil tindakan dipantau lagi sehingga siklus berlanjut','Data mentah dikumpulkan ulang setiap kali ada kesalahan','Analisis diulang sampai hasilnya bermakna secara statistik','Diseminasi diulang sampai semua warga menerima informasi','Pengolahan diulang oleh jenjang yang lebih tinggi'],'Bahan menyatakan hasil tindakan dipantau lagi; siklus berulang inilah surveillance for action.','',['1.08']],
+[1,'Tokoh yang pada 1854 memetakan kasus kolera di London dan menemukan sumbernya di Broad Street pump adalah…',['John Snow','Edward Jenner','Robert Koch','Louis Pasteur','William Farr'],'John Snow memetakan kasus kolera dan mengidentifikasi pompa Broad Street — cikal bakal surveilans berbasis lokasi/spasial.','',['1.09']],
+[1,'Kontribusi pemetaan kolera tahun 1854 terhadap surveilans modern adalah sebagai cikal bakal surveilans…',['Berbasis lokasi atau spasial','Berbasis laboratorium rujukan','Berbasis sindrom real-time','Berbasis genom patogen','Berbasis laporan masyarakat'],'Linimasa di bahan menyebut karya John Snow sebagai cikal bakal surveilans berbasis lokasi/spasial.','',['1.09']],
+[1,'Pada 1950-an, lembaga yang membangun sistem surveilans penyakit menular nasional pasca Perang Dunia II adalah…',['CDC (USA)','WHO Jenewa','FAO Roma','UNICEF','WOAH Paris'],'Linimasa: 1950-an CDC (USA) membangun surveilans penyakit menular nasional untuk pemantauan, pelaporan, dan respons terkoordinasi.','',['1.10']],
+[1,'Peristiwa tahun 1980 yang disebut bukti kekuatan surveilans lintas negara adalah…',['Eradikasi cacar (smallpox) oleh WHO','Pengesahan International Health Regulations','Pendirian Global Outbreak Alert Network','Penemuan vaksin polio oral pertama','Pembentukan Quadripartite One Health'],'Surveilans global yang kuat mendukung deklarasi eradikasi cacar oleh WHO tahun 1980. IHR baru muncul pada 2005.','',['1.11']],
+[1,'Menurut linimasa di bahan, IHR (2005) penting bagi surveilans karena…',['Memperluas kewajiban negara mendeteksi, menilai, dan merespons kejadian berdampak global','Menjadi dasar pertama pemetaan kasus kolera berbasis lokasi di kota-kota Eropa','Mewajibkan semua negara memakai sekuensing genom untuk setiap kasus infeksi','Menghapus kewajiban pelaporan penyakit menular dari negara ke organisasi dunia','Menetapkan 24 penyakit prioritas yang wajib dipantau mingguan oleh setiap negara'],'IHR (2005) memperluas cakupan surveilans dan kewajiban negara dalam mendeteksi, menilai, dan merespons kejadian yang berpotensi berdampak global.','',['1.12']],
+[1,'Periode 2020–2022 dalam perjalanan surveilans ditandai oleh…',['Akselerasi surveilans digital, pelacakan kontak, dan genomik akibat pandemi COVID-19','Eradikasi cacar global berkat kerja sama surveilans lintas negara di bawah WHO','Pembangunan sistem surveilans nasional pertama pasca Perang Dunia II di Amerika','Pemetaan manual kasus penyakit dan investigasi lapangan berbasis lokasi','Perluasan kewajiban negara melalui pengesahan International Health Regulations'],'Pandemi COVID-19 mendorong percepatan surveilans digital (dashboard real-time), pelacakan kontak, dan surveilans genomik. Integrasi AI, big data, dan One Health menjadi ciri 2023–2026.','',['1.13']],
+[1,'Urutan evolusi pendekatan surveilans yang benar menurut bahan adalah…',['Kasus & lokasi → sistem & laboratorium → global → digital real-time → AI & One Health','Sistem & laboratorium → kasus & lokasi → global → AI & One Health → digital real-time','Kasus & lokasi → global → sistem & laboratorium → digital real-time → AI & One Health','Global → kasus & lokasi → sistem & laboratorium → AI & One Health → digital real-time','Kasus & lokasi → sistem & laboratorium → digital real-time → global → AI & One Health'],'Evolusi: berbasis kasus & lokasi → sistem & laboratorium → global & terintegrasi → digital & real-time → kecerdasan & One Health.','',['1.14']],
+[1,'Ciri "pelaporan rutin, data agregat, laboratorium referensi" menandai tahap evolusi surveilans…',['Berbasis sistem dan laboratorium','Berbasis kasus dan lokasi','Berbasis global dan terintegrasi','Berbasis digital dan real-time','Berbasis kecerdasan dan One Health'],'Tahap berbasis sistem & laboratorium ditandai pelaporan rutin, data agregat, dan lab referensi; pemetaan manual milik tahap kasus & lokasi.','',['1.14','1.15']],
+[1,'Urutan siklus surveilans yang benar adalah…',['Pengumpulan → pengolahan → analisis → interpretasi → diseminasi → tindakan','Pengumpulan → analisis → pengolahan → diseminasi → interpretasi → tindakan','Pengumpulan → pengolahan → interpretasi → analisis → tindakan → diseminasi','Pengolahan → pengumpulan → analisis → interpretasi → tindakan → diseminasi','Pengumpulan → pengolahan → analisis → diseminasi → interpretasi → tindakan'],'Siklus enam langkah: pengumpulan data, pengolahan, analisis, interpretasi, diseminasi, tindakan; lalu hasil tindakan dipantau kembali.','',['1.16']],
+[1,'Setelah analisis dan interpretasi, langkah siklus surveilans berikutnya adalah…',['Diseminasi lalu tindakan','Mengulang pengumpulan data','Pengolahan data ulang','Konfirmasi laboratorium','Publikasi ilmiah hasil'],'Informasi harus sampai ke pihak yang bertindak: diseminasi → tindakan (kunci Cek Pemahaman #1).','',['1.16']],
+[1,'Kegiatan petugas tersebut termasuk tahap siklus surveilans…',['Pengolahan','Pengumpulan data','Analisis','Interpretasi','Diseminasi'],'Menabulasi data per hari, RT, dan usia adalah pengolahan. Menilai tren naik 3 hari berturut adalah analisis; menilai kriteria KLB adalah interpretasi.','Petugas surveilans Puskesmas memindahkan 9 catatan kasus diare dari buku register ke tabel yang dikelompokkan per hari, per RT, dan per kelompok usia.',['1.17']],
+[1,'Langkah siklus yang sedang dikerjakan dokter tersebut adalah…',['Interpretasi','Analisis data','Pengolahan','Diseminasi','Tindakan'],'Menilai apakah pola memenuhi kriteria KLB dan mencari sumber bersama adalah interpretasi; menemukan bahwa kasus naik 3 hari berturut adalah analisis.','Setelah melihat kasus diare naik tiga hari berturut-turut, dokter Puskesmas menimbang apakah pola ini memenuhi kriteria KLB dan apakah para pasien punya sumber paparan bersama.',['1.17','1.16']],
+[1,'Pada kasus pemantik di Puskesmas, data yang ditemukan dokter jaga adalah…',['Kasus diare naik 2, 3, lalu 4 per hari dari satu RW','Kasus diare turun 4, 3, lalu 2 per hari dari satu RW','Kasus diare stabil 3 per hari dari beberapa RW','Kasus diare naik 2, 4, lalu 8 per hari dari tiga RW','Kasus diare naik 1, 2, lalu 3 per hari dari satu RT'],'Grafik pemantik: Hari 1 = 2, Hari 2 = 3, Hari 3 = 4 kasus diare cair akut pada anak dari RW yang sama.','',['1.01']],
+[1,'Masalah utama sistem pada kasus ini adalah…',['Sinyal tidak dilaporkan ke Dinkes sehingga tidak ada respons','Kasus tidak dicatat sehingga tidak ada data sama sekali','Jumlah kasus terlalu sedikit untuk dianalisis petugas','Diagnosis belum dikonfirmasi laboratorium rujukan','Pasien berasal dari wilayah kerja Puskesmas lain'],'Data sudah tercatat di register, tetapi tidak ada yang melapor ke Dinas Kesehatan; sinyal berhenti di buku dan alarm tidak berbunyi.','Selasa pagi, dokter jaga mendapati anak-anak dari satu RW datang dengan diare cair akut selama 3 hari terakhir. Semua kasus tercatat di buku register, tetapi tidak ada yang melapor ke Dinas Kesehatan.',['1.01']],
+[1,'Tujuan surveilans "memantau tren" didefinisikan di bahan sebagai…',['Menggambarkan besaran, distribusi, dan faktor risiko','Mengenali KLB atau perubahan pola sesegera mungkin','Mengarahkan pengendalian dan alokasi sumber daya','Menilai efektivitas program pencegahan dan pengendalian','Mendukung pelaporan lintas wilayah dan lintas negara'],'Memantau tren = besaran, distribusi, faktor risiko. Opsi lain adalah tujuan deteksi dini, respons & aksi, evaluasi intervensi, dan kewaspadaan global.','',['1.18','1.19']],
+[1,'Tujuan surveilans yang dipenuhi oleh kegiatan tersebut adalah…',['Evaluasi intervensi','Deteksi dini','Kewaspadaan global','Memantau tren','Dasar kebijakan'],'Menilai efektivitas program pencegahan & pengendalian (di sini fogging) adalah tujuan evaluasi intervensi.','Dinkes membandingkan jumlah kasus DBD sebelum dan sesudah program fogging massal untuk menilai apakah program tersebut efektif menurunkan kasus.',['1.18']],
+[1,'Tujuan surveilans "kewaspadaan global" didukung oleh mekanisme…',['IHR dan GOARN','SKDR dan SKD-KLB','PMK 45 dan KMK 1479','GISAID dan GISRS','BlueDot dan HealthMap'],'Kewaspadaan global = mendukung pelaporan lintas wilayah/negara melalui IHR dan Global Outbreak Alert and Response Network (GOARN).','',['1.20']],
+[1,'Sumber data surveilans yang memberikan informasi kelahiran, kematian, dan sebab kematian adalah…',['Registrasi vital','Data program','Laboratorium','Laporan sentinel','Media digital'],'Registrasi vital mencatat kelahiran, kematian, dan sebab kematian. Laboratorium memberi konfirmasi etiologi dan resistensi.','',['1.21','1.22']],
+[1,'Data imunisasi, farmasi, dan distribusi obat dikelompokkan sebagai sumber data surveilans…',['Data program','Registrasi vital','Laporan masyarakat','Hewan dan lingkungan','Sentinel dan survei'],'Bahan mengelompokkan imunisasi, farmasi, dan distribusi obat sebagai data program; hewan & lingkungan mewakili pendekatan One Health.','',['1.23']],
+[1,'Sumber data surveilans yang berperan memberikan konfirmasi etiologi dan pola resistensi adalah…',['Laboratorium','Fasyankes','Registrasi vital','Media digital','Data program'],'Laboratorium = konfirmasi etiologi & resistensi.','',['1.22','1.21']],
+[1,'Tindakan yang paling tepat terhadap pesan tersebut adalah…',['Memperlakukannya sebagai sinyal event-based dan memverifikasinya','Mengabaikannya karena berasal dari sumber informal yang tak resmi','Mencatatnya sebagai data registrasi vital desa yang bersangkutan','Menunggu laporan rutin bulanan dari Puskesmas di wilayah itu','Langsung menetapkan status KLB di desa tersebut hari itu juga'],'Laporan masyarakat adalah sumber sinyal event-based; verifikasi menentukan kebenarannya. Mengabaikan atau langsung menetapkan KLB sama-sama keliru.','Petugas surveilans Dinkes menerima pesan WhatsApp dari warga: "Banyak anak sakit di desa kami minggu ini."',['1.24']],
+[1,'Rumor dan laporan masyarakat dalam surveilans digolongkan sebagai sumber data…',['Event-based','Indicator-based','Sentinel','Registrasi vital','Data program'],'Bahan mengelompokkan laporan masyarakat (rumor & investigasi KLB) sebagai sumber event-based yang perlu diverifikasi.','',['1.24']],
+// ===== BAB 2 JENIS SURVEILANS =====
+[2,'Surveilans pasif didefinisikan sebagai…',['Fasyankes melapor rutin ke jenjang di atasnya','Petugas mendatangi sumber data secara proaktif','Lokasi terpilih memantau penyakit secara mendalam','Pemantauan kumpulan gejala sebelum diagnosis pasti','Pengumpulan sinyal informal dari media dan warga'],'Pasif: fasyankes melapor rutin ke jenjang atas (mis. laporan mingguan/bulanan). Mendatangi sumber secara proaktif adalah aktif.','',['2.01']],
+[2,'Jenis surveilans pada kegiatan tersebut adalah…',['Pasif','Aktif','Sentinel','Sindromik','Berbasis kejadian'],'Fasyankes yang melapor rutin ke jenjang atas tanpa didatangi petugas adalah surveilans pasif.','Setiap akhir bulan, seluruh Puskesmas di sebuah kabupaten mengirim rekap kasus penyakit menular ke Dinas Kesehatan sesuai format baku.',['2.01']],
+[2,'Contoh surveilans aktif yang disebut dalam bahan adalah…',['Surveilans AFP dan penyelidikan KLB','Laporan bulanan penyakit menular rutin','Pemantauan ILI di rumah sakit terpilih','Pemantauan pencarian internet warga','Registrasi kelahiran dan kematian'],'Bahan menyebut surveilans AFP dan penyelidikan KLB sebagai contoh surveilans aktif.','',['2.02']],
+[2,'Jenis surveilans yang dilakukan Dinkes tersebut adalah…',['Aktif','Pasif','Sentinel','Sindromik','Genomik'],'Petugas proaktif mendatangi/menghubungi sumber data — surveilans aktif (kunci Cek #2).','Saat ada dugaan KLB difteri, petugas Dinkes menelepon puskesmas satu per satu setiap hari untuk menanyakan kasus baru.',['2.02']],
+[2,'Dibandingkan surveilans aktif, satu-satunya keunggulan surveilans pasif menurut gambaran umum di bahan adalah…',['Cakupan wilayah yang lebih luas','Kelengkapan data yang lebih tinggi','Ketepatan waktu yang lebih baik','Kualitas data yang lebih valid','Deteksi KLB yang lebih cepat'],'Pada diagram titik, pasif bernilai rendah untuk biaya, kelengkapan, dan ketepatan waktu, tetapi tinggi pada cakupan luas.','',['2.03']],
+[2,'Profil surveilans pasif menurut diagram di bahan adalah…',['Biaya rendah, kelengkapan rendah, cakupan luas','Biaya tinggi, kelengkapan tinggi, cakupan luas','Biaya rendah, kelengkapan tinggi, cakupan sempit','Biaya tinggi, kelengkapan rendah, cakupan sempit','Biaya rendah, ketepatan tinggi, cakupan luas'],'Pasif: biaya rendah, kelengkapan rendah, ketepatan waktu rendah, cakupan luas tinggi.','',['2.03']],
+[2,'Pilihan yang paling sesuai dengan kebutuhan kepala Dinkes adalah surveilans…',['Aktif, karena data lengkap dan tepat waktu walau biayanya tinggi','Pasif, karena biaya rendah dan kelengkapan datanya paling tinggi','Pasif, karena paling cepat mendeteksi kasus baru di semua wilayah','Aktif, karena cakupannya paling luas dan biaya operasionalnya murah','Sentinel, karena seluruh wilayah kabupaten ikut terpantau langsung'],'Surveilans aktif unggul dalam kelengkapan dan ketepatan waktu, dengan biaya tinggi dan cakupan sedang. Pasif murah dan luas tetapi kelengkapan dan ketepatannya rendah.','Kepala Dinkes ingin memastikan tidak ada kasus campak yang terlewat dan datanya segera tersedia selama KLB, meskipun anggaran operasional harus naik.',['2.04']],
+[2,'Menurut diagram di bahan, karakteristik surveilans aktif yang bernilai sedang (bukan tinggi) adalah…',['Cakupan luas','Biaya','Kelengkapan data','Ketepatan waktu','Semua bernilai tinggi kecuali biaya'],'Aktif: biaya, kelengkapan, ketepatan waktu tinggi (3 titik); cakupan luas hanya 2 titik.','',['2.04']],
+[2,'Surveilans sentinel dicirikan oleh…',['Lokasi terpilih yang representatif untuk pemantauan mendalam','Seluruh fasyankes melapor rutin ke jenjang di atasnya','Petugas mendatangi semua sumber data secara aktif dan rutin','Pemantauan kumpulan gejala sebelum diagnosis pasti ditegakkan','Pemakaian sampel populasi untuk estimasi beban yang akurat'],'Sentinel = fasilitas/lokasi terpilih yang representatif untuk pemantauan mendalam (mis. ILI, HIV).','',['2.05']],
+[2,'Jenis surveilans yang digambarkan adalah…',['Sentinel','Pasif','Aktif','Berbasis populasi','Berbasis kejadian'],'Sejumlah lokasi representatif terpilih untuk pemantauan mendalam adalah ciri sentinel (kunci Cek #2).','Sepuluh rumah sakit terpilih di beberapa provinsi memantau kasus influenza-like illness sepanjang tahun dan mengirim sampel secara berkala.',['2.05']],
+[2,'Contoh penyakit yang disebut bahan untuk surveilans sentinel adalah…',['ILI dan HIV','AFP dan difteri','Diare dan DBD','Campak dan malaria','Nipah dan Mpox'],'Bahan: sentinel, mis. ILI, HIV.','',['2.05']],
+[2,'Surveilans yang memantau kumpulan gejala sebelum diagnosis pasti ditegakkan disebut…',['Sindromik','Sentinel','Berbasis laboratorium','Berbasis populasi','Genomik'],'Sindromik: gejala, bukan diagnosis — memantau kumpulan gejala sebelum diagnosis pasti.','',['2.06']],
+[2,'Pendekatan surveilans yang paling sesuai adalah…',['Sindromik','Berbasis laboratorium','Genomik','Berbasis populasi','Sentinel'],'Pencatatan berdasarkan kumpulan gejala (demam + ruam) tanpa menunggu konfirmasi diagnosis adalah surveilans sindromik.','Puskesmas diminta melaporkan setiap pasien dengan "demam disertai ruam" setiap hari, tanpa menunggu hasil pemeriksaan penunjang untuk diagnosis pasti.',['2.06']],
+[2,'Surveilans berbasis populasi terutama digunakan untuk…',['Estimasi beban penyakit yang akurat','Konfirmasi patogen di lab rujukan','Pemantauan varian genom patogen','Penangkapan sinyal informal media','Pemantauan mendalam di lokasi terpilih'],'Berbasis populasi memakai sampel/registri populasi untuk estimasi beban yang akurat.','',['2.07']],
+[2,'Sinyal informal dari laporan masyarakat dan media ditangkap oleh surveilans…',['Berbasis kejadian','Berbasis laboratorium','Berbasis populasi','Sentinel','Pasif'],'Berbasis kejadian (event-based) = sinyal informal dari masyarakat, media, dan sumber informal.','',['2.08']],
+[2,'Jenis surveilans yang menangkap sinyal ini adalah…',['Berbasis kejadian','Sindromik','Sentinel','Berbasis laboratorium','Berbasis populasi'],'Sinyal dari media daring (sumber informal) yang lalu diverifikasi adalah ciri surveilans berbasis kejadian.','Tim Dinkes membaca berita daring lokal tentang beberapa warga yang dirawat setelah makan di hajatan, lalu menelusuri kebenarannya.',['2.08']],
+[2,'Surveilans berbasis laboratorium bergantung pada…',['Karakterisasi patogen di laboratorium rujukan','Laporan gejala dari masyarakat dan media informal','Data pencarian internet dan media sosial warga','Registri populasi untuk estimasi beban penyakit','Lokasi sentinel yang representatif dan terpilih'],'Berbasis laboratorium = konfirmasi patogen yang bergantung pada karakterisasi di lab rujukan.','',['2.09']],
+[2,'Surveilans genomik dalam daftar jenis surveilans digunakan untuk memantau…',['Mutasi, varian, dan penularan molekuler','Kumpulan gejala sebelum diagnosis','Sinyal informal dari media sosial','Beban penyakit melalui sampel populasi','Laporan rutin dari seluruh fasyankes'],'Genomik = urutan genom untuk memantau mutasi, varian, dan penularan molekuler.','',['2.10']],
+[2,'Jenis surveilans yang menjadi basis SKDR adalah…',['Pasif','Aktif','Sentinel','Genomik','Berbasis populasi'],'Laporan rutin mingguan penyakit prioritas dari semua puskesmas adalah surveilans pasif, dan inilah basis SKDR.','Seluruh puskesmas di Indonesia mengirim laporan rutin mingguan penyakit prioritas melalui SKDR.',['2.11']],
+// ===== BAB 3 REGULASI & KLB =====
+[3,'Regulasi yang disebut sebagai payung hukum utama penyelenggaraan surveilans kesehatan di Indonesia adalah…',['Permenkes 45/2014','KMK 1479/2003','KMK 949/2004','Permenkes 1501/2010','Pedoman Algoritma SKDR 2023'],'Permenkes 45/2014 tentang Penyelenggaraan Surveilans Kesehatan adalah payung hukum utama.','',['3.04']],
+[3,'Regulasi yang paling tepat dirujuk untuk menjawab pertanyaan itu adalah…',['Permenkes 45/2014','Permenkes 1501/2010','KMK 949/2004','KMK 1479/2003','Pedoman Algoritma SKDR'],'Penyelenggaraan surveilans kesehatan secara umum diatur Permenkes 45/2014 (payung hukum utama); 1501/2010 khusus penyakit wabah dan kriteria KLB.','Seorang mahasiswa menyusun makalah tentang dasar hukum umum penyelenggaraan surveilans kesehatan (siapa menyelenggarakan, apa ruang lingkupnya) di Indonesia saat ini.',['3.04']],
+[3,'KMK 1479/2003 mengatur tentang…',['Sistem surveilans penyakit menular dan tidak menular terpadu','Pedoman Sistem Kewaspadaan Dini Kejadian Luar Biasa','Jenis penyakit menular tertentu yang dapat menimbulkan wabah','Penyelenggaraan surveilans kesehatan sebagai payung hukum','Pembaruan algoritma respons sistem kewaspadaan dini'],'KMK 1479/2003: pedoman sistem surveilans epidemiologi penyakit menular & tidak menular terpadu.','',['3.01']],
+[3,'Pedoman Sistem Kewaspadaan Dini KLB (SKD-KLB) ditetapkan melalui…',['KMK 949/2004','KMK 1479/2003','Permenkes 45/2014','Permenkes 1501/2010','UU PDP'],'Linimasa regulasi: 2004 — KMK 949/2004 Pedoman SKD-KLB.','',['3.02','3.05']],
+[3,'Kriteria KLB yang dirujuk di kuliah bersumber dari…',['Permenkes 1501/2010 Pasal 6','Permenkes 45/2014 Pasal 6','KMK 1479/2003 Pasal 6','KMK 949/2004 Pasal 6','IHR 2005 Pasal 6'],'Slide kriteria KLB mencantumkan sumber Permenkes 1501/2010 Pasal 6. (IHR Pasal 6 mengatur notifikasi ke WHO.)','',['3.03']],
+[3,'Permenkes 1501/2010 mengatur tentang…',['Penyakit menular tertentu yang dapat menimbulkan wabah','Sistem surveilans penyakit tidak menular terpadu','Penyelenggaraan surveilans kesehatan secara umum','Pedoman algoritma respons sistem kewaspadaan','Perlindungan data pribadi dalam surveilans digital'],'Permenkes 1501/2010: jenis penyakit menular tertentu yang dapat menimbulkan wabah dan upaya penanggulangannya.','',['3.03']],
+[3,'Pada tahun 2023 diterbitkan pedoman yang berisi…',['Pembaruan algoritma respons SKDR','Pedoman SKD-KLB pertama','Kriteria baru penetapan KLB','Payung hukum surveilans kesehatan','Daftar penyakit penyebab wabah'],'Linimasa regulasi: 2023 — Pedoman Algoritma Respons SKDR.','',['3.05']],
+[3,'KLB didefinisikan sebagai timbulnya atau meningkatnya kesakitan dan/atau kematian yang…',['Bermakna secara epidemiologi pada daerah dan waktu tertentu','Melebihi seribu kasus dalam satu wilayah provinsi yang sama','Disebabkan patogen baru yang belum pernah dikenal di dunia','Menyebar ke lebih dari satu negara dalam waktu yang singkat','Terkonfirmasi laboratorium pada seluruh kasus yang dilaporkan'],'Definisi KLB: bermakna secara epidemiologi pada suatu daerah dan waktu tertentu, yang dapat menjurus ke wabah. Tidak ada syarat jumlah absolut atau konfirmasi semua kasus.','',['3.06']],
+[3,'Berdasarkan definisi KLB, mengapa peristiwa ini tetap dapat disebut KLB walau jumlahnya kecil?',['Kenaikannya bermakna secara epidemiologi untuk daerah dan waktu itu','Setiap kematian akibat penyakit menular otomatis disebut KLB','Semua kasus sudah dikonfirmasi oleh laboratorium rujukan','Penyakitnya pasti menyebar ke kecamatan lain dalam sepekan','Jumlah kasusnya melampaui ambang nasional penyakit menular'],'KLB ditentukan oleh kemaknaan epidemiologis pada daerah dan waktu tertentu, bukan angka absolut. Dua kasus difteri di desa tanpa kasus sebelumnya sudah bermakna.','Di sebuah desa yang bertahun-tahun tidak pernah melaporkan difteri, tiba-tiba ditemukan dua anak dengan difteri dalam satu minggu.',['3.06','3.07']],
+[3,'Kriteria KLB "naik 3 periode berturut" berarti…',['Peningkatan kesakitan terus-menerus selama 3 kurun waktu','Kasus mencapai tiga kali lipat periode sebelumnya','Tiga desa melaporkan kasus pada minggu yang sama','Tiga kasus kematian terjadi dalam satu periode','Kasus dilaporkan oleh tiga fasyankes berbeda'],'Kriteria: peningkatan kesakitan terus-menerus selama 3 kurun waktu (jam/hari/minggu) berturut-turut.','',['3.08']],
+[3,'Kriteria KLB yang terpenuhi pada data tersebut adalah…',['Naik 3 periode berturut-turut','Naik 2 kali lipat atau lebih','Penyakit baru muncul','Kenaikan CFR','Melewati rata-rata tahunan'],'Kasus naik terus selama 3 kurun waktu (hari) berturut-turut — pola yang ditekankan bahan pada kasus pemantik. Kriteria ≥2 kali lipat membandingkan satu periode dengan periode sebelumnya (3 → 4 bukan dua kali lipat).','Register Puskesmas mencatat diare pada anak satu RW: Senin 2 kasus, Selasa 3 kasus, Rabu 4 kasus.',['3.08']],
+[3,'Kriteria KLB berbasis besaran kenaikan menurut bahan adalah peningkatan kejadian…',['Dua kali atau lebih dibanding periode sebelumnya','Tiga kali atau lebih dibanding periode sebelumnya','Lima puluh persen dibanding periode sebelumnya','Sepuluh kasus dibanding periode sebelumnya','Satu setengah kali dibanding periode sebelumnya'],'Kriteria: naik ≥2 kali lipat dibanding periode sebelumnya.','',['3.09']],
+[3,'Kriteria KLB yang terpenuhi adalah…',['Naik ≥2 kali lipat','Naik 3 periode berturut','Penyakit baru muncul','Kenaikan CFR','Klaster satu RT'],'Dari 6 menjadi 13 adalah peningkatan lebih dari dua kali lipat (6 × 2 = 12 < 13) dibanding periode sebelumnya.','Pada bulan Maret sebuah kecamatan melaporkan 6 kasus DBD. Pada bulan April, kecamatan yang sama melaporkan 13 kasus.',['3.09']],
+[3,'Selain tiga kriteria utama, slide KLB menyebut contoh kriteria lain, yaitu…',['Rata-rata bulanan dan CFR','Jumlah tempat tidur terisi','Nilai prediktif positif sistem','Cakupan imunisasi dasar','Indeks pencarian internet'],'Bahan: ada kriteria lain, mis. rata-rata bulanan, CFR (Permenkes 1501/2010 Pasal 6).','',['3.10','3.07']],
+[3,'Urutan alur pelaporan berjenjang surveilans di Indonesia adalah…',['Fasyankes → Dinkes Kab/Kota → Dinkes Provinsi → Kemenkes → WHO','Fasyankes → Dinkes Provinsi → Dinkes Kab/Kota → Kemenkes → WHO','Fasyankes → Kemenkes → Dinkes Provinsi → Dinkes Kab/Kota → WHO','Dinkes Kab/Kota → Fasyankes → Dinkes Provinsi → Kemenkes → WHO','Fasyankes → Dinkes Kab/Kota → Kemenkes → Dinkes Provinsi → WHO'],'Alur berjenjang: Puskesmas/RS/Klinik → Dinkes Kab/Kota → Dinkes Provinsi → Kemenkes RI → WHO/IHR.','',['3.11']],
+[3,'Berdasarkan alur pelaporan berjenjang, laporan dokter Puskesmas pertama kali diteruskan ke…',['Dinas Kesehatan Kabupaten/Kota','Dinas Kesehatan Provinsi','Kementerian Kesehatan','Kantor perwakilan WHO','Rumah sakit rujukan provinsi'],'Jenjang tepat di atas fasyankes adalah Dinkes Kabupaten/Kota.','Dokter Puskesmas di Kebumen menemukan klaster campak dan akan melaporkannya sesuai jenjang.',['3.11']],
+[3,'Dalam alur pelaporan berjenjang, arah aliran yang benar adalah…',['Data naik; umpan balik dan kebijakan turun','Data turun; umpan balik dan kebijakan naik','Data dan umpan balik sama-sama naik','Data dan kebijakan sama-sama turun','Data naik; kebijakan tidak perlu turun'],'Diagram alur: data naik dari fasyankes; umpan balik & kebijakan turun dari jenjang atas.','',['3.12']],
+[3,'Urutan peran dokter sebagai "sensor pertama" sistem surveilans adalah…',['Curiga → catat → lapor → konfirmasi → tindak','Catat → curiga → konfirmasi → lapor → tindak','Curiga → konfirmasi → catat → tindak → lapor','Curiga → catat → konfirmasi → tindak → lapor','Lapor → curiga → catat → konfirmasi → tindak'],'Bahan: curiga, catat, lapor, konfirmasi, tindak (diulang di pesan kunci).','',['3.13']],
+[3,'Sesuai peran dokter sebagai sensor pertama, langkah setelah mencatat identitas, onset, dan alamat pasien adalah…',['Segera melapor ke jenjang di atasnya','Menunggu hasil laboratorium sebelum melapor','Menunggu kasus keempat untuk memastikan pola','Langsung mengumumkan KLB kepada warga','Merujuk semua pasien ke rumah sakit'],'Urutannya curiga → catat → lapor (segera) → konfirmasi → tindak. Pelaporan tidak menunggu konfirmasi laboratorium.','Dokter jaga mencurigai klaster tiga pasien demam dengan ikterus dari satu kompleks asrama dan sudah mencatat identitas, onset, serta alamat mereka.',['3.13']],
+[3,'Data minimal yang harus dicatat dokter pada langkah "catat" menurut bahan adalah…',['Identitas, onset, alamat','Identitas, diagnosis, terapi','Onset, hasil lab, prognosis','Alamat, pekerjaan, asuransi','Usia, berat badan, alergi'],'Catat: lengkap dan akurat — identitas, onset, alamat. Langkah konfirmasi berupa spesimen/rujuk lab.','',['3.14']],
+[3,'Mengapa dokter disebut "sensor pertama" sistem surveilans?',['Tanpa pelaporan dokter, sistem canggih tidak punya data','Dokter berwenang menetapkan status KLB secara resmi','Dokter mengoperasikan algoritma SKDR di Dinkes','Dokter melakukan verifikasi lapangan dalam 24 jam','Dokter menyusun kebijakan pengendalian nasional'],'Dokter di garis depan mengenali pola tak biasa/klaster; tanpa pelaporannya, sistem secanggih apa pun tidak punya data.','',['3.15']],
+// ===== BAB 4 SKDR =====
+[4,'Kepanjangan SKDR dan sifat dasarnya menurut bahan adalah…',['Sistem Kewaspadaan Dini dan Respons, berbasis sindrom','Sistem Kesehatan Daerah Rujukan, berbasis kasus','Sistem Kewaspadaan Dini Rumah sakit, berbasis laboratorium','Sistem Kendali Data Registrasi, berbasis populasi','Sistem Kewaspadaan Dini dan Rujukan, berbasis genom'],'SKDR = Sistem Kewaspadaan Dini dan Respons, sistem surveilans berbasis sindrom untuk deteksi dini, penilaian risiko, dan respons cepat.','',['4.03']],
+[4,'Jumlah penyakit prioritas yang dipantau SKDR setiap minggu menurut bahan adalah…',['24','12','18','30','42'],'Slide SKDR: 24 penyakit prioritas dipantau tiap minggu.','',['4.01']],
+[4,'Frekuensi pemantauan penyakit prioritas oleh SKDR dalam slide "alarm dini" adalah…',['Mingguan','Harian','Bulanan','Triwulanan','Tahunan'],'Judul slide: "SKDR: Alarm Dini Mingguan" — 24 penyakit prioritas dipantau tiap minggu.','',['4.01']],
+[4,'Apa yang terjadi di SKDR ketika jumlah kasus melewati garis tersebut?',['Sinyal alert otomatis muncul lalu diverifikasi','Kasus langsung ditetapkan sebagai wabah nasional','Puskesmas diminta berhenti mengirim laporan','Data dikirim ke WHO tanpa verifikasi','Ambang batas dinaikkan mengikuti kasus'],'Saat kasus melewati ambang, alert otomatis muncul dan diikuti verifikasi & respons (cek rumor, penyelidikan epidemiologi, tindak lanjut).','Grafik SKDR sebuah kabupaten menunjukkan kasus diare mingguan 4–8 kasus selama 8 minggu, di bawah ambang batas sekitar 11. Pada minggu ke-9 kasus menjadi 15.',['4.02']],
+[4,'Langkah yang mengikuti munculnya sinyal alert SKDR menurut bahan adalah…',['Verifikasi dan respons: cek rumor, penyelidikan, tindak lanjut','Penetapan status wabah nasional oleh Menteri Kesehatan','Penghentian sementara pelaporan rutin mingguan dari Puskesmas','Pengiriman seluruh sampel ke laboratorium rujukan luar negeri','Penyesuaian ulang ambang batas agar alarm berhenti berbunyi'],'Alert → verifikasi & respons (cek rumor, penyelidikan epidemiologi, tindak lanjut).','',['4.02','4.07']],
+[4,'Urutan alur surveilans dengan SKDR menurut infografik adalah…',['Input data sindrom → analisis otomatis & peringatan → verifikasi → respons → evaluasi','Input data sindrom → verifikasi → analisis otomatis & peringatan → evaluasi → respons','Pencatatan manual → pelaporan berkala → analisis lambat → tindakan → evaluasi','Analisis otomatis → input data sindrom → respons → verifikasi → evaluasi','Input data sindrom → respons → analisis otomatis → verifikasi → evaluasi'],'Alur dengan SKDR: fasyankes → input data sindrom → analisis otomatis & peringatan dini → verifikasi & penilaian risiko → respons cepat → evaluasi & umpan balik.','',['4.04']],
+[4,'Urutan alur surveilans TANPA SKDR menurut infografik adalah…',['Pencatatan manual → pelaporan berkala → analisis lambat → tindakan terlambat','Input sindrom → analisis otomatis → verifikasi → respons cepat','Pelaporan berkala → pencatatan manual → tindakan terlambat → analisis lambat','Pencatatan manual → analisis lambat → pelaporan berkala → tindakan terlambat','Pelaporan harian → analisis otomatis → tindakan terlambat → dampak meluas'],'Tanpa SKDR: fasyankes → pencatatan manual → pelaporan berkala → analisis lambat → tindakan terlambat → dampak meluas.','',['4.05']],
+[4,'Akibat yang paling mungkin dari sistem seperti ini adalah…',['KLB baru terdeteksi setelah banyak kasus terjadi','KLB terdeteksi dalam hitungan jam sejak kasus awal','Data yang terkumpul lengkap dan terstandar baik','Koordinasi lintas sektor dan wilayah sangat kuat','Beban penyakit menurun cepat setelah setiap laporan'],'Pencatatan manual dan pelaporan berkala menyebabkan deteksi terlambat: sinyal KLB baru terdeteksi setelah banyak kasus terjadi, data tidak lengkap, respons lambat.','Sebuah kabupaten masih mencatat kasus secara manual di kertas dan mengirim rekap ke Dinkes sebulan sekali tanpa analisis otomatis.',['4.05']],
+[4,'Perbandingan pendekatan dengan dan tanpa SKDR yang benar adalah…',['Berbasis sindrom, real-time, proaktif vs berbasis kasus, periodik, reaktif','Berbasis kasus, real-time, reaktif vs berbasis sindrom, periodik, proaktif','Berbasis genom, harian, proaktif vs berbasis sindrom, bulanan, reaktif','Berbasis sindrom, periodik, reaktif vs berbasis kasus, real-time, proaktif','Berbasis laboratorium, mingguan, proaktif vs berbasis rumor, harian, reaktif'],'Tabel perbandingan: dengan SKDR berbasis sindrom, real-time, proaktif; tanpa SKDR berbasis kasus, periodik, reaktif.','',['4.06']],
+[4,'Kecepatan deteksi KLB dengan dan tanpa SKDR menurut tabel perbandingan adalah…',['Jam–hari vs hari–minggu','Hari–minggu vs minggu–bulan','Menit–jam vs jam–hari','Jam–hari vs minggu–bulan','Hari vs bulan'],'Tabel: dengan SKDR cepat (jam–hari); tanpa SKDR lambat (hari–minggu).','',['4.06','4.07']],
+[4,'Urutan penyelesaian kasus Puskesmas menurut bahan adalah…',['Sinyal → verifikasi → penyelidikan epidemiologi → respons → pelaporan & evaluasi','Sinyal → penyelidikan epidemiologi → verifikasi → respons → pelaporan & evaluasi','Verifikasi → sinyal → respons → penyelidikan epidemiologi → pelaporan & evaluasi','Sinyal → respons → verifikasi → penyelidikan epidemiologi → pelaporan & evaluasi','Sinyal → verifikasi → respons → pelaporan & evaluasi → penyelidikan epidemiologi'],'Lima langkah: sinyal muncul (SKDR), verifikasi, penyelidikan epidemiologi, respons & pengendalian, pelaporan & evaluasi.','',['4.08']],
+[4,'Langkah berikutnya yang paling tepat sesuai alur penyelesaian kasus adalah…',['Penyelidikan epidemiologi menurut orang, tempat, waktu','Langsung melakukan pelaporan dan evaluasi akhir','Menunggu sinyal minggu berikutnya untuk memastikan','Menurunkan ambang batas SKDR di kabupaten itu','Menghentikan surveilans karena KLB sudah pasti'],'Setelah sinyal diverifikasi benar, langkah ketiga adalah penyelidikan epidemiologi: identifikasi kasus, sumber penularan, faktor risiko (orang-tempat-waktu).','Alert SKDR diare muncul untuk sebuah Puskesmas. Dinkes sudah memverifikasi bahwa sinyal itu benar, bukan kesalahan input.',['4.08']],
+[4,'Pada penyelesaian kasus Puskesmas, verifikasi sinyal oleh Dinkes dikaitkan dengan konsep…',['Surveilans aktif','Surveilans pasif','Surveilans sentinel','Surveilans genomik','Surveilans populasi'],'Di slide studi kasus, langkah verifikasi (Dinkes memverifikasi rumor & kebenaran sinyal) diberi label surveilans aktif.','',['4.09']],
+[4,'Penyelidikan epidemiologi pada kasus diare bertujuan mengidentifikasi…',['Kasus, sumber penularan, dan faktor risiko','Biaya, logistik, dan anggaran respons','Sensitivitas, NPP, dan stabilitas sistem','Varian, mutasi, dan klaster genomik','Regulasi, pasal, dan sanksi hukum'],'Penyelidikan epidemiologi: identifikasi kasus, sumber penularan, faktor risiko menurut orang · tempat · waktu.','',['4.09']],
+[4,'Kegiatan respons dan pengendalian yang disebut pada kasus diare Puskesmas adalah…',['PHBS, sanitasi, logistik kesehatan','Vaksinasi massal, karantina, lockdown','Sekuensing genom, filogenetik, GISAID','Fogging, abatisasi, larvasidasi','Isolasi, pelacakan kontak, rapid test'],'Langkah respons & pengendalian pada studi kasus: PHBS, sanitasi, logistik kesehatan.','',['4.10']],
+[4,'Algoritme yang dipakai SKDR untuk menganalisis pola kasus secara otomatis menurut infografik adalah…',['Time series, threshold, aberration','Regresi logistik, survival, Cox','Filogenetik, BLAST, alignment','NLP, sentimen, topic modeling','Bootstrap, jackknife, permutasi'],'Infografik: SKDR menganalisis pola kasus secara otomatis menggunakan algoritme time series, threshold, dan aberration.','',['4.11']],
+[4,'Batas waktu verifikasi lapangan dan konfirmasi kasus setelah alert SKDR menurut infografik adalah…',['≤24 jam','≤6 jam','≤72 jam','≤7 hari','≤14 hari'],'Tahap verifikasi cepat: petugas epidemiologi melakukan verifikasi lapangan & konfirmasi kasus dalam ≤24 jam.','',['4.12']],
+[4,'Kapan paling lambat tim harus sudah menyelesaikan verifikasi lapangan?',['Kamis pukul 08.00','Rabu pukul 20.00','Jumat pukul 08.00','Senin pekan depan','Kamis pukul 20.00'],'Verifikasi lapangan SKDR dilakukan dalam ≤24 jam: Rabu 08.00 + 24 jam = Kamis 08.00.','Alert SKDR untuk peningkatan kasus diare muncul pada hari Rabu pukul 08.00 dan diterima tim epidemiologi Dinkes kabupaten.',['4.12']],
+[4,'Dalam ilustrasi SKDR, peringatan dan komunikasi risiko disampaikan secara berjenjang melalui…',['Puskesmas – Dinkes Kab/Kota – Dinkes Prov – Kemenkes','Puskesmas – Dinkes Prov – Kemenkes – Dinkes Kab/Kota','Kemenkes – WHO – Dinkes Prov – Puskesmas','Rumah sakit – Puskesmas – kelurahan – kecamatan','Dinkes Kab/Kota – Puskesmas – Dinkes Prov – WHO'],'Infografik SKDR: peringatan berjenjang Puskesmas – Dinkes Kab/Kota – Dinkes Prov – Kemenkes; data dikirim otomatis ke server SKDR.','',['4.13','4.14']],
+[4,'Pada skenario KLB diare akut di Kabupaten X, alert otomatis SKDR muncul pada…',['Hari ke-7','Hari ke-3','Hari ke-10','Minggu ke-9','Hari ke-14'],'Skenario: data dari 25 Puskesmas terkirim harian; hari ke-7 sistem memberi alert otomatis; hasilnya KLB dinyatakan di 2 kecamatan. (Minggu ke-9 adalah grafik mingguan di slide lain.)','',['4.14']],
+[4,'Berdasarkan perbandingan di infografik SKDR, berapa persen kasus yang dapat dicegah?',['74%','26%','64%','80%','39%'],'Selisih 1.250 − 320 = 930; 930/1.250 ≈ 74% lebih sedikit kasus dengan SKDR.','Infografik membandingkan dua wilayah: dengan SKDR total kasus selama KLB 320, tanpa SKDR 1.250 kasus.',['4.15']],
+[4,'Menurut ilustrasi perbandingan wilayah, lama KLB hingga terkendali dengan dan tanpa SKDR adalah…',['14 hari vs 45 hari','2–3 hari vs 10–14 hari','24 jam vs 60 jam','7 hari vs 31 hari','320 hari vs 1.250 hari'],'Lama KLB: 14 hari dengan SKDR vs 45 hari tanpa SKDR (31 hari lebih cepat). 2–3 vs 10–14 hari adalah waktu deteksi.','',['4.15']],
+[4,'Waktu deteksi KLB dengan SKDR dalam ilustrasi perbandingan wilayah adalah…',['2–3 hari','10–14 hari','7–11 hari','14 hari','31 hari'],'Waktu deteksi: dengan SKDR 2–3 hari, tanpa SKDR 10–14 hari, sehingga deteksi 7–11 hari lebih cepat.','',['4.15']],
+[4,'Contoh penyakit potensial KLB yang dipantau SKDR menurut infografik adalah…',['Diare akut, ISPA, campak, DBD, malaria','Diabetes, hipertensi, stroke, kanker','Nipah, Mpox, West Nile, Ebola','Tuberkulosis resisten, HIV, hepatitis C','Stunting, anemia, obesitas, gizi buruk'],'Infografik menyebut diare akut, ISPA, campak, DBD, malaria, dan lainnya.','',['4.16']],
+[4,'Kegiatan respons cepat pada skenario KLB diare Kabupaten X meliputi…',['Tata laksana kasus, WASH, KIE, surveilans aktif, pemantauan harian','Sekuensing genom, isolasi, karantina wilayah, penutupan sekolah','Vaksinasi massal, fogging, abatisasi, pembagian kelambu','Penetapan PHEIC, notifikasi WHO, penutupan bandara','Survei gizi, pemberian makanan tambahan, posyandu'],'Respons cepat pada skenario: tata laksana kasus, pengendalian lingkungan (WASH), KIE & promosi kesehatan, surveilans aktif, pemantauan harian.','',['4.17']],
+[4,'Manakah yang BUKAN fitur utama SKDR menurut infografik?',['Sekuensing genom real-time','Pelaporan harian real-time','Analisis otomatis & alert dini','Dashboard & pemetaan kasus','Komunikasi risiko berjenjang'],'Fitur SKDR: pelaporan harian real-time, analisis otomatis & alert, dashboard & pemetaan, verifikasi cepat, komunikasi risiko berjenjang, monitoring & evaluasi. Sekuensing genom adalah ranah surveilans genomik.','',['4.18']],
+// ===== BAB 5 KERANGKA IHR =====
+[5,'Singkatan PHEIC dalam kerangka IHR (2005) berarti…',['Public Health Emergency of International Concern','Public Health Event of International Control','Priority Health Event of Infectious Concern','Public Hazard Emergency in International Context','Primary Health Emergency of International Care'],'PHEIC = Public Health Emergency of International Concern; deteksi dini kejadian berpotensi PHEIC adalah tujuan sistem surveilans IHR.','',['5.01']],
+[5,'Tujuan sistem surveilans IHR menurut infografik mencakup hal berikut, KECUALI…',['Menetapkan tarif layanan kesehatan lintas negara','Deteksi dini kejadian yang berpotensi PHEIC','Notifikasi tepat waktu dan transparan ke WHO','Memperkuat kapasitas inti sesuai Annex 1A','Meminimalkan dampak kesehatan, sosial, ekonomi'],'Tujuan surveilans IHR: deteksi dini PHEIC, penilaian risiko, notifikasi ke WHO, respons terkoordinasi, minimalkan dampak, perkuat kapasitas inti. Tarif layanan tidak termasuk.','',['5.01']],
+[5,'Urutan siklus sistem surveilans berbasis IHR (2005) adalah…',['Sumber data → deteksi → verifikasi → penilaian risiko → notifikasi → respons','Sumber data → verifikasi → deteksi → notifikasi → penilaian risiko → respons','Deteksi → sumber data → penilaian risiko → verifikasi → respons → notifikasi','Sumber data → deteksi → notifikasi → verifikasi → penilaian risiko → respons','Sumber data → deteksi → verifikasi → notifikasi → respons → penilaian risiko'],'Siklus pada infografik: 1 sumber data, 2 deteksi, 3 verifikasi, 4 penilaian risiko, 5 notifikasi, 6 respons.','',['5.02']],
+[5,'Menurut infografik kerangka IHR, batas waktu notifikasi ke WHO adalah…',['≤24 jam sejak penilaian awal','≤48 jam sejak kasus pertama','≤72 jam sejak konfirmasi lab','≤7 hari sejak verifikasi','≤24 jam sejak kasus pertama'],'Batas waktu notifikasi ke WHO: ≤24 jam sejak penilaian awal (bukan sejak kasus pertama).','',['5.03']],
+[5,'Menurut kerangka IHR, kapan paling lambat notifikasi ke WHO harus dilakukan?',['Selasa pukul 10.00','Senin pukul 22.00','Rabu pukul 10.00','Senin pukul 10.00 pekan depan','Kamis pukul 10.00'],'Notifikasi ≤24 jam sejak penilaian awal: Senin 10.00 + 24 jam = Selasa 10.00.','Penilaian awal sebuah kejadian penyakit yang berpotensi menyebar lintas negara selesai pada Senin pukul 10.00.',['5.03']],
+[5,'Dalam mekanisme notifikasi IHR, laporan dari unit surveilans diteruskan ke WHO melalui…',['National IHR Focal Point','Dinkes Kabupaten/Kota','Global Influenza Surveillance','Pusat data SKDR provinsi','Laboratorium rujukan WHO'],'Mekanisme: fasilitas/unit surveilans → National IHR Focal Point (24/7) → WHO IHR Contact Point (24/7) → negara anggota lain bila relevan.','',['5.04']],
+[5,'Unsur yang benar mengenai titik kontak dalam mekanisme notifikasi IHR adalah…',['National IHR Focal Point dan WHO Contact Point siaga 24/7','National IHR Focal Point hanya bekerja pada hari kerja','WHO Contact Point menerima laporan langsung dari Puskesmas','Negara anggota lain selalu menerima notifikasi pertama','WHO Contact Point berada di setiap Dinkes provinsi'],'Infografik menandai National IHR Focal Point (24/7) dan WHO IHR Contact Point (24/7); negara anggota lain hanya dilibatkan bila relevan.','',['5.04']],
+[5,'Manakah yang termasuk kapasitas inti (core capacities) Annex 1A IHR (2005) menurut infografik?',['Komunikasi risiko','Asuransi kesehatan nasional','Tarif layanan rumah sakit','Pendidikan dokter spesialis','Produksi vaksin dalam negeri'],'Kapasitas inti: legislasi & kebijakan, koordinasi nasional, surveilans, respons, laboratorium, manajemen kedaruratan, komunikasi risiko, pintu masuk (Points of Entry).','',['5.05']],
+[5,'Kelompok kapasitas inti Annex 1A yang paling diperkuat oleh kegiatan tersebut adalah…',['Pintu masuk (Points of Entry)','Legislasi & kebijakan nasional','Laboratorium kesehatan masyarakat','Koordinasi nasional lintas sektor','Manajemen kedaruratan kesehatan'],'Pemeriksaan di bandara dan pelabuhan internasional adalah kapasitas pintu masuk (Points of Entry).','Kemenkes menambah petugas pemeriksa kesehatan dan alat skrining suhu di bandara dan pelabuhan internasional untuk mendeteksi pelaku perjalanan yang sakit.',['5.05']],
+[5,'Prinsip utama surveilans IHR menurut infografik adalah…',['Berbasis risiko, terintegrasi, transparan, partisipatif','Berbasis kasus, terpusat, rahasia, satu sektor','Berbasis laboratorium, manual, tertutup, periodik','Berbasis biaya, sektoral, reaktif, sementara','Berbasis politik, terfragmentasi, top-down'],'Prinsip: berbasis risiko; komprehensif & inklusif (One Health); terintegrasi & interoperabel; transparan & akuntabel; partisipatif; kontinu & berkelanjutan.','',['5.06']],
+[5,'Prinsip surveilans IHR yang terutama dilanggar dalam situasi ini adalah…',['Terintegrasi dan interoperabel','Berbasis risiko dan bukti','Partisipatif dan inklusif','Kontinu dan berkelanjutan','Transparan dan akuntabel'],'Sistem yang tidak saling terhubung dan tidak bisa bertukar data melanggar prinsip terintegrasi & interoperabel.','Sistem data kesehatan manusia, data kesehatan hewan, dan data laboratorium di sebuah negara memakai format berbeda dan tidak dapat saling bertukar data.',['5.06']],
+[5,'Event-based surveillance/EWARS dalam infografik IHR digolongkan sebagai…',['Salah satu sumber data terintegrasi','Salah satu kapasitas inti Annex 1A','Salah satu prinsip pendukung sistem','Salah satu dampak yang diharapkan','Salah satu pasal notifikasi IHR'],'Sumber data terintegrasi: fasyankes, masyarakat, laboratorium, event-based/EWARS (media, hotline, pencarian sinyal), zoonosis & kesehatan hewan, lingkungan/makanan/air.','',['5.07']],
+[5,'Dasar hukum kerangka surveilans IHR yang tercantum di infografik adalah…',['IHR (2005) edisi ke-3 (2022) dan M&E Framework for IHR','Permenkes 45/2014 dan KMK 1479/2003 tentang surveilans','IHR (1969) edisi pertama dan Deklarasi Alma-Ata (1978)','Permenkes 1501/2010 dan Undang-Undang Wabah Penyakit','Konvensi Jenewa (1949) dan Piagam Perserikatan Bangsa'],'Dasar hukum: International Health Regulations (2005) 3rd edition (2022) dan WHO Monitoring and Evaluation Framework for IHR (2022).','',['5.08','5.12']],
+[5,'Dalam keterkaitan dengan IHR (2005), notifikasi cepat ke WHO diatur pada…',['Pasal 6','Pasal 44','Pasal 8–13','Annex 1A','Pasal 1'],'Notifikasi ke WHO: Pasal 6; deteksi & penilaian risiko Pasal 5–7; respons Pasal 8–13; kapasitas inti Annex 1A; transparansi Pasal 44.','',['5.09']],
+[5,'Aspek transparansi, komunikasi risiko, dan partisipasi dalam IHR dikaitkan dengan…',['Pasal 44','Pasal 6','Pasal 5–7','Pasal 8–13','Annex 1A'],'Infografik atribut IHR: transparansi, komunikasi risiko, dan partisipasi — Pasal 44.','',['5.09']],
+[5,'Dalam kerangka input–proses–output, yang termasuk OUTPUT surveilans adalah…',['Rekomendasi tindakan dan peringatan dini','Data dari fasilitas kesehatan dan masyarakat','Validasi, verifikasi, dan analisis data','Pengendalian efektif dan perlindungan masyarakat','Media, event-based, dan sumber veteriner'],'Output: informasi kesehatan, sinyal kejadian, rekomendasi tindakan, peringatan dini. Data fasyankes adalah input; validasi adalah proses; pengendalian efektif adalah hasil akhir.','',['5.10']],
+[5,'Urutan tahap PROSES surveilans pada kerangka atribut IHR adalah…',['Pengumpulan → validasi & verifikasi → analisis & interpretasi → diseminasi','Validasi & verifikasi → pengumpulan → diseminasi → analisis & interpretasi','Pengumpulan → analisis & interpretasi → validasi & verifikasi → diseminasi','Diseminasi → pengumpulan → validasi & verifikasi → analisis & interpretasi','Pengumpulan → diseminasi → validasi & verifikasi → analisis & interpretasi'],'Proses: pengumpulan data → validasi & verifikasi → analisis & interpretasi → diseminasi & komunikasi.','',['5.10']],
+[5,'Manakah yang termasuk prinsip pendukung sistem surveilans dalam infografik IHR?',['Etika, kerahasiaan, dan perlindungan data','Penetapan tarif layanan yang seragam','Sentralisasi seluruh data di satu instansi','Pembatasan akses informasi ke masyarakat','Pelaporan tahunan sebagai standar minimal'],'Prinsip pendukung: berbasis bukti & risiko; etika, kerahasiaan, perlindungan data; SDM & infrastruktur; teknologi & inovasi; M&E berkelanjutan.','',['5.11']],
+[5,'Kolaborasi multisektor (One Health) dalam kerangka IHR melibatkan sektor berikut, KECUALI…',['Perbankan dan pasar modal','Kesehatan manusia','Kesehatan hewan dan ternak','Lingkungan hidup','Pertanian dan pangan'],'Infografik: kesehatan manusia, kesehatan hewan, lingkungan, pertanian & pangan, lintas sektor lainnya.','',['5.12']],
+// ===== BAB 6 ATRIBUT SISTEM =====
+[6,'Atribut sistem surveilans yang termasuk kelompok "cepat & andal" adalah…',['Ketepatan waktu dan stabilitas','Kesederhanaan dan fleksibilitas','Sensitivitas dan nilai prediktif positif','Kualitas data dan representativeness','Akseptabilitas dan kesederhanaan'],'Kelompok cepat & andal: ketepatan waktu, stabilitas. Mudah dijalankan: kesederhanaan, fleksibilitas, akseptabilitas. Akurat & mewakili: kualitas data, sensitivitas, NPP, representativeness.','',['6.01']],
+[6,'Atribut yang termasuk kelompok "mudah dijalankan" adalah…',['Akseptabilitas','Representativeness','Stabilitas','Sensitivitas','Ketepatan waktu'],'Mudah dijalankan = kesederhanaan, fleksibilitas, akseptabilitas. Representativeness dan sensitivitas termasuk akurat & mewakili; stabilitas dan ketepatan waktu termasuk cepat & andal.','',['6.01']],
+[6,'Atribut yang terutama bermasalah pada keadaan tersebut adalah…',['Kesederhanaan','Sensitivitas','Representativeness','Stabilitas','Nilai prediktif positif'],'Formulir rumit menurunkan kesederhanaan (lalu akseptabilitas) — kunci Cek #3.','Puskesmas enggan melapor karena formulir surveilans terdiri dari 6 halaman dengan puluhan kolom yang membingungkan.',['6.02']],
+[6,'Atribut kesederhanaan sistem surveilans berarti…',['Struktur dan operasional mudah dijalankan','Sistem mampu beradaptasi dengan ancaman baru','Data mewakili orang, tempat, dan waktu','Sistem beroperasi tanpa gangguan','Petugas mau berpartisipasi aktif'],'Kesederhanaan: struktur & operasional mudah. Opsi lain adalah fleksibilitas, representativeness, stabilitas, akseptabilitas.','',['6.02']],
+[6,'Atribut yang ditunjukkan oleh kemampuan tersebut adalah…',['Fleksibilitas','Stabilitas','Kesederhanaan','Akseptabilitas','Sensitivitas'],'Fleksibilitas: beradaptasi dengan ancaman baru atau perubahan kebutuhan program.','Ketika muncul penyakit baru, sistem surveilans dapat menambahkan definisi kasus dan variabel baru dalam beberapa hari tanpa membangun ulang aplikasinya.',['6.03']],
+[6,'Akseptabilitas sistem surveilans paling tepat diartikan sebagai…',['Kesediaan petugas dan masyarakat berpartisipasi aktif','Kemampuan sistem mendeteksi seluruh KLB yang nyata','Kemampuan sistem beroperasi tanpa gangguan apa pun','Kelengkapan dan validitas data yang dilaporkan petugas','Kecepatan rangkaian dari kejadian sampai tindakan'],'Akseptabilitas = mau berpartisipasi aktif; diterima petugas dan masyarakat karena relevan dan bermanfaat.','',['6.04']],
+[6,'Atribut yang terutama menurun dalam situasi ini adalah…',['Akseptabilitas','Spesifisitas','Stabilitas','Fleksibilitas','Ketepatan waktu'],'Petugas yang tidak mau lagi berpartisipasi karena merasa laporannya tak bermanfaat menunjukkan akseptabilitas rendah.','Banyak kader dan petugas berhenti melapor karena merasa laporan mereka tidak pernah ditanggapi dan tidak memberi manfaat apa pun.',['6.04']],
+[6,'Atribut kualitas data dinilai dari…',['Kelengkapan dan validitas data','Jumlah sinyal yang dihasilkan','Lama sistem beroperasi','Jumlah fasilitas pelapor','Kecepatan pengiriman laporan'],'Kualitas data: lengkap & valid.','',['6.05']],
+[6,'Berapa sensitivitas sistem tersebut?',['75%','60%','133%','25%','80%'],'Sensitivitas = KLB terdeteksi ÷ KLB nyata = 6/8 = 75%.','Selama setahun terjadi 8 KLB nyata di sebuah provinsi. Sistem surveilans berhasil mendeteksi 6 di antaranya.',['6.06']],
+[6,'Sensitivitas sistem surveilans didefinisikan sebagai kemampuan sistem…',['Mendeteksi kasus atau KLB yang benar-benar terjadi','Menghasilkan sinyal yang sebagian besar benar','Beroperasi tanpa gangguan secara konsisten','Menggambarkan orang, tempat, dan waktu','Memberi data dari kejadian ke tindakan'],'Sensitivitas: mendeteksi kasus/KLB nyata (8 dari 10 KLB nyata = 80%). Proporsi sinyal yang benar adalah NPP.','',['6.06']],
+[6,'Berapa nilai prediktif positif sistem tersebut?',['20%','5%','80%','25%','50%'],'NPP = sinyal benar KLB ÷ seluruh sinyal = 5/25 = 20%.','Dari 25 alert yang dikeluarkan SKDR dalam setahun, setelah diverifikasi hanya 5 yang merupakan KLB sesungguhnya.',['6.07']],
+[6,'Nilai prediktif positif (NPP) sistem surveilans menggambarkan…',['Proporsi sinyal yang benar-benar KLB','Proporsi KLB nyata yang terdeteksi','Proporsi fasyankes yang melapor tepat waktu','Proporsi laporan yang lengkap dan valid','Proporsi wilayah yang terwakili data'],'NPP: sinyal yang benar (8 dari 40 sinyal = 20%). Proporsi KLB nyata yang terdeteksi adalah sensitivitas.','',['6.07']],
+[6,'Atribut yang paling tepat menggambarkan masalah data tersebut adalah…',['Representativeness','Sensitivitas sistem','Kesederhanaan','Stabilitas sistem','Fleksibilitas'],'Data yang hanya berasal dari kota dan melewatkan wilayah terpencil tidak mewakili orang dan tempat — atribut representativeness.','Laporan surveilans sebuah provinsi hanya berasal dari rumah sakit di ibu kota; kabupaten kepulauan yang terpencil tidak pernah terwakili dalam data.',['6.08']],
+[6,'Representativeness sistem surveilans berarti data…',['Mewakili orang, tempat, dan waktu','Diterima oleh petugas dan masyarakat','Dilaporkan dari kejadian ke tindakan','Mampu membedakan kasus yang relevan','Beroperasi tanpa gangguan sistem'],'Representativeness: orang, tempat, waktu — tidak ada wilayah/populasi yang terlewat.','',['6.08']],
+[6,'Atribut ketepatan waktu (timeliness) diukur dari…',['Rentang waktu dari kejadian sampai tindakan','Rentang waktu dari pelatihan sampai pelaporan','Rentang waktu sistem beroperasi tanpa henti','Rentang waktu penyimpanan data di server','Rentang waktu antara dua survei populasi'],'Ketepatan waktu: dari kejadian ke tindakan. Beroperasi tanpa henti adalah stabilitas.','',['6.09']],
+[6,'Atribut yang paling bermasalah adalah…',['Ketepatan waktu','Akseptabilitas','Representativeness','Spesifisitas','Fleksibilitas'],'Data yang benar tetapi tiba terlambat sehingga tindakan tertunda menunjukkan masalah ketepatan waktu (dari kejadian ke tindakan).','Laporan KLB keracunan pangan dari sebuah desa akurat dan lengkap, tetapi baru sampai ke Dinkes tiga minggu setelah kejadian sehingga penyelidikan tidak lagi bermakna.',['6.09']],
+[6,'Atribut stabilitas sistem surveilans berarti sistem…',['Beroperasi tanpa gangguan secara konsisten','Mudah dipahami oleh semua petugas','Mampu menyesuaikan dengan risiko baru','Menghasilkan informasi yang tepat guna','Mendeteksi sebagian besar kasus'],'Stabilitas: beroperasi tanpa gangguan; berjalan konsisten dan berkelanjutan dengan sumber daya memadai.','',['6.10','6.03']],
+[6,'Dari sudut pandang atribut sistem, masalah yang muncul adalah…',['NPP rendah sehingga petugas dibanjiri alarm palsu','Sensitivitas rendah sehingga banyak KLB terlewat','Representativeness rendah sehingga wilayah terlewat','Stabilitas rendah sehingga sistem sering mati','Fleksibilitas rendah sehingga sistem kaku'],'Ambang yang terlalu rendah membuat sistem sangat sensitif tetapi banyak sinyal palsu (NPP rendah). Sistem yang baik menyeimbangkan sensitivitas dan NPP.','Sebuah kabupaten menurunkan ambang alert SKDR serendah mungkin agar tidak ada KLB yang terlewat. Akibatnya petugas menerima puluhan alert setiap minggu, hampir semuanya bukan KLB.',['6.11']],
+[6,'Prinsip yang ditekankan bahan mengenai hubungan sensitivitas dan nilai prediktif positif adalah…',['Keduanya diseimbangkan: KLB tidak terlewat dan alarm palsu tidak membanjiri','Sensitivitas harus selalu dikorbankan demi NPP yang setinggi mungkin','NPP tidak penting asalkan sensitivitas mendekati 100 persen','Keduanya tidak saling berkaitan sehingga dinilai terpisah','Sensitivitas cukup dinilai sekali saat sistem dibangun'],'Bahan: sistem yang baik menyeimbangkan keduanya — jangan sampai KLB terlewat, tetapi jangan pula membanjiri petugas dengan alarm palsu.','',['6.11']],
+[6,'Pada infografik atribut IHR, atribut "spesifik" (specificity) berarti sistem mampu…',['Membedakan kasus atau kejadian yang relevan secara akurat','Mendeteksi sebagian besar kasus atau kejadian yang terjadi','Menghasilkan informasi yang relevan dan dapat ditindaklanjuti','Mencerminkan situasi kesehatan populasi dan wilayah dituju','Berjalan konsisten dengan sumber daya yang memadai'],'Spesifik: membedakan kasus/kejadian yang relevan secara akurat. Mendeteksi sebagian besar kasus adalah sensitif.','',['6.12']],
+[6,'Atribut "tepat guna" (usefulness) pada infografik IHR berarti…',['Informasi relevan, dapat ditindaklanjuti, dan mendukung keputusan','Data valid, dapat diandalkan, dan mencerminkan kondisi nyata','Sistem mudah dipahami dan tidak membebani pengguna','Sistem dapat disesuaikan dengan perubahan risiko','Sistem diterima karena relevan dan bermanfaat'],'Tepat guna: informasi relevan, dapat ditindaklanjuti, mendukung keputusan kesehatan masyarakat. Data valid = akurat.','',['6.13','6.14']],
+[6,'Pada infografik IHR, atribut "akurat" (accuracy) dijelaskan sebagai…',['Data valid, dapat diandalkan, dan mencerminkan kondisi sebenarnya','Informasi relevan yang mendorong tindakan cepat di lapangan','Sistem mampu membedakan kasus yang relevan dari yang tidak','Data mencerminkan situasi populasi dan wilayah yang dituju','Sistem berjalan konsisten dan berkelanjutan'],'Akurat: data valid, dapat diandalkan, dan mencerminkan kondisi sebenarnya.','',['6.14']],
+[6,'Contoh penerapan atribut "tepat waktu" pada infografik IHR adalah sistem yang mampu…',['Mendeteksi lonjakan kasus dalam 24 jam','Mencakup seluruh wilayah tanpa terlewat','Meningkatkan kepercayaan pada keputusan','Mendorong tindakan cepat di lapangan','Membedakan kasus relevan secara akurat'],'Contoh penerapan: sistem tepat waktu memungkinkan deteksi lonjakan kasus dalam 24 jam; representatif memastikan tidak ada wilayah terlewat.','',['6.15','6.16']],
+// ===== BAB 7 ERA DIGITAL & AI =====
+[7,'Kedudukan jejak data digital (pencarian internet, media sosial, mobilitas) dalam surveilans menurut bahan adalah…',['Mendeteksi wabah lebih cepat, tetapi tetap pelengkap data konvensional','Menggantikan seluruh laporan fasyankes karena lebih cepat dan murah','Hanya berguna untuk penelitian, tidak untuk deteksi dini wabah','Lebih akurat daripada data laboratorium sehingga tidak perlu verifikasi','Wajib dipakai sebagai sumber utama penetapan status KLB'],'Bahan: jejak data digital mendeteksi wabah lebih cepat; tetap pelengkap data konvensional dan perlu diverifikasi.','',['7.01']],
+[7,'Sikap yang paling sesuai dengan prinsip di bahan adalah…',['Menjadikannya sinyal dini lalu memverifikasi dengan data konvensional','Langsung menetapkan KLB influenza di kota tersebut','Mengabaikannya karena data digital tidak relevan','Menghentikan laporan Puskesmas karena sudah ada data digital','Menunggu sampai tren pencarian turun dengan sendirinya'],'Jejak digital berfungsi sebagai sinyal dini, tetapi tetap dilengkapi dan diverifikasi data konvensional.','Dashboard Dinkes menunjukkan lonjakan pencarian internet "demam dan batuk" dari satu kota, sementara laporan Puskesmas minggu itu belum menunjukkan kenaikan.',['7.01']],
+[7,'Menurut Goncalves et al. (2025), model ML pada rekam medis elektronik mampu mendeteksi lebih awal sekitar…',['33% wabah dengan lead time 1–24 hari','50% wabah dengan lead time 2–6 minggu','75% wabah dengan lead time 1–7 hari','20% wabah dengan lead time 24 jam','85% wabah dengan lead time 5,2 minggu'],'Slide: AI mendeteksi lebih awal — 33% wabah, lead time 1–24 hari (Goncalves et al., 2025). Angka 2–6 minggu adalah prediksi puncak wabah pernapasan.','',['7.02']],
+[7,'Prediksi puncak wabah pernapasan dari pencarian daring ditambah data klasik (kolaborasi CDC) dapat dibuat…',['2–6 minggu di muka','1–24 hari di muka','5,2 minggu di muka','9 hari di muka','24 jam di muka'],'Slide Digital Epidemiology & AI: prediksi puncak wabah 2–6 minggu di muka.','',['7.03']],
+[7,'Pernyataan yang sesuai dengan bukti sistematis di slide adalah…',['AI meningkatkan sensitivitas deteksi dini; ML dipakai untuk surveilans, diagnosis, prognosis','AI menurunkan sensitivitas deteksi dini sehingga hanya cocok dipakai untuk prognosis','ML hanya dipakai pada diagnosis klinis individual dan tidak dipakai pada surveilans','AI menggantikan verifikasi lapangan oleh tim epidemiologi sehingga respons lebih cepat','ML terbukti tidak bermanfaat untuk surveilans penyakit infeksi pada tinjauan sistematis'],'Villanueva-Miranda 2025: AI meningkatkan sensitivitas deteksi dini; Cheah 2025: ML dipakai pada surveilans, diagnosis, prognosis.','',['7.04']],
+[7,'Digital epidemiology didefinisikan sebagai…',['Penggunaan data digital multisumber secara real-time untuk memantau tren kesehatan populasi','Pencatatan kasus di aplikasi komputer untuk menggantikan buku register manual di Puskesmas','Pemakaian kecerdasan buatan untuk mendiagnosis pasien secara individual di rumah sakit','Penyimpanan rekam medis elektronik pasien di server rumah sakit rujukan secara terpusat','Analisis data survei rumah tangga nasional memakai perangkat lunak statistik modern'],'Definisi infografik: penggunaan data digital dari berbagai sumber secara real-time untuk memantau dan menganalisis tren kesehatan populasi.','',['7.05']],
+[7,'Data detak jantung, suhu, dan aktivitas pengguna dalam big data kesehatan berasal dari…',['Perangkat wearable dan IoT','Rekam medis elektronik','Klaim asuransi kesehatan','Data geospasial','Data genomik'],'Sumber big data: wearable & IoT (detak jantung, suhu, aktivitas, mobilitas). RME berisi diagnosis, gejala, hasil lab.','',['7.06']],
+[7,'Pola penyakit dan utilisasi layanan dalam big data kesehatan paling tepat digali dari…',['Data klaim asuransi kesehatan','Perangkat wearable dan IoT','Data geospasial dan lingkungan','Data mobilitas dan transportasi','Media sosial dan internet search'],'Infografik: data klaim asuransi kesehatan → pola penyakit & utilisasi layanan.','',['7.06']],
+[7,'Urutan ekosistem digital epidemiology & big data adalah…',['Kumpulkan → integrasi & penyimpanan → analisis & visualisasi → interpretasi & prediksi → respons','Kumpulkan → analisis & visualisasi → integrasi & penyimpanan → respons → interpretasi & prediksi','Integrasi & penyimpanan → kumpulkan → interpretasi & prediksi → analisis → respons','Kumpulkan → interpretasi & prediksi → integrasi & penyimpanan → analisis → respons','Respons → kumpulkan → integrasi & penyimpanan → analisis → interpretasi & prediksi'],'Ekosistem: kumpulkan data (real-time, multi-sumber) → integrasi & penyimpanan (cloud & data lake) → analisis & visualisasi → interpretasi & prediksi → respons & intervensi (dashboard & alert).','',['7.07']],
+[7,'Siklus intelijensia kesehatan digital pada infografik adalah…',['Data → informasi → wawasan → keputusan → aksi → evaluasi','Informasi → data → keputusan → wawasan → evaluasi → aksi','Data → wawasan → informasi → aksi → keputusan → evaluasi','Data → keputusan → informasi → wawasan → aksi → evaluasi','Wawasan → data → informasi → keputusan → evaluasi → aksi'],'Siklus intelijensia: data → informasi → wawasan → keputusan → aksi → evaluasi.','',['7.08']],
+[7,'Pada contoh deteksi dini wabah di infografik big data, apa yang ditunjukkan grafik sinyal digital dibanding laporan klinis?',['Sinyal digital meningkat lebih awal daripada laporan klinis','Laporan klinis meningkat lebih awal daripada sinyal digital','Keduanya meningkat pada minggu yang persis sama','Sinyal digital tidak berubah selama wabah','Laporan klinis selalu lebih tinggi daripada sinyal digital'],'Grafik: indeks sinyal digital (media sosial & pencarian) naik lebih awal sebelum laporan klinis; data mobilitas memetakan risiko sebaran.','',['7.09']],
+[7,'Dalam daftar teknologi kunci digital epidemiology, blockchain disebut berperan untuk…',['Keamanan data','Pemetaan spasial','Analisis teks bebas','Penyimpanan data lake','Prediksi beban kasus'],'Teknologi kunci: AI/ML, NLP, cloud & data lake, dashboard, GIS, IoT, blockchain (keamanan data), genomic surveillance.','',['7.10','7.11']],
+[7,'Sasaran "Kesehatan Masyarakat 4.0" menurut infografik adalah sistem surveilans yang…',['Proaktif, prediktif, dan partisipatif','Reaktif, periodik, dan terpusat','Manual, sektoral, dan tertutup','Berbasis kasus, lambat, dan rahasia','Sindromik, sentinel, dan pasif'],'Menuju Kesmas 4.0: integrasi big data, teknologi digital, dan kolaborasi multisektor untuk surveilans yang proaktif, prediktif, dan partisipatif.','',['7.12','7.11']],
+[7,'Perbedaan AI dan ML menurut infografik adalah…',['ML adalah cabang AI yang belajar dari pola data tanpa diprogram eksplisit','AI adalah cabang ML yang hanya dipakai untuk mengolah gambar medis','ML membuat keputusan, sedangkan AI hanya menyimpan data','AI dan ML adalah istilah yang sepenuhnya sama tanpa perbedaan','ML diprogram eksplisit, sedangkan AI belajar sendiri dari data'],'AI memungkinkan komputer belajar dari data dan membuat keputusan; ML adalah cabang AI yang memakai algoritma untuk belajar dari pola data tanpa diprogram eksplisit.','',['7.13']],
+[7,'Alasan pentingnya AI/ML dalam surveilans menurut infografik adalah hal berikut, KECUALI…',['Data kesehatan kini berukuran kecil dan sederhana','Pola penyakit berubah cepat dan sering tersembunyi','Diperlukan deteksi dini dan prediksi yang akurat','Mendukung pengambilan keputusan berbasis bukti','Volume data kesehatan sangat besar dan kompleks'],'Alasan: volume data besar & kompleks (big data), pola berubah cepat & tersembunyi, perlu deteksi & prediksi akurat, mendukung keputusan berbasis bukti.','',['7.14']],
+[7,'Urutan cara kerja AI/ML dalam surveilans epidemiologi adalah…',['Kumpulkan → bersihkan & integrasikan → analisis model → insight & prediksi → tindakan','Kumpulkan → analisis model → bersihkan & integrasikan → tindakan → insight & prediksi','Bersihkan → kumpulkan → insight & prediksi → analisis model → tindakan','Kumpulkan → insight & prediksi → analisis model → bersihkan → tindakan','Analisis model → kumpulkan → bersihkan → insight & prediksi → tindakan'],'Cara kerja: kumpulkan data → bersihkan & integrasikan → analisis AI/ML (model) → insight & prediksi → tindakan & intervensi.','',['7.15']],
+[7,'Aplikasi AI/ML yang dipakai Dinkes tersebut adalah…',['Klasifikasi dan stratifikasi risiko','Deteksi dini wabah konvensional','Prediksi beban layanan kesehatan','Analisis filogenetik patogen','Pemrosesan bahasa alami (NLP)'],'Mengidentifikasi kelompok/wilayah berisiko tinggi untuk intervensi terarah adalah aplikasi klasifikasi & stratifikasi risiko.','Dinkes memakai model ML untuk mengelompokkan desa menjadi risiko tinggi, sedang, dan rendah DBD agar program fogging dan PSN difokuskan ke desa berisiko tinggi.',['7.16']],
+[7,'Sistem AI yang disebut mendeteksi COVID-19 di Wuhan 9 hari sebelum pengumuman resmi adalah…',['BlueDot (Kanada)','HealthMap (Boston)','Google Flu Trends','CDC ESSENCE','GISAID + AI'],'BlueDot memindai berita, data perjalanan, dan iklim; mendeteksi COVID-19 di Wuhan 9 hari sebelum pengumuman resmi.','',['7.17']],
+[7,'Contoh implementasi global yang memakai AI dan NLP untuk memantau data online multibahasa dan mendeteksi >100 kejadian kesehatan per tahun adalah…',['HealthMap','BlueDot','GISAID + AI','Google Flu Trends','CDC NHSN'],'HealthMap (Boston Children\'s Hospital): AI & NLP memantau data online multibahasa real-time; >100 kejadian kesehatan global per tahun.','',['7.17']],
+[7,'Berdasarkan infografik dampak AI/ML, berapa minggu lebih awal wabah terdeteksi dengan AI/ML?',['5,2 minggu','2,1 minggu','7,3 minggu','9,4 minggu','3,5 minggu'],'Selisih 7,3 − 2,1 = 5,2 minggu lebih awal.','Infografik melaporkan rata-rata waktu deteksi wabah 2,1 minggu dengan AI/ML dan 7,3 minggu dengan metode konvensional.',['7.18']],
+[7,'Menurut infografik dampak AI/ML, waktu respons dengan AI/ML dibanding konvensional adalah…',['24 jam vs 60 jam','2,1 jam vs 7,3 jam','14 jam vs 45 jam','60 jam vs 24 jam','12 jam vs 48 jam'],'Pengurangan waktu respons: 24 jam (AI/ML) vs 60 jam (konvensional), 20–40% lebih cepat.','',['7.18']],
+[7,'Pada jalur implementasi AI/ML, model yang sudah divalidasi kemudian diintegrasikan ke…',['Sistem surveilans nasional (SKDR)','Server media sosial nasional','Laboratorium veteriner daerah','Sistem klaim asuransi swasta','Portal berita kesehatan online'],'Jalur: kesiapan data → infrastruktur → pengembangan model → validasi & evaluasi → integrasi sistem ke surveilans nasional (SKDR) → monitoring & update → etika & tata kelola.','',['7.19']],
+[7,'Pesan yang paling sesuai dengan bahan terkait peran AI adalah…',['AI membantu, tetapi verifikasi tetap dilakukan manusia','AI menggantikan epidemiolog sehingga verifikasi tidak perlu','AI hanya cocok untuk negara maju, bukan Indonesia','AI harus menunggu konfirmasi lab sebelum memberi sinyal','AI tidak boleh dipakai pada data rekam medis elektronik'],'Slide AI/ML: AI membantu deteksi & prediksi lebih awal; verifikasi tetap oleh manusia. Infografik: AI bukan menggantikan epidemiolog.','Kepala Dinkes mengusulkan agar setiap alert dari model AI langsung diumumkan sebagai KLB kepada publik tanpa melibatkan tim epidemiologi.',['7.20']],
+[7,'Prinsip etik AI dalam kesehatan menurut infografik mencakup…',['Privasi, keadilan, transparansi, keamanan, akuntabilitas','Kecepatan, keuntungan, efisiensi, otomatisasi, skala','Sentralisasi, kerahasiaan model, monopoli data','Akurasi, presisi, recall, F1-score, AUC','Kepatuhan, sanksi, denda, audit, lisensi'],'Prinsip etik AI: privasi & kerahasiaan data, keadilan & bebas bias, transparansi & explainability, keamanan & ketahanan sistem, akuntabilitas & tanggung jawab.','',['7.20']],
+[7,'Surveilans modern didefinisikan sebagai pengamatan kesehatan masyarakat yang…',['Terus-menerus, sistematis, terintegrasi, memakai berbagai sumber data dan teknologi','Dilakukan sekali waktu dengan kuesioner digital yang disebar ke seluruh wilayah','Sepenuhnya otomatis oleh mesin tanpa keterlibatan petugas maupun masyarakat','Hanya memanfaatkan data rekam medis elektronik dari rumah sakit rujukan nasional','Hanya berfokus pada penyakit menular yang berpotensi wabah di wilayah perkotaan'],'Definisi infografik: sistem pengamatan yang terus-menerus, sistematis, dan terintegrasi menggunakan berbagai sumber data dan teknologi canggih untuk deteksi dini, analisis, dan respons cepat.','',['7.21']],
+[7,'Komponen surveilans modern yang berarti "sistem terhubung dan data dapat dibagikan lintas sektor" adalah…',['Integrasi & interoperabilitas','Sumber data multipel','Teknologi & digitalisasi','Analitik & kecerdasan buatan','Kolaborasi & partisipasi'],'Komponen: sumber data multipel, teknologi & digitalisasi, analitik & AI, integrasi & interoperabilitas (sistem terhubung, data lintas sektor), kolaborasi & partisipasi.','',['7.22']],
+[7,'Teknologi pendukung yang paling tepat untuk kebutuhan tersebut adalah…',['Geographic Information System (GIS)','Internet of Things (IoT) sensor','Cloud computing & data lake','Natural Language Processing','Blockchain untuk keamanan data'],'GIS = pemetaan spasial untuk identifikasi klaster dan hotspot. IoT untuk pengumpulan otomatis dari perangkat terhubung.','Dinkes ingin memetakan alamat seluruh kasus TB di kabupaten untuk menemukan klaster dan hotspot penularan.',['7.23']],
+[7,'Pada siklus surveilans modern, tahap kedua setelah pengumpulan data adalah…',['Validasi dan kualitas data','Analisis dan interpretasi','Diseminasi dan komunikasi','Tindakan dan respons','Evaluasi'],'Siklus modern: pengumpulan → validasi & kualitas data (akurat, lengkap, tepat waktu) → analisis & interpretasi → diseminasi → tindakan & respons → evaluasi.','',['7.24']],
+[7,'Prinsip surveilans modern "proaktif" diartikan sebagai…',['Mencari sebelum terjadi','Menggunakan bukti untuk keputusan','Lintas sektor dan lintas program','Melibatkan masyarakat','Fleksibel terhadap perkembangan'],'Prinsip: proaktif (mencari sebelum terjadi), berbasis data, terintegrasi, partisipatif, etis & aman, adaptif.','',['7.25','7.26']],
+// ===== BAB 8 ONE HEALTH & GENOMIK =====
+[8,'Alasan utama surveilans perlu mengintegrasikan sektor manusia, hewan, dan lingkungan menurut bahan adalah…',['Mayoritas penyakit infeksi baru bersifat zoonotik','Biaya surveilans hewan lebih murah daripada manusia','Data lingkungan selalu lebih cepat daripada data klinis','WHO melarang surveilans yang hanya pada manusia','Penyakit tidak menular paling banyak berasal dari hewan'],'Slide One Health: integrasi manusia–hewan–lingkungan karena mayoritas penyakit infeksi baru bersifat zoonotik.','',['8.01']],
+[8,'Pendekatan yang paling tepat untuk merespons sinyal ini adalah…',['One Health yang mengintegrasikan sektor manusia, hewan, lingkungan','Surveilans pasif rutin di Puskesmas wilayah desa tersebut saja','Surveilans genomik yang terbatas pada pasien manusia saja','Menunggu laporan bulanan dari dinas peternakan kabupaten','Surveilans sentinel ILI di rumah sakit terpilih provinsi'],'Klaster pada manusia bersamaan dengan kematian hewan menunjukkan kemungkinan zoonosis; One Health mengintegrasikan data manusia, hewan, dan lingkungan.','Di sebuah desa, beberapa warga dirawat dengan ensefalitis bersamaan dengan laporan banyak ternak babi yang mati mendadak dan kelelawar buah yang bersarang di kebun dekat kandang.',['8.01']],
+[8,'Contoh sinyal zoonotik yang disebut di slide One Health adalah…',['Nipah, Mpox, West Nile','Diare, ISPA, campak','Tuberkulosis, HIV, malaria','Difteri, pertusis, tetanus','Influenza, COVID-19, DBD'],'Slide: sinyal zoonotik Nipah · Mpox · West Nile.','',['8.02']],
+[8,'Definisi One Health pada infografik mengakui keterkaitan kesehatan…',['Manusia, hewan, tumbuhan, dan lingkungan','Manusia, rumah sakit, laboratorium, dan apotek','Ibu, anak, remaja, dan lansia','Fisik, mental, sosial, dan spiritual','Individu, keluarga, komunitas, dan negara'],'One Health: pendekatan terpadu & kolaboratif yang mengakui keterkaitan kesehatan manusia, hewan, tumbuhan, dan lingkungan.','',['8.03']],
+[8,'Dalam definisi One Health di infografik, sifat pendekatannya digambarkan sebagai…',['Terpadu dan kolaboratif','Sektoral dan terpisah','Terpusat dan tertutup','Reaktif dan sementara','Klinis dan individual'],'One Health adalah pendekatan terpadu dan kolaboratif untuk kesehatan yang optimal dan berkelanjutan.','',['8.03']],
+[8,'Faktor risiko bersama dalam kerangka One Health menurut infografik adalah…',['Perubahan iklim, tata guna lahan, intensifikasi peternakan','Merokok, konsumsi alkohol, dan kurang aktivitas fisik','Hipertensi, diabetes melitus, dan dislipidemia kronik','Usia lanjut, jenis kelamin, dan faktor genetik bawaan','Kemiskinan, pendidikan rendah, dan pengangguran kota'],'Faktor risiko bersama: perubahan iklim, tata guna lahan, intensifikasi peternakan, perdagangan & pergerakan global, perilaku manusia.','',['8.04']],
+[8,'Dampak bersama yang dicegah melalui pendekatan One Health menurut infografik mencakup…',['Zoonosis, resistensi antimikroba, keamanan pangan','Stunting, obesitas, dan anemia defisiensi besi','Hipertensi, stroke, dan gagal ginjal kronik','Kecelakaan lalu lintas dan cedera akibat kerja','Depresi, gangguan ansietas, dan gangguan tidur'],'Dampak bersama: penyakit zoonosis, resistensi antimikroba, KLB, keamanan pangan, kehilangan keanekaragaman hayati.','',['8.05']],
+[8,'Pada infografik One Health, surveilans nyamuk, kutu, dan tikus dikelompokkan sebagai sumber data sektor…',['Vektor/reservoir','Hewan','Lingkungan','Tumbuhan & pangan','Manusia'],'Sumber data: vektor/reservoir = surveilans vektor (nyamuk, kutu, tikus) dan reservoir penyakit.','',['8.06']],
+[8,'Pemantauan residu pestisida termasuk sumber data One Health sektor…',['Tumbuhan & pangan','Lingkungan','Hewan','Vektor/reservoir','Manusia'],'Tumbuhan & pangan: surveilans hama/penyakit tumbuhan, keamanan pangan, residu pestisida.','',['8.06']],
+[8,'Dalam kolaborasi multisektor One Health, BPOM dikelompokkan dalam sektor…',['Pertanian & pangan','Kesehatan','Peternakan','Lingkungan hidup','Riset & akademisi'],'Infografik: pertanian & pangan — Kementerian Pertanian, Dinas Pertanian, Balai Proteksi Tanaman, BPOM.','',['8.07','8.09']],
+[8,'Pada siklus surveilans One Health, tahap deteksi dini & peringatan memakai sistem…',['EWARS (early warning)','GISAID (genom global)','GLASS (resistensi)','NHSN (layanan CDC)','PHEIC (status darurat)'],'Siklus One Health: deteksi dini & peringatan — analisis risiko, deteksi sinyal, sistem peringatan dini (EWARS), dengan platform One Health terintegrasi di pusat.','',['8.08']],
+[8,'Empat lembaga yang membentuk tata kelola One Health Quadripartite adalah…',['WHO, FAO, WOAH, UNEP','WHO, UNICEF, FAO, UNDP','WHO, CDC, ECDC, FAO','WHO, WOAH, UNICEF, World Bank','FAO, UNEP, UNDP, UNHCR'],'Quadripartite: WHO, Food and Agriculture Organization (FAO), World Organisation for Animal Health (WOAH), United Nations Environment Programme (UNEP).','',['8.10']],
+[8,'Di antara anggota Quadripartite, lembaga yang paling tepat dilibatkan untuk sektor ini adalah…',['WOAH','UNEP','FAO','UNICEF','UNDP'],'WOAH = World Organisation for Animal Health, lembaga Quadripartite yang menangani kesehatan hewan.','Sebuah negara melaporkan wabah penyakit pada ternak yang berpotensi zoonotik dan membutuhkan standar internasional kesehatan hewan untuk pengendaliannya.',['8.10']],
+[8,'Dalam bagan tata kelola Quadripartite, platform surveilans dan berbagi data terintegrasi diarahkan untuk…',['Deteksi dini zoonosis dan resistensi antimikroba','Penetapan tarif ekspor hasil peternakan','Sertifikasi halal produk pangan hewani','Penghitungan emisi karbon sektor pertanian','Registrasi kelahiran ternak secara nasional'],'Bagan: platform surveilans & berbagi data terintegrasi — deteksi dini zoonosis & AMR — lalu deteksi dini, kajian risiko, respons cepat.','',['8.11']],
+[8,'Keluaran akhir alur tata kelola Quadripartite adalah…',['Deteksi dini, kajian risiko, respons cepat','Pengumpulan, pengolahan, dan analisis data','Curiga, catat, lapor, dan konfirmasi kasus','Sinyal, verifikasi, dan evaluasi program','Sampel, ekstraksi, dan sekuensing genom'],'Bagan: tiga keluaran — deteksi dini (sinyal wabah lebih awal), kajian risiko (bersama lintas sektor), respons cepat (aksi lintas sektor).','',['8.11']],
+[8,'Bagi klinisi, surveilans genomik relevan untuk…',['Virulensi, respons terapi, kebijakan vaksinasi','Tarif layanan, klaim asuransi, akreditasi','Jadwal jaga, beban kerja, insentif','Rekam medis, informed consent, rujukan','Gizi, sanitasi, perilaku hidup bersih'],'Slide: relevan bagi klinisi — virulensi, respons terapi, dan kebijakan vaksinasi berbasis bukti molekuler.','',['8.12']],
+[8,'Fungsi genomik real-time yang paling dimanfaatkan dalam situasi ini adalah…',['Melacak resistensi antimikroba dan sumber klaster','Memperkirakan beban penyakit pada populasi umum','Menangkap rumor dari media sosial dan berita daring','Menghitung nilai prediktif positif sistem surveilans','Mengukur ketepatan waktu laporan dari tiap ruangan'],'Genomik real-time melacak varian, resistensi antimikroba, dan sumber klaster.','Sebuah RS menemukan beberapa pasien ICU terinfeksi bakteri yang sama-sama resisten karbapenem dan ingin mengetahui apakah semuanya berasal dari satu sumber penularan.',['8.12']],
+[8,'Surveilans genomik didefinisikan sebagai…',['Pemanfaatan data genom patogen untuk memahami dinamika penyakit menular','Pemeriksaan genetik pasien untuk menentukan risiko penyakit keturunan','Pemetaan genom manusia untuk terapi personal di rumah sakit','Pengumpulan sampel darah donor untuk bank darah nasional','Pemeriksaan kromosom janin pada skrining prenatal'],'Definisi infografik: pemanfaatan data genom patogen untuk memahami dinamika penyakit menular.','',['8.13']],
+[8,'Kegunaan surveilans genomik menurut infografik mencakup hal berikut, KECUALI…',['Mengukur kepuasan pasien rumah sakit','Melacak rantai transmisi','Deteksi dini kemunculan varian baru','Memantau resistensi antimikroba','Menilai dampak intervensi dan vaksin'],'Kegunaan: identifikasi & karakterisasi varian, melacak rantai transmisi, deteksi varian baru, memantau AMR, menilai dampak intervensi & vaksin.','',['8.13']],
+[8,'Urutan alur surveilans genomik dan real-time sequencing adalah…',['Sampel → ekstraksi asam nukleat → library prep & sekuensing → bioinformatika → integrasi data → tindakan','Sampel → library prep & sekuensing → ekstraksi asam nukleat → bioinformatika → tindakan → integrasi data','Ekstraksi → sampel → sekuensing → integrasi data → bioinformatika → tindakan','Sampel → ekstraksi asam nukleat → bioinformatika → library prep & sekuensing → integrasi data → tindakan','Sampel → sekuensing → ekstraksi → integrasi data → bioinformatika → tindakan'],'Alur: pengambilan sampel → ekstraksi asam nukleat → library prep & sekuensing → analisis bioinformatika → integrasi data & interpretasi → tindakan kesehatan publik.','',['8.14']],
+[8,'Tahap analisis bioinformatika pada surveilans genomik mencakup…',['QC, perakitan genom, penentuan varian, analisis filogenetik','Pengambilan swab dari kasus, sentinel, lingkungan, hewan','Ekstraksi RNA/DNA berkualitas tinggi dari sampel','Peringatan dini, kebijakan, dan komunikasi risiko','Penggabungan dengan data epidemiologi, klinis, spasial'],'Bioinformatika: QC, perakitan genom, penentuan varian, analisis filogenetik. Penggabungan dengan data epidemiologi adalah tahap integrasi data.','',['8.14']],
+[8,'Teknologi sekuensing yang paling sesuai untuk kebutuhan tersebut adalah…',['Real-time portabel (Oxford Nanopore MinION)','NGS Illumina NextSeq di laboratorium nasional','Kultur bakteri konvensional di lab rujukan','Mikroskop langsung di Puskesmas terdekat','Rapid diagnostic test berbasis antigen'],'Sekuensing portabel real-time (Nanopore MinION) memberi hasil dalam jam dan cocok untuk investigasi outbreak di lapangan; Illumina NextSeq butuh 1–2 hari dan cocok untuk lab nasional/regional.','Tim investigasi KLB di pulau terpencil membutuhkan data genom patogen dalam hitungan jam tanpa harus mengirim sampel ke laboratorium nasional.',['8.15']],
+[8,'Karakteristik NGS Illumina NextSeq 2000 menurut infografik adalah…',['1–2 hari, output sangat tinggi, cocok untuk lab nasional/regional','Hasil dalam jam, portabel, cocok untuk investigasi lapangan','Hasil dalam menit, sekali pakai, cocok untuk Puskesmas','1–2 minggu, output rendah, cocok untuk penelitian dasar','Hasil dalam jam, output rendah, cocok untuk rumah tangga'],'NGS Illumina NextSeq 2000: akurasi tinggi, throughput besar, 1–2 hari, cocok untuk lab nasional/regional.','',['8.15']],
+[8,'Contoh penerapan surveilans genomik global yang benar menurut infografik adalah…',['WHO GISRS: >180 laboratorium di 110 negara berbagi data genom influenza','GISAID: >180 laboratorium di 110 negara memantau transmisi tuberkulosis','WHO GLASS: lebih dari 15 juta genom SARS-CoV-2 dari seluruh dunia','WHO GISRS: whole genome sequencing mendeteksi outbreak TB 2–5x lebih baik','WHO GLASS: memantau evolusi virus influenza musiman di seluruh dunia'],'GISAID >15 juta genom SARS-CoV-2; WHO GISRS >180 lab di 110 negara (influenza); WGS TB 2–5x deteksi outbreak; GLASS untuk AMR.','',['8.16']],
+[8,'Pada surveilans genomik, pohon filogenetik dipakai untuk mengidentifikasi…',['Klaster, sumber infeksi, dan rantai transmisi','Dosis vaksin dan jadwal imunisasi anak','Biaya program dan alokasi anggaran daerah','Sensitivitas dan NPP sistem surveilans','Ambang batas mingguan penyakit SKDR'],'Pohon filogenetik membantu mengidentifikasi klaster, sumber infeksi, dan rantai transmisi.','',['8.17']],
+[8,'Mutasi spike yang dikaitkan dengan peningkatan transmisibilitas dan terletak di furin site menurut infografik adalah…',['P681R','E484K','N501Y','L452R','D614G'],'Tabel mutasi: E484K (RBD, evasi antibodi), N501Y (RBD, infektivitas), P681R (furin site, transmisibilitas), L452R (RBD, resistensi antibodi). D614G tidak tercantum.','',['8.18']],
+[8,'Dampak surveilans genomik real-time menurut infografik adalah…',['Varian terdeteksi 2–4 minggu lebih awal; akurasi pelacakan naik 70–90%','Varian terdeteksi 5,2 minggu lebih awal; akurasi pelacakan naik 15–30%','Varian terdeteksi 9 hari lebih awal; akurasi pelacakan naik 50–70%','Varian terdeteksi 1–24 hari lebih awal; akurasi pelacakan naik 33%','Varian terdeteksi 2–6 minggu lebih awal; akurasi pelacakan naik 74%'],'Infografik genomik: deteksi varian 2–4 minggu lebih awal (CDC 2023), akurasi pelacakan sumber infeksi 70–90%, respons KLB 30–60% lebih cepat.','',['8.19']],
+[8,'Informasi genomik real-time dapat dipakai untuk intervensi berikut, KECUALI…',['Penentuan tarif BPJS Kesehatan','Penyesuaian kebijakan bepergian','Target intervensi dan lockdown lokal','Pembaruan vaksin dan diagnostik','Komunikasi risiko berbasis bukti'],'Informasi untuk intervensi: kebijakan bepergian, lockdown lokal, pembaruan vaksin & diagnostik, komunikasi risiko berbasis bukti.','',['8.20']],
+// ===== BAB 9 TANTANGAN & ETIK =====
+[9,'Under-reporting, duplikasi, dan keterlambatan termasuk tantangan surveilans dalam aspek…',['Kualitas data','Keterbatasan SDM','Interoperabilitas','Keadilan','Kerahasiaan'],'Slide tantangan: kualitas data = under-reporting, duplikasi, keterlambatan.','',['9.01']],
+[9,'Tantangan surveilans yang paling tepat menggambarkan masalah ini adalah…',['Kualitas data (duplikasi)','Interoperabilitas','Keterbatasan SDM','Keadilan algoritma','Persetujuan dan transparansi'],'Satu pasien tercatat dua kali adalah duplikasi — bagian tantangan kualitas data.','Saat rekapitulasi, ditemukan satu pasien DBD tercatat dua kali karena dilaporkan oleh Puskesmas dan rumah sakit yang merawatnya.',['9.01']],
+[9,'Tantangan surveilans yang dialami petugas tersebut adalah…',['Keterbatasan SDM','Interoperabilitas','Kualitas data','Kerahasiaan','Keadilan'],'Beban kerja ganda petugas adalah tantangan keterbatasan SDM.','Seorang bidan desa merangkap petugas surveilans, petugas imunisasi, dan pengelola gizi sehingga laporan surveilans sering terlambat.',['9.02']],
+[9,'Tantangan surveilans yang paling tepat menggambarkan situasi ini adalah…',['Interoperabilitas','Keterbatasan SDM','Keadilan','Kerahasiaan','Persetujuan'],'Aplikasi terfragmentasi lintas program yang tidak saling terhubung adalah masalah interoperabilitas.','Petugas Puskesmas harus memasukkan data yang sama ke empat aplikasi berbeda (TB, imunisasi, gizi, SKDR) karena aplikasi itu tidak saling terhubung.',['9.03']],
+[9,'Isu "aplikasi terfragmentasi lintas program" dalam surveilans digolongkan sebagai tantangan…',['Interoperabilitas','Kualitas data','Keterbatasan SDM','Keadilan','Kerahasiaan dan keamanan'],'Slide: interoperabilitas — aplikasi terfragmentasi lintas program.','',['9.03']],
+[9,'Isu etik yang terlanggar dalam kejadian ini adalah…',['Kerahasiaan dan keamanan','Keadilan algoritma','Interoperabilitas sistem','Kualitas data laporan','Keterbatasan SDM'],'Tersebarnya identitas pasien melanggar kerahasiaan & keamanan (anonimitas kasus, risiko kebocoran).','Daftar nama dan alamat lengkap pasien HIV dari laporan surveilans tersebar di grup WhatsApp warga.',['9.04']],
+[9,'Isu persetujuan & transparansi dalam surveilans menekankan…',['Tujuan pemakaian data harus jelas, terutama data non-klinis','Algoritma tidak boleh bias terhadap kelompok atau wilayah','Identitas kasus dianonimkan untuk mencegah kebocoran','Aplikasi lintas program harus saling terhubung','Petugas tidak dibebani pekerjaan ganda'],'Persetujuan & transparansi: tujuan jelas, khususnya data non-klinis. Opsi lain adalah keadilan, kerahasiaan, interoperabilitas, SDM.','',['9.05']],
+[9,'Isu etik yang paling relevan untuk dipertimbangkan adalah…',['Persetujuan dan transparansi','Keterbatasan SDM petugas','Kualitas data laporan','Interoperabilitas aplikasi','Stabilitas sistem digital'],'Pemakaian data non-klinis (riwayat belanja) menuntut tujuan yang jelas dan transparan kepada pemilik data — isu persetujuan & transparansi.','Dinkes berencana memakai data riwayat belanja obat flu dari aplikasi apotek daring untuk mendeteksi lonjakan ISPA, tanpa memberi tahu pengguna aplikasi.',['9.05']],
+[9,'Isu etik yang dihadapi adalah…',['Keadilan (bias algoritma)','Kerahasiaan dan keamanan','Interoperabilitas sistem','Kualitas data laporan','Persetujuan dan transparansi'],'Model yang sistematis merugikan wilayah tertentu karena data latih tidak mewakilinya adalah bias algoritma — isu keadilan.','Model AI untuk memprioritaskan bantuan KLB dilatih hanya dengan data kota besar, sehingga desa-desa terpencil selalu mendapat skor risiko rendah dan jarang menerima bantuan.',['9.06']],
+[9,'Isu keadilan dalam surveilans modern menurut bahan berkaitan dengan…',['Menghindari bias algoritma terhadap kelompok/wilayah','Menjaga anonimitas kasus dari risiko kebocoran','Menyatukan aplikasi yang terfragmentasi','Mengurangi beban kerja ganda petugas','Mencegah duplikasi dan keterlambatan laporan'],'Slide: keadilan — hindari bias algoritma terhadap kelompok/wilayah.','',['9.06']],
+[9,'Syarat yang paling sesuai dengan isu etik di bahan adalah…',['Tujuan jelas dan transparan, data dianonimkan dan diamankan','Data dibuka penuh dengan nama agar pelacakan lebih cepat','Cukup disetujui kepala Dinkes tanpa perlu diumumkan','Data hanya dari warga yang memakai ponsel tertentu','Data disimpan tanpa batas waktu untuk riset lain'],'Isu etik di bahan: persetujuan & transparansi (tujuan jelas, data non-klinis), kerahasiaan & keamanan (anonimitas, kebocoran), keadilan (tidak bias).','Dalam diskusi kelas, mahasiswa ditanya: bolehkah Dinkes memakai data lokasi ponsel warga untuk melacak klaster penyakit, dan apa syaratnya?',['9.07']],
+[9,'Regulasi yang disebut infografik big data untuk melindungi data pribadi dalam surveilans digital adalah…',['UU PDP','Permenkes 45/2014','KMK 1479/2003','IHR 2005','Permenkes 1501/2010'],'Tantangan & prinsip etik digital epidemiology: privasi & keamanan data — lindungi data pribadi dan patuhi regulasi (UU PDP).','',['9.08']],
+[9,'Tantangan surveilans modern menurut infografik mencakup hal berikut, KECUALI…',['Kelebihan jumlah tenaga epidemiolog','Kesenjangan infrastruktur digital','Pendanaan yang berkelanjutan','Kolaborasi lintas sektor terkait','Privasi dan keamanan data pribadi'],'Tantangan surveilans modern: kualitas & integrasi data, privasi & keamanan, kesenjangan infrastruktur, kapasitas SDM, pendanaan berkelanjutan, kolaborasi lintas sektor. Masalahnya justru kekurangan kapasitas SDM.','',['9.09']],
+[9,'Tantangan khas surveilans genomik menurut infografik adalah…',['SDM terlatih molekuler dan data scientist','Formulir pelaporan manual yang rumit','Kurangnya laporan masyarakat informal','Jumlah penyakit prioritas SKDR terlalu sedikit','Tidak adanya kriteria KLB nasional'],'Tantangan genomik: infrastruktur lab & bioinformatika, SDM terlatih (molekuler & data scientist), standarisasi & interoperabilitas, berbagi data global & privasi, pendanaan berkelanjutan.','',['9.10']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
