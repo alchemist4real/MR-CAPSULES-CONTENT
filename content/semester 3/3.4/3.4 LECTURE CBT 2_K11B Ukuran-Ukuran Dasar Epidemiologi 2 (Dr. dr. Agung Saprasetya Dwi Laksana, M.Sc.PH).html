@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:295;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Proportional? - Ukuran-Ukuran Dasar Epidemiologi 2 (Dr. dr. Agung Saprasetya Dwi Laksana, M.Sc.PH)</title>
+<meta name="claude:search" content="Halaman belajar interaktif tentang ukuran fertilitas, mortalitas, person years lived, dan standarisasi angka kematian. Pengguna membaca materi per bab lalu mengerjakan bank soal pilihan ganda dalam mode Latihan atau Ujian dengan pembahasan. Tampilan bersih dengan aksen ungu dan mode gelap. Mirip kuis CBT atau flashcard ujian kedokteran.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span><br>Proportional?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Ukuran-Ukuran Dasar Epidemiologi 2 · Blok 3.4 · Dr. dr. Agung Saprasetya Dwi Laksana, M.Sc.PH · FK Unsoed</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Indeks Fertilitas</h2>
+<p>Ukuran fertilitas yang banyak digunakan ada tiga: <strong>angka kelahiran kasar</strong> (Crude Birth Rate/CBR), <strong>angka fertilitas menurut golongan umur</strong> (Age Specific Fertility Rate/ASFR), dan <strong>angka fertilitas total</strong> (Total Fertility Rate/TFR).</p>
+
+<h3>Angka kelahiran kasar (CBR)</h3>
+<p class="def">CBR adalah semua kelahiran hidup dalam satu tahun dibagi dengan jumlah penduduk pada pertengahan tahun yang sama. Hasilnya biasanya dikali 1000, sehingga dinyatakan sebagai angka kelahiran per 1000 penduduk.</p>
+<table>
+<tr><th>Rumus</th><th>Keterangan</th></tr>
+<tr><td><strong>CBR = (B/P) x k</strong></td><td>B = jumlah lahir hidup yang dicatat selama 1 tahun<br>P = jumlah penduduk pada pertengahan tahun yang sama<br>k = konstanta = 1000</td></tr>
+</table>
+<p>Disebut <strong>kasar</strong> karena penyebutnya adalah seluruh penduduk, termasuk yang tidak punya peluang melahirkan, seperti laki-laki, wanita lanjut usia, dan anak-anak.</p>
+<p class="awas">CBR kurang spesifik untuk (1) membandingkan fertilitas dua wilayah dan (2) mengukur perubahan fertilitas, karena perubahan tingkat kelahiran akan menimbulkan perubahan pada jumlah penduduk (penyebutnya ikut berubah).</p>
+
+<h3>Angka fertilitas menurut golongan umur (ASFR)</h3>
+<p class="def">ASFR adalah jumlah kelahiran hidup oleh ibu pada golongan umur tertentu yang dicatat selama 1 tahun per 1000 penduduk wanita pada golongan umur tertentu pada pertengahan tahun yang sama.</p>
+<table>
+<tr><th>Rumus</th></tr>
+<tr><td>ASFR = (jumlah lahir hidup dari ibu golongan umur tertentu dalam 1 tahun / jumlah penduduk <strong>wanita</strong> golongan umur tertentu pada pertengahan tahun yang sama) x 1000</td></tr>
+</table>
+<ul>
+<li>Interval golongan umur biasanya <strong>5 tahun</strong>.</li>
+<li>Manfaat: mengetahui pada golongan umur berapa fertilitasnya paling tinggi, dan menentukan prioritas program KB.</li>
+</ul>
+
+<h3>Angka fertilitas total (TFR)</h3>
+<p class="def">TFR merupakan jumlah angka fertilitas menurut golongan umur (ASFR) yang dicatat selama 1 tahun.</p>
+<table>
+<tr><th>Rumus</th><th>Makna</th></tr>
+<tr><td>TFR = jumlah angka fertilitas menurut golongan umur x k</td><td>Bila k = 1, angka yang dihasilkan menunjukkan rata-rata jumlah anak yang dilahirkan setiap ibu selama masa subur.</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Mortalitas Umum</h2>
+<p>Indeks mortalitas yang sering digunakan: (1) angka kematian kasar (Crude Death Rate/CDR), (2) angka kematian berhubungan dengan umur, dan (3) angka kematian berhubungan dengan sebab tertentu. Bab ini membahas dua yang pertama untuk seluruh penduduk; kelompok bayi-balita dan sebab tertentu dibahas di bab berikutnya.</p>
+
+<h3>Angka kematian kasar (AKK/CDR)</h3>
+<p class="def">AKK adalah jumlah kematian yang dicatat selama 1 tahun per 1000 penduduk pada pertengahan tahun yang sama.</p>
+<table>
+<tr><th>Rumus</th><th>Keterangan</th></tr>
+<tr><td><strong>AKK = (D/P) x k</strong></td><td>D = jumlah kematian yang dicatat selama 1 tahun<br>P = jumlah penduduk pertengahan tahun yang sama<br>k = konstanta = 1000</td></tr>
+</table>
+<p>Disebut <strong>kasar</strong> karena tidak memperhatikan kematian pada kelompok-kelompok umur tertentu dalam populasi yang tingkat kematiannya berbeda-beda.</p>
+
+<h3>Angka kematian menurut golongan umur</h3>
+<p class="def">Perhitungan kematian pada setiap golongan umur, disebut juga angka kematian spesifik (specific death rate).</p>
+<p>Selain umur, spesifikasi juga dapat dilakukan berdasarkan jenis kelamin, pekerjaan, pendidikan, dan lain-lain.</p>
+<table>
+<tr><th>Rumus</th><th>Keterangan</th></tr>
+<tr><td><strong>ASDR = (dx/px) x k</strong></td><td>dx = jumlah kematian yang dicatat selama 1 tahun pada penduduk golongan umur x<br>px = jumlah penduduk pertengahan tahun pada golongan umur x<br>k = konstanta</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Bayi dan Balita</h2>
+<p>Angka kematian yang berhubungan dengan umur yang dirinci di bahan untuk kelompok paling muda: bayi, neonatal, perinatal, dan balita.</p>
+<table>
+<tr><th>Ukuran</th><th>Batas umur</th><th>Rumus (x k)</th></tr>
+<tr><td>AKB (Infant Mortality Rate)</td><td>&lt; 1 tahun</td><td>kematian bayi &lt; 1 tahun / lahir hidup tahun yang sama</td></tr>
+<tr><td>AKN (Neonatal)</td><td>&lt; 28 hari</td><td>kematian bayi &lt; 28 hari / lahir hidup tahun yang sama</td></tr>
+<tr><td>AKP (Perinatal Mortality Rate/PMR)</td><td>kehamilan 28 minggu sampai bayi 7 hari</td><td>kematian perinatal / lahir hidup tahun yang sama</td></tr>
+<tr><td>Angka kematian balita (Under five Mortality Rate/UMR)</td><td>bayi + anak 1-4 tahun</td><td>kematian balita dalam 1 tahun / penduduk balita tahun yang sama</td></tr>
+</table>
+
+<h3>Angka kematian bayi (AKB)</h3>
+<p class="def">AKB adalah jumlah kematian penduduk berumur kurang dari 1 tahun yang dicatat selama 1 tahun per 1000 kelahiran hidup pada tahun yang sama.</p>
+<p><strong>AKB = (d0/B) x k</strong>, dengan d0 = jumlah kematian bayi berumur &lt; 1 tahun, B = jumlah lahir hidup pada tahun yang sama, k = konstanta. Perhatikan: penyebutnya kelahiran hidup, bukan jumlah penduduk.</p>
+
+<h3>Angka kematian neonatal (AKN)</h3>
+<p class="def">Neonatal adalah bayi yang berumur kurang dari 28 hari. AKN adalah jumlah kematian bayi berumur kurang dari 28 hari yang dicatat selama satu tahun per 1000 kelahiran hidup pada tahun yang sama.</p>
+<p>Tinggi rendahnya angka kematian neonatal (NMR) dapat digunakan untuk menilai:</p>
+<ol>
+<li>Tinggi rendahnya usaha perawatan neonatal</li>
+<li>Program imunisasi</li>
+<li>Pertolongan persalinan</li>
+<li>Penyakit infeksi, terutama saluran nafas bagian atas</li>
+</ol>
+
+<h3>Angka kematian perinatal (AKP)</h3>
+<p class="def">Perinatal adalah masa kehamilan 28 minggu sampai bayi berumur 7 hari (WHO).</p>
+<p>AKP = (jumlah kematian perinatal / jumlah lahir hidup pada tahun yang sama) x k. Jadi lahir mati pada kehamilan 28 minggu ke atas dan bayi yang meninggal sampai umur 7 hari sama-sama masuk pembilang.</p>
+
+<h3>Angka kematian balita</h3>
+<p>Disebut juga <strong>Under five Mortality Rate</strong>. Merupakan gabungan antara angka kematian bayi dan angka kematian anak berusia 1-4 tahun.</p>
+<p>UMR = (jumlah kematian balita dalam 1 tahun / jumlah penduduk balita pada tahun yang sama) x k.</p>
+<p class="awas">Rumus AKP dan UMR di atas mengikuti bahan. Sebagian rujukan lain memakai penyebut berbeda (misalnya lahir hidup + lahir mati untuk AKP); untuk ujian blok ini, ikuti rumus bahan.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Sebab Tertentu</h2>
+<p>Angka kematian karena sebab tertentu yang dibahas ada dua: <strong>case fatality ratio</strong> (CFR) dan <strong>maternal mortality rate</strong> (MMR/AKI).</p>
+
+<h3>Case fatality ratio (CFR)</h3>
+<p class="def">CFR adalah perbandingan antara jumlah kematian karena penyakit tertentu yang terjadi selama satu tahun dengan jumlah penderita penyakit tersebut pada tahun yang sama.</p>
+<table>
+<tr><th>Rumus</th></tr>
+<tr><td><strong>CFR = jumlah kematian karena penyakit tertentu / jumlah semua penderita penyakit tersebut</strong></td></tr>
+</table>
+<ul>
+<li>Memperoleh gambaran tentang distribusi penyakit serta tingkat kematian penyakit tersebut yang terjadi di rumah sakit.</li>
+<li>Untuk mengetahui penyakit-penyakit dengan kematian yang tinggi.</li>
+<li>Dapat dispesifikasi untuk golongan umur, jenis kelamin, tingkat pendidikan, dan lain-lain.</li>
+</ul>
+
+<h3>Angka kematian ibu (AKI/MMR)</h3>
+<p class="def">AKI/MMR adalah jumlah kematian ibu sebagai akibat komplikasi kehamilan, persalinan, dan masa nifas yang dicatat selama 1 tahun per 1000 kelahiran hidup pada tahun yang sama.</p>
+<table>
+<tr><th>Rumus</th></tr>
+<tr><td><strong>AKI = (jumlah kematian ibu hamil, bersalin, dan nifas yang dicatat selama 1 tahun / jumlah lahir hidup pada tahun yang sama) x 1000</strong></td></tr>
+</table>
+<p>Tinggi rendahnya MMR berkaitan dengan:</p>
+<ol>
+<li>Sosial ekonomi</li>
+<li>Kesehatan ibu sebelum hamil, bersalin, dan nifas</li>
+<li>Pelayanan kesehatan terhadap ibu hamil</li>
+<li>Pertolongan persalinan dan perawatan masa nifas</li>
+</ol>
+<p class="awas">Bahan memakai konstanta 1000. Dalam laporan resmi, AKI lazim dinyatakan per 100.000 kelahiran hidup; untuk soal blok ini ikuti konstanta di bahan.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>PYL dan Penduduk</h2>
+<h3>Mengapa PYL</h3>
+<p>Pada AKK = (D/P) x k, <strong>pembilang</strong> (kematian) dihitung sepanjang tahun, sedangkan <strong>penyebut</strong> (jumlah penduduk) dihitung pada satu saat, yaitu pertengahan tahun. Dalam 1 tahun, orang tidak meninggal secara bersamaan, sehingga sebagai penyebut dapat digunakan PYL.</p>
+<p class="def">PYL (Person Years Lived) adalah tahun hidup yang diikuti selama 1 tahun.</p>
+
+<h3>Contoh perhitungan PYL</h3>
+<p>Populasi 300 orang, diamati 1 Januari sampai 31 Desember 2004. PYL tiap kelompok = jumlah hari hidup / 365.</p>
+<table>
+<tr><th>Jumlah orang</th><th>Lahir</th><th>Mati</th><th>Hari hidup</th><th>PYL</th></tr>
+<tr><td>10</td><td>1 Januari</td><td>19 November</td><td>10 x 302 = 3020</td><td>3020/365 = 8,27</td></tr>
+<tr><td>1</td><td>sebelum 1 Januari</td><td>8 April</td><td>100</td><td>100/365 = 0,27</td></tr>
+<tr><td>1</td><td>13 September</td><td>13 November</td><td>61</td><td>61/365 = 0,17</td></tr>
+<tr><td>288</td><td>-</td><td>tetap hidup</td><td>setahun penuh</td><td>288</td></tr>
+<tr><td><strong>Jumlah</strong></td><td></td><td>12 orang</td><td></td><td><strong>296,71</strong></td></tr>
+</table>
+<p>Dengan jumlah tahun hidup 296,71 dan 12 kematian: <strong>AKK = (12/296,71) x 1000 = 40,44 per 1000 penduduk</strong>.</p>
+
+<h3>Penduduk pertengahan tahun sebagai pengganti</h3>
+<p>Pada populasi besar sulit menghitung PYL, sehingga digunakan <strong>penduduk pertengahan tahun</strong>. Pertimbangannya:</p>
+<ol>
+<li>Bila distribusi kematian selama 1 tahun merata, penduduk pertengahan tahun merupakan rata-rata jumlah penduduk sepanjang tahun dan dianggap sama dengan jumlah tahun hidup (PYL).</li>
+<li>Kalaupun distribusi kematian tidak merata, jumlah penduduk pertengahan tahun masih dapat digunakan tanpa menyebabkan kesalahan besar.</li>
+</ol>
+
+<h3>Menghitung penduduk pertengahan tahun (P)</h3>
+<table>
+<tr><th>Data yang diketahui</th><th>Rumus</th><th>Keterangan</th></tr>
+<tr><td>Penduduk 1 Januari dan 31 Desember</td><td>P = (P1 + P2)/2 atau P1 + (P2 - P1)/2</td><td>P1 = penduduk 1 Januari; P2 = penduduk 31 Desember</td></tr>
+<tr><td>Penduduk 1 Maret dan 31 Desember</td><td>P = P1 + (3/12) x P2</td><td>P1 = penduduk 1 Maret; P2 = penduduk 31 Desember</td></tr>
+<tr><td>Pertengahan tahun terletak di antara 2 sensus</td><td>P = P1 + (n/N) x (P2 - P1)</td><td>P1, P2 = penduduk sensus pertama dan kedua; n = jumlah bulan dari sensus pertama ke pertengahan tahun; N = jumlah bulan antara 2 sensus</td></tr>
+</table>
+<p class="klinis">Sensus pertama 100.000 jiwa, sensus kedua 112.000 jiwa, jarak 120 bulan; pertengahan tahun yang dicari 30 bulan setelah sensus pertama: P = 100.000 + (30/120) x 12.000 = 103.000.</p>
+<p>Rumus 1 Maret ditulis persis seperti di bahan. Secara logika interpolasi, 1 Juli berjarak 4 bulan dari 1 Maret dalam rentang 10 bulan; bila ragu, konfirmasikan rumus ini ke pengajar.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Standarisasi</h2>
+<h3>Mengapa AKK perlu distandarisasi</h3>
+<p>AKK dipengaruhi oleh <strong>umur dan jenis kelamin</strong>. AKK yang lebih tinggi di suatu daerah belum tentu berarti derajat kesehatannya lebih rendah dibandingkan daerah lain dengan AKK yang lebih rendah. Oleh karena itu perlu standarisasi.</p>
+<div class="tw wide"><table>
+<tr><th>Umur</th><th>Pddk A</th><th>Mati A</th><th>AK A</th><th>Pddk B</th><th>Mati B</th><th>AK B</th></tr>
+<tr><td>0-</td><td>200.000</td><td>10.000</td><td>50,0</td><td>3.000</td><td>160</td><td>53,3</td></tr>
+<tr><td>5-</td><td>300.000</td><td>200</td><td>0,7</td><td>3.700</td><td>3</td><td>0,8</td></tr>
+<tr><td>15-</td><td>300.000</td><td>200</td><td>0,7</td><td>5.000</td><td>5</td><td>1,0</td></tr>
+<tr><td>25-35</td><td>700.000</td><td>1.300</td><td>1,8</td><td>10.000</td><td>40</td><td>4,0</td></tr>
+<tr><td>45-55</td><td>500.000</td><td>10.000</td><td>20,0</td><td>2.500</td><td>63</td><td>25,2</td></tr>
+<tr><td>65-</td><td>200.000</td><td>17.500</td><td>87,5</td><td>400</td><td>36</td><td>90,0</td></tr>
+<tr><td><strong>Jumlah</strong></td><td>2.200.000</td><td>39.200</td><td><strong>17,8</strong></td><td>24.600</td><td>307</td><td><strong>12,47</strong></td></tr>
+</table></div>
+<p>AKK A (17,8) lebih tinggi daripada B (12,47), padahal angka kematian (AK) B lebih tinggi di <strong>setiap</strong> golongan umur. Penyebabnya susunan umur: A punya jauh lebih banyak penduduk tua (65-: 200.000 dari 2,2 juta) dibanding B (400 dari 24.600).</p>
+<p class="awas">Bila AKK daerah A dan B dibandingkan tanpa memperhatikan distribusi penduduknya, kesimpulan akan bias. Harus dilakukan standarisasi dulu sebelum dibandingkan.</p>
+<p>Catatan koreksi: di bahan jumlah kematian golongan 65- daerah B tertulis 30, tetapi AK 90,0 dan jumlah 307 hanya cocok bila nilainya 36 (36/400 x 1000 = 90).</p>
+
+<h3>Prinsip dan cara standarisasi</h3>
+<p class="def">Standarisasi: kedua populasi yang akan dibandingkan direfleksikan pada populasi ketiga yang disebut populasi standar.</p>
+<p>Ada 2 cara: <strong>standarisasi langsung</strong> dan <strong>standarisasi tidak langsung</strong>.</p>
+<table>
+<tr><th>Aspek</th><th>Langsung</th><th>Tidak langsung</th></tr>
+<tr><td>Yang diterapkan</td><td>AK menurut golongan umur populasi yang dibandingkan diterapkan pada <strong>penduduk</strong> populasi standar</td><td>Distribusi penduduk menurut golongan umur populasi yang dibandingkan diterapkan pada <strong>AK golongan umur</strong> populasi standar</td></tr>
+<tr><td>Dipakai bila</td><td>AK menurut golongan umur kedua populasi diketahui</td><td>AK menurut golongan umur kedua populasi tidak diketahui, hanya distribusi penduduk menurut golongan umur</td></tr>
+<tr><td>Kematian yang diharapkan</td><td>AK populasi sendiri x penduduk standar / 1000</td><td>AK standar x penduduk populasi sendiri / 1000</td></tr>
+</table>
+
+<h3>Standarisasi langsung</h3>
+<p>Jumlah kematian yang diharapkan dihitung seolah-olah kedua populasi mempunyai distribusi golongan umur seperti populasi standar; lalu AKK kedua populasi dapat dihitung dan dibandingkan.</p>
+<div class="tw wide"><table>
+<tr><th>Umur</th><th>Pddk standar</th><th>AK A</th><th>AK B</th><th>Diharapkan A</th><th>Diharapkan B</th></tr>
+<tr><td>0-</td><td>50.000</td><td>50,0</td><td>53,3</td><td>2.500</td><td>2.665</td></tr>
+<tr><td>5-</td><td>50.000</td><td>0,7</td><td>0,8</td><td>35</td><td>40</td></tr>
+<tr><td>15-</td><td>20.000</td><td>0,7</td><td>1,0</td><td>14</td><td>20</td></tr>
+<tr><td>25-35</td><td>20.000</td><td>1,8</td><td>4,0</td><td>36</td><td>80</td></tr>
+<tr><td>45-55</td><td>10.000</td><td>20,0</td><td>25,2</td><td>200</td><td>252</td></tr>
+<tr><td>65-</td><td>300</td><td>87,5</td><td>90,0</td><td>26</td><td>27</td></tr>
+<tr><td><strong>Jumlah</strong></td><td>150.300</td><td></td><td></td><td>2.811</td><td>3.084</td></tr>
+<tr><td><strong>AKK</strong></td><td></td><td></td><td></td><td><strong>18,7</strong></td><td><strong>20,52</strong></td></tr>
+</table></div>
+<p>Contoh: golongan 0- daerah A = 50.000 x 50,0/1000 = 2.500. Setelah susunan umur disamakan, AKK B (20,52) justru <strong>lebih tinggi</strong> daripada A (18,7), kebalikan dari perbandingan AKK kasar.</p>
+
+<h3>Standarisasi tidak langsung</h3>
+<div class="tw wide"><table>
+<tr><th>Umur</th><th>AK standar</th><th>Pddk A</th><th>Pddk B</th><th>Diharapkan A</th><th>Diharapkan B</th></tr>
+<tr><td>0-</td><td>50,0</td><td>200.000</td><td>3.000</td><td>10.000</td><td>150</td></tr>
+<tr><td>5-</td><td>10,0</td><td>300.000</td><td>3.700</td><td>3.000</td><td>37</td></tr>
+<tr><td>15-</td><td>5,0</td><td>300.000</td><td>5.000</td><td>1.500</td><td>25</td></tr>
+<tr><td>25-35</td><td>20,0</td><td>700.000</td><td>10.000</td><td>14.000</td><td>200</td></tr>
+<tr><td>45-55</td><td>60,0</td><td>500.000</td><td>2.500</td><td>30.000</td><td>150</td></tr>
+<tr><td>65-</td><td>100,0</td><td>200.000</td><td>400</td><td>20.000</td><td>40</td></tr>
+<tr><td><strong>Jumlah</strong></td><td></td><td>2.200.000</td><td>24.600</td><td>78.500</td><td>602</td></tr>
+<tr><td><strong>CDR</strong></td><td>20,0</td><td></td><td></td><td><strong>35,68</strong></td><td><strong>24,47</strong></td></tr>
+</table></div>
+<ol class="flow">
+<li>Kematian yang diharapkan<small>AK standar x penduduk golongan umur sendiri / 1000, dijumlahkan</small></li>
+<li>CDR yang diharapkan<small>jumlah kematian diharapkan / jumlah penduduk x 1000</small></li>
+<li>Indeks kematian<small>CDR populasi standar / CDR yang diharapkan</small></li>
+<li>CDR terstandar<small>CDR kasar x indeks kematian</small></li>
+</ol>
+<table>
+<tr><th>Daerah</th><th>CDR kasar</th><th>Indeks kematian</th><th>CDR terstandar</th></tr>
+<tr><td>A</td><td>17,8</td><td>20,0/35,68 = 0,56</td><td>17,8 x 0,56 = 9,97</td></tr>
+<tr><td>B</td><td>12,47</td><td>20,0/24,47 = 0,817</td><td>12,47 x 0,817 = 10,19</td></tr>
+</table>
+<p>Setelah standarisasi, CDR B sedikit lebih tinggi daripada A, searah dengan hasil standarisasi langsung.</p>
+<p class="awas">Koreksi angka: bahan menulis CDR harapan A 33,66 (tabel) atau 33,68 (slide hasil), padahal 78.500/2.200.000 x 1000 = 35,68 (nilai yang cocok dengan indeks 0,56). CDR harapan B tertulis 23,65 dengan indeks 0,846 dan CDR terstandar 10,5, padahal 602/24.600 x 1000 = 24,47, sehingga indeksnya 0,817 dan CDR terstandar 10,19. Kesimpulan arah perbandingan tidak berubah.</p>
+
+<h3>Penentuan populasi standar</h3>
+<p>Populasi yang dapat digunakan sebagai standar:</p>
+<ol>
+<li>Populasi hasil sensus terakhir</li>
+<li>Salah satu populasi yang akan dibandingkan</li>
+<li>Populasi yang tidak berbeda jauh dengan keadaan yang sesungguhnya</li>
+</ol>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k11b-ukuran-dasar-epidemiologi-2',bab:['Indeks Fertilitas','Mortalitas Umum','Bayi dan Balita','Sebab Tertentu','PYL dan Penduduk','Standarisasi']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+[1,'Tiga ukuran fertilitas yang banyak digunakan menurut bahan adalah...',['CBR, ASFR, dan TFR','CBR, CDR, dan TFR','ASFR, ASDR, dan TFR','CBR, ASFR, dan AKB','TFR, CFR, dan CBR'],'Ukuran fertilitas di bahan adalah angka kelahiran kasar (CBR), angka fertilitas menurut golongan umur (ASFR), dan angka fertilitas total (TFR). CDR, ASDR, AKB, dan CFR adalah indeks mortalitas.','',['1.01']],
+[1,'Penyebut pada angka kelahiran kasar (CBR) adalah...',['Jumlah seluruh penduduk pada pertengahan tahun','Jumlah wanita usia subur pada pertengahan tahun','Jumlah kelahiran hidup pada tahun yang sama','Jumlah penduduk pada tanggal 1 Januari','Jumlah wanita golongan umur tertentu'],'CBR membagi semua kelahiran hidup setahun dengan jumlah penduduk pertengahan tahun yang sama. Penyebut wanita golongan umur tertentu milik ASFR.','',['1.02']],
+[1,'Berapa CBR kecamatan X?',['30 per 1000 penduduk','3 per 1000 penduduk','300 per 1000 penduduk','33 per 1000 penduduk','60 per 1000 penduduk'],'CBR = (B/P) x 1000 = 600/20.000 x 1000 = 0,03 x 1000 = 30 per 1000 penduduk. Angka 3 atau 300 muncul bila salah menggeser koma.','Kecamatan X mencatat 600 kelahiran hidup sepanjang tahun 2025. Jumlah penduduk pada pertengahan tahun 2025 adalah 20.000 jiwa.',['1.02']],
+[1,'Pada rumus CBR = (B/P) x k, nilai k yang lazim dan makna hasilnya adalah...',['1000; kelahiran per 1000 penduduk','100; kelahiran per 100 penduduk','1; rata-rata anak per ibu','1000; kelahiran per 1000 wanita','100.000; kelahiran per 100.000 jiwa'],'Pada CBR k = 1000, sehingga hasilnya angka kelahiran per 1000 penduduk (bukan per 1000 wanita, karena penyebutnya seluruh penduduk). k = 1 adalah pilihan pada TFR.','',['1.03']],
+[1,'CBR disebut "kasar" karena...',['Penyebutnya mencakup penduduk yang tak berpeluang melahirkan','Pembilangnya mencakup lahir mati selain lahir hidup','Penyebutnya hanya menghitung wanita usia subur','Datanya diambil dari sensus, bukan dari registrasi','Hasilnya tidak dikalikan dengan konstanta 1000'],'Penyebut CBR adalah seluruh penduduk, termasuk laki-laki, wanita lanjut usia, dan anak-anak yang tidak punya peluang melahirkan. Pembilangnya hanya lahir hidup.','',['1.04']],
+[1,'Penilaian yang paling tepat terhadap pilihan ukuran tersebut adalah...',['CBR kurang spesifik untuk kedua tujuan itu','CBR paling tepat untuk kedua tujuan itu','CBR tepat untuk membandingkan, tidak untuk memantau','CBR tepat untuk memantau, tidak untuk membandingkan','CBR hanya dapat dipakai bila k bernilai 1'],'Bahan menyebut CBR kurang spesifik untuk membandingkan fertilitas dua wilayah maupun mengukur perubahan fertilitas, karena perubahan kelahiran ikut mengubah jumlah penduduk (penyebut).','Seorang petugas dinas kesehatan ingin membandingkan tingkat fertilitas Kabupaten A dan B, lalu memantau perubahan fertilitas tiap tahun. Ia hanya memakai CBR.',['1.05']],
+[1,'Penyebut ASFR adalah...',['Jumlah wanita golongan umur tertentu pada pertengahan tahun','Jumlah seluruh penduduk golongan umur tertentu pada pertengahan tahun','Jumlah seluruh wanita pada pertengahan tahun','Jumlah kelahiran hidup dari ibu golongan umur tertentu','Jumlah seluruh penduduk pada pertengahan tahun'],'ASFR dihitung per 1000 penduduk wanita pada golongan umur tertentu pada pertengahan tahun. Penduduk laki-laki golongan umur itu tidak dimasukkan; kelahiran hidup adalah pembilangnya.','',['1.06']],
+[1,'ASFR golongan umur 20-24 tahun adalah...',['120 per 1000 wanita','60 per 1000 penduduk','12 per 1000 wanita','240 per 1000 wanita','6 per 1000 penduduk'],'ASFR = 120/1.000 x 1000 = 120 per 1000 wanita 20-24 tahun. Angka 60 muncul bila keliru memakai seluruh penduduk 20-24 tahun (2.000) sebagai penyebut.','Di sebuah kota tercatat 120 kelahiran hidup dari ibu berumur 20-24 tahun selama 2025. Pada pertengahan 2025 terdapat 1.000 wanita berumur 20-24 tahun dan 2.000 penduduk (pria dan wanita) berumur 20-24 tahun.',['1.06']],
+[1,'Interval golongan umur yang biasanya dipakai pada ASFR adalah...',['5 tahun','1 tahun','10 tahun','15 tahun','3 tahun'],'Bahan menyebut interval golongan umur ASFR biasanya 5 tahun (misalnya 15-19, 20-24, dan seterusnya).','',['1.07']],
+[1,'Ukuran fertilitas yang paling sesuai dipakai adalah...',['ASFR','CBR','TFR','CDR','ASDR'],'ASFR menunjukkan golongan umur dengan fertilitas paling tinggi dan dipakai untuk menentukan prioritas program KB. TFR menjumlahkan semua golongan umur sehingga tidak menunjukkan kelompok sasaran.','Kepala dinas kesehatan ingin mengetahui golongan umur ibu yang fertilitasnya paling tinggi agar dapat menjadi sasaran utama program KB tahun depan.',['1.08']],
+[1,'TFR diperoleh dengan cara...',['Menjumlahkan angka fertilitas semua golongan umur dalam 1 tahun','Membagi kelahiran hidup dengan seluruh penduduk pertengahan tahun','Membagi kelahiran hidup dengan jumlah wanita usia subur','Merata-ratakan CBR beberapa tahun berturut-turut','Mengalikan ASFR tertinggi dengan jumlah golongan umur'],'TFR adalah jumlah angka fertilitas menurut golongan umur (ASFR) yang dicatat selama 1 tahun, dikali k. Membagi kelahiran dengan seluruh penduduk adalah CBR.','',['1.09']],
+[1,'Bila TFR dihitung dengan k = 1, angka yang dihasilkan menunjukkan...',['Rata-rata anak yang dilahirkan tiap ibu selama masa subur','Jumlah kelahiran hidup per 1000 penduduk dalam setahun','Jumlah kelahiran per 1000 wanita golongan umur tertentu','Golongan umur ibu dengan fertilitas paling tinggi','Proporsi wanita usia subur dalam populasi'],'Bahan menyatakan bila k = 1, TFR menunjukkan rata-rata jumlah anak yang dilahirkan setiap ibu selama masa subur. Kelahiran per 1000 wanita golongan umur tertentu adalah ASFR.','',['1.10']],
+
+[2,'Tiga kelompok indeks mortalitas yang sering digunakan adalah angka kematian...',['Kasar, berhubungan dengan umur, dan karena sebab tertentu','Kasar, berhubungan dengan pekerjaan, dan karena wabah','Kasar, berhubungan dengan umur, dan berhubungan dengan fertilitas','Spesifik umur, spesifik jenis kelamin, dan sebab tertentu','Kasar, perinatal, dan berhubungan dengan pelayanan'],'Bahan membagi indeks mortalitas menjadi angka kematian kasar (CDR), angka kematian berhubungan dengan umur, dan angka kematian berhubungan dengan sebab tertentu.','',['2.01']],
+[2,'Angka kematian kasar (AKK) adalah jumlah kematian yang dicatat selama 1 tahun per 1000...',['Penduduk pada pertengahan tahun yang sama','Kelahiran hidup pada tahun yang sama','Penduduk pada tanggal 1 Januari tahun itu','Penderita penyakit pada tahun yang sama','Penduduk pada akhir tahun yang sama'],'Penyebut AKK adalah jumlah penduduk pertengahan tahun yang sama. Kelahiran hidup adalah penyebut AKB, sedangkan jumlah penderita adalah penyebut CFR.','',['2.02']],
+[2,'AKK desa Y tahun 2025 adalah...',['7 per 1000 penduduk','5,75 per 1000 penduduk','70 per 1000 penduduk','0,7 per 1000 penduduk','5,6 per 1000 penduduk'],'AKK = 56/8.000 x 1000 = 7 per 1000. Semua kematian dihitung, termasuk kematian bayi; angka 5,75 muncul bila 10 kematian bayi dikeluarkan.','Desa Y berpenduduk 8.000 jiwa pada pertengahan tahun 2025. Sepanjang tahun 2025 tercatat 56 kematian, 10 di antaranya kematian bayi.',['2.02']],
+[2,'AKK disebut "kasar" karena...',['Tak memperhatikan beda tingkat kematian antarkelompok umur','Penyebutnya mencakup penduduk yang tidak berisiko melahirkan','Pembilangnya hanya kematian yang dilaporkan rumah sakit','Penyebutnya dihitung dari jumlah kelahiran hidup','Hasilnya tidak dikalikan dengan konstanta apa pun'],'AKK tidak memperhatikan kematian pada kelompok umur tertentu yang tingkat kematiannya berbeda-beda. Alasan penyebut mencakup yang tidak berisiko melahirkan adalah alasan CBR disebut kasar.','',['2.03']],
+[2,'Pada rumus AKK = (D/P) x k, huruf P menyatakan...',['Jumlah penduduk pertengahan tahun yang sama','Jumlah penduduk yang meninggal selama 1 tahun','Jumlah penduduk pada awal tahun','Jumlah kelahiran hidup pada tahun yang sama','Jumlah penduduk berisiko pada akhir tahun'],'D = jumlah kematian selama 1 tahun, P = jumlah penduduk pertengahan tahun yang sama, k = 1000. Jumlah yang meninggal adalah D, bukan P.','',['2.04']],
+[2,'Perhitungan kematian pada setiap golongan umur disebut juga...',['Angka kematian spesifik (specific death rate)','Angka kematian kasar (crude death rate)','Angka kematian standar (standardized rate)','Case fatality ratio (CFR)','Angka kematian perinatal (perinatal rate)'],'Angka kematian menurut golongan umur disebut angka kematian spesifik. Angka kematian standar adalah hasil standarisasi AKK, bukan perhitungan per golongan umur.','',['2.05']],
+[2,'Ukuran yang dihitung peneliti tersebut termasuk...',['Angka kematian spesifik','Angka kematian kasar','Case fatality ratio','Angka kematian ibu','Angka kematian standar'],'Selain umur, angka kematian dapat dispesifikasi menurut jenis kelamin, pekerjaan, pendidikan, dan lain-lain, sehingga ini angka kematian spesifik. Bukan CFR, karena penyebutnya pekerja (penduduk), bukan penderita suatu penyakit.','Seorang peneliti menghitung jumlah kematian pekerja tambang selama 1 tahun dibagi jumlah pekerja tambang pada pertengahan tahun, lalu dikali 1000.',['2.06','2.05']],
+[2,'Pada rumus ASDR = (dx/px) x k, px adalah...',['Jumlah penduduk golongan umur x pada pertengahan tahun','Jumlah kematian golongan umur x selama 1 tahun','Jumlah seluruh penduduk pada pertengahan tahun','Jumlah kelahiran hidup pada golongan umur x','Jumlah penduduk golongan umur x pada populasi standar'],'px adalah jumlah penduduk pertengahan tahun pada golongan umur x; dx adalah jumlah kematiannya. Penduduk populasi standar baru dipakai pada standarisasi.','',['2.07']],
+[2,'Angka kematian golongan umur 65 tahun ke atas adalah...',['50 per 1000 penduduk golongan umur itu','133 per 1000 penduduk golongan umur itu','20 per 1000 penduduk golongan umur itu','5 per 1000 penduduk golongan umur itu','375 per 1000 penduduk golongan umur itu'],'ASDR = dx/px x 1000 = 200/4.000 x 1000 = 50. Angka 375 muncul bila seluruh 1.500 kematian kabupaten dipakai sebagai pembilang.','Di Kabupaten Z, penduduk berumur 65 tahun ke atas pada pertengahan tahun 2025 berjumlah 4.000 orang. Selama 2025 tercatat 200 kematian pada kelompok tersebut dari total 1.500 kematian di kabupaten.',['2.07']],
+
+[3,'Penyebut angka kematian bayi (AKB) adalah...',['Jumlah kelahiran hidup pada tahun yang sama','Jumlah bayi berumur kurang dari 1 tahun pada pertengahan tahun','Jumlah seluruh penduduk pada pertengahan tahun','Jumlah kelahiran hidup dan lahir mati','Jumlah penduduk balita pada tahun yang sama'],'AKB dihitung per 1000 kelahiran hidup pada tahun yang sama, bukan per jumlah bayi atau penduduk pertengahan tahun. Penduduk balita adalah penyebut angka kematian balita di bahan.','',['3.01']],
+[3,'AKB Kabupaten W tahun 2025 adalah...',['20 per 1000 kelahiran hidup','25 per 1000 kelahiran hidup','5 per 1000 kelahiran hidup','2 per 1000 kelahiran hidup','50 per 1000 kelahiran hidup'],'AKB = 60/3.000 x 1000 = 20. Kematian anak 1-4 tahun bukan kematian bayi; angka 25 muncul bila 15 kematian itu ikut dijumlahkan.','Kabupaten W mencatat 3.000 kelahiran hidup pada tahun 2025. Pada tahun yang sama terdapat 60 kematian anak berumur kurang dari 1 tahun dan 15 kematian anak berumur 1-4 tahun.',['3.01']],
+[3,'Pada rumus AKB = (d0/B) x k, d0 menyatakan...',['Jumlah kematian bayi berumur kurang dari 1 tahun','Jumlah kematian bayi berumur kurang dari 28 hari','Jumlah kematian bayi berumur kurang dari 7 hari','Jumlah kematian anak berumur 1-4 tahun','Jumlah lahir mati pada tahun yang sama'],'d0 adalah jumlah kematian bayi berumur kurang dari 1 tahun dan B adalah jumlah lahir hidup pada tahun yang sama. Kurang dari 28 hari adalah batas neonatal.','',['3.02']],
+[3,'Menurut bahan, neonatal adalah bayi yang berumur...',['Kurang dari 28 hari','Kurang dari 7 hari','Kurang dari 1 tahun','Kurang dari 42 hari','Kurang dari 5 tahun'],'Neonatal adalah bayi berumur kurang dari 28 hari. Batas 7 hari dipakai pada masa perinatal, dan kurang dari 1 tahun adalah batas bayi.','',['3.03']],
+[3,'Angka kematian neonatal (AKN) puskesmas tersebut adalah...',['12 per 1000 kelahiran hidup','20 per 1000 kelahiran hidup','8 per 1000 kelahiran hidup','24 per 1000 kelahiran hidup','40 per 1000 kelahiran hidup'],'AKN = 24/2.000 x 1000 = 12. Angka 20 adalah AKB, karena menjumlahkan semua kematian bayi (24 + 16 = 40) per 2.000 kelahiran hidup.','Wilayah sebuah puskesmas mencatat 2.000 kelahiran hidup pada tahun 2025. Sebanyak 24 bayi meninggal sebelum berumur 28 hari dan 16 bayi meninggal pada umur 1 sampai 11 bulan.',['3.04']],
+[3,'Tinggi rendahnya angka kematian neonatal dapat digunakan untuk menilai hal berikut, KECUALI...',['Prioritas program KB','Usaha perawatan neonatal','Program imunisasi','Pertolongan persalinan','Infeksi saluran nafas atas'],'Bahan menyebut NMR berguna menilai usaha perawatan neonatal, program imunisasi, pertolongan persalinan, dan penyakit infeksi terutama saluran nafas atas. Prioritas program KB adalah manfaat ASFR.','',['3.05']],
+[3,'Menurut WHO dalam bahan, masa perinatal adalah...',['Kehamilan 28 minggu sampai bayi berumur 7 hari','Kehamilan 20 minggu sampai bayi berumur 28 hari','Kehamilan 28 minggu sampai bayi berumur 28 hari','Saat lahir sampai bayi berumur 7 hari','Kehamilan 36 minggu sampai bayi berumur 7 hari'],'Bahan mengutip WHO: perinatal adalah masa kehamilan 28 minggu sampai bayi berumur 7 hari. Batas 28 hari adalah neonatal, bukan perinatal.','',['3.06']],
+[3,'Kematian yang termasuk kematian perinatal menurut definisi dalam bahan adalah...',['Lahir mati 30 minggu dan bayi umur 5 hari','Hanya bayi yang meninggal umur 5 hari','Bayi umur 5 hari dan bayi umur 20 hari','Ketiga kematian tersebut','Hanya lahir mati pada 30 minggu'],'Perinatal mencakup kehamilan 28 minggu sampai bayi 7 hari, sehingga lahir mati pada 30 minggu dan bayi umur 5 hari termasuk. Bayi umur 20 hari adalah kematian neonatal, bukan perinatal.','Dalam satu tahun di sebuah RS tercatat: satu janin lahir mati pada usia kehamilan 30 minggu, satu bayi meninggal pada umur 5 hari, dan satu bayi meninggal pada umur 20 hari.',['3.06']],
+[3,'Menurut rumus dalam bahan, penyebut angka kematian perinatal (AKP) adalah...',['Jumlah lahir hidup pada tahun yang sama','Jumlah penduduk pada pertengahan tahun','Jumlah ibu hamil pada tahun yang sama','Jumlah bayi berumur kurang dari 7 hari','Jumlah penduduk balita pada tahun yang sama'],'Bahan menulis AKP = jumlah kematian perinatal / jumlah lahir hidup pada tahun yang sama x k. Sebagian rujukan lain menambahkan lahir mati pada penyebut, tetapi soal ini mengikuti bahan.','',['3.07']],
+[3,'Angka kematian balita disebut juga...',['Under five Mortality Rate','Infant Mortality Rate','Neonatal Mortality Rate','Perinatal Mortality Rate','Maternal Mortality Rate'],'Angka kematian balita disebut Under five Mortality Rate. Infant Mortality Rate adalah AKB, yang hanya mencakup umur kurang dari 1 tahun.','',['3.08']],
+[3,'Angka kematian balita merupakan gabungan antara...',['AKB dan angka kematian anak 1-4 tahun','AKN dan angka kematian perinatal','AKB dan angka kematian neonatal','AKP dan angka kematian anak 1-4 tahun','AKN dan angka kematian anak 1-5 tahun'],'Bahan menyebut angka kematian balita adalah gabungan angka kematian bayi (kurang dari 1 tahun) dan angka kematian anak berusia 1-4 tahun. Neonatal sudah termasuk dalam AKB.','',['3.09']],
+[3,'Dengan rumus dalam bahan (k = 1000), angka kematian balita kecamatan itu adalah...',['10 per 1000 balita','8 per 1000 balita','2 per 1000 balita','12,5 per 1000 balita','50 per 1000 balita'],'Kematian balita = kematian bayi + kematian anak 1-4 tahun = 40 + 10 = 50. UMR = 50/5.000 x 1000 = 10. Angka 8 muncul bila hanya kematian bayi yang dihitung.','Sebuah kecamatan memiliki 5.000 penduduk balita pada tahun 2025. Selama tahun itu tercatat 40 kematian bayi dan 10 kematian anak berumur 1-4 tahun.',['3.10']],
+
+[4,'Dua angka kematian karena sebab tertentu yang dibahas adalah...',['Case fatality ratio dan maternal mortality rate','Case fatality ratio dan infant mortality rate','Crude death rate dan maternal mortality rate','Specific death rate dan case fatality ratio','Perinatal mortality rate dan maternal mortality rate'],'Bahan menyebut dua angka kematian karena sebab tertentu: CFR dan MMR (angka kematian ibu). Infant dan perinatal mortality rate termasuk angka kematian berhubungan dengan umur.','',['4.01']],
+[4,'Penyebut case fatality ratio (CFR) adalah...',['Jumlah semua penderita penyakit tersebut','Jumlah seluruh penduduk pada pertengahan tahun','Jumlah semua kematian pada tahun yang sama','Jumlah penduduk berisiko terkena penyakit itu','Jumlah kelahiran hidup pada tahun yang sama'],'CFR membandingkan jumlah kematian karena penyakit tertentu dengan jumlah semua penderita penyakit tersebut pada tahun yang sama. Penyebutnya bukan penduduk, sehingga CFR berbeda dari angka kematian spesifik.','',['4.02']],
+[4,'CFR demam berdarah dengue tahun itu adalah...',['4%','0,01%','10%','2,5%','0,4%'],'CFR = kematian karena DBD / jumlah penderita DBD = 10/250 = 0,04 = 4%. Jumlah penduduk (100.000) tidak dipakai; 10/100.000 = 0,01% adalah jebakan.','Selama tahun 2025 sebuah kabupaten mencatat 250 penderita demam berdarah dengue (DBD), 10 di antaranya meninggal. Jumlah penduduk pertengahan tahun 100.000 jiwa.',['4.02']],
+[4,'Menurut bahan, CFR digunakan untuk memperoleh gambaran tentang...',['Distribusi penyakit dan tingkat kematiannya di rumah sakit','Jumlah kelahiran hidup yang terjadi di rumah sakit','Kualitas pelayanan antenatal di puskesmas','Rata-rata umur penderita yang meninggal','Jumlah penduduk berisiko di wilayah kerja'],'Bahan menyebut CFR memberi gambaran tentang distribusi penyakit serta tingkat kematian penyakit tersebut yang terjadi di rumah sakit.','',['4.03']],
+[4,'Ukuran yang paling tepat dipakai direktur tersebut adalah...',['CFR yang dispesifikasi menurut jenis kelamin','AKK yang dispesifikasi menurut jenis kelamin','AKI yang dispesifikasi menurut jenis kelamin','CBR yang dispesifikasi menurut jenis kelamin','TFR yang dispesifikasi menurut jenis kelamin'],'CFR dipakai untuk mengetahui penyakit dengan kematian tinggi dan dapat dispesifikasi menurut golongan umur, jenis kelamin, atau pendidikan. AKK tidak membedakan penyakit.','Seorang direktur RS ingin mengetahui penyakit mana yang paling mematikan di antara pasien rawat inapnya, lalu membandingkannya antara pasien laki-laki dan perempuan.',['4.04']],
+[4,'Kematian yang dihitung pada pembilang angka kematian ibu (AKI) adalah kematian ibu akibat...',['Komplikasi kehamilan, persalinan, dan masa nifas','Semua penyebab selama usia reproduksi','Penyakit infeksi selama masa kehamilan saja','Komplikasi persalinan yang terjadi di rumah sakit','Kecelakaan dan penyakit selama masa nifas'],'AKI menghitung kematian ibu sebagai akibat komplikasi kehamilan, persalinan, dan masa nifas. Kematian karena sebab lain selama usia reproduksi tidak termasuk.','',['4.05']],
+[4,'Dengan rumus dalam bahan, AKI Kabupaten V tahun 2025 adalah...',['1 per 1000 kelahiran hidup','1,25 per 1000 kelahiran hidup','0,5 per 1000 kelahiran hidup','4 per 1000 kelahiran hidup','10 per 1000 kelahiran hidup'],'Kematian akibat komplikasi persalinan dan nifas = 2 + 2 = 4; kecelakaan bukan komplikasi kehamilan. AKI = 4/4.000 x 1000 = 1 per 1000 KH (laporan resmi lazim memakai per 100.000 KH, yaitu 100).','Tahun 2025 Kabupaten V mencatat 4.000 kelahiran hidup. Dua ibu meninggal karena perdarahan saat persalinan, dua ibu meninggal karena infeksi masa nifas, dan satu ibu hamil meninggal karena kecelakaan lalu lintas.',['4.05']],
+[4,'Pada rumus AKI dalam bahan, penyebut dan konstantanya adalah...',['Lahir hidup tahun yang sama; x 1000','Wanita usia subur tahun itu; x 1000','Ibu hamil tahun yang sama; x 100','Penduduk pertengahan tahun; x 1000','Lahir hidup tahun yang sama; x 100'],'Rumus AKI di bahan: jumlah kematian ibu hamil, bersalin, dan nifas dalam 1 tahun dibagi jumlah lahir hidup pada tahun yang sama, dikali 1000. Penyebutnya bukan jumlah ibu hamil.','',['4.06']],
+[4,'Tinggi rendahnya MMR berkaitan dengan hal berikut, KECUALI...',['Program imunisasi bayi','Sosial ekonomi','Kesehatan ibu sebelum hamil','Pelayanan kesehatan ibu hamil','Pertolongan persalinan'],'Faktor MMR di bahan: sosial ekonomi; kesehatan ibu sebelum hamil, bersalin, dan nifas; pelayanan kesehatan terhadap ibu hamil; serta pertolongan persalinan dan perawatan nifas. Program imunisasi dikaitkan dengan angka kematian neonatal.','',['4.07']],
+
+[5,'Alasan penyebut AKK dapat diganti dengan PYL adalah...',['Pembilang dihitung sepanjang tahun, penyebut hanya pada satu saat','Pembilang dihitung pada satu saat, penyebut sepanjang tahun','Penyebut tidak memasukkan penduduk yang lahir di tengah tahun','Pembilang hanya memuat kematian yang tercatat di rumah sakit','Penyebut sudah memperhitungkan distribusi umur penduduk'],'Kematian (pembilang) dihitung sepanjang tahun, sedangkan penduduk (penyebut) dihitung pada satu saat, yaitu pertengahan tahun; padahal orang tidak meninggal bersamaan. Pilihan kedua membalik keduanya.','',['5.01']],
+[5,'Penyebut yang paling tepat untuk menghitung angka kematian penghuni adalah...',['PYL seluruh penghuni selama tahun itu','Jumlah penghuni pada tanggal 1 Juli','Jumlah penghuni pada tanggal 1 Januari','Jumlah penghuni yang meninggal setahun','Jumlah penghuni pada tanggal 31 Desember'],'Bila orang masuk dan meninggal pada waktu berbeda, jumlah tahun hidup yang benar-benar diikuti (PYL) paling tepat sebagai penyebut. Jumlah pada satu tanggal hanya potret satu saat.','Di sebuah panti werdha kecil, banyak penghuni baru masuk dan beberapa meninggal pada waktu berbeda sepanjang tahun, sehingga jumlah penghuni pada satu tanggal tidak mencerminkan lamanya tiap orang diamati.',['5.01']],
+[5,'PYL (Person Years Lived) adalah...',['Tahun hidup yang diikuti selama 1 tahun','Jumlah penduduk hidup pada pertengahan tahun','Rata-rata umur penduduk saat meninggal','Jumlah orang yang bertahan sampai akhir tahun','Harapan hidup penduduk sejak lahir'],'Bahan mendefinisikan PYL sebagai tahun hidup yang diikuti selama 1 tahun. Penduduk pertengahan tahun adalah pendekatan PYL pada populasi besar, bukan PYL itu sendiri.','',['5.02']],
+[5,'Dalam contoh bahan, 10 orang masing-masing hidup 302 hari pada tahun pengamatan. PYL kelompok ini dihitung sebagai...',['3020/365 = 8,27','302/365 = 0,83','10 x 0,5 = 5,00','3020/360 = 8,39','10 - 0,83 = 9,17'],'Total hari hidup = 10 x 302 = 3020 hari, lalu dibagi 365: 3020/365 = 8,27 PYL. 302/365 hanya menghitung satu orang.','',['5.03']],
+[5,'Total PYL kedua orang tersebut adalah...',['1,2 tahun','2,0 tahun','0,2 tahun','1,73 tahun','1,0 tahun'],'Bayi: 73/365 = 0,2 PYL. Lansia hidup penuh setahun: 1 PYL. Total = 0,2 + 1 = 1,2 PYL.','Dalam satu tahun pengamatan, seorang bayi lahir tanggal 1 Januari dan meninggal setelah hidup 73 hari. Seorang lansia tetap hidup sepanjang tahun itu.',['5.03']],
+[5,'Dalam contoh bahan, 288 orang tetap hidup sepanjang tahun 2004. Sumbangan PYL kelompok ini adalah...',['288','144','288/365','0,79','296,71'],'Setiap orang yang hidup penuh setahun menyumbang 1 PYL, jadi 288 orang = 288 PYL. Angka 296,71 adalah total PYL seluruh populasi (8,27 + 0,27 + 0,17 + 288).','',['5.04']],
+[5,'Pada contoh bahan, terjadi 12 kematian pada populasi dengan total PYL 296,71. AKK yang diperoleh adalah...',['40,44 per 1000','40,00 per 1000','41,38 per 1000','12,00 per 1000','24,73 per 1000'],'AKK = (12/296,71) x 1000 = 40,44 per 1000. Angka 40,00 diperoleh bila keliru memakai 300 orang sebagai penyebut.','',['5.05']],
+[5,'AKK kohort ini dengan k = 1000 adalah...',['15 per 1000 PYL','6 per 1000 PYL','24 per 1000 PYL','1,5 per 1000 PYL','66 per 1000 PYL'],'AKK = D/PYL x 1000 = 6/400 x 1000 = 15 per 1000 PYL. Angka 1,5 muncul bila lupa mengalikan dengan 1000 secara benar (dikali 100).','Sebuah kohort pekerja menyumbang total 400 PYL selama tahun 2025, dengan 6 kematian.',['5.05']],
+[5,'Pada populasi besar, penyebut yang digunakan sebagai pengganti PYL adalah...',['Jumlah penduduk pertengahan tahun','Jumlah penduduk pada 1 Januari','Jumlah penduduk hasil sensus terakhir','Jumlah penduduk pada 31 Desember','Jumlah kelahiran hidup tahun itu'],'Pada populasi besar sulit menghitung PYL, sehingga digunakan penduduk pertengahan tahun. Sensus terakhir disebut di bahan sebagai pilihan populasi standar, bukan pengganti PYL.','',['5.06']],
+[5,'Penduduk pertengahan tahun dianggap sama dengan jumlah tahun hidup (PYL) bila...',['Distribusi kematian selama 1 tahun merata','Jumlah kelahiran sama dengan jumlah kematian','Sebagian besar kematian terjadi di awal tahun','Penduduk dihitung ulang setiap bulan','Tidak ada migrasi masuk selama tahun itu'],'Bila kematian tersebar merata sepanjang tahun, penduduk pertengahan tahun merupakan rata-rata jumlah penduduk sepanjang tahun dan dianggap sama dengan PYL.','',['5.07']],
+[5,'Bila distribusi kematian tidak merata sepanjang tahun, menurut bahan penduduk pertengahan tahun...',['Masih dapat dipakai tanpa kesalahan besar','Harus diganti dengan penduduk 1 Januari','Harus dikalikan dengan indeks kematian','Hanya dapat dipakai untuk menghitung CBR','Perlu diganti dengan jumlah kelahiran hidup'],'Pertimbangan kedua di bahan: kalaupun distribusi kematian tidak merata, jumlah penduduk pertengahan tahun masih dapat digunakan tanpa menyebabkan kesalahan besar. Indeks kematian milik standarisasi tidak langsung.','',['5.08']],
+[5,'Perkiraan jumlah penduduk pertengahan tahun 2025 adalah...',['50.000 jiwa','52.000 jiwa','48.000 jiwa','100.000 jiwa','2.000 jiwa'],'P = (P1 + P2)/2 = (48.000 + 52.000)/2 = 50.000, sama dengan P1 + (P2 - P1)/2 = 48.000 + 2.000 = 50.000.','Jumlah penduduk Kota Q pada 1 Januari 2025 adalah 48.000 jiwa dan pada 31 Desember 2025 adalah 52.000 jiwa.',['5.09']],
+[5,'Rumus P = P1 + (3/12) x P2 dalam bahan dipakai bila data penduduk yang diketahui adalah...',['1 Maret dan 31 Desember','1 Januari dan 31 Desember','Dua hasil sensus','1 Januari dan 1 Juli','1 Juli dan 31 Desember'],'Di bahan rumus ini untuk data 1 Maret (P1) dan 31 Desember (P2). Data 1 Januari dan 31 Desember memakai (P1 + P2)/2, sedangkan dua sensus memakai interpolasi n/N.','',['5.10']],
+[5,'Perkiraan penduduk pertengahan tahun tersebut adalah...',['103.000','112.000','106.000','100.300','109.000'],'P = P1 + (n/N) x (P2 - P1) = 100.000 + (30/120) x 12.000 = 100.000 + 3.000 = 103.000. Angka 106.000 adalah titik tengah dua sensus, bukan posisi 30 bulan.','Sensus pertama mencatat 100.000 penduduk, dan sensus kedua 120 bulan kemudian mencatat 112.000 penduduk. Pertengahan tahun yang dicari berjarak 30 bulan dari sensus pertama.',['5.11']],
+
+[6,'Menurut bahan, AKK dipengaruhi oleh...',['Umur dan jenis kelamin','Pendidikan dan pekerjaan','Kelahiran dan migrasi','Sosial ekonomi dan imunisasi','Jumlah rumah sakit dan dokter'],'Bahan menyatakan AKK dipengaruhi umur dan jenis kelamin, sehingga perbandingan AKK antardaerah memerlukan standarisasi.','',['6.01']],
+[6,'Mengapa AKK dua daerah tidak dapat langsung dipakai untuk menilai derajat kesehatannya?',['AKK tinggi belum tentu berarti derajat kesehatan lebih rendah','AKK hanya menghitung kematian yang tercatat di rumah sakit','AKK tidak memasukkan kematian bayi dan balita','AKK dihitung dengan penyebut kelahiran hidup','AKK tidak dikalikan dengan konstanta 1000'],'Karena AKK dipengaruhi susunan umur dan jenis kelamin, AKK yang lebih tinggi belum tentu menunjukkan derajat kesehatan yang lebih rendah. AKK justru mencakup semua kematian, termasuk bayi.','',['6.02']],
+[6,'Tanggapan yang paling tepat terhadap kesimpulan pejabat itu adalah...',['Belum dapat disimpulkan sebelum AKK distandarisasi','Benar, karena AKK P lebih tinggi daripada R','Benar, bila jumlah penduduk P lebih besar','Salah, karena derajat kesehatan R lebih buruk','Salah, karena AKK hanya dipakai untuk fertilitas'],'Kabupaten dengan banyak lansia wajar memiliki AKK lebih tinggi. Tanpa standarisasi, perbandingan AKK bias; kesehatan R juga belum tentu lebih buruk.','Kabupaten P (banyak penduduk lansia) memiliki AKK 15 per 1000, sedangkan Kabupaten R (didominasi penduduk muda) memiliki AKK 9 per 1000. Seorang pejabat menyimpulkan derajat kesehatan P lebih buruk.',['6.02']],
+[6,'Pada contoh bahan, AKK daerah A (17,8) lebih tinggi daripada daerah B (12,47). Bila dilihat per golongan umur, angka kematian daerah B...',['Lebih tinggi daripada A pada setiap golongan umur','Lebih rendah daripada A pada setiap golongan umur','Sama dengan A pada setiap golongan umur','Lebih tinggi daripada A hanya pada golongan 0-','Lebih rendah daripada A hanya pada golongan 65-'],'AK B lebih tinggi di semua golongan (misalnya 53,3 vs 50,0 dan 90,0 vs 87,5). AKK A tetap lebih tinggi karena A memiliki jauh lebih banyak penduduk tua.','',['6.03']],
+[6,'Akibat membandingkan AKK dua daerah tanpa memperhatikan distribusi penduduknya adalah...',['Kesimpulan menjadi bias','Kesimpulan menjadi lebih presisi','AKK kedua daerah menjadi sama','Kematian bayi tidak terhitung','Penyebut berubah menjadi PYL'],'Bahan menyatakan perbandingan AKK tanpa memperhatikan distribusi penduduk menghasilkan kesimpulan bias, sehingga harus dilakukan standarisasi dulu.','',['6.04']],
+[6,'Inti standarisasi angka kematian adalah...',['Kedua populasi direfleksikan pada populasi ketiga (populasi standar)','Populasi yang lebih kecil disesuaikan dengan populasi yang lebih besar','AKK kedua populasi dirata-ratakan lalu dibandingkan','Kematian bayi dikeluarkan dari pembilang kedua populasi','Penyebut kedua populasi diganti dengan jumlah kelahiran hidup'],'Standarisasi merefleksikan kedua populasi yang dibandingkan pada populasi ketiga, yaitu populasi standar. Populasi standar tidak harus populasi yang lebih besar.','',['6.05']],
+[6,'Peran penduduk sensus nasional dalam perhitungan itu adalah sebagai...',['Populasi standar','Populasi berisiko','Populasi sasaran program','Populasi PYL','Populasi kasus'],'Populasi ketiga yang menjadi acuan susunan umur kedua kota adalah populasi standar; sensus terakhir termasuk pilihan populasi standar di bahan.','Seorang mahasiswa membandingkan AKK Kota M dan Kota N. Ia menghitung ulang angka kematian kedua kota seolah-olah keduanya memiliki susunan umur yang sama dengan penduduk hasil sensus nasional terakhir.',['6.05']],
+[6,'Dua cara standarisasi angka kematian yang dibahas adalah...',['Langsung dan tidak langsung','Kasar dan spesifik','Prospektif dan retrospektif','Internal dan eksternal','Umur dan jenis kelamin'],'Bahan menyebut dua cara: standarisasi langsung dan standarisasi tidak langsung. Kasar dan spesifik adalah jenis angka kematian, bukan cara standarisasi.','',['6.06']],
+[6,'Pada standarisasi langsung, yang diterapkan pada populasi standar adalah...',['AK menurut golongan umur populasi yang dibandingkan','Distribusi penduduk golongan umur populasi yang dibandingkan','AK menurut golongan umur populasi standar','Jumlah kematian total populasi yang dibandingkan','AKK kasar populasi standar'],'Pada cara langsung, angka kematian menurut golongan umur populasi yang dibandingkan diterapkan pada penduduk populasi standar. Menerapkan distribusi penduduk pada AK standar adalah cara tidak langsung.','',['6.07']],
+[6,'Cara standarisasi yang sesuai beserta langkah pertamanya adalah...',['Langsung; mengalikan AK tiap golongan umur dengan penduduk standar','Tidak langsung; mengalikan AK standar dengan penduduk tiap provinsi','Langsung; mengalikan AK standar dengan penduduk tiap provinsi','Tidak langsung; membagi CDR standar dengan CDR kasar provinsi','Langsung; menjumlahkan AK semua golongan umur tiap provinsi'],'Karena AK menurut golongan umur kedua provinsi tersedia, dipakai cara langsung: AK tiap golongan umur provinsi dikalikan penduduk standar untuk mendapat kematian yang diharapkan.','Dinas kesehatan memiliki data lengkap angka kematian menurut golongan umur untuk Provinsi S dan T, serta jumlah penduduk menurut golongan umur dari sensus nasional.',['6.07']],
+[6,'Pada contoh standarisasi langsung, golongan umur 45-55 memiliki penduduk standar 10.000 dan angka kematian daerah B 25,2 per 1000. Jumlah kematian yang diharapkan daerah B pada golongan itu adalah...',['252','25','2.520','200','397'],'Kematian diharapkan = 10.000 x 25,2/1000 = 252. Angka 200 adalah hasil daerah A (10.000 x 20,0/1000).','',['6.08']],
+[6,'Setelah standarisasi langsung pada contoh bahan, AKK daerah A dan B menjadi...',['A 18,7 dan B 20,52','A 17,8 dan B 12,47','A 20,52 dan B 18,7','A 9,97 dan B 10,19','A 18,7 dan B 18,7'],'Jumlah kematian diharapkan A = 2.811 dan B = 3.084 pada 150.300 penduduk standar, sehingga AKK A = 18,7 dan B = 20,52. Angka 17,8 dan 12,47 adalah AKK kasar.','',['6.09']],
+[6,'Kesimpulan yang paling tepat dari hasil tersebut adalah...',['Setelah susunan umur disamakan, kematian B lebih tinggi','Setelah susunan umur disamakan, kematian A tetap lebih tinggi','Kematian A dan B ternyata sama setelah disamakan','Standarisasi tidak mengubah urutan AKK kedua daerah','Kematian B lebih rendah karena penduduknya sedikit'],'Urutan berbalik: B lebih tinggi setelah standarisasi (20,52 vs 18,7). AKK kasar A lebih tinggi hanya karena A memiliki lebih banyak penduduk tua.','Sebelum standarisasi, AKK daerah A 17,8 dan daerah B 12,47. Setelah standarisasi langsung dengan populasi standar yang sama, AKK A menjadi 18,7 dan B menjadi 20,52.',['6.09']],
+[6,'Pada standarisasi tidak langsung, yang diterapkan pada angka kematian golongan umur populasi standar adalah...',['Distribusi penduduk golongan umur kedua populasi','AK menurut golongan umur kedua populasi','Jumlah kematian total kedua populasi','Distribusi penduduk golongan umur populasi standar','AKK kasar kedua populasi'],'Cara tidak langsung menerapkan distribusi penduduk menurut golongan umur kedua populasi pada AK golongan umur populasi standar. Menerapkan AK kedua populasi adalah cara langsung.','',['6.10']],
+[6,'Cara standarisasi yang dapat dipakai adalah...',['Standarisasi tidak langsung','Standarisasi langsung','Perhitungan PYL','Perhitungan ASFR','Perhitungan CFR'],'Standarisasi tidak langsung dipakai bila AK menurut golongan umur kedua populasi tidak diketahui dan hanya diketahui distribusi penduduk menurut golongan umur. Cara langsung justru memerlukan AK golongan umur.','Sebuah kabupaten kecil hanya memiliki data jumlah penduduk menurut golongan umur dan jumlah kematian total; angka kematian per golongan umur tidak tersedia. Kabupaten itu ingin dibandingkan dengan kabupaten tetangga.',['6.11','6.10']],
+[6,'Pada standarisasi tidak langsung, jumlah kematian yang diharapkan pada tiap golongan umur dihitung dengan...',['AK standar x jumlah penduduk golongan umur itu','AK populasi sendiri x penduduk standar golongan umur itu','AKK kasar x jumlah penduduk golongan umur itu','AK standar x penduduk standar golongan umur itu','Kematian golongan umur itu / penduduk standar'],'Contoh bahan: golongan 0- daerah A = 50,0 x 200.000/1000 = 10.000. AK populasi sendiri dikali penduduk standar adalah langkah cara langsung.','',['6.12']],
+[6,'Pada standarisasi tidak langsung dalam bahan, indeks kematian dihitung dengan rumus...',['CDR populasi standar / CDR yang diharapkan','CDR yang diharapkan / CDR populasi standar','CDR kasar / CDR populasi standar','CDR kasar x CDR yang diharapkan','CDR yang diharapkan / CDR kasar'],'Indeks kematian = CDR populasi standar dibagi CDR yang diharapkan (contoh A: 20,0/35,68 = 0,56). Indeks ini lalu dikalikan dengan CDR kasar.','',['6.13']],
+[6,'CDR daerah K setelah standarisasi adalah...',['9 per 1000','36 per 1000','18 per 1000','4,5 per 1000','20 per 1000'],'Indeks kematian = 20/40 = 0,5; CDR terstandar = 18 x 0,5 = 9 per 1000. Angka 36 muncul bila indeks dibalik (40/20 = 2).','Daerah K memiliki CDR kasar 18 per 1000. Dengan standarisasi tidak langsung, CDR yang diharapkan (memakai AK populasi standar) adalah 40 per 1000, sedangkan CDR populasi standar 20 per 1000.',['6.13']],
+[6,'Hasil standarisasi tidak langsung pada contoh bahan menunjukkan bahwa...',['CDR B sedikit lebih tinggi daripada CDR A','CDR A jauh lebih tinggi daripada CDR B','CDR A dan CDR B ternyata sama persis','CDR B turun lebih dari separuh nilai kasar','CDR A naik melebihi nilai kasarnya'],'CDR A turun dari 17,8 menjadi sekitar 9,97, sedangkan CDR B menjadi sekitar 10,2 (bahan menulis 10,5), sehingga B sedikit lebih tinggi, searah dengan hasil cara langsung.','',['6.14']],
+[6,'Pilihan populasi standar yang sesuai dengan bahan adalah...',['Salah satu dari dua populasi yang dibandingkan','Populasi dengan AKK paling rendah di dunia','Populasi pasien rawat inap rumah sakit','Populasi balita di kedua kota tersebut','Populasi hasil sensus 50 tahun yang lalu'],'Populasi standar dapat berupa populasi hasil sensus terakhir, salah satu populasi yang dibandingkan, atau populasi yang tidak berbeda jauh dengan keadaan sesungguhnya. Sensus 50 tahun lalu bukan sensus terakhir.','Seorang peneliti akan membandingkan AKK Kota A dan Kota B dengan standarisasi dan harus memilih populasi standar.',['6.15']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:240;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Descriptive? - Epidemiologi Deskriptif (dr. Yudhi Wibowo, MPH)</title>
+<meta name="claude:search" content="Halaman belajar mandiri Epidemiologi Deskriptif berisi materi sembilan bab dan bank 150 soal pilihan ganda. Pembaca membuka bab materi (konsep dasar, ukuran frekuensi, orang-tempat-waktu, kurva epidemi, studi kasus) lalu berlatih dalam mode Latihan atau Ujian dengan pembahasan. Tampilan bersih bernuansa biru dengan tab Materi dan Latihan, mirip aplikasi kuis atau flashcard kedokteran.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Descriptive?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Epidemiologi Deskriptif · Blok 3.4 · dr. Yudhi Wibowo, MPH · Fakultas Kedokteran Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Konsep Dasar</h2>
+<p class="def"><strong>Epidemiologi</strong> adalah studi tentang frekuensi, distribusi, dan determinan keadaan atau kejadian terkait kesehatan pada populasi tertentu, serta penerapan studi tersebut untuk mengendalikan masalah kesehatan (Last 2001; Porta 2014).</p>
+<p class="def"><strong>Epidemiologi deskriptif</strong> adalah cabang epidemiologi yang menggambarkan frekuensi dan pola masalah kesehatan dalam populasi menurut <strong>orang, tempat, dan waktu</strong>, tanpa menguji hubungan sebab-akibat secara formal.</p>
+<p>Unsur-unsur definisi epidemiologi:</p>
+<table>
+<tr><th>Unsur</th><th>Makna</th></tr>
+<tr><td><strong>Distribusi</strong></td><td>Siapa, di mana, kapan → wilayah epidemiologi <strong>deskriptif</strong></td></tr>
+<tr><td><strong>Determinan</strong></td><td>Faktor penyebab/risiko → wilayah epidemiologi <strong>analitik</strong></td></tr>
+<tr><td><strong>Populasi</strong></td><td>Unit analisis: kelompok, bukan individu semata</td></tr>
+<tr><td><strong>Aplikasi</strong></td><td>Hasil dipakai untuk kontrol dan pencegahan</td></tr>
+</table>
+<p>Hipotesis adalah dugaan hubungan untuk diuji.</p>
+
+<h3>"Apa yang terjadi?" sebelum "Mengapa?"</h3>
+<p>Contoh pemantik: puskesmas melaporkan banyak anak datang dengan keluhan sama dalam 2 minggu terakhir. Pertanyaan pertama yang dijawab adalah:</p>
+<ul>
+<li><strong>Siapa</strong> yang sakit? Umur, jenis kelamin, pekerjaan, kelompok berisiko.</li>
+<li><strong>Di mana?</strong> Wilayah, kluster, perkotaan-perdesaan.</li>
+<li><strong>Kapan</strong> mulai? Awal, puncak, tren, musim.</li>
+</ul>
+<p>Jawaban atas tiga pertanyaan ini adalah inti epidemiologi deskriptif. Pesan pulang: sebelum bertanya "mengapa", pastikan kita tahu "siapa, di mana, kapan". Epidemiolog adalah "detektif" kesehatan masyarakat.</p>
+
+<h3>Kerangka Orang-Tempat-Waktu</h3>
+<p>Masalah kesehatan (what) berada di tengah, dibaca melalui tiga lensa:</p>
+<table>
+<tr><th>Lensa</th><th>Variabel</th></tr>
+<tr><td><strong>Orang</strong> (who)</td><td>Umur, jenis kelamin, pekerjaan, status sosial-ekonomi, perilaku</td></tr>
+<tr><td><strong>Tempat</strong> (where)</td><td>Negara, provinsi, kabupaten/kota, perkotaan-perdesaan, kluster</td></tr>
+<tr><td><strong>Waktu</strong> (when)</td><td>Tren jangka panjang, musiman, kurva epidemi</td></tr>
+<tr><td><strong>Keluaran</strong></td><td>Rate, proporsi, peta, grafik, tabel → profil masalah kesehatan</td></tr>
+</table>
+
+<h3>Deskriptif dan analitik</h3>
+<table>
+<tr><th>Aspek</th><th>Deskriptif</th><th>Analitik</th></tr>
+<tr><td>Pertanyaan</td><td>Apa, siapa, di mana, kapan?</td><td>Mengapa dan bagaimana?</td></tr>
+<tr><td>Fungsi</td><td>Menggambarkan pola penyakit (pattern of disease); <strong>menghasilkan hipotesis</strong></td><td><strong>Menguji hipotesis</strong> hubungan paparan-penyakit</td></tr>
+<tr><td>Pembanding</td><td>Tidak wajib</td><td>Memerlukan kelompok pembanding</td></tr>
+<tr><td>Contoh desain</td><td>Laporan kasus, serial kasus, survei potong lintang, studi ekologis, data surveilans</td><td>Kasus-kontrol, kohort, uji klinis acak</td></tr>
+</table>
+<p>Rantai pengetahuan (alur panah pada bahan):</p>
+<ol class="flow">
+<li>Observasi<small>deskriptif</small></li>
+<li>Hipotesis</li>
+<li>Studi analitik</li>
+<li>Intervensi dan kebijakan</li>
+<li>Evaluasi<small>hasilnya menjadi data deskriptif baru</small></li>
+</ol>
+<p>Peran deskriptif: mengenali masalah, mengukur besarnya, menemukan pola, lalu memunculkan pertanyaan penelitian. Siklusnya berulang: hasil evaluasi menjadi data deskriptif baru (apakah masalah berkurang? di kelompok mana masih tinggi?).</p>
+
+<h3>Tujuan dan manfaat</h3>
+<table>
+<tr><th>Tujuan</th><th>Penjelasan</th></tr>
+<tr><td>1. Mendeskripsikan beban dan pola</td><td>Seberapa besar masalahnya? Siapa, di mana, kapan?</td></tr>
+<tr><td>2. Mengidentifikasi kelompok berisiko</td><td>Menemukan populasi dengan rate tertinggi untuk sasaran intervensi</td></tr>
+<tr><td>3. Menghasilkan hipotesis</td><td>Pola distribusi memberi petunjuk awal tentang penyebab</td></tr>
+<tr><td>4. Dasar perencanaan dan evaluasi</td><td>Menentukan prioritas, sumber daya, dan menilai dampak program</td></tr>
+</table>
+<p>Manfaat dalam praktik: surveilans dan deteksi dini KLB; menentukan prioritas masalah; alokasi tenaga, obat, fasilitas; merancang intervensi tepat sasaran; memantau dan mengevaluasi program; landasan penelitian analitik.</p>
+
+<h3>Sejarah singkat</h3>
+<table>
+<tr><th>Tahun</th><th>Tokoh/peristiwa</th></tr>
+<tr><td>±400 SM</td><td>Hippocrates ("Airs, Waters, Places") mengaitkan penyakit dengan tempat dan lingkungan</td></tr>
+<tr><td>1662</td><td>John Graunt menganalisis Bills of Mortality London: awal statistik vital</td></tr>
+<tr><td>1854</td><td>John Snow memetakan kematian kolera di Broad Street (spot map)</td></tr>
+<tr><td>1948</td><td>Framingham Heart Study: kohort jangka panjang penyakit jantung</td></tr>
+<tr><td>1950</td><td>Doll dan Hill menghubungkan merokok dengan kanker paru</td></tr>
+<tr><td>1980</td><td>WHO menyatakan cacar (smallpox) telah diberantas</td></tr>
+</table>
+
+<h3>Segitiga epidemiologi</h3>
+<p>Agen, host, dan lingkungan berada di sudut segitiga; <strong>waktu</strong> diletakkan di tengah karena menunjukkan dinamika interaksi ketiganya (musim, tren).</p>
+<table>
+<tr><th>Unsur</th><th>Padanan OTW</th><th>Isi</th></tr>
+<tr><td>Agen</td><td>-</td><td>Bakteri, virus, parasit, bahan kimia, toksin (contoh EG/DEG pada GGAPA)</td></tr>
+<tr><td>Host</td><td>≈ Orang</td><td>Umur, jenis kelamin, imunitas, perilaku, status gizi</td></tr>
+<tr><td>Lingkungan</td><td>≈ Tempat</td><td>Fisik, biologis, sosial-ekonomi; wilayah, iklim, sanitasi</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Desain dan Data</h2>
+<p class="def"><strong>Surveilans</strong> adalah pengamatan sistematis berkelanjutan.</p>
+<h3>Desain studi deskriptif</h3>
+<table>
+<tr><th>Desain</th><th>Unit</th><th>Kegunaan</th><th>Keterbatasan</th></tr>
+<tr><td>Laporan kasus</td><td>1 pasien</td><td>Mengenali fenomena baru atau langka</td><td>Tanpa pembanding, tidak dapat digeneralisasi</td></tr>
+<tr><td>Serial kasus</td><td>Beberapa pasien</td><td>Menggambarkan pola klinis dan karakteristik</td><td>Tanpa pembanding; seleksi kasus</td></tr>
+<tr><td>Potong lintang (survei)</td><td>Individu</td><td>Prevalensi dan karakteristik pada satu waktu</td><td>Temporalitas tidak jelas</td></tr>
+<tr><td>Studi ekologis</td><td>Kelompok/wilayah</td><td>Membandingkan rate antarwilayah/waktu</td><td>Ecological fallacy</td></tr>
+<tr><td>Surveilans</td><td>Populasi</td><td>Pemantauan tren dan deteksi KLB</td><td>Underreporting; kelengkapan data</td></tr>
+</table>
+<p>Bedakan unit analisis: <strong>individu</strong> (laporan kasus, serial kasus, potong lintang) dan <strong>kelompok</strong> (studi ekologis).</p>
+
+<h3>Sumber data di Indonesia</h3>
+<table>
+<tr><th>Sumber</th><th>Contoh</th><th>Kegunaan utama</th></tr>
+<tr><td>Sensus dan survei BPS</td><td>Sensus penduduk, SUPAS, SUSENAS</td><td>Denominator populasi</td></tr>
+<tr><td>Survei kesehatan nasional</td><td>Riskesdas 2018, Survei Kesehatan Indonesia (SKI) 2023, SSGI</td><td>Prevalensi</td></tr>
+<tr><td>Surveilans rutin</td><td>Pelaporan puskesmas/RS, SKDR</td><td>Deteksi dini KLB</td></tr>
+<tr><td>Rekam medis dan klaim</td><td>Data fasilitas kesehatan, BPJS Kesehatan</td><td>Data layanan</td></tr>
+<tr><td>Registri penyakit</td><td>Registri kanker, TB, HIV, dan lain-lain</td><td>Kasus penyakit tertentu</td></tr>
+<tr><td>Registrasi vital</td><td>Pencatatan kelahiran dan kematian, SRS</td><td>Statistik vital</td></tr>
+</table>
+<p>Setiap sumber punya kekuatan dan keterbatasan; nama survei dan sistem dapat berubah, jadi rujuk situs resmi Kemenkes dan BPS.</p>
+
+<h3>Definisi kasus: siapa yang dihitung</h3>
+<ol class="flow">
+<li>Suspek<small>gejala klinis sesuai, belum ada pemeriksaan penunjang</small></li>
+<li>Probabel<small>gejala sesuai + keterkaitan epidemiologis atau hasil penunjang awal</small></li>
+<li>Terkonfirmasi<small>konfirmasi laboratorium</small></li>
+</ol>
+<p>Komponen definisi kasus: <strong>kriteria klinis + batas orang + tempat + waktu</strong>. Definisi kasus yang konsisten wajib agar angka dapat dibandingkan.</p>
+<p class="awas">Dalam KLB, definisi kasus awal sengaja dibuat sensitif (luas), lalu dipersempit.</p>
+
+<h3>Kerangka surveilans dan respons</h3>
+<p>Gambar kerangka konseptual surveilans kesehatan masyarakat (BMC Public Health 2002) menempatkan "penyakit yang menjadi objek surveilans dan respons" di tengah, dikelilingi empat kuadran:</p>
+<table>
+<tr><th>Kuadran</th><th>Isi</th></tr>
+<tr><td><strong>Struktur surveilans</strong></td><td>Hukum, legislasi, regulasi; kepatuhan IHR (International Health Regulations); strategi surveilans; alur data antarlevel; jejaring/kemitraan</td></tr>
+<tr><td><strong>Fungsi inti</strong></td><td>Deteksi kasus, registrasi, konfirmasi, pelaporan, analisis dan interpretasi data, kesiapsiagaan epidemi, respons dan pengendalian, umpan balik</td></tr>
+<tr><td><strong>Fungsi pendukung</strong></td><td>Standar dan pedoman, pelatihan, supervisi, komunikasi, sumber daya (termasuk logistik), koordinasi</td></tr>
+<tr><td><strong>Kualitas surveilans</strong></td><td>Ketepatan waktu, kelengkapan, kegunaan, sensitivitas, spesifisitas, kesederhanaan, fleksibilitas, akseptabilitas, reliabilitas, nilai prediktif positif, keterwakilan (representativeness)</td></tr>
+</table>
+
+<h3>Enam langkah menyusun deskripsi</h3>
+<ol>
+<li>Rumuskan masalah dan definisi kasus.</li>
+<li>Kumpulkan dan bersihkan data.</li>
+<li>Hitung kasus: tabulasi per orang, tempat, waktu.</li>
+<li>Hitung rate/proporsi dengan denominator yang tepat.</li>
+<li>Visualisasikan: tabel, grafik, peta, kurva epidemi.</li>
+<li>Interpretasi dan rumuskan hipotesis + keterbatasan.</li>
+</ol>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Ukuran Frekuensi</h2>
+<p class="def"><strong>Rate</strong> adalah kejadian ÷ (populasi × waktu) × k; berbeda dari rasio dan proporsi karena memiliki <strong>dimensi waktu</strong>.</p>
+<h3>Empat bahasa angka</h3>
+<table>
+<tr><th>Ukuran</th><th>Rumus</th><th>Ciri</th><th>Contoh</th></tr>
+<tr><td>Hitungan (count)</td><td>Jumlah kasus</td><td>Tanpa denominator</td><td>150 kasus DBD</td></tr>
+<tr><td>Rasio</td><td>a : b</td><td>a bukan bagian dari b</td><td>Laki-laki : perempuan = 1 : 1,2</td></tr>
+<tr><td>Proporsi</td><td>a / (a + b)</td><td>a bagian dari total; 0-1 atau %</td><td>30% pasien adalah balita</td></tr>
+<tr><td>Rate</td><td>Kejadian / (populasi × waktu) × k</td><td>Ada dimensi waktu</td><td>10 kasus per 1.000 orang-tahun</td></tr>
+</table>
+<p class="awas">Banyak mahasiswa menyebut "rate" untuk semua angka. Selalu tanyakan "Berapa denominatornya?" sebelum membandingkan dua angka.</p>
+
+<h3>Prevalensi: "foto" beban penyakit</h3>
+<table>
+<tr><th>Jenis</th><th>Rumus</th><th>Contoh</th></tr>
+<tr><td>Prevalensi titik</td><td>Kasus yang ada pada satu titik waktu ÷ seluruh populasi saat itu</td><td>Survei hipertensi pada 15 Maret</td></tr>
+<tr><td>Prevalensi periode</td><td>(Kasus lama + kasus baru dalam periode) ÷ populasi periode tersebut</td><td>Prevalensi gangguan jiwa selama 12 bulan</td></tr>
+</table>
+<p>Prevalensi dipakai untuk penyakit kronis (DM, hipertensi, TB laten), perencanaan layanan, dan kebutuhan fasilitas. <strong>Survei potong lintang menghasilkan prevalensi, bukan insidens.</strong></p>
+
+<h3>Insidens: "film" kasus baru</h3>
+<table>
+<tr><th>Jenis</th><th>Rumus</th><th>Ciri</th></tr>
+<tr><td>Insidens kumulatif (risiko)</td><td>Kasus baru dalam periode ÷ populasi berisiko pada awal periode</td><td>Nilai 0-1, tanpa satuan waktu bawaan; saat KLB disebut <strong>attack rate</strong></td></tr>
+<tr><td>Insidens rate (kepadatan insidens)</td><td>Kasus baru ÷ total orang-waktu berisiko (person-time)</td><td>Memperhitungkan lama pengamatan tiap orang; satuan per 1.000 orang-tahun</td></tr>
+</table>
+<p class="awas">Populasi berisiko berarti orang yang sudah sakit dikeluarkan dari denominator insidens.</p>
+<p>Kunci: insidens mengukur <strong>risiko</strong> terkena penyakit; prevalensi mengukur <strong>beban</strong> yang ada. Keduanya saling melengkapi.</p>
+
+<h3>Hubungan prevalensi, insidens, durasi</h3>
+<p>Analogi bak mandi: air yang masuk adalah insidens (kasus baru), air yang keluar adalah kasus sembuh atau meninggal, dan tinggi air dalam bak adalah prevalensi.</p>
+<p><strong>P ≈ I × D</strong>, dengan D = rata-rata durasi penyakit; berlaku untuk penyakit stabil dengan prevalensi rendah.</p>
+<p class="klinis">Pengobatan baru yang memperpanjang hidup tanpa menyembuhkan membuat durasi bertambah, sehingga prevalensi naik.</p>
+
+<h3>Latihan: satu populasi, tiga ukuran</h3>
+<p>Desa X berpenduduk 10.000 jiwa. Pada 1 Januari ada 200 penderita hipertensi; selama 1 tahun ditemukan 100 kasus baru (populasi tetap, tidak ada kasus keluar).</p>
+<table>
+<tr><th>Ukuran</th><th>Hitungan</th><th>Hasil</th></tr>
+<tr><td>Prevalensi titik (1 Jan)</td><td>200 / 10.000</td><td>2% (20 per 1.000)</td></tr>
+<tr><td>Insidens kumulatif 1 tahun</td><td>100 / (10.000 - 200) = 100 / 9.800</td><td>≈ 1,02% (±10 per 1.000)</td></tr>
+<tr><td>Prevalensi periode 1 tahun</td><td>(200 + 100) / 10.000</td><td>3% (30 per 1.000)</td></tr>
+</table>
+<p>Piktogram bahan menyederhanakan desa menjadi 100 siluet (1 siluet = 100 orang): 2 siluet kasus lama (prevalensi titik 2%), 1 siluet kasus baru (insidens ≈ 1%), 97 siluet tidak sakit; prevalensi periode = 3 siluet dari 100.</p>
+<p>Grafik donat: 3% penduduk sakit. Dari 300 kasus, 200 (67%) kasus lama dan 100 (33%) kasus baru. Sebagian besar kasus pada satu waktu adalah kasus lama, ciri penyakit kronis dengan durasi panjang.</p>
+
+<h3>Attack rate dan kurva onset</h3>
+<p>Dari 120 tamu pesta, 48 sakit dan 72 tidak sakit: <strong>attack rate = 48 / 120 × 100% = 40%</strong>.</p>
+<p>Kolom onset (ilustrasi, total 48 kasus) menunjukkan kasus muncul jam ke-2 sampai ke-8 setelah makan dengan puncak pada jam ke-4. Persentase kumulatif 6, 25, 54, 79, 94, 98, 100%, sehingga median masa inkubasi sekitar jam ke-4 (kumulatif melewati 50% pada jam ke-4).</p>
+<p class="awas">Kunci latihan kasus di catatan pengajar (slide 68) menulis median masa inkubasi sekitar 5 jam dengan puncak 4-6 jam, sedangkan data kumulatif slide 26 sudah melewati 50% pada jam ke-4. Bila soal ujian memakai angka pengajar, jawaban yang dimaksud kemungkinan sekitar 5 jam.</p>
+
+<h3>Orang-waktu (person-time)</h3>
+<p>Diagram lima orang diamati hingga 5 tahun. Tanda X = kasus baru (berhenti menyumbang waktu berisiko), O = keluar pengamatan (sensor), panah = selesai pengamatan.</p>
+<table>
+<tr><th>Orang</th><th>Lama diamati</th><th>Akhir</th></tr>
+<tr><td>A</td><td>4 tahun</td><td>Kasus baru</td></tr>
+<tr><td>B</td><td>3 tahun</td><td>Keluar pengamatan</td></tr>
+<tr><td>C</td><td>5 tahun</td><td>Selesai</td></tr>
+<tr><td>D</td><td>2 tahun</td><td>Kasus baru</td></tr>
+<tr><td>E</td><td>5 tahun</td><td>Selesai</td></tr>
+</table>
+<p>Total person-time = 4 + 3 + 5 + 2 + 5 = <strong>19 orang-tahun</strong>. Insidens rate = 2 ÷ 19 = 0,105 per orang-tahun ≈ <strong>105 per 1.000 orang-tahun</strong>.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Mortalitas dan Standar</h2>
+<p class="def"><strong>Case fatality rate (CFR)</strong> = kematian karena X ÷ penderita X × 100%; mengukur keparahan/virulensi penyakit. CFR sebenarnya proporsi (tanpa dimensi waktu) dan penyebutnya penderita, bukan populasi.</p>
+<h3>Ukuran mortalitas dan keparahan</h3>
+<table>
+<tr><th>Ukuran</th><th>Rumus</th><th>Makna</th></tr>
+<tr><td>Crude death rate</td><td>Seluruh kematian ÷ penduduk pertengahan tahun × 1.000</td><td>Beban kematian umum</td></tr>
+<tr><td>Cause-specific mortality rate</td><td>Kematian karena penyakit X ÷ penduduk × 100.000</td><td>Risiko meninggal karena X di populasi</td></tr>
+<tr><td>Case fatality rate</td><td>Kematian karena X ÷ penderita X × 100%</td><td>Keparahan/virulensi penyakit</td></tr>
+<tr><td>Attack rate</td><td>Kasus baru ÷ populasi berisiko × 100% (saat KLB)</td><td>Seberapa luas penyebaran KLB</td></tr>
+<tr><td>Proportional mortality</td><td>Kematian karena X ÷ seluruh kematian × 100%</td><td>Peran X di antara semua penyebab</td></tr>
+</table>
+
+<h3>Indikator kesehatan masyarakat</h3>
+<table>
+<tr><th>Indikator</th><th>Rumus</th></tr>
+<tr><td>Angka Kematian Bayi (AKB)</td><td>Kematian bayi &lt; 1 tahun ÷ lahir hidup × 1.000</td></tr>
+<tr><td>Angka Kematian Neonatal</td><td>Kematian usia 0-28 hari ÷ lahir hidup × 1.000</td></tr>
+<tr><td>Rasio Kematian Ibu (AKI)</td><td>Kematian ibu (hamil sampai 42 hari nifas) ÷ lahir hidup × 100.000</td></tr>
+<tr><td>Prevalensi stunting</td><td>Balita TB/U &lt; -2 SD standar WHO ÷ balita diukur × 100%</td></tr>
+</table>
+<p class="awas">Angka kematian ibu lebih tepat disebut rasio, karena pembilang (kematian ibu) tidak seluruhnya bagian dari penyebut (lahir hidup).</p>
+
+<h3>Crude, spesifik, terstandarisasi</h3>
+<table>
+<tr><th>Jenis</th><th>Pengertian</th><th>Catatan</th></tr>
+<tr><td>Crude rate</td><td>Rate untuk seluruh populasi tanpa memperhatikan struktur umur</td><td>Cepat, tetapi menyesatkan untuk perbandingan</td></tr>
+<tr><td>Rate spesifik</td><td>Rate pada subkelompok (umur, jenis kelamin)</td><td>Memperlihatkan pola yang tersembunyi</td></tr>
+<tr><td>Rate terstandarisasi</td><td>Rate disesuaikan dengan populasi standar (direct/indirect)</td><td>Agar adil dibandingkan</td></tr>
+</table>
+<p class="klinis">Kota dengan banyak lansia memiliki crude death rate lebih tinggi daripada kota dengan banyak usia muda, walaupun layanan kesehatannya belum tentu lebih buruk (bisa saja lebih baik).</p>
+
+<h3>Standardisasi langsung: contoh hitung</h3>
+<table>
+<tr><th>Kelompok</th><th>Kota A: penduduk (mati)</th><th>Kota B: penduduk (mati)</th><th>Rate spesifik</th></tr>
+<tr><td>Muda</td><td>80.000 (80)</td><td>20.000 (20)</td><td>1 per 1.000</td></tr>
+<tr><td>Tua</td><td>20.000 (400)</td><td>80.000 (1.600)</td><td>20 per 1.000</td></tr>
+<tr><td>Total/crude</td><td>100.000 (480) = 4,8‰</td><td>100.000 (1.620) = 16,2‰</td><td>-</td></tr>
+</table>
+<p>Rate spesifik kedua kota sama, tetapi crude B sekitar 3 kali crude A karena B lebih banyak lansia. Setelah standardisasi dengan populasi standar 50.000 muda + 50.000 tua, keduanya setara <strong>10,5‰</strong>.</p>
+<ol class="flow">
+<li>Tentukan populasi standar<small>satu struktur umur acuan untuk semua kota (50 : 50)</small></li>
+<li>Hitung rate spesifik umur<small>kematian ÷ penduduk tiap kelompok di setiap kota</small></li>
+<li>Terapkan ke populasi standar<small>rate spesifik × penduduk standar = kematian harapan</small></li>
+<li>Jumlahkan, lalu bagi<small>total kematian harapan ÷ total populasi standar</small></li>
+</ol>
+<p>Rate standar = Σ (rate spesifik umur × penduduk standar) ÷ Σ penduduk standar. Muda 1‰ × 50.000 = 50; tua 20‰ × 50.000 = 1.000; total 1.050 ÷ 100.000 = 10,5‰ (setara 0,5 × 1 + 0,5 × 20).</p>
+<p>Yang diubah hanya <strong>bobot umur</strong>, bukan rate spesifiknya, sehingga perbedaan struktur umur (A 80% muda, B 80% tua) tidak lagi memengaruhi perbandingan.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Orang</h2>
+<p class="def">Variabel <strong>orang</strong> menjawab "siapa yang paling terdampak"; variabel ini sering menjadi proksi paparan atau kerentanan.</p>
+<table>
+<tr><th>Variabel</th><th>Contoh dalam bahan</th></tr>
+<tr><td>Umur</td><td>Campak pada anak; kanker meningkat seiring usia</td></tr>
+<tr><td>Jenis kelamin</td><td>Penyakit autoimun lebih sering pada perempuan; PJK dini lebih sering pada laki-laki</td></tr>
+<tr><td>Etnis/ras/genetik</td><td>Talasemia lebih sering pada populasi tertentu</td></tr>
+<tr><td>Pekerjaan</td><td>Pneumokoniosis pada pekerja tambang</td></tr>
+<tr><td>Pendidikan dan sosial-ekonomi</td><td>TB dan stunting lekat dengan kemiskinan</td></tr>
+<tr><td>Perilaku dan gaya hidup</td><td>Merokok dan kanker paru</td></tr>
+</table>
+
+<h3>Umur: variabel paling kuat</h3>
+<p>Grafik rate spesifik umur (ilustrasi) memperlihatkan tiga bentuk pola:</p>
+<table>
+<tr><th>Pola</th><th>Bentuk</th><th>Contoh</th></tr>
+<tr><td>Pola J/U</td><td>Risiko tinggi pada bayi dan lansia, rendah di usia tengah</td><td>Angka kematian umum</td></tr>
+<tr><td>Puncak pada anak</td><td>Tertinggi pada 0-4 tahun lalu turun</td><td>Penyakit menular dengan kekebalan terbentuk setelahnya (campak)</td></tr>
+<tr><td>Meningkat dengan umur</td><td>Rendah pada anak, naik tajam pada ≥65</td><td>Penyakit degeneratif dan kanker</td></tr>
+</table>
+
+<h3>Piramida penduduk</h3>
+<p>Piramida (ilustrasi) menggambarkan struktur umur menurut jenis kelamin; bentuknya memengaruhi pola penyakit dan kebutuhan layanan.</p>
+<ul>
+<li><strong>Usia produktif besar</strong> → peluang bonus demografi.</li>
+<li><strong>Penuaan penduduk</strong> → beban penyakit tidak menular meningkat.</li>
+<li><strong>Implikasi</strong> → perencanaan layanan menurut kelompok umur.</li>
+</ul>
+
+<h3>Pergeseran komposisi umur kasus</h3>
+<p>Grafik bertumpuk 100% (ilustrasi, pola seperti yang sering dilaporkan pada DBD; tiap kolom berjumlah 100%):</p>
+<table>
+<tr><th>Tahun</th><th>Anak 0-14</th><th>15-44 tahun</th><th>≥45 tahun</th></tr>
+<tr><td>2010</td><td>58%</td><td>34%</td><td>8%</td></tr>
+<tr><td>2016</td><td>46%</td><td>42%</td><td>12%</td></tr>
+<tr><td>2022</td><td>35%</td><td>48%</td><td>17%</td></tr>
+</table>
+<p>Proporsi anak menurun, kelompok dewasa naik; sasaran edukasi dan layanan perlu diperluas.</p>
+
+<h3>Rate spesifik umur menurut jenis kelamin</h3>
+<p>Kolom berkelompok (ilustrasi, per 100.000) membandingkan dua kelompok pada tiap strata umur. Rate meningkat tajam pada kelompok tua (≥65: laki-laki 110, perempuan 95); perempuan lebih tinggi pada usia reproduktif (mis. 45-64: perempuan 85, laki-laki 60).</p>
+<p class="awas">Gunakan rate, bukan hitungan, untuk membandingkan kelompok.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Tempat</h2>
+<h3>Istilah pola kejadian</h3>
+<table>
+<tr><th>Istilah</th><th>Arti</th></tr>
+<tr><td>Sporadik</td><td>Kasus jarang dan tidak teratur</td></tr>
+<tr><td>Endemik</td><td>Selalu ada pada level yang diperkirakan</td></tr>
+<tr><td>Hiperendemik</td><td>Tinggi dan menetap</td></tr>
+<tr><td>Epidemi/KLB</td><td>Melebihi yang diharapkan pada waktu dan tempat tertentu</td></tr>
+<tr><td>Pandemi</td><td>Epidemi melintasi banyak negara/benua</td></tr>
+</table>
+<p class="awas">Pandemi bukan soal keparahan, melainkan cakupan geografis.</p>
+<p>Tingkat analisis tempat bertingkat dari luas ke sempit: global/internasional → nasional → provinsi → kabupaten/kota → kecamatan, desa, kluster.</p>
+
+<h3>Spot map John Snow (1854)</h3>
+<ol class="flow">
+<li>Deskripsi tempat<small>kematian kolera mengelompok di sekitar pompa Broad Street</small></li>
+<li>Hipotesis<small>air pompa tercemar sebagai sumber penularan</small></li>
+<li>Tindakan<small>pegangan pompa dilepas (September 1854) → kasus menurun</small></li>
+</ol>
+<p>Deskripsi mendahului pembuktian mekanisme. Ilustrasi pada bahan bersifat skematik, bukan peta asli.</p>
+
+<h3>Pola geografis di Indonesia</h3>
+<table>
+<tr><th>Pola</th><th>Contoh</th></tr>
+<tr><td>Perkotaan padat</td><td>DBD tinggi di wilayah padat penduduk, curah hujan, dan genangan air</td></tr>
+<tr><td>Daerah endemis geografis</td><td>Malaria terkonsentrasi di wilayah timur Indonesia, terutama Papua</td></tr>
+<tr><td>Kesenjangan antardaerah</td><td>Stunting: prevalensi tinggi di sejumlah provinsi, terutama NTT</td></tr>
+</table>
+<p>Alat visual tempat: spot map, peta koroplet, analisis kluster, SIG/GIS.</p>
+
+<h3>Peta koroplet dan peringkat wilayah</h3>
+<p>Pada peta koroplet, <strong>warna menyatakan rate per populasi</strong> (legenda rendah, sedang, tinggi per 100.000). Bandingkan antarwilayah dengan rate, bukan jumlah. Peta pada bahan bersifat konseptual.</p>
+<p>Diagram batang peringkat (ilustrasi, 8 wilayah) mengurutkan rate per 100.000: wilayah A (96) dan B (72) tertinggi → prioritas intervensi segera; selanjutnya telusuri mengapa tinggi (hipotesis lingkungan, layanan, perilaku). Rate dipakai agar wilayah berpenduduk besar tidak otomatis tampak terburuk.</p>
+</section>
+
+<section class="ch" data-ch="7">
+<h2>Waktu</h2>
+<h3>Tiga pola perubahan</h3>
+<table>
+<tr><th>Pola</th><th>Rentang</th><th>Contoh</th></tr>
+<tr><td>Tren sekuler</td><td>Jangka panjang (tahun-dekade)</td><td>Penyakit menular menurun, penyakit tidak menular meningkat; polio turun sejak imunisasi</td></tr>
+<tr><td>Periodik/musiman</td><td>Berulang dalam pola tertentu</td><td>DBD pada musim hujan; influenza pada pergantian musim</td></tr>
+<tr><td>Jangka pendek</td><td>Lonjakan mendadak (jam-minggu)</td><td>KLB keracunan makanan, wabah</td></tr>
+</table>
+
+<h3>Pola musiman</h3>
+<p>Grafik indeks kasus bulanan (ilustrasi) memuncak pada awal tahun (Februari-Maret) mengikuti musim hujan (mis. DBD) dan terendah pada pertengahan tahun (Juli-September). Tahun yang berbeda dapat memiliki amplitudo berbeda; epidemi dapat berulang tiap beberapa tahun (siklus multi-tahun).</p>
+<p class="klinis">Aksi: pencegahan dilakukan sebelum musim puncak.</p>
+
+<h3>Transisi epidemiologi</h3>
+<p>Grafik proporsi kematian (ilustrasi, konsep Omran) 1990-2020: penyakit tidak menular naik dari sekitar 35% ke 72%, penyakit menular dan gizi turun dari sekitar 55% ke 22%, cedera relatif datar (sekitar 6-10%).</p>
+<ul>
+<li><strong>Beban ganda:</strong> penyakit menular masih ada, penyakit tidak menular meningkat.</li>
+<li><strong>Penyebab:</strong> urbanisasi, penuaan, perubahan gaya hidup, perbaikan sanitasi dan imunisasi.</li>
+</ul>
+
+<h3>Kurva epidemi dan sumber penularan</h3>
+<table>
+<tr><th>Tipe</th><th>Bentuk kurva</th><th>Ciri dan contoh</th></tr>
+<tr><td>Sumber titik (point source)</td><td>Puncak tunggal, naik cepat, turun cepat</td><td>Satu kali paparan; keracunan makanan pada satu pesta</td></tr>
+<tr><td>Sumber menetap (continuous)</td><td>Naik lalu mendatar lebar (plateau) selama paparan berlangsung</td><td>Paparan berlanjut dari sumber yang sama; sumber air tercemar</td></tr>
+<tr><td>Propagasi (propagated)</td><td>Gelombang berurutan yang makin tinggi</td><td>Penularan antarmanusia; jarak antargelombang satu masa inkubasi; campak, COVID-19</td></tr>
+</table>
+
+<h3>Anatomi kurva epidemi</h3>
+<ol class="flow">
+<li>Fase naik<small>pertumbuhan cepat; deteksi dini kunci</small></li>
+<li>Puncak<small>beban layanan maksimal</small></li>
+<li>Fase turun<small>intervensi, kekebalan, berkurangnya orang rentan</small></li>
+</ol>
+<p>Intervensi paling efektif dilakukan sebelum puncak.</p>
+
+<h3>Gelombang COVID-19 di Indonesia</h3>
+<table>
+<tr><th>Puncak</th><th>Kasus harian terkonfirmasi (±, dibulatkan)</th></tr>
+<tr><td>Januari 2021</td><td>14.500</td></tr>
+<tr><td>Juli 2021 (Delta)</td><td>56.800</td></tr>
+<tr><td>Februari 2022 (Omicron)</td><td>64.700</td></tr>
+</table>
+<p>Gelombang berurutan menunjukkan bentuk propagasi.</p>
+<p class="awas">Naik-turunnya kasus terkonfirmasi dipengaruhi jumlah tes, bukan hanya penularan (artefak surveilans). Gunakan juga positivity rate, rawat inap, dan kematian.</p>
+</section>
+
+<section class="ch" data-ch="8">
+<h2>Membaca Angka</h2>
+<p class="def"><strong>Ecological fallacy</strong>: pola pada tingkat kelompok (wilayah) belum tentu berlaku pada individu.</p>
+<h3>Enam jebakan umum</h3>
+<table>
+<tr><th>Jebakan</th><th>Penjelasan</th></tr>
+<tr><td>Denominator hilang</td><td>Hitungan tidak boleh dibandingkan antarpopulasi</td></tr>
+<tr><td>Crude vs standar</td><td>Struktur umur berbeda menyesatkan</td></tr>
+<tr><td>Periode tidak setara</td><td>Bandingkan periode sebanding (mingguan vs bulanan)</td></tr>
+<tr><td>Definisi kasus berubah</td><td>Lonjakan bisa akibat definisi atau pemeriksaan baru</td></tr>
+<tr><td>Underreporting</td><td>Kasus terlapor ≠ kasus sebenarnya</td></tr>
+<tr><td>Kausalitas prematur</td><td>Pola deskriptif ≠ sebab-akibat</td></tr>
+</table>
+
+<h3>Fenomena gunung es</h3>
+<table>
+<tr><th>Bagian</th><th>Isi</th><th>Cara diketahui</th></tr>
+<tr><td>Di atas air (puncak)</td><td>Kasus terlapor: terdiagnosis dan tercatat</td><td>Data surveilans rutin</td></tr>
+<tr><td>Di bawah air (sebagian besar)</td><td>Kasus ringan/subklinis, belum berobat, tidak terdiagnosis, berobat di tempat lain</td><td>Beban nyata; ditemukan lewat survei</td></tr>
+</table>
+<p>Inilah sebabnya underreporting memengaruhi interpretasi data deskriptif.</p>
+
+<h3>Ecological fallacy</h3>
+<p>Diagram sebar antarwilayah (ilustrasi): makin tinggi rata-rata paparan wilayah, makin tinggi rate penyakit. Namun individu yang sakit di wilayah itu mungkin tidak terpapar. Hubungan harus diuji pada tingkat individu (studi analitik).</p>
+
+<h3>Garis target</h3>
+<p>Grafik garis CFR (ilustrasi) dengan garis target putus-putus &lt; 1%: CFR turun dari sekitar 1,4% (T1) dan berada di bawah garis target sejak T4. Tetap pantau, karena fluktuasi dapat muncul. Contoh target nyata: CFR DBD &lt; 1%.</p>
+
+<h3>Kekuatan dan keterbatasan</h3>
+<table>
+<tr><th>Kekuatan</th><th>Keterbatasan</th></tr>
+<tr><td>Cepat dan relatif murah</td><td>Tidak dapat membuktikan sebab-akibat</td></tr>
+<tr><td>Memanfaatkan data rutin (surveilans)</td><td>Rentan perancu (confounding) dan bias pelaporan</td></tr>
+<tr><td>Menghasilkan hipotesis</td><td>Risiko ecological fallacy pada data agregat</td></tr>
+<tr><td>Menentukan prioritas dan sasaran</td><td>Kualitas bergantung pada kelengkapan data</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="9">
+<h2>KLB dan Studi Kasus</h2>
+<h3>10 langkah investigasi KLB (CDC)</h3>
+<ol>
+<li>Siapkan kerja lapangan</li>
+<li>Pastikan KLB terjadi</li>
+<li>Verifikasi diagnosis</li>
+<li>Definisi kasus dan cari kasus</li>
+<li><strong>Epidemiologi deskriptif (orang-tempat-waktu)</strong></li>
+<li><strong>Rumuskan hipotesis</strong></li>
+<li>Uji hipotesis</li>
+<li>Studi tambahan</li>
+<li>Lakukan pengendalian</li>
+<li>Komunikasikan temuan</li>
+</ol>
+<p>Langkah 5 dan 6 disorot pada bahan sebagai inti peran epidemiologi deskriptif.</p>
+
+<h3>Studi kasus 1: GGAPA pada anak (2022)</h3>
+<p>Gagal ginjal akut progresif atipikal (GGAPA) pada anak. Kronologi:</p>
+<table>
+<tr><th>Waktu</th><th>Peristiwa</th></tr>
+<tr><td>Awal 2022</td><td>Kasus mulai terlapor, jumlah masih sedikit</td></tr>
+<tr><td>Agustus-Oktober 2022</td><td>Lonjakan kasus pada anak dengan gangguan ginjal akut</td></tr>
+<tr><td>Oktober 2022</td><td>BPOM menemukan cemaran etilen glikol/dietilen glikol (EG/DEG) pada sejumlah produk sirup</td></tr>
+<tr><td>Pertengahan Oktober 2022</td><td>Kemenkes meminta penghentian sementara penjualan dan peresepan obat sirup</td></tr>
+<tr><td>Setelah kebijakan</td><td>Kasus baru menurun; penarikan produk dan penegakan regulasi</td></tr>
+</table>
+<table>
+<tr><th>Orang</th><th>Tempat</th><th>Waktu</th></tr>
+<tr><td>Mayoritas balita (&lt;5 tahun); sebagian anak usia lebih besar</td><td>Tersebar di puluhan provinsi, konsentrasi tinggi di Jawa dan beberapa provinsi lain</td><td>Lonjakan tajam Agustus-Oktober 2022; menurun setelah pembatasan obat sirup</td></tr>
+</table>
+<p>Ukuran frekuensi (dibulatkan, laporan Kemenkes akhir 2022): ≈ 324 kasus, ≈ 195 meninggal, ≈ 129 tidak meninggal. <strong>CFR = 195 / 324 × 100% ≈ 60%</strong>, menandakan penyakit sangat berat pada penderita; deteksi dini dan rujukan cepat menjadi kunci.</p>
+<p class="awas">Yang belum bisa dijawab: risiko di populasi anak (butuh denominator populasi anak) dan penyebab (butuh studi lanjutan). CFR juga hanya dihitung dari kasus yang terdeteksi.</p>
+<p>Respons: hentikan paparan, rujuk cepat, surveilans aktif.</p>
+<ol class="flow">
+<li>Temuan deskriptif<small>balita, gagal ginjal akut, lonjakan mendadak, tersebar luas</small></li>
+<li>Pertanyaan<small>paparan umum apa yang dimiliki anak-anak ini? obat, makanan, infeksi?</small></li>
+<li>Hipotesis<small>paparan obat sirup tercemar EG/DEG → cedera ginjal akut</small></li>
+<li>Pembuktian<small>uji laboratorium produk + riwayat konsumsi obat + studi analitik</small></li>
+</ol>
+<p>Inilah mengapa deskripsi yang cermat adalah langkah pertama investigasi.</p>
+
+<h3>Studi kasus 2: COVID-19 di Indonesia</h3>
+<table>
+<tr><th>Orang</th><th>Tempat</th><th>Waktu</th></tr>
+<tr><td>Semua umur terdampak; risiko kematian lebih tinggi pada lansia dan komorbid (DM, hipertensi, obesitas)</td><td>Konsentrasi tinggi di Jawa; DKI Jakarta tertinggi secara kumulatif</td><td>Gelombang berurutan: awal 2021, Delta (Juli 2021), Omicron (Februari 2022)</td></tr>
+</table>
+
+<h3>Studi kasus 3: DBD, endemis musiman</h3>
+<table>
+<tr><th>Orang</th><th>Tempat</th><th>Waktu</th></tr>
+<tr><td>Historis dominan pada anak; bergeser ke kelompok usia lebih tua</td><td>Perkotaan dan semi-urban padat; endemis di sebagian besar kabupaten/kota</td><td>Musiman (musim hujan) dan siklus peningkatan antar-beberapa tahun</td></tr>
+</table>
+<p>Ukuran utama: incidence rate per 100.000 dan CFR (target &lt; 1%, Kemenkes). Hipotesis awal: curah hujan, genangan, kepadatan nyamuk, PSN 3M Plus.</p>
+
+<h3>Latihan: KLB keracunan makanan pesta pernikahan</h3>
+<p>Dari 120 tamu, 48 mengalami diare dan muntah 2-8 jam setelah makan; seluruh kasus bermula pada malam yang sama.</p>
+<table>
+<tr><th>Tugas</th><th>Kunci</th></tr>
+<tr><td>Attack rate</td><td>48 / 120 = 40%</td></tr>
+<tr><td>Bentuk kurva</td><td>Sumber titik, puncak sekitar jam ke-4 sampai ke-6</td></tr>
+<tr><td>Hipotesis awal</td><td>Makanan tertentu (mis. berbahan santan/telur) tercemar bakteri (S. aureus/Salmonella)</td></tr>
+<tr><td>Studi analitik berikutnya</td><td>Kohort retrospektif atau kasus-kontrol yang membandingkan makanan yang dimakan</td></tr>
+</table>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k3-epidemiologi-deskriptif',bab:['Konsep Dasar','Desain dan Data','Ukuran Frekuensi','Mortalitas dan Standar','Orang','Tempat','Waktu','Membaca Angka','KLB dan Studi Kasus']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1 Konsep Dasar
+[1,'Menurut definisi Last dan Porta, epidemiologi mempelajari frekuensi, distribusi, dan determinan kejadian kesehatan pada...',['Populasi tertentu, lalu dipakai untuk pengendalian','Individu pasien, lalu diterapkan untuk terapi','Hewan coba, lalu diterapkan untuk uji keamanan obat','Rumah sakit, lalu diterapkan untuk akreditasi','Laboratorium, lalu diterapkan untuk diagnosis'],'Definisi menekankan populasi sebagai unit analisis dan penerapan hasil untuk mengendalikan masalah kesehatan. Fokus pada terapi individu pasien adalah ranah klinik.','',['1.01']],
+[1,'Unsur definisi epidemiologi yang ditunjukkan oleh langkah terakhir dokter tersebut adalah...',['Aplikasi untuk pengendalian','Distribusi menurut tempat','Determinan penyebab','Frekuensi kejadian','Populasi sebagai unit'],'Unsur aplikasi berarti hasil studi dipakai untuk kontrol dan pencegahan. Sebaran per desa adalah distribusi, sedangkan pencarian faktor terkait adalah determinan.','Seorang dokter puskesmas mencatat jumlah dan sebaran kasus diare per desa, mencari faktor yang berkaitan, lalu memakai hasilnya untuk menentukan desa sasaran perbaikan air bersih.',['1.01']],
+[1,'Unsur definisi epidemiologi yang menjadi wilayah epidemiologi analitik adalah...',['Determinan (faktor penyebab/risiko)','Distribusi (siapa, di mana, kapan)','Frekuensi (jumlah kejadian)','Populasi (unit analisis)','Aplikasi (pengendalian)'],'Distribusi dijawab epidemiologi deskriptif, sedangkan determinan, yaitu faktor penyebab atau risiko, dicari epidemiologi analitik.','',['1.02']],
+[1,'Ciri yang membedakan epidemiologi analitik dari epidemiologi deskriptif adalah...',['Memerlukan kelompok pembanding','Menggambarkan pola penyakit','Menghasilkan hipotesis awal','Memakai data surveilans rutin','Menjawab pertanyaan kapan'],'Analitik menguji hipotesis hubungan paparan-penyakit sehingga memerlukan kelompok pembanding. Menggambarkan pola dan menghasilkan hipotesis justru fungsi deskriptif.','',['1.03']],
+[1,'Pertanyaan dan pendekatan yang kini dibutuhkan tim adalah...',['Mengapa, dengan studi analitik berpembanding','Siapa, dengan menambah serial kasus baru','Di mana, dengan spot map sekolah','Kapan, dengan menyusun kurva epidemi harian','Berapa, dengan menghitung prevalensi'],'Menguji dugaan hubungan paparan-penyakit adalah pertanyaan mengapa dan memerlukan studi analitik dengan kelompok pembanding. Spot map dan kurva epidemi tetap alat deskriptif.','Tim dinas kesehatan sudah mendapat gambaran bahwa kasus hepatitis A meningkat pada siswa satu sekolah dan menduga jajanan kantin. Kini mereka ingin membuktikan apakah jajanan itu benar berhubungan dengan kejadian sakit.',['1.03']],
+[1,'Desain berikut termasuk epidemiologi deskriptif, KECUALI...',['Kohort','Serial kasus','Survei potong lintang','Studi ekologis','Laporan kasus'],'Kohort termasuk desain analitik bersama kasus-kontrol dan uji klinis acak. Empat lainnya adalah contoh desain deskriptif dalam bahan.','',['1.04']],
+[1,'Urutan rantai pengetahuan epidemiologi yang benar adalah...',['Observasi, hipotesis, studi analitik, intervensi, evaluasi','Hipotesis, observasi, intervensi, studi analitik, evaluasi','Observasi, studi analitik, hipotesis, evaluasi, intervensi','Studi analitik, observasi, hipotesis, intervensi, evaluasi','Observasi, hipotesis, intervensi, studi analitik, evaluasi'],'Observasi deskriptif memunculkan hipotesis yang diuji studi analitik, lalu hasilnya menjadi dasar intervensi dan kebijakan yang dievaluasi. Intervensi tidak mendahului pengujian hipotesis.','',['1.05']],
+[1,'Dalam siklus rantai pengetahuan, hasil evaluasi program akan...',['Menjadi data deskriptif baru','Menutup siklus penelitian','Menggantikan studi analitik','Menjadi definisi kasus baru','Menghapus perlunya surveilans'],'Siklusnya berulang: evaluasi menjawab apakah masalah berkurang dan di kelompok mana masih tinggi, sehingga menjadi data deskriptif baru untuk siklus berikutnya.','',['1.06']],
+[1,'Frasa yang membedakan definisi epidemiologi deskriptif dari epidemiologi secara umum adalah...',['Tanpa menguji hubungan sebab-akibat secara formal','Mempelajari determinan kejadian kesehatan','Menerapkan hasil untuk pengendalian penyakit','Menggunakan populasi sebagai unit analisis','Menguji hipotesis dengan kelompok pembanding'],'Epidemiologi deskriptif menggambarkan frekuensi dan pola menurut orang, tempat, waktu tanpa menguji sebab-akibat secara formal. Determinan dan uji hipotesis adalah wilayah analitik.','',['1.07']],
+[1,'Penilaian yang tepat atas kesimpulan laporan tersebut adalah...',['Melampaui deskripsi; sebab-akibat belum diuji formal','Tepat, karena data orang-tempat-waktu sudah lengkap','Tepat, karena rate sudah memakai denominator','Melampaui deskripsi; seharusnya memakai hitungan','Tepat, karena periode pengamatan lima tahun'],'Data orang-tempat-waktu menghasilkan pola dan hipotesis, bukan bukti sebab-akibat. Kelengkapan data atau pemakaian rate tidak mengubah sifat deskriptifnya.','Sebuah laporan menyajikan rate TB per kecamatan, per kelompok umur, dan per tahun selama 2019-2023, lalu menyimpulkan bahwa kepadatan rumah menyebabkan TB.',['1.07']],
+[1,'Dalam kerangka orang-tempat-waktu pada bahan, kurva epidemi dimasukkan ke dalam lensa...',['Waktu','Orang','Tempat','Agen','Host'],'Lensa waktu mencakup tren jangka panjang, musiman, dan kurva epidemi. Orang mencakup umur sampai perilaku, tempat mencakup wilayah sampai kluster.','',['1.08']],
+[1,'Langkah pertama yang sesuai prinsip epidemiologi deskriptif adalah...',['Menjawab siapa yang sakit, di mana, dan kapan mulai','Langsung mencari penyebab dengan studi kasus-kontrol','Memberikan terapi massal pada semua anak di wilayah','Menunggu konfirmasi laboratorium seluruh kasus','Menghitung odds ratio paparan makanan anak'],'Pesan pulang bahan: sebelum bertanya mengapa, pastikan tahu siapa, di mana, kapan. Studi kasus-kontrol dan odds ratio baru tepat setelah hipotesis terbentuk.','Kepala dinas kesehatan menerima laporan banyak anak datang ke puskesmas dengan keluhan sama dalam dua minggu terakhir dan bertanya "apa yang sebenarnya terjadi?".',['1.09']],
+[1,'Tujuan epidemiologi deskriptif "mengidentifikasi kelompok berisiko" dicapai dengan...',['Menemukan populasi dengan rate tertinggi','Menemukan populasi dengan kasus terbanyak','Menghitung odds ratio tiap kelompok','Membandingkan kelompok intervensi dan kontrol','Menguji efek obat pada kelompok rentan'],'Bahan menyebut kelompok berisiko sebagai populasi dengan rate tertinggi untuk sasaran intervensi. Kasus terbanyak bisa sekadar mencerminkan populasi yang besar.','',['1.10']],
+[1,'Manfaat epidemiologi deskriptif dalam praktik kesehatan berikut benar, KECUALI...',['Membuktikan efektivitas obat baru','Surveilans dan deteksi dini KLB','Alokasi tenaga, obat, dan fasilitas','Memantau dan mengevaluasi program','Landasan penelitian analitik'],'Membuktikan efektivitas obat memerlukan uji klinis (analitik). Empat lainnya termasuk enam manfaat yang disebut bahan.','',['1.11']],
+[1,'Pasangan tokoh dan kontribusinya yang benar adalah...',['John Graunt: analisis Bills of Mortality London','Hippocrates: spot map kolera Broad Street','John Snow: tulisan Airs, Waters, Places','Doll dan Hill: Bills of Mortality London','John Graunt: kohort penyakit jantung'],'Graunt (1662) menganalisis Bills of Mortality sebagai awal statistik vital. Hippocrates (±400 SM) mengaitkan penyakit dengan tempat dan lingkungan melalui Airs, Waters, Places.','',['1.12','1.13']],
+[1,'Urutan kronologis peristiwa berikut yang benar adalah...',['Snow, Framingham, Doll dan Hill, pemberantasan cacar','Framingham, Snow, Doll dan Hill, pemberantasan cacar','Snow, Doll dan Hill, Framingham, pemberantasan cacar','Doll dan Hill, Snow, pemberantasan cacar, Framingham','Snow, pemberantasan cacar, Framingham, Doll dan Hill'],'Snow memetakan kolera pada 1854, Framingham Heart Study dimulai 1948, Doll dan Hill 1950, dan WHO menyatakan cacar diberantas pada 1980. Framingham dua tahun lebih awal daripada Doll dan Hill.','',['1.14','1.15']],
+[1,'Dalam segitiga epidemiologi yang dikaitkan dengan orang-tempat-waktu, unsur yang diletakkan di tengah segitiga adalah...',['Waktu, karena menunjukkan dinamika interaksi','Agen, karena menjadi penyebab langsung','Host, karena setara dengan variabel orang','Lingkungan, karena setara dengan tempat','Populasi, karena menjadi unit analisis'],'Agen, host, dan lingkungan berada di sudut; waktu di tengah menunjukkan dinamika interaksi (musim dan tren). Host setara orang dan lingkungan setara tempat, tetapi keduanya di sudut.','',['1.16']],
+[1,'Dalam glosarium bahan, hipotesis diartikan sebagai...',['Dugaan hubungan untuk diuji','Bukti hubungan sebab-akibat','Ringkasan pola orang-tempat-waktu','Kriteria menetapkan kasus','Kesimpulan akhir studi analitik'],'Hipotesis adalah dugaan yang masih harus diuji, biasanya oleh studi analitik. Kriteria menetapkan kasus adalah definisi kasus.','',['1.17']],
+// ===== Bab 2 Desain dan Data
+[2,'Kegunaan utama laporan kasus beserta keterbatasannya adalah...',['Mengenali fenomena langka; tak dapat digeneralisasi','Mengukur prevalensi; temporalitas tidak jelas','Membandingkan rate wilayah; ecological fallacy','Memantau tren KLB; underreporting','Menguji hipotesis; memerlukan kelompok pembanding'],'Laporan kasus (1 pasien) berguna mengenali fenomena baru atau langka, tetapi tanpa pembanding dan tidak dapat digeneralisasi. Pasangan lain milik potong lintang, studi ekologis, dan surveilans.','',['2.01']],
+[2,'Serial kasus dan survei potong lintang sama-sama memakai unit analisis...',['Individu','Kelompok wilayah','Populasi','Rumah tangga','Fasilitas kesehatan'],'Laporan kasus, serial kasus, dan potong lintang memakai unit individu; studi ekologis memakai kelompok/wilayah dan surveilans memakai populasi. Serial kasus menggambarkan pola klinis beberapa pasien tanpa pembanding.','',['2.02','2.06']],
+[2,'Keterbatasan utama survei potong lintang menurut bahan adalah...',['Temporalitas tidak jelas','Ecological fallacy','Underreporting','Seleksi kasus','Tidak dapat digeneralisasi'],'Paparan dan penyakit diukur pada satu waktu sehingga tidak jelas mana yang lebih dulu. Ecological fallacy adalah keterbatasan studi ekologis.','',['2.03']],
+[2,'Desain dan ukuran yang dihasilkan adalah...',['Potong lintang; prevalensi','Potong lintang; insidens','Kohort; insidens kumulatif','Ekologis; rate antarwilayah','Serial kasus; attack rate'],'Pengukuran sekali pada individu di satu waktu adalah potong lintang dan menghasilkan prevalensi. Insidens tidak bisa diperoleh karena kasus baru tidak diikuti dari waktu ke waktu.','Pada 15 Maret, tim mengukur tekanan darah dan menanyakan kebiasaan makan asin pada 1.000 warga dewasa satu kecamatan dalam satu kali kunjungan.',['2.03']],
+[2,'Desain dan keterbatasan utamanya adalah...',['Studi ekologis; ecological fallacy','Potong lintang; temporalitas tidak jelas','Surveilans; underreporting','Serial kasus; seleksi kasus','Laporan kasus; tidak dapat digeneralisasi'],'Unit analisisnya provinsi (kelompok), sehingga ini studi ekologis yang rentan ecological fallacy: pola provinsi belum tentu berlaku pada individu.','Peneliti membandingkan rata-rata konsumsi garam per provinsi dengan rate stroke per provinsi dan menemukan korelasi positif.',['2.04']],
+[2,'Surveilans dalam tabel desain deskriptif memiliki unit dan keterbatasan...',['Populasi; underreporting dan kelengkapan data','Individu; temporalitas paparan dan penyakit tidak jelas','Kelompok wilayah; ecological fallacy','Beberapa pasien; seleksi kasus','Satu pasien; tidak dapat digeneralisasi'],'Surveilans memantau tren dan mendeteksi KLB pada tingkat populasi, dengan kelemahan underreporting dan kelengkapan data.','',['2.05']],
+[2,'Sumber data yang terutama menyediakan denominator populasi adalah...',['Sensus penduduk, SUPAS, SUSENAS','Riskesdas 2018, SKI 2023, dan SSGI','Pelaporan puskesmas dan SKDR','Registri kanker, TB, dan HIV','Data klaim BPJS Kesehatan'],'Bahan menekankan bahwa denominator berasal dari BPS. Riskesdas, SKI, dan SSGI terutama dipakai untuk angka prevalensi.','',['2.07']],
+[2,'Sumber data yang paling sesuai adalah...',['Surveilans rutin seperti SKDR','Survei Kesehatan Indonesia 2023','Sensus penduduk BPS','Registri kanker rumah sakit','Pencatatan kelahiran (SRS)'],'SKDR dan pelaporan rutin puskesmas/RS dipakai untuk deteksi dini KLB. Survei nasional seperti SKI dilakukan berkala untuk prevalensi sehingga tidak memberi sinyal mingguan.','Petugas kabupaten ingin sinyal peringatan dini setiap minggu bila jumlah kasus diare di puskesmas melonjak, agar KLB cepat direspons.',['2.08']],
+[2,'Pencatatan kelahiran dan kematian, termasuk SRS, dikelompokkan sebagai sumber data...',['Registrasi vital','Registri penyakit','Rekam medis dan klaim','Surveilans rutin','Survei kesehatan nasional'],'Registrasi vital mencatat kelahiran dan kematian. Registri penyakit mencatat kasus penyakit tertentu seperti kanker, TB, dan HIV.','',['2.09']],
+[2,'Kasus dengan gejala klinis sesuai disertai keterkaitan epidemiologis, tetapi belum dikonfirmasi laboratorium, digolongkan sebagai...',['Probabel','Suspek','Terkonfirmasi','Kontak erat','Sporadik'],'Probabel = gejala sesuai + keterkaitan epidemiologis atau hasil penunjang awal. Suspek hanya gejala klinis tanpa pemeriksaan penunjang.','',['2.10']],
+[2,'Klasifikasi anak tersebut menurut tingkatan definisi kasus adalah...',['Suspek','Probabel','Terkonfirmasi','Bukan kasus','Kasus endemik'],'Gejala klinis sesuai tanpa pemeriksaan penunjang adalah suspek. Probabel memerlukan tambahan keterkaitan epidemiologis atau hasil penunjang awal.','Saat KLB campak, seorang anak demam dan ruam, belum diperiksa penunjang apa pun, dan tidak diketahui pernah kontak dengan kasus lain.',['2.10']],
+[2,'Komponen lengkap sebuah definisi kasus menurut bahan adalah...',['Kriteria klinis + batas orang, tempat, waktu','Kriteria klinis + hasil laboratorium saja','Batas tempat + jumlah kematian','Gejala utama + riwayat pengobatan','Batas waktu + biaya pemeriksaan'],'Definisi kasus = kriteria klinis + batas orang + tempat + waktu, dan harus konsisten agar angka dapat dibandingkan. Konfirmasi laboratorium hanya salah satu tingkatan.','',['2.11']],
+[2,'Alasan definisi kasus awal dibuat luas adalah...',['Agar sensitif sehingga kasus tidak terlewat','Agar spesifik sehingga kasus palsu nol','Agar jumlah kasus tampak lebih sedikit','Agar tidak perlu batas tempat dan waktu','Agar dapat langsung membuktikan penyebab'],'Dalam KLB definisi awal sengaja sensitif agar kasus tidak terlewat, lalu dipersempit setelah informasi bertambah. Definisi tetap memakai batas tempat dan waktu.','Pada hari pertama investigasi KLB diare, tim memakai definisi "setiap orang dengan diare di desa X sejak 1 Mei". Setelah hasil laboratorium tersedia, definisi diubah menjadi lebih ketat.',['2.11']],
+[2,'Dalam kerangka surveilans dan respons, kegiatan berikut termasuk fungsi inti, KECUALI...',['Pelatihan petugas','Deteksi kasus','Konfirmasi','Umpan balik','Kesiapsiagaan epidemi'],'Pelatihan termasuk fungsi pendukung bersama standar, supervisi, komunikasi, sumber daya, dan koordinasi. Deteksi, konfirmasi, umpan balik, dan kesiapsiagaan adalah fungsi inti.','',['2.12']],
+[2,'Atribut yang termasuk kuadran kualitas surveilans pada kerangka tersebut adalah...',['Ketepatan waktu dan kelengkapan','Deteksi kasus dan registrasi','Pelatihan dan supervisi','Kepatuhan IHR dan jejaring','Respons dan pengendalian'],'Kualitas surveilans mencakup ketepatan waktu, kelengkapan, kegunaan, sensitivitas, spesifisitas, dan seterusnya. Deteksi dan registrasi adalah fungsi inti.','',['2.13']],
+[2,'Kuadran kerangka surveilans yang paling lemah di kabupaten ini adalah...',['Fungsi pendukung','Fungsi inti','Kualitas surveilans','Struktur surveilans','Penyakit sasaran'],'Pelatihan, standar dan pedoman, serta sumber daya termasuk logistik adalah fungsi pendukung. Deteksi dan pelaporan (fungsi inti) sudah berjalan.','Sebuah kabupaten sudah rutin mendeteksi dan melaporkan kasus, tetapi petugas belum pernah dilatih, tidak ada pedoman tertulis, dan logistik pengiriman spesimen sering kosong.',['2.14']],
+[2,'Kepatuhan terhadap IHR dan alur data antarlevel dalam kerangka surveilans termasuk kuadran...',['Struktur surveilans','Fungsi inti','Fungsi pendukung','Kualitas surveilans','Respons dan pengendalian'],'Struktur surveilans berisi hukum dan regulasi, kepatuhan IHR, strategi, alur data antarlevel, serta jejaring. Respons dan pengendalian adalah butir fungsi inti.','',['2.14']],
+[2,'Dalam enam langkah menyusun deskripsi epidemiologis, langkah sesudah tabulasi kasus per orang, tempat, waktu adalah...',['Menghitung rate/proporsi dengan denominator','Merumuskan masalah dan definisi kasus','Mengumpulkan dan membersihkan data','Menyusun visualisasi tabel, grafik, peta','Menginterpretasi dan merumuskan hipotesis'],'Urutannya: masalah dan definisi kasus, kumpulkan data, tabulasi OTW, hitung rate/proporsi, visualisasi, lalu interpretasi. Visualisasi baru dibuat setelah angka dengan denominator tersedia.','',['2.15']],
+[2,'Surveilans dalam glosarium bahan didefinisikan sebagai...',['Pengamatan sistematis berkelanjutan','Survei sekali pada satu waktu','Pencatatan kasus saat KLB saja','Pemeriksaan laboratorium rutin','Pengumpulan data klaim asuransi'],'Kata kuncinya sistematis dan berkelanjutan. Survei sekali pada satu waktu adalah potong lintang.','',['2.16']],
+// ===== Bab 3 Ukuran Frekuensi
+[3,'Pernyataan "150 kasus DBD di kabupaten X" adalah contoh ukuran...',['Hitungan','Rasio','Proporsi','Rate','Prevalensi'],'Hitungan hanya jumlah kasus tanpa denominator, sehingga belum bisa dibandingkan antarpopulasi. Prevalensi memerlukan populasi sebagai penyebut.','',['3.01']],
+[3,'Ciri rasio yang membedakannya dari proporsi adalah...',['Pembilang bukan bagian dari penyebut','Pembilang bagian dari penyebut','Memiliki dimensi waktu','Nilainya berada antara 0 dan 1','Hanya berupa jumlah kasus tanpa penyebut'],'Pada rasio a:b, a bukan bagian dari b (contoh laki-laki : perempuan = 1 : 1,2). Pembilang yang menjadi bagian penyebut dan nilai 0-1 adalah ciri proporsi.','',['3.02']],
+[3,'Pernyataan "30% pasien adalah balita" merupakan ukuran...',['Proporsi','Rasio','Rate','Hitungan','Insidens rate'],'60/200 = 30%: pembilang bagian dari total dan tanpa dimensi waktu, sehingga proporsi. Rasio membandingkan dua kelompok terpisah, misalnya balita : nonbalita = 60 : 140.','Dari 200 pasien rawat inap DBD, 60 orang adalah balita.',['3.03']],
+[3,'Ukuran yang memiliki dimensi waktu dalam rumusnya adalah...',['Rate','Rasio','Proporsi','Hitungan','Prevalensi titik'],'Rate = kejadian ÷ (populasi × waktu) × k, misalnya 10 kasus per 1.000 orang-tahun. Prevalensi titik dan proporsi tidak memuat satuan waktu.','',['3.04']],
+[3,'Koreksi istilah yang tepat untuk laporan tersebut adalah...',['Itu rasio, karena laki-laki bukan bagian perempuan','Itu proporsi, karena pembilang bagian dari total','Itu insidens rate, karena membandingkan dua jenis kelamin','Itu hitungan, karena tidak memakai denominator','Sudah tepat, karena ada pembilang dan penyebut'],'Bahan mencatat banyak mahasiswa menyebut rate untuk semua angka. Rate memerlukan dimensi waktu; 1 : 1,2 membandingkan dua kelompok terpisah sehingga rasio.','Sebuah laporan menulis "rate laki-laki banding perempuan pada kasus TB adalah 1 : 1,2".',['3.04']],
+[3,'Pertanyaan yang menurut bahan harus diajukan sebelum membandingkan dua angka adalah...',['Berapa denominatornya?','Berapa pembilangnya?','Siapa yang melaporkan?','Kapan data dipublikasikan?','Berapa biaya pengumpulannya?'],'Tip bahan: tanyakan "berapa denominatornya?" karena hitungan tanpa denominator tidak boleh dibandingkan antarpopulasi.','',['3.05']],
+[3,'Kesimpulan yang tepat adalah...',['Rate B lebih tinggi: 200 vs 50 per 100.000','Beban A lebih tinggi karena kasusnya lebih banyak','Rate A lebih tinggi: 50 vs 20 per 100.000','Keduanya setara karena selisih kasus kecil','Tidak dapat dibandingkan tanpa data CFR'],'A: 500/1.000.000 = 50 per 100.000; B: 200/100.000 = 200 per 100.000. Membandingkan hitungan kasus tanpa denominator menyesatkan.','Kabupaten A (1.000.000 penduduk) melaporkan 500 kasus TB, sedangkan kabupaten B (100.000 penduduk) melaporkan 200 kasus pada tahun yang sama.',['3.05']],
+[3,'Rumus prevalensi titik adalah...',['Kasus yang ada pada satu titik waktu ÷ populasi saat itu','Kasus baru dalam periode ÷ populasi berisiko awal','(Kasus lama + baru dalam periode) ÷ populasi periode','Kasus baru ÷ total orang-waktu berisiko','Kematian karena X ÷ penderita X'],'Prevalensi titik menghitung semua kasus yang ada (lama dan baru) pada satu titik waktu. Kasus lama + baru dalam satu periode adalah prevalensi periode.','',['3.06']],
+[3,'Ukuran yang dihasilkan survei tersebut adalah...',['Prevalensi periode','Prevalensi titik','Insidens kumulatif','Insidens rate','Attack rate'],'Kasus lama dan baru selama periode 12 bulan dibagi populasi periode itu adalah prevalensi periode, sesuai contoh gangguan jiwa 12 bulan dalam bahan. Insidens hanya menghitung kasus baru.','Survei menanyakan apakah responden mengalami gangguan jiwa kapan pun selama 12 bulan terakhir, termasuk yang sudah sakit sebelumnya maupun yang baru muncul.',['3.07']],
+[3,'Ukuran yang paling tepat untuk merencanakan kebutuhan layanan penyakit kronis adalah...',['Prevalensi','Attack rate','Insidens kumulatif','Case fatality rate','Proportional mortality'],'Prevalensi menggambarkan beban kasus yang ada sehingga cocok untuk perencanaan layanan dan fasilitas penyakit kronis seperti DM dan hipertensi. Insidens lebih tepat untuk menilai risiko.','',['3.08']],
+[3,'Tanggapan yang tepat atas penyebutan tersebut adalah...',['Keliru; potong lintang menghasilkan prevalensi','Benar; survei mencatat kasus baru tahun ini','Benar; insidens dan prevalensi bermakna sama','Keliru; survei itu menghasilkan attack rate','Keliru; survei itu menghasilkan insidens rate'],'Survei potong lintang mencatat semua kasus yang ada saat survei, tanpa memisahkan kasus baru, sehingga menghasilkan prevalensi, bukan insidens.','Dinas kesehatan menerima hasil survei potong lintang DM tahun ini dan ingin menyebut angka itu sebagai "insidens DM".',['3.08']],
+[3,'Penyebut insidens kumulatif adalah...',['Populasi berisiko pada awal periode','Seluruh populasi pada pertengahan tahun','Total orang-waktu berisiko','Jumlah penderita penyakit tersebut','Seluruh kematian pada periode itu'],'Insidens kumulatif = kasus baru ÷ populasi berisiko awal periode, bernilai 0-1. Total orang-waktu adalah penyebut insidens rate.','',['3.09']],
+[3,'Ukuran yang dihitung dan nilainya adalah...',['Attack rate 20%','Prevalensi titik 20%','Attack rate 25%','Insidens rate 20 per orang-hari','CFR 20%'],'80/400 = 20%. Attack rate adalah insidens kumulatif saat KLB; 25% muncul bila 80 keliru dibagi 320 peserta yang tidak sakit.','Sebanyak 80 dari 400 peserta perkemahan mengalami diare dalam 3 hari setelah makan bersama.',['3.09']],
+[3,'Kelebihan insidens rate dibanding insidens kumulatif adalah...',['Memperhitungkan lama pengamatan tiap orang','Tidak memerlukan data kasus baru','Menghitung kasus lama dan baru sekaligus','Tidak memerlukan populasi berisiko','Nilainya berada antara 0 dan 1'],'Insidens rate memakai total orang-waktu berisiko sehingga lama pengamatan tiap orang ikut dihitung. Nilai 0-1 adalah ciri insidens kumulatif.','',['3.10']],
+[3,'Analogi "foto" dan "film" dalam bahan masing-masing menggambarkan...',['Prevalensi dan insidens','Insidens dan prevalensi','Rasio dan proporsi','CFR dan attack rate','Crude rate dan rate spesifik'],'Prevalensi adalah foto beban penyakit pada satu saat; insidens adalah film yang merekam kemunculan kasus baru dari waktu ke waktu.','',['3.11']],
+[3,'Ukuran yang paling sesuai dan alasannya adalah...',['Insidens, karena mengukur risiko kasus baru','Prevalensi, karena mengukur beban kasus','CFR, karena mengukur keparahan penyakit','Proportional mortality, karena mengukur peran','Hitungan, karena paling cepat diperoleh'],'Mencegah orang tertular berarti menurunkan kasus baru, dan insidens mengukur risiko terkena penyakit. Prevalensi mengukur beban yang ada dan ikut dipengaruhi durasi.','Untuk menilai apakah program PSN berhasil mencegah orang tertular DBD, peneliti diminta memilih satu ukuran utama.',['3.11']],
+[3,'Pada perhitungan insidens, orang yang sudah sakit pada awal periode...',['Dikeluarkan dari denominator','Dimasukkan ke pembilang','Dimasukkan ke denominator','Dihitung sebagai kasus baru','Dihitung dua kali'],'Denominator insidens adalah populasi berisiko; orang yang sudah sakit tidak berisiko menjadi kasus baru sehingga dikeluarkan.','',['3.12']],
+[3,'Pada analogi bak mandi, tinggi air dalam bak menggambarkan...',['Prevalensi','Insidens','Durasi','Kesembuhan','Kematian'],'Air masuk = insidens (kasus baru), air keluar = sembuh atau meninggal, dan tinggi air = prevalensi (jumlah kasus yang ada).','',['3.13']],
+[3,'Perkiraan prevalensi penyakit tersebut adalah...',['10 per 1.000','2,5 per 1.000','7 per 1.000','0,4 per 1.000','3 per 1.000'],'P ≈ I × D = 2 per 1.000 per tahun × 5 tahun = 10 per 1.000. Rumus ini berlaku untuk penyakit stabil dengan prevalensi rendah.','Suatu penyakit kronis yang stabil dengan prevalensi rendah memiliki insidens 2 per 1.000 per tahun dan rata-rata durasi 5 tahun.',['3.13']],
+[3,'Dampak yang diperkirakan pada prevalensi penyakit X adalah...',['Naik, karena durasi penyakit bertambah','Turun, karena kematian berkurang','Tetap, karena insidens tidak berubah','Turun, karena penderita lebih sehat','Naik, karena insidens ikut bertambah'],'Menurut P ≈ I × D, durasi yang bertambah menaikkan prevalensi walaupun insidens tetap. Berkurangnya kematian justru menahan kasus lebih lama di dalam "bak".','Obat baru untuk penyakit kronis X memperpanjang harapan hidup penderita, tetapi tidak menyembuhkan. Jumlah kasus baru per tahun tidak berubah.',['3.14']],
+[3,'Desa X berpenduduk 10.000 jiwa dengan 200 penderita hipertensi pada 1 Januari. Prevalensi titik pada tanggal itu adalah...',['2% (20 per 1.000)','3% (30 per 1.000)','1,02% (±10 per 1.000)','0,2% (2 per 1.000)','20% (200 per 1.000)'],'200/10.000 = 0,02 = 2% atau 20 per 1.000. Angka 3% adalah prevalensi periode setelah 100 kasus baru ditambahkan.','',['3.15']],
+[3,'Dengan data Desa X (10.000 jiwa, 200 kasus lama, 100 kasus baru setahun), insidens kumulatif 1 tahun dihitung sebagai...',['100 / 9.800 ≈ 1,02%','100 / 10.000 = 1%','300 / 10.000 = 3%','200 / 10.000 = 2%','100 / 9.700 ≈ 1,03%'],'Denominator adalah populasi berisiko: 10.000 dikurangi 200 yang sudah sakit = 9.800. Membagi dengan 10.000 lupa mengeluarkan kasus lama.','',['3.15']],
+[3,'Prevalensi titik awal dan insidens kumulatifnya adalah...',['8% dan ≈ 2,17%','8% dan 2%','10% dan ≈ 2,17%','8% dan 2,5%','10% dan 2%'],'Prevalensi titik = 160/2.000 = 8%; insidens kumulatif = 40/(2.000 - 160) = 40/1.840 ≈ 2,17%. Angka 2% muncul bila lupa mengeluarkan kasus lama dari denominator.','Desa berpenduduk 2.000 jiwa memiliki 160 kasus lama TB pada awal tahun dan 40 kasus baru selama setahun.',['3.15','3.12']],
+[3,'Pada piktogram Desa X (1 siluet = 100 orang), jumlah siluet yang menggambarkan kasus lama adalah...',['2 siluet','1 siluet','3 siluet','97 siluet','20 siluet'],'200 kasus lama ÷ 100 orang per siluet = 2 siluet (prevalensi titik 2%). Satu siluet mewakili 100 kasus baru dan 97 siluet tidak sakit.','',['3.16']],
+[3,'Grafik donat komposisi 300 kasus Desa X menunjukkan sebagian besar kasus adalah kasus lama. Pola ini merupakan ciri...',['Penyakit kronis dengan durasi panjang','Penyakit akut dengan durasi pendek','KLB dengan sumber titik','Penyakit dengan CFR tinggi','Penyakit dengan insidens sangat tinggi'],'Dua pertiga kasus (67%) adalah kasus lama karena penderita penyakit kronis bertahan lama dalam "bak". Pada penyakit akut, kasus cepat keluar sehingga kasus baru mendominasi.','',['3.17']],
+[3,'Dari 120 tamu pesta, 48 orang sakit. Attack rate-nya adalah...',['40%','48%','60%','67%','2,5%'],'48/120 × 100% = 40%. Angka 67% muncul bila 48 keliru dibagi 72 tamu yang tidak sakit.','',['3.18']],
+[3,'Attack rate pada karyawan yang makan di kantin adalah...',['20%','15%','30%','25%','60%'],'30/150 = 20%; penyebutnya populasi berisiko, yaitu yang makan di kantin. Angka 15% muncul bila dibagi seluruh 200 karyawan.','Pada KLB keracunan, 30 dari 150 karyawan yang makan di kantin jatuh sakit; 50 karyawan lain tidak makan di kantin dan tidak ada yang sakit.',['3.18']],
+[3,'Pada dashboard KLB pesta, persentase kumulatif kasus untuk jam ke-2 sampai ke-8 adalah 6, 25, 54, 79, 94, 98, 100%. Median masa inkubasi berada sekitar...',['Jam ke-4','Jam ke-2','Jam ke-3','Jam ke-6','Jam ke-8'],'Median adalah saat kumulatif mencapai 50%; nilai melewati 50% (54%) pada jam ke-4, yang juga puncak kolom onset. Jam ke-3 baru 25%. Catatan: kunci latihan kasus pengajar (slide 68) menulis sekitar 5 jam; bila opsi ujian memuat 5 jam, itu yang dimaksud pengajar.','',['3.19']],
+[3,'Lima orang diamati masing-masing 4, 3, 5, 2, dan 5 tahun; dua orang menjadi kasus baru. Insidens rate-nya adalah...',['≈ 105 per 1.000 orang-tahun','≈ 400 per 1.000 orang-tahun','≈ 80 per 1.000 orang-tahun','≈ 526 per 1.000 orang-tahun','≈ 10 per 1.000 orang-tahun'],'Total person-time 4 + 3 + 5 + 2 + 5 = 19 orang-tahun; 2 ÷ 19 = 0,105 per orang-tahun. Angka 80 muncul bila semua dianggap diamati 5 tahun (2/25).','',['3.20']],
+[3,'Total person-time dan insidens rate-nya adalah...',['10 orang-tahun; 100 per 1.000 orang-tahun','16 orang-tahun; 62,5 per 1.000 orang-tahun','10 orang-tahun; 250 per 1.000 orang-tahun','12 orang-tahun; 83 per 1.000 orang-tahun','4 orang-tahun; 250 per 1.000 orang-tahun'],'2 + 4 + 1 + 3 = 10 orang-tahun; 1 kasus ÷ 10 = 0,1 = 100 per 1.000 orang-tahun. Angka 250 muncul bila 1 kasus dibagi 4 orang.','Dalam kohort 4 pekerja, A diamati 2 tahun lalu sakit, B diamati 4 tahun tanpa sakit, C keluar dari pengamatan setelah 1 tahun, dan D diamati 3 tahun tanpa sakit.',['3.20']],
+[3,'Pada diagram person-time, tanda lingkaran (O) di ujung garis seseorang berarti...',['Keluar dari pengamatan (sensor)','Menjadi kasus baru','Selesai pengamatan sesuai rencana','Meninggal karena penyakit','Sembuh dari penyakit'],'Lingkaran = keluar pengamatan (sensor), tanda X = kasus baru, dan panah = selesai pengamatan. Waktu sampai sensor tetap dihitung sebagai person-time.','',['3.21']],
+// ===== Bab 4 Mortalitas dan Standar
+[4,'Penyebut crude death rate adalah...',['Penduduk pertengahan tahun','Jumlah lahir hidup','Penderita penyakit X','Seluruh kematian','Populasi berisiko awal periode'],'Crude death rate = seluruh kematian ÷ penduduk pertengahan tahun × 1.000. Seluruh kematian adalah penyebut proportional mortality.','',['4.01']],
+[4,'Ukuran yang menyatakan risiko meninggal karena penyakit X di populasi, per 100.000 penduduk, adalah...',['Cause-specific mortality rate','Case fatality rate','Proportional mortality','Crude death rate per 1.000','Attack rate'],'Cause-specific mortality rate memakai penduduk sebagai penyebut. CFR memakai penderita X sebagai penyebut sehingga mengukur keparahan, bukan risiko populasi.','',['4.02']],
+[4,'Case fatality rate (CFR) mengukur...',['Keparahan/virulensi penyakit pada penderita','Risiko meninggal karena X di populasi','Peran X di antara semua penyebab kematian','Luas penyebaran KLB di populasi berisiko','Beban kematian umum suatu wilayah'],'CFR = kematian karena X ÷ penderita X × 100%, sehingga mengukur keparahan. Risiko meninggal karena X di populasi adalah cause-specific mortality rate.','',['4.03']],
+[4,'CFR DBD dan penilaiannya terhadap target program adalah...',['0,5%; di bawah target < 1%','5%; di atas target < 1%','0,05%; di bawah target < 1%','0,5 per 1.000 penduduk; sesuai target','2%; di atas target < 1%'],'CFR = 5/1.000 × 100% = 0,5%, di bawah target CFR DBD < 1%. CFR dihitung dari penderita, bukan penduduk.','Dari 1.000 kasus DBD yang tercatat di sebuah provinsi tahun ini, 5 orang meninggal.',['4.03']],
+[4,'Catatan bahan menyebut CFR bukan rate sebenarnya karena...',['Tidak memiliki dimensi waktu','Penyebutnya populasi umum','Pembilangnya bukan kematian','Dinyatakan per 100.000','Hanya dipakai saat KLB'],'CFR adalah proporsi penderita yang meninggal tanpa dimensi waktu. Penyebutnya penderita, bukan populasi umum.','',['4.03']],
+[4,'Ukuran yang menggambarkan seberapa luas penyebaran suatu KLB adalah...',['Attack rate','Case fatality rate','Proportional mortality','Crude death rate','Prevalensi titik'],'Attack rate = kasus baru ÷ populasi berisiko × 100% saat KLB. CFR menggambarkan keparahan, bukan luas penyebaran.','',['4.04']],
+[4,'Angka 20% tersebut merupakan ukuran...',['Proportional mortality','Case fatality rate','Cause-specific mortality rate','Crude death rate','Attack rate'],'400/2.000 × 100% = 20%: kematian karena X dibagi seluruh kematian, menggambarkan peran X di antara semua penyebab. Cause-specific mortality memakai penduduk sebagai penyebut.','Dari 2.000 kematian di sebuah kabupaten tahun lalu, 400 disebabkan penyakit jantung.',['4.05']],
+[4,'Kelemahan crude rate untuk membandingkan dua wilayah adalah...',['Tidak memperhatikan struktur umur','Tidak memiliki pembilang','Lambat dan sulit dihitung','Hanya berlaku untuk penyakit menular','Memerlukan populasi standar'],'Crude rate dihitung untuk seluruh populasi tanpa memperhatikan struktur umur; cepat dihitung, tetapi menyesatkan untuk perbandingan. Populasi standar diperlukan oleh rate terstandarisasi.','',['4.06']],
+[4,'Rate yang dihitung pada subkelompok, misalnya perempuan usia 45-64 tahun, disebut...',['Rate spesifik','Crude rate','Rate terstandarisasi','Proportional mortality','Attack rate'],'Rate spesifik dihitung pada subkelompok umur atau jenis kelamin dan memperlihatkan pola yang tersembunyi di balik crude rate.','',['4.07']],
+[4,'Tujuan menghitung rate terstandarisasi adalah...',['Agar wilayah beda struktur umur adil dibandingkan','Agar pola tersembunyi pada subkelompok umur terlihat','Agar rate dapat dihitung tanpa data kematian','Agar jumlah kasus menjadi lebih kecil','Agar dimensi waktu tidak diperlukan'],'Rate terstandarisasi disesuaikan dengan populasi standar (direct/indirect) agar adil dibandingkan. Memperlihatkan pola subkelompok adalah fungsi rate spesifik.','',['4.08']],
+[4,'Crude rate antarwilayah dapat menyesatkan terutama karena...',['Struktur umur penduduk berbeda','Jumlah rumah sakit berbeda','Iklim kedua wilayah berbeda','Ukuran sampel survei kecil','Kebiasaan makan berbeda'],'Wilayah dengan lebih banyak lansia akan memiliki crude death rate lebih tinggi walaupun rate spesifik umurnya sama. Ini jawaban kuis akhir bahan.','',['4.09']],
+[4,'Tanggapan yang tepat atas kesimpulan pejabat tersebut adalah...',['Belum tentu; bandingkan rate terstandarisasi umur','Benar; crude rate P dua kali lipat Q','Benar; kematian lebih banyak berarti layanan buruk','Belum tentu; bandingkan jumlah kematian absolut','Salah; layanan P terbukti lebih baik dari Q'],'Kota berpenduduk lansia wajar memiliki crude death rate lebih tinggi, belum tentu layanannya lebih buruk. Perbandingan yang adil memakai rate terstandarisasi umur.','Kota P (banyak penduduk lansia) memiliki crude death rate 12 per 1.000, sedangkan kota Q (banyak penduduk muda) 6 per 1.000. Seorang pejabat menyimpulkan layanan kesehatan kota P lebih buruk.',['4.09']],
+[4,'Pada contoh standardisasi langsung, rate spesifik kota A dan B sama (muda 1‰, tua 20‰). Crude A 4,8‰ dan crude B 16,2‰ berbeda karena...',['Kota B memiliki proporsi penduduk tua lebih besar','Rate spesifik umur kota B lebih tinggi','Kota B memiliki layanan kesehatan lebih buruk','Kota A memiliki lebih banyak kematian muda','Kota A memakai populasi standar berbeda'],'Kota B 80% tua dan kota A 80% muda; rate spesifik sama, jadi perbedaan crude hanya akibat bobot umur. Setelah standardisasi keduanya 10,5‰.','',['4.10']],
+[4,'Rate terstandarisasi kecamatan R adalah...',['16‰','32‰','15‰','28‰','17‰'],'0,5 × 2 + 0,5 × 30 = 1 + 15 = 16‰, cara yang sama dengan contoh bahan (0,5 × 1 + 0,5 × 20 = 10,5‰). Angka 32‰ muncul bila lupa mengalikan dengan bobot 0,5.','Dua kecamatan dibandingkan dengan populasi standar 50% muda dan 50% tua. Rate spesifik kecamatan R: muda 2‰, tua 30‰.',['4.10']],
+[4,'Urutan langkah standardisasi langsung yang benar adalah...',['Populasi standar, rate spesifik umur, kematian harapan, jumlahkan dan bagi','Rate spesifik umur, jumlahkan dan bagi, populasi standar, kematian harapan','Kematian harapan, populasi standar, rate spesifik umur, jumlahkan dan bagi','Populasi standar, kematian harapan, jumlahkan dan bagi, rate spesifik umur','Jumlahkan dan bagi, rate spesifik umur, populasi standar, kematian harapan'],'Tetapkan populasi standar, hitung rate spesifik umur, kalikan dengan penduduk standar untuk mendapat kematian harapan, lalu jumlahkan dan bagi total populasi standar.','',['4.11']],
+[4,'Hasil standardisasi kota A dan B menjadi setara (10,5‰) karena...',['Bobot umur disamakan, rate spesifik tidak diubah','Rate spesifik disamakan, bobot umur tidak diubah','Jumlah kematian kedua kota disamakan','Penduduk tua dikeluarkan dari perhitungan','Crude rate kedua kota dirata-ratakan'],'Rate standar = Σ(rate spesifik × penduduk standar) ÷ Σ penduduk standar. Yang diubah hanya bobot umur, sehingga perbedaan struktur umur tidak lagi memengaruhi.','',['4.12']],
+[4,'Perbedaan Angka Kematian Bayi dan Angka Kematian Neonatal terletak pada...',['Batas umur kematian: < 1 tahun vs 0-28 hari','Penyebutnya: lahir hidup vs penduduk','Pengalinya: × 1.000 vs × 100.000 kelahiran','Pembilangnya: kematian ibu vs bayi','Satuannya: rasio vs proporsi persen'],'Keduanya memakai penyebut lahir hidup dan pengali 1.000; bedanya batas umur, bayi < 1 tahun dan neonatal 0-28 hari.','',['4.13','4.14']],
+[4,'Angka kematian ibu lebih tepat disebut rasio karena...',['Pembilang tidak seluruhnya bagian dari penyebut','Pengalinya 100.000, bukan 1.000 seperti rate lain','Hanya mencakup kematian saat persalinan berlangsung','Penyebutnya jumlah ibu hamil, bukan lahir hidup','Tidak memiliki dimensi waktu dalam rumusnya'],'Kematian ibu (pembilang) bukan bagian dari lahir hidup (penyebut), sesuai ciri rasio. Kematian ibu juga mencakup masa hamil sampai 42 hari nifas, bukan hanya persalinan.','',['4.15']],
+[4,'Pembilang prevalensi stunting adalah balita dengan...',['TB/U < -2 SD standar WHO','BB/U < -2 SD standar WHO','BB/TB < -3 SD standar WHO','TB/U < -3 SD standar nasional','IMT/U > +2 SD standar WHO'],'Prevalensi stunting = balita TB/U < -2 SD standar WHO ÷ balita diukur × 100%. BB/U menilai berat badan, bukan tinggi badan.','',['4.16']],
+// ===== Bab 5 Orang
+[5,'Contoh variabel orang yang sesuai dengan bahan adalah...',['PJK dini lebih sering pada laki-laki','Autoimun lebih sering pada laki-laki','Campak lebih sering pada lansia','Kanker menurun seiring usia','PJK dini lebih sering pada perempuan'],'Bahan menyebut PJK dini lebih sering pada laki-laki dan autoimun lebih sering pada perempuan. Campak khas anak dan kanker meningkat seiring usia.','',['5.01','5.02']],
+[5,'Variabel orang yang paling menonjol dan contoh penyakit yang sesuai bahan adalah...',['Pekerjaan; pneumokoniosis','Etnis; talasemia','Jenis kelamin; autoimun','Umur; campak','Perilaku; kanker paru'],'Pneumokoniosis pada pekerja tambang adalah contoh variabel pekerjaan. Talasemia adalah contoh variabel etnis/genetik, bukan pekerjaan.','Dokter perusahaan tambang batu bara menemukan banyak pekerja bagian penggalian mengalami sesak kronis dengan gambaran fibrosis paru.',['5.03','5.04']],
+[5,'Variabel orang sering dipakai dalam epidemiologi deskriptif karena...',['Menjadi proksi paparan atau kerentanan','Membuktikan sebab-akibat secara langsung','Menggantikan kebutuhan denominator','Lebih murah daripada variabel tempat','Menentukan definisi kasus terkonfirmasi'],'Variabel seperti sosial-ekonomi (TB dan stunting lekat dengan kemiskinan) atau perilaku (merokok) sering mewakili paparan atau kerentanan. Variabel ini tidak membuktikan sebab-akibat.','',['5.05','5.06']],
+[5,'Pola rate spesifik umur "J/U" ditandai dengan...',['Risiko tinggi pada bayi dan lansia','Puncak tunggal pada anak 0-4 tahun','Kenaikan terus-menerus seiring umur','Puncak pada usia dewasa muda','Rate datar di semua kelompok umur'],'Pola J/U tinggi di ujung awal (bayi) dan ujung akhir (lansia), misalnya angka kematian. Puncak tunggal pada anak adalah pola campak.','',['5.07']],
+[5,'Penjelasan pola ini menurut bahan adalah...',['Penyakit menular dengan kekebalan terbentuk setelahnya','Penyakit degeneratif dan kanker yang meningkat dengan umur','Angka kematian umum berpola J/U','Penyakit akibat pajanan pekerjaan dewasa','Penyakit genetik pada populasi tertentu'],'Puncak pada anak lalu turun khas penyakit menular yang meninggalkan kekebalan, seperti campak. Pola J/U naik lagi pada lansia, sedangkan grafik ini tetap rendah pada dewasa.','Grafik rate spesifik umur suatu penyakit menunjukkan nilai tertinggi pada 0-4 tahun, turun tajam pada 5-14 tahun, dan hampir nol pada dewasa.',['5.07']],
+[5,'Pada piramida penduduk, besarnya kelompok usia produktif diartikan sebagai...',['Peluang bonus demografi','Beban penyakit tidak menular naik','Tanda penuaan penduduk','Tingginya angka kematian bayi','Turunnya kebutuhan layanan'],'Usia produktif besar = peluang bonus demografi. Kenaikan beban penyakit tidak menular dikaitkan dengan penuaan penduduk.','',['5.08']],
+[5,'Implikasi program yang sesuai bahan adalah...',['Sasaran edukasi dan layanan perlu diperluas ke dewasa','Jumlah absolut kasus anak sudah menurun drastis','Program pencegahan untuk anak dapat dihentikan','Rate DBD pada dewasa kini melebihi rate anak','DBD kini terutama penyakit lansia ≥45 tahun'],'Grafik 100% hanya menunjukkan komposisi, bukan jumlah atau rate; pergeseran ke dewasa berarti sasaran perlu diperluas. Kelompok ≥45 tahun baru 17%.','Grafik bertumpuk 100% komposisi umur kasus DBD menunjukkan proporsi anak 0-14 tahun turun dari 58% (2010) menjadi 35% (2022), sementara kelompok 15-44 dan ≥45 tahun naik.',['5.09']],
+[5,'Pada grafik kolom berkelompok rate spesifik umur menurut jenis kelamin (ilustrasi), pola yang terlihat adalah...',['Rate naik tajam pada kelompok tua; perempuan lebih tinggi di usia reproduktif','Rate tertinggi pada 15-24 tahun; laki-laki lebih tinggi di tiap strata','Rate turun seiring umur; perempuan lebih tinggi pada ≥65 tahun','Rate datar antarumur; tidak ada beda antara laki-laki dan perempuan','Rate tertinggi pada 0-14 tahun; perempuan lebih tinggi di usia anak'],'Rate naik dari 12-18 per 100.000 pada remaja ke 110 (laki-laki) dan 95 (perempuan) pada ≥65; perempuan lebih tinggi pada 25-64 tahun. Pada ≥65 justru laki-laki lebih tinggi.','',['5.10']],
+// ===== Bab 6 Tempat
+[6,'Istilah untuk kasus yang muncul jarang dan tidak teratur adalah...',['Sporadik','Endemik','Hiperendemik','Epidemi','Pandemi'],'Sporadik = jarang dan tidak teratur. Endemik berarti selalu ada pada level yang diperkirakan.','',['6.02']],
+[6,'Istilah pola kejadian yang paling tepat adalah...',['Hiperendemik','Endemik','Sporadik','Epidemi/KLB','Pandemi'],'Endemik berarti selalu ada pada level yang diperkirakan; bila tingkatnya tinggi dan menetap disebut hiperendemik. Epidemi menuntut kenaikan melebihi yang diharapkan.','Malaria di sebuah kabupaten di Papua ditemukan sepanjang tahun dengan tingkat tinggi dan menetap dari tahun ke tahun.',['6.03']],
+[6,'Epidemi/KLB didefinisikan sebagai kejadian yang...',['Melebihi yang diharapkan pada waktu dan tempat tertentu','Selalu ada pada level yang diperkirakan di suatu wilayah','Tinggi dan menetap dari tahun ke tahun','Melintasi banyak negara atau benua','Jarang dan tidak teratur kemunculannya'],'Kata kuncinya melebihi yang diharapkan pada waktu dan tempat tertentu. Tinggi dan menetap adalah hiperendemik, lintas benua adalah pandemi.','',['6.04']],
+[6,'Istilah yang tepat untuk situasi ini adalah...',['KLB/epidemi','Endemik','Sporadik','Pandemi','Hiperendemik'],'25 kasus dalam dua minggu jauh melebihi harapan 2-3 kasus per bulan pada tempat tertentu, sehingga memenuhi definisi KLB. Cakupannya lokal, jadi bukan pandemi.','Sebuah kecamatan biasanya mencatat 2-3 kasus campak per bulan. Bulan ini tercatat 25 kasus dalam dua minggu di dua desa yang berdekatan.',['6.04']],
+[6,'Hal yang menentukan suatu epidemi disebut pandemi adalah...',['Cakupan geografis lintas negara/benua','Tingkat keparahan dan CFR yang tinggi','Jumlah kematian di atas satu juta','Lama wabah lebih dari satu tahun','Penularan yang terjadi lewat udara'],'Catatan bahan: pandemi bukan soal keparahan, tetapi cakupan geografis. CFR tinggi tidak menjadikan epidemi lokal sebagai pandemi.','',['6.05']],
+[6,'Status yang paling tepat untuk penyakit tersebut adalah...',['Pandemi, karena cakupan lintas negara/benua','Bukan pandemi, karena penyakitnya ringan','Endemik, karena kasusnya ringan','Sporadik, karena CFR sangat rendah','Bukan pandemi, karena CFR di bawah 1%'],'Pandemi ditentukan oleh sebaran lintas negara dan benua, bukan keparahan. Penyakit ringan dengan CFR rendah tetap pandemi bila menyebar seluas itu.','Sebuah penyakit baru menyebar cepat di belasan negara di tiga benua, tetapi sebagian besar kasusnya ringan dengan CFR sangat rendah.',['6.05']],
+[6,'Pelajaran utama dari spot map John Snow menurut bahan adalah...',['Deskripsi mendahului pembuktian mekanisme','Mekanisme harus terbukti sebelum bertindak','Peta hanya berguna setelah agen ditemukan','Kolera menular melalui udara kotor','Hitungan kasus cukup tanpa peta'],'Snow melihat kluster kematian di sekitar pompa Broad Street dan pegangan pompa dilepas sehingga kasus menurun, jauh sebelum mekanismenya terbukti.','',['6.06']],
+[6,'Tindakan yang sejalan dengan pelajaran John Snow adalah...',['Menutup sumur sambil penyelidikan berlanjut','Menunggu agen teridentifikasi sebelum bertindak','Menghitung crude death rate kecamatan','Mengabaikan peta karena belum ada bukti lab','Membuat piramida penduduk wilayah'],'Seperti pegangan pompa Broad Street yang dilepas, sumber yang dicurigai dari pola tempat dapat dihentikan sambil pembuktian berjalan. Menunggu agen teridentifikasi membiarkan paparan berlanjut.','Petugas memetakan alamat 40 kasus diare berdarah dan melihat sebagian besar mengelompok di sekitar satu sumur umum, sementara agen penyebab belum teridentifikasi.',['6.06']],
+[6,'Pasangan pola geografis di Indonesia yang sesuai bahan adalah...',['Malaria: terkonsentrasi di timur, terutama Papua','Stunting: prevalensi tertinggi di DKI Jakarta','DBD: tertinggi di daerah pegunungan berpenduduk jarang','Malaria: terkonsentrasi di Pulau Jawa','Stunting: prevalensi terendah di NTT'],'Bahan menyebut malaria di timur Indonesia terutama Papua, stunting tinggi terutama di NTT, dan DBD tinggi di perkotaan padat dengan genangan.','',['6.07']],
+[6,'Urutan tingkat analisis tempat dari terluas ke tersempit adalah...',['Global, nasional, provinsi, kabupaten/kota, desa/kluster','Nasional, global, provinsi, desa/kluster, kabupaten/kota','Global, provinsi, nasional, kabupaten/kota, desa/kluster','Global, nasional, kabupaten/kota, provinsi, desa/kluster','Nasional, provinsi, global, kabupaten/kota, desa/kluster'],'Corong pada bahan bergerak dari global/internasional, nasional, provinsi, kabupaten/kota, hingga kecamatan, desa, dan kluster.','',['6.01']],
+[6,'Alat visual untuk data tempat yang disebut bahan adalah...',['Spot map, peta koroplet, analisis kluster, SIG/GIS','Kurva epidemi, grafik garis tren, histogram','Piramida penduduk, grafik donat, piktogram','Diagram person-time, kurva onset, tabel 2x2','Grafik bertumpuk, kolom berkelompok, scatter'],'Untuk tempat, bahan menyebut spot map, peta koroplet, analisis kluster, dan SIG/GIS. Kurva epidemi adalah alat untuk waktu.','',['6.08']],
+[6,'Pada peta koroplet, warna setiap wilayah sebaiknya menyatakan...',['Rate per populasi','Jumlah kasus absolut','Jumlah fasilitas kesehatan','Luas wilayah','Jumlah penduduk'],'Bahan menegaskan warna = rate per populasi, sehingga wilayah dibandingkan dengan rate, bukan jumlah kasus.','',['6.09']],
+[6,'Prioritas yang tepat berdasarkan prinsip peringkat wilayah adalah...',['K, rate 100 vs 30 per 100.000','J, karena kasusnya tiga kali lebih banyak','J, rate 30 vs 100 per 100.000','K, karena penduduknya lebih sedikit','Dibagi rata karena kasus sama-sama ratusan'],'J: 600/2.000.000 = 30 per 100.000; K: 200/200.000 = 100 per 100.000. Rate dipakai agar wilayah berpenduduk besar tidak otomatis tampak terburuk.','Kabupaten J (2 juta penduduk) mencatat 600 kasus TB, sedangkan kabupaten K (200.000 penduduk) mencatat 200 kasus. Dana intervensi hanya cukup untuk satu kabupaten.',['6.10']],
+// ===== Bab 7 Waktu
+[7,'Penurunan kasus polio selama puluhan tahun sejak imunisasi merupakan contoh pola waktu...',['Tren sekuler','Periodik/musiman','Jangka pendek','Siklus multi-tahun','Propagasi'],'Tren sekuler adalah perubahan jangka panjang (tahun-dekade), seperti polio yang turun sejak imunisasi. Pola musiman berulang setiap tahun.','',['7.01']],
+[7,'Contoh pola periodik/musiman yang disebut bahan adalah...',['Influenza pada pergantian musim','KLB keracunan makanan satu pesta','Penurunan polio sejak imunisasi','Kenaikan PTM selama beberapa dekade','Lonjakan kasus dalam hitungan jam'],'Pola musiman berulang dalam pola tertentu: DBD pada musim hujan dan influenza pada pergantian musim. KLB keracunan makanan adalah pola jangka pendek.','',['7.02']],
+[7,'Pola waktu yang ditunjukkan adalah...',['Jangka pendek','Tren sekuler','Periodik/musiman','Siklus multi-tahun','Endemik'],'Lonjakan mendadak dalam hitungan jam-minggu, seperti KLB keracunan makanan, adalah pola jangka pendek.','Dalam 12 jam setelah acara syukuran, puluhan warga satu RT mengalami muntah, lalu tidak ada kasus baru keesokan harinya.',['7.03']],
+[7,'Berdasarkan grafik musiman (ilustrasi DBD), waktu terbaik untuk kegiatan pencegahan adalah...',['Sebelum musim puncak','Saat puncak kasus','Setelah kasus mereda','Hanya ketika KLB diumumkan','Setelah siklus multi-tahun selesai'],'Kasus memuncak mengikuti musim hujan; aksi yang dianjurkan bahan adalah pencegahan sebelum musim puncak, bukan menunggu kasus naik.','',['7.04']],
+[7,'Transisi epidemiologi (Omran) ditandai dengan...',['Proporsi kematian PTM naik, penyakit menular turun','Proporsi kematian menular naik, PTM turun','Proporsi kematian akibat cedera naik paling tajam','Proporsi kematian menular dan PTM sama-sama naik','Penyakit menular tergantikan cedera sebagai penyebab'],'Grafik bahan: proporsi kematian PTM naik dari sekitar 35% ke 72%, menular dan gizi turun dari sekitar 55% ke 22%, cedera relatif datar.','',['7.05']],
+[7,'Istilah yang menggambarkan situasi ini adalah...',['Beban ganda','Bonus demografi','Ecological fallacy','Fenomena gunung es','Hiperendemik'],'Beban ganda = penyakit menular masih ada sementara penyakit tidak menular meningkat, akibat urbanisasi, penuaan, dan perubahan gaya hidup. Bonus demografi berkaitan dengan besarnya usia produktif.','Sebuah provinsi masih menghadapi TB dan diare pada anak, sementara kasus hipertensi, DM, dan stroke terus meningkat seiring urbanisasi dan penuaan penduduk.',['7.05']],
+[7,'Kurva epidemi dengan puncak tunggal yang naik cepat dan turun cepat menunjukkan...',['Sumber titik','Sumber menetap','Propagasi','Endemik','Tren sekuler'],'Satu kali paparan menghasilkan kurva naik cepat, turun cepat dengan satu puncak (kunci kuis bahan: C). Sumber menetap membentuk dataran lebar.','',['7.06']],
+[7,'Kurva yang diharapkan adalah...',['Sumber titik dengan satu puncak tajam','Sumber menetap yang mendatar lebar','Propagasi dengan gelombang berurutan','Pola musiman mengikuti curah hujan','Tren sekuler yang naik bertahun-tahun'],'Paparan tunggal dari satu produk pada satu waktu menghasilkan kurva sumber titik. Sumber menetap baru terjadi bila produk terus dikonsumsi dalam waktu lama.','Kelompok diskusi diminta memprediksi kurva epidemi bila seluruh kasus terpapar satu batch makanan kemasan yang dibagikan sekali pada satu acara.',['7.06']],
+[7,'Kurva epidemi yang naik lalu mendatar lebar selama beberapa periode, misalnya akibat sumber air tercemar yang terus dipakai, disebut...',['Sumber menetap','Sumber titik','Propagasi','Pola sporadik','Pola musiman'],'Paparan berlanjut dari sumber yang sama membuat kasus terus muncul pada tingkat serupa sehingga kurva mendatar. Propagasi berbentuk gelombang berurutan.','',['7.07']],
+[7,'Ciri kurva propagasi adalah...',['Gelombang berurutan berjarak satu masa inkubasi','Satu puncak tajam lalu turun dengan cepat','Dataran lebar selama paparan berlangsung','Puncak tahunan mengikuti musim hujan','Kenaikan bertahap selama beberapa dekade'],'Penularan antarmanusia menghasilkan gelombang berurutan dengan jarak satu masa inkubasi, seperti campak dan COVID-19.','',['7.08']],
+[7,'Tipe kurva dan mekanismenya adalah...',['Propagasi; penularan antarmanusia','Sumber titik; satu kali paparan','Sumber menetap; paparan berlanjut','Musiman; mengikuti curah hujan','Tren sekuler; perubahan jangka panjang'],'Gelombang kasus yang makin besar dengan jarak sekitar satu masa inkubasi menandakan penularan antarmanusia (propagasi), contoh campak dalam bahan.','Satu anak dengan campak masuk sekolah; 10-12 hari kemudian muncul 5 kasus, lalu 10-12 hari berikutnya muncul 20 kasus di kelas lain.',['7.08']],
+[7,'Faktor penurunan kasus pada fase turun kurva epidemi menurut bahan adalah...',['Intervensi, kekebalan, berkurangnya orang rentan','Bertambahnya orang rentan dan mobilitas','Peningkatan kapasitas tes dan pelaporan','Perubahan definisi kasus menjadi lebih luas','Kenaikan curah hujan dan genangan'],'Fase turun terjadi karena intervensi, kekebalan, dan berkurangnya orang rentan. Fase naik butuh deteksi dini, dan puncak adalah saat beban layanan maksimal.','',['7.09']],
+[7,'Urutan besarnya puncak kasus harian COVID-19 di Indonesia menurut bahan, dari terendah ke tertinggi, adalah...',['Januari 2021, Juli 2021 (Delta), Februari 2022 (Omicron)','Juli 2021 (Delta), Januari 2021, Februari 2022 (Omicron)','Februari 2022 (Omicron), Juli 2021 (Delta), Januari 2021','Januari 2021, Februari 2022 (Omicron), Juli 2021 (Delta)','Juli 2021 (Delta), Februari 2022 (Omicron), Januari 2021'],'Puncak sekitar 14.500 (Januari 2021), 56.800 (Juli 2021, Delta), dan 64.700 (Februari 2022, Omicron). Puncak Omicron sedikit lebih tinggi daripada Delta.','',['7.10']],
+[7,'Alasan jumlah kasus COVID-19 terkonfirmasi harus ditafsirkan hati-hati adalah...',['Dipengaruhi jumlah tes, bukan hanya penularan','Cenderung melebihi jumlah kasus sebenarnya','Tidak mencakup kasus yang dirawat inap','Hanya menghitung kasus berat dan kritis','Dihitung memakai populasi standar'],'Kasus terkonfirmasi bergantung pada kapasitas pemeriksaan (artefak surveilans), sehingga perlu dilengkapi positivity rate, rawat inap, dan kematian.','',['7.11']],
+[7,'Interpretasi yang paling tepat adalah...',['Penularan belum tentu turun; tes ikut berkurang','Penularan pasti turun karena kasus berkurang separuh','Kota sudah aman dan pembatasan bisa dicabut','Positivity rate tidak relevan bila kasus menurun','Kenaikan positivity rate menandakan kesalahan lab'],'Penurunan kasus bersamaan dengan turunnya tes dan naiknya positivity rate menunjukkan artefak pemeriksaan. Bahan menganjurkan membaca positivity rate, rawat inap, dan kematian.','Kasus harian terkonfirmasi di sebuah kota turun 50% dalam seminggu, tetapi pada minggu yang sama jumlah tes turun 60% dan positivity rate naik dari 10% menjadi 18%.',['7.11']],
+// ===== Bab 8 Membaca Angka
+[8,'Jebakan yang terjadi pada laporan tersebut adalah...',['Periode tidak setara dan denominator hilang','Definisi kasus berubah dan underreporting','Ecological fallacy dan kausalitas prematur','Crude vs standar dan struktur umur','Fenomena gunung es dan sensor'],'Satu bulan dibandingkan dengan satu minggu (periode tidak setara), dan jumlah kasus dibandingkan tanpa penduduk sebagai penyebut (denominator hilang).','Laporan membandingkan 120 kasus diare selama bulan Maret di kabupaten A dengan 40 kasus pada minggu pertama April di kabupaten B, lalu menyimpulkan A tiga kali lebih buruk.',['8.01']],
+[8,'Penjelasan yang paling perlu dipertimbangkan dulu adalah...',['Perubahan pemeriksaan, bukan lonjakan nyata','Epidemi propagasi dari penularan antarmanusia','Tren sekuler akibat transisi epidemiologi','Ecological fallacy pada data agregat','Penurunan populasi berisiko'],'Bahan memperingatkan bahwa lonjakan bisa akibat definisi atau pemeriksaan baru. Tes yang lebih banyak menemukan kasus yang sebelumnya tidak terdeteksi.','Setelah tes cepat baru diperkenalkan di semua puskesmas, kasus malaria terlapor naik dua kali lipat dalam sebulan, padahal kondisi lingkungan tidak berubah.',['8.02']],
+[8,'Jebakan "kausalitas prematur" berarti...',['Menganggap pola deskriptif sebagai sebab-akibat','Menganggap kasus terlapor sama dengan kasus nyata','Membandingkan periode mingguan dengan bulanan','Membandingkan hitungan antarpopulasi','Memakai crude rate untuk struktur umur berbeda'],'Kausalitas prematur: pola deskriptif ≠ sebab-akibat. Menganggap kasus terlapor sama dengan kasus nyata adalah jebakan underreporting.','',['8.03']],
+[8,'Dalam fenomena gunung es, bagian di bawah permukaan air menggambarkan...',['Kasus ringan/subklinis dan tidak terdiagnosis','Kasus terdiagnosis dan tercatat surveilans','Kasus meninggal yang tercatat di RS','Kasus terkonfirmasi laboratorium','Kasus probabel saat KLB'],'Bagian bawah air adalah beban nyata: kasus ringan/subklinis, belum berobat, tidak terdiagnosis, atau berobat di tempat lain. Kasus tercatat berada di puncak.','',['8.04']],
+[8,'Fenomena dan cara mengetahui beban nyata yang ditunjukkan adalah...',['Gunung es; beban nyata ditemukan lewat survei','Ecological fallacy; perlu studi tingkat individu','Definisi kasus berubah; perlu standardisasi','Sumber titik; perlu kurva epidemi','Kausalitas prematur; perlu studi analitik'],'Kasus tercatat surveilans hanyalah puncak gunung es; sebagian besar kasus belum berobat dan baru tampak melalui survei, sesuai bahan.','Surveilans rutin mencatat 50 kasus hipertensi di sebuah desa, tetapi survei rumah tangga menemukan 400 warga dengan tekanan darah tinggi yang sebagian besar belum pernah berobat.',['8.04']],
+[8,'Ecological fallacy terjadi bila...',['Pola tingkat wilayah diterapkan pada individu','Kasus terlapor dianggap sama dengan kasus nyata','Definisi kasus diubah di tengah pengamatan','Crude rate dibandingkan tanpa standardisasi','Periode pengamatan tidak setara'],'Korelasi antarwilayah tidak membuktikan bahwa individu yang terpapar adalah yang sakit. Hubungan perlu diuji pada tingkat individu.','',['8.05']],
+[8,'Kekeliruan dan langkah perbaikannya adalah...',['Ecological fallacy; perlu studi tingkat individu','Underreporting; perlu tambahan survei rumah tangga','Crude vs standar; perlu standardisasi umur','Periode tidak setara; samakan periodenya','Definisi kasus berubah; tetapkan definisi'],'Data provinsi (agregat) tidak menunjukkan bahwa setiap penderita adalah perokok; kesimpulan individu harus diuji dengan studi analitik tingkat individu.','Provinsi dengan rata-rata konsumsi rokok tertinggi juga memiliki rate kanker paru tertinggi. Seorang peneliti menyimpulkan setiap penderita kanker paru di provinsi itu adalah perokok.',['8.05']],
+[8,'Pada grafik CFR dengan garis target < 1% (ilustrasi), kesimpulan yang tepat adalah...',['Target tercapai sejak T4, tetapi tetap perlu dipantau','Target tercapai sejak T1 dan tidak perlu dipantau','Target belum pernah tercapai selama T1-T8','CFR naik melampaui target sejak T4','Target tercapai hanya pada T8'],'CFR turun dari sekitar 1,4% dan berada di bawah garis 1% sejak T4. Bahan mengingatkan untuk tetap memantau karena fluktuasi dapat muncul.','',['8.06']],
+[8,'Kekuatan epidemiologi deskriptif menurut bahan adalah...',['Cepat, relatif murah, dan memanfaatkan data rutin','Mampu membuktikan hubungan sebab-akibat secara formal','Bebas dari perancu dan bias pelaporan','Tidak bergantung pada kelengkapan data','Tidak memerlukan denominator populasi'],'Kekuatannya: cepat dan murah, memakai data rutin, menghasilkan hipotesis, menentukan prioritas. Membuktikan sebab-akibat justru keterbatasannya.','',['8.07']],
+[8,'Berikut keterbatasan epidemiologi deskriptif, KECUALI...',['Tidak dapat menghasilkan hipotesis','Tidak dapat membuktikan sebab-akibat','Rentan perancu dan bias pelaporan','Berisiko ecological fallacy','Bergantung pada kelengkapan data'],'Menghasilkan hipotesis justru kekuatan epidemiologi deskriptif. Empat lainnya adalah keterbatasan yang disebut bahan.','',['8.08']],
+[8,'Saran yang tepat kepada bupati adalah...',['Sebut sebagai hipotesis; buktikan dengan studi analitik','Umumkan; data surveilans cukup membuktikan sebab','Abaikan; data deskriptif tidak bermanfaat','Umumkan; korelasi wilayah setara bukti individu','Tunda; hitung ulang dengan jumlah kasus absolut'],'Epidemiologi deskriptif tidak membuktikan sebab-akibat, tetapi menghasilkan hipotesis berharga. Pembuktian memerlukan studi analitik.','Data surveilans menunjukkan rate DBD lebih tinggi di kecamatan yang banyak memakai tandon air terbuka. Bupati ingin langsung mengumumkan bahwa tandon terbuka terbukti menyebabkan DBD.',['8.08']],
+// ===== Bab 9 KLB dan Studi Kasus
+[9,'Dalam 10 langkah investigasi KLB, langkah yang dilakukan tepat sebelum epidemiologi deskriptif adalah...',['Definisi kasus dan cari kasus','Merumuskan hipotesis awal','Menguji hipotesis analitik','Melakukan pengendalian','Mengomunikasikan temuan'],'Langkah 4 (definisi kasus dan cari kasus) mendahului langkah 5 (deskripsi OTW), yang diikuti langkah 6 (hipotesis).','',['9.01']],
+[9,'Dua langkah investigasi KLB yang disorot bahan sebagai inti peran epidemiologi deskriptif adalah...',['Langkah 5 (deskripsi OTW) dan 6 (hipotesis)','Langkah 1 (persiapan) dan 2 (memastikan KLB)','Langkah 3 (verifikasi) dan 4 (definisi kasus)','Langkah 7 (uji hipotesis) dan 8 (studi tambahan)','Langkah 9 (pengendalian) dan 10 (komunikasi)'],'Langkah 5 (orang-tempat-waktu) dan 6 (rumuskan hipotesis) adalah inti sesi ini. Uji hipotesis pada langkah 7 menjadi tugas studi analitik.','',['9.02']],
+[9,'Dalam kronologi GGAPA 2022, lonjakan kasus pada anak terjadi pada periode...',['Agustus-Oktober 2022','Januari-Maret 2022','November-Desember 2022','April-Juni 2022','Awal tahun 2023'],'Kasus mulai terlapor sedikit pada awal 2022, melonjak Agustus-Oktober, lalu menurun setelah obat sirup dihentikan sementara pada Oktober 2022.','',['9.03']],
+[9,'Rangkuman yang sesuai bahan adalah...',['Mayoritas balita; puluhan provinsi, terpusat di Jawa; lonjakan Agustus-Oktober','Mayoritas remaja; hanya satu provinsi di Jawa; lonjakan Januari-Maret','Mayoritas lansia; puluhan provinsi di Papua; lonjakan Agustus-Oktober','Mayoritas balita; satu kabupaten di Jawa; lonjakan November-Desember','Mayoritas dewasa; puluhan provinsi di Sumatera; menetap sepanjang tahun'],'Orang: mayoritas balita (<5 tahun); tempat: puluhan provinsi dengan konsentrasi di Jawa; waktu: lonjakan Agustus-Oktober 2022 lalu turun setelah pembatasan sirup.','Mahasiswa diminta merangkum deskripsi orang-tempat-waktu kasus GGAPA 2022 dalam satu kalimat.',['9.04']],
+[9,'Dengan sekitar 324 kasus dan 195 kematian GGAPA, CFR-nya adalah...',['≈ 60%','≈ 40%','≈ 166%','≈ 6%','≈ 195 per 100.000'],'CFR = 195/324 × 100% ≈ 60%. Angka 40% adalah proporsi yang tidak meninggal (≈ 129 orang).','',['9.05']],
+[9,'Koreksi yang tepat atas tulisan wartawan tersebut adalah...',['Itu CFR, proporsi penderita yang meninggal','Itu mortality rate pada seluruh populasi anak','Itu attack rate pada seluruh anak balita','Itu proportional mortality pada anak','Itu prevalensi GGAPA pada populasi anak'],'195/324 ≈ 60% memakai penderita sebagai penyebut, jadi CFR. Angka per penduduk anak belum bisa dihitung karena denominator populasi anak tidak tersedia.','Seorang wartawan menulis "angka kematian GGAPA mencapai 60 per 100 penduduk anak", merujuk pada data ≈ 324 kasus dan ≈ 195 kematian.',['9.05']],
+[9,'Hal yang belum dapat dijawab hanya dengan data ≈ 324 kasus dan ≈ 195 kematian GGAPA adalah...',['Risiko pada populasi anak','Keparahan pada penderita','Jumlah kasus dilaporkan','Jumlah kematian yang dilaporkan','Proporsi penderita yang meninggal'],'Risiko populasi memerlukan denominator populasi anak, dan penyebab memerlukan studi lanjutan. Keparahan sudah tergambar dari CFR.','',['9.06']],
+[9,'Dampaknya terhadap CFR yang dihitung dari data tercatat adalah...',['CFR tampak lebih tinggi dari sebenarnya','CFR tampak lebih rendah dari sebenarnya','CFR tidak terpengaruh kasus ringan','CFR menjadi sama dengan attack rate','CFR berubah menjadi mortality rate'],'CFR hanya dihitung dari kasus terdeteksi; bila kasus ringan (yang jarang meninggal) tidak tercatat, penyebut mengecil sehingga CFR tampak lebih tinggi.','Pada suatu penyakit, banyak kasus ringan tidak berobat sehingga tidak tercatat, sementara hampir semua kasus berat dirawat dan tercatat.',['9.06']],
+[9,'Respons yang disebut bahan untuk GGAPA dengan CFR tinggi adalah...',['Hentikan paparan, rujuk cepat, surveilans aktif','Tunggu studi analitik selesai sebelum bertindak','Standardisasi umur sebelum intervensi','Fokus pada pencegahan musiman','Hitung prevalensi periode terlebih dahulu'],'CFR tinggi berarti penyakit sangat serius, sehingga paparan dihentikan, penderita dirujuk cepat, dan surveilans aktif dijalankan tanpa menunggu bukti analitik.','',['9.07']],
+[9,'Pada kasus GGAPA, pertanyaan yang muncul dari temuan deskriptif (balita, gagal ginjal akut, lonjakan mendadak, tersebar luas) adalah...',['Paparan umum apa yang dimiliki anak-anak ini?','Berapa crude death rate nasional tahun ini?','Bagaimana piramida penduduk provinsi terdampak?','Apakah ada pola musiman tahunan?','Berapa person-time anak yang diamati?'],'Pola deskriptif mengarah pada pertanyaan paparan bersama (obat, makanan, infeksi), yang kemudian melahirkan hipotesis sirup tercemar EG/DEG.','',['9.08']],
+[9,'Langkah pembuktian hipotesis sirup tercemar EG/DEG menurut bahan mencakup...',['Uji lab produk, riwayat minum obat, studi analitik','Survei potong lintang prevalensi GGAPA nasional','Pembuatan peta koroplet kasus per provinsi','Perhitungan rate terstandarisasi umur','Analisis tren sekuler kematian anak'],'Pembuktian memerlukan uji laboratorium produk, riwayat konsumsi obat, dan studi analitik. Peta dan survei tetap alat deskriptif.','',['9.08']],
+[9,'Deskripsi orang pada COVID-19 di Indonesia menurut bahan adalah...',['Semua umur terdampak; risiko kematian tinggi pada lansia dan komorbid','Terutama anak terdampak; risiko kematian tertinggi pada balita','Terutama dewasa muda terdampak; tanpa beda risiko kematian','Semua umur terdampak; risiko kematian tertinggi pada remaja sehat','Terutama lansia terdampak; komorbid tidak berpengaruh'],'Bahan: semua umur terdampak, risiko kematian lebih tinggi pada lansia dan komorbid (DM, hipertensi, obesitas). Konsentrasi kasus di Jawa, DKI Jakarta tertinggi kumulatif.','',['9.09']],
+[9,'Ukuran utama pemantauan DBD menurut bahan adalah...',['Incidence rate per 100.000 dan CFR (target < 1%)','Prevalensi titik dan proportional mortality','Attack rate dan crude death rate','Rasio jenis kelamin dan hitungan kasus','Insidens kumulatif dan AKB'],'DBD dipantau dengan incidence rate per 100.000 penduduk dan CFR dengan target < 1% (Kemenkes).','',['9.10']],
+[9,'Hipotesis awal dan tindakan yang sesuai bahan adalah...',['Genangan dan nyamuk; PSN 3M Plus sebelum musim hujan','Kontaminasi makanan; tutup warung saat puncak kasus','Penularan lewat udara; wajib masker sepanjang tahun','Faktor genetik; skrining talasemia pada remaja','Polusi industri; relokasi pabrik dari kelurahan padat'],'Pola musiman, perkotaan padat, dan pergeseran ke usia lebih tua sesuai profil DBD; hipotesis awalnya curah hujan, genangan, kepadatan nyamuk, dengan PSN 3M Plus.','Dinas kesehatan kota melihat kasus DBD meningkat setiap Januari-Maret, terutama di kelurahan padat dengan banyak genangan, dan kini makin banyak pada remaja dan dewasa.',['9.10']],
+[9,'Dalam latihan KLB pesta pernikahan (48 dari 120 tamu sakit 2-8 jam setelah makan), desain studi analitik berikutnya yang tepat adalah...',['Kohort retrospektif atau kasus-kontrol menurut makanan','Laporan kasus pada satu tamu dengan gejala paling berat','Studi ekologis antarpesta di kabupaten','Survei potong lintang seluruh desa','Uji klinis acak pemberian makanan'],'Kunci bahan: kohort retrospektif atau kasus-kontrol yang membandingkan makanan yang dimakan tamu sakit dan tidak sakit. Laporan kasus tidak punya pembanding.','',['9.11']],
+[9,'Hipotesis awal yang paling sesuai dengan pola ini adalah...',['Makanan tertentu tercemar bakteri seperti S. aureus','Penularan antarmanusia dari satu tamu yang sakit','Sumber air tercemar yang dipakai berbulan-bulan','Infeksi musiman yang meningkat saat musim hujan','Faktor genetik bawaan keluarga pengantin'],'Masa inkubasi singkat, satu kali paparan, dan kurva sumber titik mengarah pada makanan tertentu (mis. bersantan atau telur) tercemar bakteri seperti S. aureus/Salmonella. Penularan antarmanusia akan membentuk gelombang berurutan.','Dari 120 tamu pesta pernikahan, 48 mengalami diare dan muntah 2-8 jam setelah makan; seluruh kasus bermula pada malam yang sama. Menu antara lain gulai bersantan dan telur balado.',['9.11']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>

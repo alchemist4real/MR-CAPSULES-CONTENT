@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:278;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Associated? - Epidemiologi Analitik (dr. Yudhi Wibowo, MPH)</title>
+<meta name="claude:search" content="Halaman belajar interaktif tentang epidemiologi analitik: materi per bab (desain studi, tabel 2x2, RR, OR, PR, AR, interval kepercayaan, bias dan kriteria Bradford Hill) dan bank soal pilihan ganda dengan mode Latihan dan Ujian. Pengguna membaca materi lalu menjawab soal dan melihat pembahasan serta skor per bab. Tampilan bersih berwarna ungu dengan tema terang dan gelap, mirip kuis CBT kedokteran.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Associated?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Epidemiologi Analitik · Blok 3.4 · dr. Yudhi Wibowo, MPH · FK Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Konsep Dasar</h2>
+<p class="def">Epidemiologi analitik adalah cabang epidemiologi yang menguji hipotesis hubungan antara <strong>paparan</strong> (faktor risiko) dan <strong>outcome</strong> (penyakit), untuk mengukur kekuatan asosiasi serta menilai kemungkinan hubungan kausal.</p>
+<p>Kalimat kuncinya: <strong>deskriptif menghasilkan hipotesis, analitik menguji hipotesis.</strong> Empat unsur yang selalu ada dalam studi analitik: paparan (exposure), outcome (penyakit), kelompok pembanding, dan ukuran asosiasi.</p>
+
+<h3>Dari pola menuju bukti</h3>
+<ol class="flow">
+<li>Observasi pola penyakit<small>tahap deskriptif</small></li>
+<li>Pertanyaan etiologi<small>tahap deskriptif: menghasilkan hipotesis</small></li>
+<li>Desain studi analitik<small>tahap analitik: menguji hipotesis</small></li>
+<li>Ukuran asosiasi</li>
+<li>Inferensi dan kebijakan</li>
+</ol>
+<p class="klinis">Kasus pemantik (fiktif): data deskriptif Puskesmas mencatat 12 pasien DBD dalam seminggu, 8 di antaranya anak sekolah dari 2 kelurahan yang sama. Hipotesis: genangan dan jentik di sekitar sekolah. Untuk mengujinya, tiga pertanyaan analitik diajukan: (1) siapa dibandingkan dengan siapa, (2) desain studi apa yang cocok, (3) ukuran apa yang menyatakan kekuatan hubungannya.</p>
+
+<h3>Deskriptif vs analitik</h3>
+<table>
+<tr><th>Aspek</th><th>Deskriptif</th><th>Analitik</th></tr>
+<tr><td>Pertanyaan</td><td>Siapa, di mana, kapan?</td><td>Mengapa dan bagaimana?</td></tr>
+<tr><td>Tujuan</td><td>Menggambarkan pola, menghasilkan hipotesis</td><td>Menguji hipotesis, mengukur asosiasi</td></tr>
+<tr><td>Pembanding</td><td>Tidak selalu ada</td><td>Selalu ada (terpapar vs tidak; kasus vs kontrol)</td></tr>
+<tr><td>Contoh desain</td><td>Laporan kasus, studi ekologi, survei prevalensi</td><td>Cross-sectional, case-control, kohort, RCT</td></tr>
+<tr><td>Output khas</td><td>Tabel/grafik, insidensi, prevalensi</td><td>RR, OR, PR, AR, IK95%, nilai p</td></tr>
+</table>
+<p>Ciri yang <strong>paling membedakan</strong> analitik dari deskriptif adalah adanya kelompok pembanding, karena pembanding memungkinkan pengujian hubungan paparan-outcome. Laporan 10 kasus berpola serupa yang hanya menghasilkan dugaan penyebab masih termasuk deskriptif.</p>
+<p class="klinis">Rokok dan kanker paru: polanya ditemukan lewat data deskriptif, lalu dibuktikan lewat studi kohort (analitik).</p>
+
+<h3>Triad dan enam ciri cara berpikir analitik</h3>
+<p>Triad epidemiologi terdiri atas <strong>host</strong> (pejamu), <strong>agent</strong>, dan <strong>environment</strong>. Penyakit muncul saat keseimbangan ketiganya terganggu.</p>
+<table>
+<tr><th>Ciri</th><th>Makna</th></tr>
+<tr><td>1. Komparatif</td><td>Dua kelompok atau lebih dibandingkan</td></tr>
+<tr><td>2. Berbasis hipotesis</td><td>Hipotesis diuji secara sistematis</td></tr>
+<tr><td>3. Terstruktur</td><td>Memakai desain studi baku</td></tr>
+<tr><td>4. Terukur</td><td>RR, OR, PR ditambah uji statistik</td></tr>
+<tr><td>5. Waspada bias</td><td>Confounding, bias seleksi, bias informasi</td></tr>
+<tr><td>6. Menuju kausalitas</td><td>Bukan sekadar korelasi</td></tr>
+</table>
+
+<h3>Tujuan dan manfaat</h3>
+<ol>
+<li>Identifikasi faktor risiko dan faktor protektif.</li>
+<li>Uji hipotesis etiologi.</li>
+<li>Ukur kekuatan asosiasi (RR, OR, PR).</li>
+<li>Nilai kemungkinan kausalitas (Bradford Hill).</li>
+<li>Dukung pencegahan yang tepat sasaran.</li>
+</ol>
+<table>
+<tr><th>Ranah</th><th>Manfaat</th></tr>
+<tr><td>Klinis</td><td>Keputusan diagnosis-terapi berbasis bukti</td></tr>
+<tr><td>Kesehatan masyarakat</td><td>Program pencegahan dan deteksi dini</td></tr>
+<tr><td>Kebijakan</td><td>Regulasi dan alokasi sumber daya</td></tr>
+<tr><td>Riset dan akademik</td><td>Berpikir kritis, merancang studi</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Desain Studi</h2>
+<p class="def">Desain studi analitik dibagi menjadi <strong>observasional</strong> (cross-sectional, case-control, kohort) dan <strong>eksperimental</strong> (RCT, kuasi-eksperimental). Pemilahnya: apakah peneliti memberi intervensi, dan dari mana penelusuran dimulai.</p>
+<table>
+<tr><th>Kelompok</th><th>Desain</th><th>Titik mulai</th></tr>
+<tr><td rowspan="3">Observasional</td><td>Cross-sectional</td><td>Paparan dan outcome sekaligus</td></tr>
+<tr><td>Case-control</td><td>Mulai dari outcome</td></tr>
+<tr><td>Kohort</td><td>Mulai dari paparan</td></tr>
+<tr><td rowspan="2">Eksperimental</td><td>RCT</td><td>Alokasi acak oleh peneliti</td></tr>
+<tr><td>Kuasi-eksperimental</td><td>Intervensi tanpa acak</td></tr>
+</table>
+
+<h3>Cross-sectional (prevalence study, potong lintang)</h3>
+<p>Paparan dan outcome diukur <strong>bersamaan pada satu titik waktu</strong> dari sampel populasi yang representatif, lalu langsung disusun ke tabel 2x2.</p>
+<ul>
+<li><strong>Kelebihan:</strong> cepat, murah, cocok untuk mengestimasi prevalensi.</li>
+<li><strong>Keterbatasan:</strong> urutan waktu paparan ke outcome tidak dapat dipastikan.</li>
+<li><strong>Ukuran asosiasi:</strong> Prevalence Ratio (PR).</li>
+</ul>
+<p class="klinis">Survei konsumsi garam dan hipertensi di satu wilayah Puskesmas.</p>
+
+<h3>Case-control (retrospective study, kasus-kontrol)</h3>
+<p>Mulai dari outcome: kelompok <strong>kasus</strong> (sakit) dan <strong>kontrol</strong> (sehat), lalu riwayat paparan di masa lalu ditelusuri secara retrospektif (mundur).</p>
+<ul>
+<li><strong>Kelebihan:</strong> efisien untuk penyakit langka atau periode laten panjang.</li>
+<li><strong>Keterbatasan:</strong> rawan recall bias dan bias seleksi kontrol; insidensi tidak dapat dihitung.</li>
+<li><strong>Ukuran asosiasi:</strong> Odds Ratio (OR). Rumus OR, termasuk untuk case-control berpasangan, ada di bab Ukuran Asosiasi.</li>
+</ul>
+<p class="klinis">Riwayat obesitas pada penderita DM tipe 2 dibandingkan bukan penderita. Contoh lain: 80 penderita kanker pankreas dan 160 orang sehat ditanya riwayat paparan pestisida.</p>
+
+<h3>Kohort (prospective, follow-up, incidence study)</h3>
+<p>Studi yang mempelajari hubungan paparan dan penyakit dengan membandingkan kelompok terpapar dan tidak terpapar. Populasi yang <strong>bebas outcome</strong> dibagi menurut paparan, lalu diikuti maju dalam waktu sampai outcome terjadi (prospektif atau retrospektif).</p>
+<ol class="flow">
+<li>Populasi<small>orang tanpa penyakit</small></li>
+<li>Terpapar / tidak terpapar</li>
+<li>Diikuti maju dalam waktu<small>arah penelusuran searah waktu</small></li>
+<li>Sakit / tidak sakit<small>insidensi tiap kelompok dihitung</small></li>
+</ol>
+<ul>
+<li><strong>Kelebihan:</strong> urutan waktu jelas; dapat menghitung insidensi.</li>
+<li><strong>Keterbatasan:</strong> lama, mahal, rentan kehilangan subjek (loss to follow-up).</li>
+<li><strong>Ukuran asosiasi:</strong> RR dan insidensi kumulatif.</li>
+</ul>
+<p class="klinis">Perokok dan bukan perokok diikuti 10 tahun untuk kejadian kanker paru.</p>
+<p>Varian kohort:</p>
+<ul>
+<li>Kohort prospektif dengan pembanding internal</li>
+<li>Kohort prospektif dengan pembanding eksternal</li>
+<li>Kohort retrospektif</li>
+<li>Case-cohort study</li>
+<li>Nested case-control study</li>
+</ul>
+<p><strong>Nested case-control</strong> (case-control bersarang dalam kohort): populasi tanpa penyakit diikuti bertahun-tahun. Yang kemudian sakit menjadi <strong>kasus</strong>; dari yang tidak sakit diambil <strong>sampel</strong> sebagai kontrol.</p>
+
+<h3>Eksperimental: RCT</h3>
+<p>Peneliti <strong>memberi intervensi</strong> pada subjek yang dialokasikan <strong>acak</strong> ke kelompok intervensi atau plasebo/kontrol, lalu membandingkan outcome antarkelompok.</p>
+<ul>
+<li><strong>Kelebihan:</strong> randomisasi paling baik mengendalikan confounding, karena menyeimbangkan confounder antarkelompok (standar emas).</li>
+<li><strong>Keterbatasan:</strong> mahal, isu etik, generalisasi terbatas. Kuasi-eksperimental: intervensi tanpa acak penuh.</li>
+<li><strong>Ukuran asosiasi:</strong> RR, RD, NNT.</li>
+</ul>
+<p class="klinis">Uji klinis efektivitas vaksin terhadap kejadian infeksi.</p>
+
+<h3>Membandingkan empat desain</h3>
+<table>
+<tr><th>Desain</th><th>Mulai dari</th><th>Ukuran</th><th>Waspadai</th></tr>
+<tr><td>Cross-sectional</td><td>Paparan dan outcome sekaligus</td><td>PR (atau OR)</td><td>Urutan waktu tak pasti</td></tr>
+<tr><td>Case-control</td><td>Outcome (kasus vs kontrol)</td><td>OR</td><td>Recall bias, bias seleksi</td></tr>
+<tr><td>Kohort</td><td>Paparan (terpapar vs tidak)</td><td>RR</td><td>Biaya, waktu, loss to follow-up</td></tr>
+<tr><td>RCT</td><td>Intervensi dialokasikan acak</td><td>RR, RD, NNT</td><td>Etik, biaya, generalisasi</td></tr>
+</table>
+<p>Makin kuat kontrol atas paparan, makin kuat bukti kausal, tetapi makin mahal.</p>
+
+<h3>Ringkasan desain observasional (Gordis)</h3>
+<p>Kecocokan desain untuk tiap tujuan (+ sampai +++++ = derajat kecocokan umum; tanda - = tidak cocok):</p>
+<table>
+<tr><th>Tujuan</th><th>Ekologi</th><th>Cross-sectional</th><th>Case-control</th><th>Kohort</th></tr>
+<tr><td>Penyakit langka</td><td>++++</td><td>-</td><td>+++++</td><td>-</td></tr>
+<tr><td>Penyebab (paparan) langka</td><td>++</td><td>-</td><td>-</td><td>+++++</td></tr>
+<tr><td>Menguji banyak efek dari satu penyebab</td><td>+</td><td>++</td><td>-</td><td>+++++</td></tr>
+<tr><td>Banyak paparan dan determinan</td><td>++</td><td>++</td><td>++++</td><td>+++</td></tr>
+<tr><td>Mengukur hubungan waktu</td><td>++</td><td>-</td><td>+ (bila prospektif)</td><td>+++++</td></tr>
+<tr><td>Mengukur insidensi secara langsung</td><td>-</td><td>-</td><td>+ (bila berbasis populasi)</td><td>+++++</td></tr>
+<tr><td>Periode laten panjang</td><td>-</td><td>-</td><td>+++</td><td>-</td></tr>
+</table>
+<p>Probabilitas masalah dan kebutuhan sumber daya:</p>
+<table>
+<tr><th>Aspek</th><th>Ekologi</th><th>Cross-sectional</th><th>Case-control</th><th>Kohort</th></tr>
+<tr><td>Bias seleksi</td><td>Tidak berlaku</td><td>Sedang</td><td>Tinggi</td><td>Rendah</td></tr>
+<tr><td>Recall bias</td><td>Tidak berlaku</td><td>Tinggi</td><td>Tinggi</td><td>Rendah</td></tr>
+<tr><td>Loss to follow-up</td><td>Tidak berlaku</td><td>Tidak berlaku</td><td>Rendah</td><td>Tinggi</td></tr>
+<tr><td>Confounding</td><td>Tinggi</td><td>Sedang</td><td>Sedang</td><td>Sedang</td></tr>
+<tr><td>Waktu</td><td>Rendah</td><td>Sedang</td><td>Sedang</td><td>Tinggi</td></tr>
+<tr><td>Biaya</td><td>Rendah</td><td>Sedang</td><td>Sedang</td><td>Tinggi</td></tr>
+</table>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Ukuran Asosiasi</h2>
+<p class="def">Ukuran asosiasi menyatakan kekuatan hubungan paparan dan outcome. Semua dihitung dari tabel 2x2 dengan <strong>baris = status paparan</strong> dan <strong>kolom = status outcome</strong>.</p>
+<table>
+<tr><th></th><th>Sakit (+)</th><th>Sakit (-)</th><th>Total</th></tr>
+<tr><td>Terpapar (+)</td><td>a (terpapar dan sakit)</td><td>b (terpapar dan sehat)</td><td>a+b</td></tr>
+<tr><td>Terpapar (-)</td><td>c (tidak terpapar dan sakit)</td><td>d (tidak terpapar dan sehat)</td><td>c+d</td></tr>
+<tr><td>Total</td><td>a+c</td><td>b+d</td><td>n</td></tr>
+</table>
+<p>Insidensi terpapar = <strong>a/(a+b)</strong>; insidensi tidak terpapar = <strong>c/(c+d)</strong>.</p>
+<p class="awas">Salah umum: menukar baris dan kolom, atau memakai penyebut yang keliru.</p>
+
+<h3>Risiko relatif (RR)</h3>
+<p><strong>RR = insidensi terpapar / insidensi tidak terpapar = [a/(a+b)] / [c/(c+d)]</strong></p>
+<table>
+<tr><th>Nilai</th><th>Arti</th></tr>
+<tr><td>RR &lt; 1</td><td>Protektif</td></tr>
+<tr><td>RR = 1</td><td>Tidak ada asosiasi</td></tr>
+<tr><td>RR &gt; 1</td><td>Faktor risiko</td></tr>
+</table>
+<p>Dipakai pada <strong>kohort dan eksperimental</strong>, ketika insidensi tiap kelompok dapat dihitung langsung. Contoh membaca: RR = 6 berarti risiko sakit pada kelompok terpapar 6 kali lipat kelompok tidak terpapar.</p>
+
+<h3>Odds ratio (OR)</h3>
+<p><strong>OR = (a x d) / (b x c)</strong> = odds paparan pada kasus / odds paparan pada kontrol.</p>
+<table>
+<tr><th>Nilai</th><th>Arti</th></tr>
+<tr><td>OR &lt; 1</td><td>Paparan lebih jarang pada kasus (protektif)</td></tr>
+<tr><td>OR = 1</td><td>Odds paparan sama</td></tr>
+<tr><td>OR &gt; 1</td><td>Paparan lebih sering pada kasus (risiko)</td></tr>
+</table>
+<p>Dipakai pada <strong>case-control</strong> (insidensi tidak dapat dihitung), juga pada cross-sectional dan regresi logistik. Contoh membaca: OR = 3,5 berarti odds terpapar pada kasus 3,5 kali odds pada kontrol.</p>
+<p><strong>Case-control tidak berpasangan (unmatched).</strong> Baris = faktor risiko (FR) ya/tidak, kolom = kasus/kontrol. Odds FR pada kasus = a/c, odds FR pada kontrol = b/d, sehingga OR = (a/c) / (b/d) = <strong>ad/bc</strong>.</p>
+<p><strong>Case-control berpasangan (matched).</strong> Satuan analisisnya pasangan kasus-kontrol: baris = status paparan kasus, kolom = status paparan kontrol.</p>
+<table>
+<tr><th></th><th>Kontrol terpapar</th><th>Kontrol tidak terpapar</th></tr>
+<tr><td>Kasus terpapar</td><td>a</td><td>b</td></tr>
+<tr><td>Kasus tidak terpapar</td><td>c</td><td>d</td></tr>
+</table>
+<p>Pada desain berpasangan, <strong>OR = b/c</strong>.</p>
+
+<h3>Satu tabel, tiga angka</h3>
+<p>Data: a = 30, b = 70, c = 10, d = 90 (risiko 30% vs 10% pada 100 orang per kelompok).</p>
+<table>
+<tr><th>Ukuran</th><th>Desain</th><th>Hitungan</th><th>Hasil</th></tr>
+<tr><td>RR</td><td>Kohort</td><td>30% / 10%</td><td>3,0</td></tr>
+<tr><td>OR</td><td>Case-control</td><td>(30 x 90) / (70 x 10)</td><td>3,9</td></tr>
+<tr><td>PR</td><td>Cross-sectional</td><td>prevalensi 30% / 10%</td><td>3,0</td></tr>
+</table>
+<p class="awas">Penyakit umum: OR menjauh dari RR (melebih-lebihkan). Penyakit jarang: OR mendekati RR.</p>
+
+<h3>Seberapa besar dampaknya: AR, AR%, PAR</h3>
+<table>
+<tr><th>Ukuran</th><th>Rumus</th><th>Contoh perokok</th><th>Makna</th></tr>
+<tr><td>Attributable Risk (AR)</td><td>Insidensi terpapar - insidensi tidak terpapar</td><td>2,4% - 0,4% = 2,0%</td><td>Kelebihan 2 kasus per 100 perokok</td></tr>
+<tr><td>AR persen (AR%)</td><td>AR / insidensi terpapar x 100%</td><td>2,0 / 2,4 = 83,3%</td><td>83% kasus pada perokok dapat dikaitkan dengan merokok</td></tr>
+<tr><td>Population AR (PAR)</td><td>Insidensi populasi - insidensi tidak terpapar</td><td>1,4% - 0,4% = 1,0%</td><td>Dampak pada seluruh populasi (sampel 50% perokok, ilustratif)</td></tr>
+</table>
+<p>RR menjawab <strong>seberapa kuat</strong> hubungannya; AR menjawab <strong>berapa banyak kasus</strong> bisa dicegah bila paparan dihilangkan.</p>
+
+<h3>Interval kepercayaan dan nilai p</h3>
+<ol>
+<li>IK95% <strong>mencakup 1</strong> berarti tidak bermakna secara statistik.</li>
+<li>IK lebar berarti kurang presisi (sampel kecil); IK sempit berarti presisi baik.</li>
+<li>p &lt; 0,05 tidak sama dengan penting secara klinis: nilai juga besar efeknya.</li>
+</ol>
+<table>
+<tr><th>Contoh</th><th>Posisi terhadap garis 1</th><th>Tafsiran</th></tr>
+<tr><td>RR 6,0 (2,8-12,7)</td><td>Seluruhnya di atas 1</td><td>Bermakna, risiko</td></tr>
+<tr><td>OR 2,0 (0,8-5,0)</td><td>Melintasi 1</td><td>Tidak bermakna</td></tr>
+<tr><td>RR 0,6 (0,4-0,9)</td><td>Seluruhnya di bawah 1</td><td>Bermakna, protektif</td></tr>
+</table>
+<p>IK untuk RR/OR digambarkan pada skala logaritmik terhadap garis RR/OR = 1.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Latihan Kasus</h2>
+<p><strong>Langkah membaca kasus:</strong> susun tabel 2x2 dengan baris = paparan dan kolom = outcome, kenali desainnya, pilih ukuran asosiasi yang sesuai desain, lalu tafsirkan besar efek, IK95%, dan keterbatasannya.</p>
+
+<h3>Kasus 1: kohort prospektif</h3>
+<p>4.000 pria dewasa bebas kanker paru di awal studi: 2.000 perokok aktif (&ge; 10 batang/hari) dan 2.000 tidak pernah merokok, diikuti 10 tahun untuk kejadian baru kanker paru.</p>
+<table>
+<tr><th></th><th>Kanker (+)</th><th>Kanker (-)</th><th>Total</th></tr>
+<tr><td>Perokok</td><td>a = 48</td><td>b = 1.952</td><td>2.000</td></tr>
+<tr><td>Bukan perokok</td><td>c = 8</td><td>d = 1.992</td><td>2.000</td></tr>
+</table>
+<ol>
+<li>Insidensi perokok = 48/2.000 = 2,4%.</li>
+<li>Insidensi bukan perokok = 8/2.000 = 0,4%.</li>
+<li>RR = 0,024 / 0,004 = <strong>6,0</strong> (IK95% 2,8-12,7; p &lt; 0,001).</li>
+<li>IK tidak mencakup 1, jadi bermakna. AR 2,0%, AR% 83,3%.</li>
+</ol>
+<p class="awas">Urutan waktu jelas, tetapi tetap cek confounding (usia, paparan kerja) dan loss to follow-up.</p>
+
+<h3>Kasus 2: case-control</h3>
+<p>Kasus: 150 pasien DM tipe 2 (terdiagnosis &le; 2 tahun). Kontrol: 150 orang tanpa DM, dicocokkan usia dan jenis kelamin. Obesitas (IMT &ge; 25) ditelusuri retrospektif dari rekam medis.</p>
+<table>
+<tr><th></th><th>Kasus (DM+)</th><th>Kontrol (DM-)</th><th>Total</th></tr>
+<tr><td>Obesitas (+)</td><td>a = 90</td><td>b = 45</td><td>135</td></tr>
+<tr><td>Obesitas (-)</td><td>c = 60</td><td>d = 105</td><td>165</td></tr>
+</table>
+<ol>
+<li>Odds obesitas pada kasus = 90/60 = 1,5.</li>
+<li>Odds obesitas pada kontrol = 45/105 = 0,43.</li>
+<li>OR = (90 x 105) / (45 x 60) = <strong>3,5</strong> (IK95% 2,2-5,7; p &lt; 0,001), bermakna.</li>
+<li>Tafsiran: odds obesitas pada penderita DM tipe 2 adalah 3,5 kali odds pada bukan penderita.</li>
+</ol>
+<p>RR tidak dipakai karena pada case-control insidensi tidak dapat dihitung.</p>
+<p class="awas">Rawan recall bias; urutan waktu tidak pasti. Matching menuntut analisis berpasangan pada studi sebenarnya.</p>
+
+<h3>Kasus 3: cross-sectional</h3>
+<p>400 responden dewasa dipilih acak di wilayah Puskesmas. Garam tinggi (&ge; 5 g/hari) vs rendah diukur dengan food recall; tekanan darah diukur pada waktu yang sama.</p>
+<table>
+<tr><th></th><th>Hipertensi (+)</th><th>Hipertensi (-)</th><th>Total</th></tr>
+<tr><td>Tinggi garam</td><td>a = 84</td><td>b = 116</td><td>200</td></tr>
+<tr><td>Rendah garam</td><td>c = 36</td><td>d = 164</td><td>200</td></tr>
+</table>
+<ol>
+<li>Prevalensi hipertensi, tinggi garam = 84/200 = 42%.</li>
+<li>Prevalensi hipertensi, rendah garam = 36/200 = 18%.</li>
+<li>PR = 0,42 / 0,18 = <strong>2,33</strong> (IK95% 1,7-3,3; p &lt; 0,001), bermakna.</li>
+<li>Tafsiran: hipertensi 2,3 kali lebih prevalen pada kelompok konsumsi garam tinggi.</li>
+</ol>
+<p class="awas">Paparan dan outcome diukur bersamaan, sehingga garam belum tentu mendahului hipertensi. Garam belum dapat disebut pasti menyebabkan hipertensi.</p>
+
+<h3>Kembali ke Puskesmas: hipotesis diuji</h3>
+<p>Data fiktif: siswa sekolah dengan indeks jentik tinggi vs rendah diikuti satu semester.</p>
+<table>
+<tr><th></th><th>DBD (+)</th><th>DBD (-)</th><th>Total</th></tr>
+<tr><td>Jentik tinggi</td><td>18</td><td>282</td><td>300</td></tr>
+<tr><td>Jentik rendah</td><td>6</td><td>294</td><td>300</td></tr>
+</table>
+<ul>
+<li><strong>Siapa dibandingkan:</strong> siswa sekolah jentik tinggi vs rendah.</li>
+<li><strong>Desain:</strong> kohort (mengikuti kejadian DBD).</li>
+<li><strong>Ukuran:</strong> RR = 6% / 2% = <strong>3,0</strong> (IK95% 1,2-7,5); AR = 6% - 2% = <strong>4,0%</strong>; AR% = 4 / 6 x 100% = <strong>66,7%</strong>.</li>
+</ul>
+<p class="klinis">Risiko DBD 3 kali pada sekolah jentik tinggi dan sekitar 2/3 kasus pada kelompok itu terkait paparan, sehingga 3M Plus di sekolah diprioritaskan.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Penyajian Hasil</h2>
+<p class="def">Hasil studi analitik disajikan sebagai tabel, narasi, dan grafik yang memuat arah, besar efek, dan kemaknaan, mengikuti pedoman pelaporan STROBE untuk studi observasional.</p>
+
+<h3>Tabel dan narasi</h3>
+<table>
+<tr><th>Variabel</th><th>OR</th><th>IK95%</th><th>p</th></tr>
+<tr><td>Obesitas</td><td>3,5</td><td>2,2-5,7</td><td>&lt;0,001</td></tr>
+<tr><td>Riwayat keluarga</td><td>2,1</td><td>1,1-4,0</td><td>0,02</td></tr>
+<tr><td>Aktivitas fisik rendah</td><td>1,8</td><td>1,0-3,3</td><td>0,04</td></tr>
+</table>
+<p>Narasi menyebut <strong>arah, besar efek, dan kemaknaan</strong>; jangan sekadar menyalin angka tabel.</p>
+
+<h3>Prinsip STROBE</h3>
+<ul>
+<li>Sebut desain studi sejak judul/abstrak.</li>
+<li>Laporkan jumlah subjek tiap tahap (diagram alir).</li>
+<li>Sajikan hasil mentah dan hasil yang di-adjust untuk confounding.</li>
+<li>Cantumkan Tabel 1 karakteristik subjek.</li>
+</ul>
+
+<h3>Grafik batang dan forest plot</h3>
+<p>Grafik batang cocok untuk membandingkan insidensi antarkelompok, misalnya insidensi kanker paru 10 tahun: perokok 2,4% vs bukan perokok 0,4%.</p>
+<p>Forest plot menampilkan tiap ukuran asosiasi sebagai <strong>titik</strong> (estimasi OR) dengan <strong>garis horizontal</strong> (IK95%), terhadap <strong>garis vertikal OR = 1</strong> yang berarti tanpa asosiasi. Sumbunya berskala logaritmik (0,5; 1; 2; 4; 8). Garis IK yang tidak menyentuh garis 1 menunjukkan asosiasi bermakna.</p>
+
+<h3>Kurva Kaplan-Meier</h3>
+<ul>
+<li>Untuk data <strong>waktu hingga kejadian</strong> (kematian, kekambuhan) pada kohort.</li>
+<li>Sumbu Y: proporsi bertahan; sumbu X: waktu pengamatan.</li>
+<li>Kurva antarkelompok dibandingkan dengan <strong>log-rank test</strong>.</li>
+<li>Sertakan "number at risk" di bawah grafik.</li>
+</ul>
+<p>Pada kurva ilustrasi, kelompok terpapar turun lebih curam (sekitar 0,6 pada bulan ke-24) dibanding kelompok tidak terpapar (sekitar 0,9): probabilitas bertahan lebih rendah pada terpapar.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Bias dan Kausalitas</h2>
+<p class="def">Asosiasi belum tentu kausal. Hubungan statistik dapat muncul karena bias atau confounding, sehingga sebelum menyimpulkan sebab perlu diperiksa bias, confounding, dan kriteria Bradford Hill.</p>
+
+<h3>Confounding</h3>
+<p>Confounder adalah faktor ketiga yang berhubungan dengan paparan sekaligus dengan outcome, sehingga paparan tampak berhubungan dengan outcome.</p>
+<table>
+<tr><th>Peran</th><th>Contoh</th><th>Hubungan</th></tr>
+<tr><td>Confounder</td><td>Merokok</td><td>Berhubungan dengan minum kopi dan juga dengan kanker paru</td></tr>
+<tr><td>Paparan</td><td>Minum kopi</td><td>Hanya tampak berhubungan dengan outcome</td></tr>
+<tr><td>Outcome</td><td>Kanker paru</td><td>Berhubungan dengan confounder (merokok), bukan langsung dengan kopi</td></tr>
+</table>
+<p>Randomisasi pada RCT adalah cara terbaik mengendalikan confounding; pada studi observasional, confounding dikendalikan dalam analisis (hasil adjusted).</p>
+
+<h3>Bias</h3>
+<table>
+<tr><th>Jenis</th><th>Makna</th></tr>
+<tr><td>Bias seleksi</td><td>Kelompok dipilih tidak setara</td></tr>
+<tr><td>Bias informasi/recall</td><td>Data paparan keliru atau tidak lengkap</td></tr>
+</table>
+
+<h3>Kriteria Bradford Hill</h3>
+<ol>
+<li>Kekuatan</li>
+<li>Konsistensi</li>
+<li>Spesifisitas</li>
+<li><strong>Temporalitas</strong></li>
+<li>Dosis-respons</li>
+<li>Plausibilitas</li>
+<li>Koherensi</li>
+<li>Eksperimen</li>
+<li>Analogi</li>
+</ol>
+<p class="awas">Temporalitas, yaitu paparan mendahului outcome, adalah kriteria yang <strong>wajib</strong> dipenuhi.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k4-epidemiologi-analitik',bab:['Konsep Dasar','Desain Studi','Ukuran Asosiasi','Latihan Kasus','Penyajian Hasil','Bias dan Kausalitas']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1 Konsep Dasar =====
+[1,'Pernyataan yang tepat tentang hubungan epidemiologi deskriptif dan analitik adalah...',['Deskriptif menghasilkan hipotesis, analitik mengujinya','Analitik menghasilkan hipotesis, deskriptif mengujinya','Keduanya sama-sama menguji hipotesis kausal','Deskriptif mengukur asosiasi, analitik memetakan pola','Keduanya hanya berbeda dalam jumlah sampel'],'Data deskriptif (siapa, di mana, kapan) memunculkan dugaan; studi analitik dengan pembanding menguji dugaan itu. Membalik perannya adalah kekeliruan yang paling sering.','',['1.01']],
+[1,'Langkah berikutnya yang paling tepat untuk membuktikan dugaan tersebut adalah...',['Studi analitik dengan kelompok pembanding','Menambah laporan kasus dari wilayah itu','Membuat grafik tren kasus per bulan','Memetakan sebaran kasus per kelurahan','Menghitung prevalensi ISPA tahun ini'],'Pola dan dugaan sudah dihasilkan data deskriptif; dugaan itu diuji dengan studi analitik yang membandingkan kelompok terpapar dan tidak terpapar. Opsi lain masih berupa kegiatan deskriptif.','Dinas kesehatan melihat kasus ISPA meningkat di permukiman dekat sebuah pabrik dan menduga asap pabrik berperan.',['1.01']],
+[1,'Menurut definisinya, epidemiologi analitik menguji hipotesis hubungan paparan dan outcome untuk...',['Mengukur kekuatan asosiasi dan menilai kemungkinan kausal','Menggambarkan distribusi penyakit menurut orang dan tempat','Menghitung prevalensi dan menyusun tabel distribusi kasus','Mendeteksi dini kejadian luar biasa melalui surveilans','Menyusun laporan kasus untuk memunculkan dugaan penyebab'],'Definisi di bahan: menguji hipotesis hubungan paparan-outcome untuk mengukur kekuatan asosiasi serta menilai kemungkinan hubungan kausal. Distribusi, prevalensi, dan laporan kasus adalah ranah deskriptif.','',['1.03']],
+[1,'Dalam kerangka epidemiologi analitik, konsumsi minuman manis berperan sebagai...',['Paparan (faktor risiko)','Outcome (penyakit)','Kelompok pembanding (kontrol)','Ukuran asosiasi','Confounder'],'Paparan adalah faktor risiko yang diduga memengaruhi outcome; di sini obesitas adalah outcome. Confounder adalah faktor ketiga di luar hubungan yang diteliti.','Seorang peneliti ingin mengetahui apakah konsumsi minuman manis berhubungan dengan obesitas pada remaja.',['1.03']],
+[1,'Urutan alur "dari pola menuju bukti" yang benar adalah...',['Observasi pola, pertanyaan etiologi, desain analitik, ukuran asosiasi, inferensi','Pertanyaan etiologi, observasi pola, ukuran asosiasi, desain analitik, inferensi','Observasi pola, desain analitik, pertanyaan etiologi, inferensi, ukuran asosiasi','Desain analitik, observasi pola, pertanyaan etiologi, ukuran asosiasi, inferensi','Observasi pola, pertanyaan etiologi, ukuran asosiasi, desain analitik, inferensi'],'Dua tahap pertama (pola dan pertanyaan etiologi) adalah bagian deskriptif; lalu desain studi analitik, ukuran asosiasi, dan terakhir inferensi serta kebijakan. Ukuran asosiasi baru ada setelah desain dijalankan.','',['1.04']],
+[1,'Empat unsur kunci yang selalu ada dalam studi analitik adalah paparan, outcome, ukuran asosiasi, dan...',['Kelompok pembanding','Data surveilans rutin','Laporan kasus indeks','Peta sebaran kasus','Intervensi acak'],'Tanpa kelompok pembanding hubungan paparan-outcome tidak dapat diuji. Intervensi acak hanya ada pada RCT, bukan pada semua studi analitik.','',['1.05']],
+[1,'Pertanyaan khas yang dijawab epidemiologi analitik adalah...',['Mengapa dan bagaimana?','Siapa, di mana, kapan?','Berapa banyak dan di mana?','Kapan dan pada siapa?','Di mana dan seberapa sering?'],'Analitik menjawab "mengapa dan bagaimana" (etiologi). Siapa, di mana, kapan adalah pertanyaan deskriptif.','',['1.06']],
+[1,'Ciri yang paling membedakan epidemiologi analitik dari deskriptif adalah...',['Selalu ada kelompok pembanding','Memakai data surveilans','Menyajikan tabel distribusi','Menghitung insidensi kasus','Memakai sampel yang sangat besar'],'Pembanding (terpapar vs tidak; kasus vs kontrol) memungkinkan pengujian hubungan. Insidensi dan tabel distribusi juga dihasilkan studi deskriptif.','',['1.07']],
+[1,'Hal yang membuat studi Tim B tergolong epidemiologi analitik adalah...',['Adanya kelompok tanpa TB sebagai pembanding','Jumlah subjek yang lebih banyak dari Tim A','Data dikumpulkan dari rekam medis pasien','Penyajian hasil dalam bentuk tabel distribusi','Pengukuran usia dan pekerjaan setiap pasien'],'Tim B membandingkan kasus dengan kelompok tanpa TB sehingga hubungan merokok-TB dapat diuji. Jumlah subjek atau sumber data tidak menentukan jenis studi.','Tim A mencatat 50 pasien TB lalu menggambarkan usia dan pekerjaan mereka. Tim B membandingkan riwayat merokok 50 pasien TB dengan 100 orang tanpa TB.',['1.07']],
+[1,'Yang termasuk contoh desain epidemiologi deskriptif adalah...',['Studi ekologi','Studi kohort','Studi case-control','Uji klinis acak','Studi kuasi-eksperimental'],'Bahan menyebut laporan kasus, studi ekologi, dan survei prevalensi sebagai contoh deskriptif. Kohort, case-control, dan uji klinis adalah desain analitik.','',['1.08']],
+[1,'Output yang khas dihasilkan epidemiologi analitik adalah...',['RR, OR, dan IK95%','Tabel distribusi kasus','Grafik tren insidensi','Peta sebaran prevalensi','Jumlah kasus per minggu'],'Analitik menghasilkan ukuran asosiasi (RR, OR, PR, AR) beserta IK95% dan nilai p. Tabel, grafik, insidensi, dan prevalensi adalah output khas deskriptif.','',['1.09']],
+[1,'Laporan 10 kasus dengan pola serupa yang hanya menghasilkan dugaan penyebab termasuk epidemiologi...',['Deskriptif','Analitik','Eksperimental','Kuasi-eksperimental','Observasional analitik'],'Laporan kasus menggambarkan pola dan memunculkan hipotesis tanpa menguji, karena tidak ada kelompok pembanding.','',['1.15']],
+[1,'Dalam contoh rokok dan kanker paru, peran studi kohort adalah...',['Membuktikan pola yang ditemukan data deskriptif','Menemukan pola awal kasus kanker paru','Menggambarkan distribusi perokok per wilayah provinsi','Menghasilkan hipotesis pertama tentang rokok','Menghitung prevalensi kanker paru nasional'],'Polanya ditemukan lewat data deskriptif, lalu dibuktikan lewat kohort (analitik). Menemukan pola dan menghasilkan hipotesis adalah peran deskriptif.','',['1.10']],
+[1,'Menurut triad epidemiologi, penyakit muncul ketika...',['Keseimbangan host, agent, dan environment terganggu','Agent hadir di lingkungan walau host seimbang','Host terpapar agent dalam jumlah berapa pun','Environment berubah tanpa memengaruhi host','Ketiga unsur berada dalam keadaan seimbang'],'Triad host (pejamu), agent, dan environment: penyakit muncul saat keseimbangan ketiganya terganggu, bukan sekadar karena agent hadir.','',['1.11']],
+[1,'Ciri "terukur" dalam cara berpikir analitik berarti...',['Memakai RR, OR, PR ditambah uji statistik','Membandingkan dua kelompok atau lebih','Memakai desain studi yang baku','Menguji hipotesis secara sistematis','Mewaspadai confounding dan bias seleksi subjek'],'Terukur = RR, OR, PR plus uji statistik. Opsi lain adalah ciri komparatif, terstruktur, berbasis hipotesis, dan waspada bias.','',['1.12']],
+[1,'Tujuan epidemiologi analitik yang dinilai dengan kriteria Bradford Hill adalah...',['Kemungkinan hubungan kausal','Besar prevalensi penyakit','Faktor risiko dan protektif','Distribusi penyakit','Sasaran program pencegahan'],'Tujuan keempat di bahan: menilai kemungkinan kausalitas dengan kriteria Bradford Hill. Identifikasi faktor risiko adalah tujuan tersendiri yang memakai ukuran asosiasi.','',['1.13']],
+[1,'Pemanfaatan hasil studi seperti ini termasuk ranah...',['Kebijakan','Klinis','Kesehatan masyarakat','Riset dan akademik','Surveilans'],'Bahan menempatkan regulasi dan alokasi sumber daya pada ranah kebijakan. Ranah kesehatan masyarakat berupa program pencegahan dan deteksi dini.','Pemerintah daerah memakai hasil studi analitik tentang rokok untuk menetapkan peraturan kawasan tanpa rokok dan membagi anggaran program.',['1.14']],
+[1,'Pertanyaan analitik yang perlu dijawab lebih dahulu untuk menguji hipotesis ini adalah...',['Siapa dibandingkan dengan siapa','Berapa jumlah kasus DBD bulan lalu','Di kelurahan mana kasus terbanyak','Kapan puncak kasus DBD terjadi','Berapa usia rata-rata pasien DBD'],'Bahan menyusun tiga pertanyaan analitik: siapa dibandingkan dengan siapa, desain apa, dan ukuran apa. Opsi lain adalah pertanyaan deskriptif yang sudah dijawab data awal.','Puskesmas mencatat 12 pasien DBD minggu ini; 8 adalah anak sekolah dari 2 kelurahan yang sama. Hipotesisnya: genangan dan jentik di sekitar sekolah.',['1.02']],
+
+// ===== Bab 2 Desain Studi =====
+[2,'Yang termasuk desain observasional analitik adalah...',['Kohort','RCT','Kuasi-eksperimental','Uji klinis vaksin','Laporan kasus'],'Observasional analitik: cross-sectional, case-control, kohort. RCT dan kuasi-eksperimental adalah eksperimental; laporan kasus adalah deskriptif.','',['2.01']],
+[2,'Desain studi tersebut adalah...',['Kuasi-eksperimental','RCT','Kohort prospektif','Case-control','Cross-sectional'],'Peneliti memberi intervensi (eksperimental) tetapi tanpa pengacakan, sehingga kuasi-eksperimental. RCT menuntut alokasi acak.','Peneliti memberi penyuluhan cuci tangan di dua sekolah yang ia pilih sendiri tanpa pengacakan, lalu membandingkan kejadian diare dengan dua sekolah lain tanpa penyuluhan.',['2.01']],
+[2,'Desain analitik yang penelusurannya dimulai dari outcome adalah...',['Case-control','Kohort','Cross-sectional','RCT','Kuasi-eksperimental'],'Case-control mulai dari kasus dan kontrol (outcome), lalu menelusuri paparan. Kohort mulai dari paparan; cross-sectional mengukur keduanya sekaligus.','',['2.02']],
+[2,'Pada studi kohort, titik mulai penelusuran adalah...',['Status paparan subjek','Status outcome subjek','Paparan dan outcome sekaligus','Alokasi acak oleh peneliti','Intervensi tanpa pengacakan'],'Kohort mulai dari paparan (terpapar vs tidak). Mulai dari outcome adalah case-control; alokasi acak adalah RCT.','',['2.02']],
+[2,'Berdasarkan dua pertanyaan pemilah desain, studi ini adalah...',['Observasional, case-control','Observasional, kohort','Eksperimental, RCT','Observasional, cross-sectional','Eksperimental, kuasi'],'Tidak ada intervensi, jadi observasional; penelusuran dimulai dari outcome (stroke vs tidak), jadi case-control.','Peneliti tidak memberi perlakuan apa pun. Subjek direkrut berdasarkan sudah atau belum menderita stroke, lalu ditanya riwayat hipertensinya.',['2.03','2.07']],
+[2,'Cara kerja studi cross-sectional adalah...',['Paparan dan outcome diukur pada satu titik waktu','Subjek diikuti maju sampai outcome terjadi','Riwayat paparan ditelusuri mundur dari kasus','Subjek dialokasikan acak ke kelompok intervensi','Paparan diukur dua kali sebelum dan sesudah intervensi'],'Cross-sectional (potong lintang, prevalence study) mengukur paparan dan outcome bersamaan pada satu titik waktu dari sampel representatif.','',['2.04']],
+[2,'Keterbatasan utama studi cross-sectional adalah...',['Urutan waktu paparan ke outcome tidak pasti','Rentan kehilangan subjek selama follow-up','Membutuhkan alokasi acak oleh peneliti','Hanya cocok untuk penyakit sangat langka','Memerlukan waktu pengamatan bertahun-tahun'],'Karena diukur bersamaan, tidak dapat dipastikan paparan mendahului outcome. Loss to follow-up dan waktu lama adalah keterbatasan kohort.','',['2.05']],
+[2,'Desain yang paling cocok untuk kebutuhan ini adalah...',['Cross-sectional','Kohort prospektif','Case-control','RCT','Nested case-control'],'Cross-sectional cepat, murah, dan cocok untuk mengestimasi prevalensi. Kohort memerlukan waktu lama dan biaya besar.','Dinas kesehatan ingin mengetahui, dalam waktu satu bulan dan dengan biaya terbatas, proporsi remaja yang merokok dan yang mengalami batuk kronis di satu kabupaten.',['2.05']],
+[2,'Contoh studi cross-sectional yang disebut dalam bahan adalah...',['Survei konsumsi garam dan hipertensi','Uji klinis vaksin terhadap infeksi','Riwayat obesitas pada penderita DM','Perokok diikuti 10 tahun untuk kanker','Siswa jentik tinggi diikuti satu semester'],'Survei garam dan hipertensi di satu wilayah Puskesmas mengukur keduanya bersamaan. Riwayat obesitas pada DM adalah case-control; perokok 10 tahun adalah kohort.','',['2.06']],
+[2,'Case-control disebut juga retrospective study karena...',['Paparan ditelusuri mundur dari status outcome','Subjek diikuti maju dari status paparan','Paparan dan outcome diukur bersamaan','Intervensi diberikan setelah outcome terjadi','Data diambil dari kohort yang sudah lama selesai'],'Case-control mulai dari kasus vs kontrol lalu menelusuri riwayat paparan secara retrospektif. Mengikuti maju dari paparan adalah kohort.','',['2.07']],
+[2,'Desain yang paling efisien untuk penelitian ini adalah...',['Case-control','Kohort prospektif','Cross-sectional','RCT','Studi ekologi'],'Case-control efisien untuk penyakit langka atau periode laten panjang; pada tabel Gordis kecocokannya untuk penyakit langka +++++ dan laten panjang +++. Kohort harus menunggu puluhan tahun.','Peneliti ingin mencari faktor risiko suatu kanker langka dengan periode laten puluhan tahun, sementara dana dan waktunya terbatas.',['2.08']],
+[2,'Pada case-control, insidensi tidak dapat dihitung sehingga ukuran asosiasinya adalah...',['Odds ratio','Risiko relatif','Prevalence ratio','Risk difference','Number needed to treat'],'Jumlah kasus dan kontrol ditentukan peneliti, sehingga insidensi tidak dapat dihitung dan yang dipakai OR. RR memerlukan insidensi.','',['2.09']],
+[2,'Masalah yang paling mungkin terjadi pada studi ini adalah...',['Recall bias','Bias seleksi kontrol','Loss to follow-up','Confounding','Randomisasi gagal'],'Kasus mengingat paparan masa lalu lebih rinci daripada kontrol, sehingga data paparan berbeda mutunya: recall bias, keterbatasan khas case-control.','Pada studi case-control kanker payudara, para penderita cenderung mengingat riwayat pemakaian kontrasepsi lebih rinci daripada kontrol yang sehat.',['2.09']],
+[2,'Pasangan desain dan contoh yang sesuai dengan bahan adalah...',['Case-control: riwayat obesitas pada penderita DM tipe 2','Case-control: survei garam dan hipertensi di Puskesmas','Kohort: riwayat obesitas pada penderita DM tipe 2','Cross-sectional: uji klinis efektivitas vaksin','RCT: perokok diikuti 10 tahun untuk kanker paru'],'Penderita DM tipe 2 vs bukan penderita yang ditelusuri riwayat obesitasnya adalah case-control. Survei garam adalah cross-sectional, uji vaksin adalah RCT, dan perokok 10 tahun adalah kohort.','',['2.10']],
+[2,'Populasi awal pada studi kohort terdiri atas...',['Orang yang bebas outcome','Orang yang sudah sakit','Pasangan kasus dan kontrol','Sampel dari kasus saja','Campuran sakit dan sehat'],'Kohort dimulai dari populasi bebas outcome yang dibagi menurut paparan, agar kasus baru (insidensi) dapat dihitung.','',['2.11']],
+[2,'Desain studi tersebut adalah...',['Kohort prospektif','Case-control','Cross-sectional','RCT','Nested case-control'],'Subjek bebas penyakit dikelompokkan menurut paparan lalu diikuti maju untuk kejadian baru: kohort prospektif. Tidak ada intervensi, jadi bukan RCT.','Sebanyak 1.000 pekerja tambang tanpa penyakit paru dibagi menurut paparan debu silika (tinggi vs rendah), lalu kejadian silikosis dicatat selama 15 tahun.',['2.11']],
+[2,'Kelebihan utama studi kohort dibanding case-control adalah...',['Urutan waktu jelas dan insidensi dapat dihitung','Cepat, murah, dan cocok untuk prevalensi','Efisien untuk penyakit langka dan laten panjang','Paling baik mengendalikan confounding','Tidak memerlukan pengamatan lanjutan'],'Kohort mengikuti paparan menuju outcome, jadi temporalitas jelas dan insidensi terhitung. Efisien untuk penyakit langka adalah kelebihan case-control; pengendalian confounding terbaik milik RCT.','',['2.12']],
+[2,'Masalah utama yang dialami studi ini adalah...',['Loss to follow-up','Recall bias','Bias seleksi kontrol','Urutan waktu tidak pasti','Kesalahan alokasi acak'],'Kehilangan subjek selama pengamatan (loss to follow-up) adalah keterbatasan khas kohort yang lama dan mahal.','Studi kohort 20 tahun tentang pola makan dan penyakit jantung kehilangan 35% subjek karena pindah domisili.',['2.12']],
+[2,'Nama lain studi kohort adalah...',['Incidence study','Prevalence study','Potong lintang','Case series','Ecological study'],'Kohort disebut juga prospective study, follow-up study, atau incidence study. Prevalence study dan potong lintang adalah nama lain cross-sectional.','',['2.13']],
+[2,'Yang termasuk varian studi kohort menurut bahan adalah...',['Nested case-control study','Unmatched case-control','Survei prevalensi','Studi ekologi','Laporan serial kasus'],'Varian kohort: prospektif pembanding internal, prospektif pembanding eksternal, retrospektif, case-cohort, dan nested case-control.','',['2.14']],
+[2,'Pada desain kohort (Gordis), hubungan arah penelusuran dengan arah waktu adalah...',['Searah: dari paparan maju menuju penyakit','Berlawanan: dari penyakit mundur ke paparan','Tidak berarah: keduanya diukur bersamaan','Searah: dari penyakit maju menuju paparan','Berlawanan: dari paparan mundur ke penyakit'],'Pada bagan Gordis, panah waktu dan panah arah penelusuran sama-sama ke kanan: orang tanpa penyakit, lalu terpapar/tidak, lalu sakit/tidak. Penelusuran mundur adalah ciri case-control.','',['2.15']],
+[2,'Desain studi tersebut adalah...',['Nested case-control','Kohort retrospektif','Cross-sectional','RCT','Kohort prospektif pembanding eksternal'],'Kasus dan kontrol diambil dari dalam satu kohort yang diikuti bertahun-tahun; kontrol adalah sampel dari yang tidak sakit. Itulah case-control bersarang (nested).','Dari kohort 50.000 perawat yang diikuti 12 tahun, 200 yang menderita kanker ovarium dijadikan kasus, lalu 800 perawat yang tetap sehat dipilih acak dari kohort sebagai kontrol.',['2.16']],
+[2,'RCT berbeda dari studi kohort terutama karena...',['Peneliti memberi intervensi secara acak','Subjek diikuti maju sampai outcome terjadi','Ada kelompok pembanding yang setara','Outcome diukur sebagai insidensi kumulatif','Ukuran asosiasinya memakai risiko relatif'],'Mengikuti maju, menghitung insidensi, dan memakai RR juga dilakukan kohort. Pembedanya: pada RCT peneliti memberi intervensi pada subjek yang dialokasikan acak.','',['2.17']],
+[2,'Alasan RCT disebut standar emas adalah...',['Randomisasi menyeimbangkan confounder antarkelompok','Penyakit langka dapat diteliti dengan efisien','Biaya dan waktu penelitiannya paling rendah','Hasilnya paling mudah digeneralisasi ke populasi umum','Insidensi dapat dihitung tanpa follow-up'],'Randomisasi paling baik mengendalikan confounding. RCT justru mahal dan generalisasinya terbatas.','',['2.18']],
+[2,'Cara paling kuat untuk mencegah ketidaksetaraan seperti ini adalah...',['Mengalokasikan subjek secara acak','Menambah jumlah subjek penelitian','Menanyakan riwayat suplemen lebih rinci','Memperpanjang masa follow-up','Memakai odds ratio sebagai ukuran'],'Perbedaan usia dan olahraga adalah confounder. Alokasi acak menyeimbangkan confounder antarkelompok; menambah sampel tidak menghilangkan ketidaksetaraan.','Dalam studi observasional, kelompok yang memilih sendiri minum suplemen ternyata lebih muda dan lebih rajin berolahraga daripada kelompok yang tidak minum.',['2.18']],
+[2,'Ukuran asosiasi yang khas pada RCT selain RR adalah...',['RD dan NNT','OR dan PR','PR dan AR%','OR dan PAR','Prevalensi dan OR'],'Bahan mencantumkan RR, RD, dan NNT untuk RCT, di samping keterbatasannya (mahal, isu etik, generalisasi terbatas). OR khas case-control, PR khas cross-sectional.','',['2.19']],
+[2,'Pasangan desain dan ukuran asosiasi yang tepat adalah...',['Cross-sectional: prevalence ratio','Case-control: risiko relatif','Kohort: prevalence ratio','Cross-sectional: number needed to treat','RCT: prevalence ratio'],'Pemetaan bahan: cross-sectional PR (atau OR), case-control OR, kohort RR, RCT RR/RD/NNT.','',['2.20']],
+[2,'Ukuran asosiasi yang paling tepat adalah...',['Risiko relatif (RR)','Odds ratio (OR)','Prevalence ratio (PR)','Number needed to treat','Odds paparan kasus'],'Desain kohort memungkinkan insidensi dihitung, sehingga ukurannya RR. OR dipakai bila insidensi tidak dapat dihitung.','Kelompok perokok dan bukan perokok diikuti 10 tahun sampai muncul kanker paru.',['2.20']],
+[2,'Menurut tabel perbandingan desain, hal yang paling perlu diwaspadai pada kohort adalah...',['Biaya, waktu, dan loss to follow-up','Recall bias dan bias seleksi kontrol','Urutan waktu paparan yang tak pasti','Isu etik dan generalisasi hasil','Penyebut tabel yang keliru'],'Kohort: biaya, waktu, loss to follow-up. Recall bias untuk case-control, urutan waktu untuk cross-sectional, etik dan generalisasi untuk RCT.','',['2.21']],
+[2,'Hubungan kontrol atas paparan dengan kekuatan bukti kausal menurut bahan adalah...',['Makin kuat kontrol, makin kuat bukti, makin mahal','Makin kuat kontrol, makin lemah bukti, makin murah','Makin kuat kontrol, makin kuat bukti, makin murah','Makin lemah kontrol, makin kuat bukti, makin mahal','Kontrol paparan tidak memengaruhi kekuatan bukti'],'Makin kuat kontrol atas paparan (puncaknya RCT), makin kuat bukti kausal, tetapi makin mahal.','',['2.22']],
+[2,'Menurut tabel Gordis, desain observasional yang paling cocok untuk meneliti paparan (penyebab) yang langka adalah...',['Kohort','Case-control','Cross-sectional','Studi ekologi','Laporan kasus'],'Untuk penyebab langka kohort bernilai +++++ dan case-control tidak cocok. Sebaliknya, untuk penyakit langka case-control +++++ dan kohort tidak cocok.','',['2.23']],
+[2,'Menurut tabel Gordis, desain yang paling cocok untuk kebutuhan ini adalah...',['Case-control','Kohort','Cross-sectional','Studi ekologi','Kohort retrospektif'],'Untuk meneliti banyak paparan dan determinan, case-control bernilai ++++ (kohort +++). Kohort unggul bila yang diuji banyak efek dari satu penyebab.','Peneliti ingin menilai sekaligus banyak paparan (merokok, alkohol, pola makan, pekerjaan) yang mungkin berhubungan dengan satu penyakit.',['2.24']],
+[2,'Menurut tabel Gordis, desain yang paling cocok untuk mengukur insidensi secara langsung dan hubungan waktu adalah...',['Kohort','Case-control','Cross-sectional','Studi ekologi','Survei prevalensi'],'Kohort bernilai +++++ untuk keduanya. Case-control hanya + bila prospektif atau berbasis populasi; cross-sectional tidak cocok. Untuk periode laten panjang, justru case-control yang cocok.','',['2.25']],
+[2,'Pernyataan yang sesuai dengan tabel Gordis tentang probabilitas bias adalah...',['Bias seleksi tinggi pada case-control, rendah pada kohort','Bias seleksi rendah pada case-control, tinggi pada kohort','Recall bias rendah pada cross-sectional dan case-control','Loss to follow-up tinggi pada case-control','Loss to follow-up rendah pada kohort'],'Tabel 3.4: bias seleksi CS sedang, CC tinggi, kohort rendah; recall bias CS dan CC tinggi, kohort rendah; loss to follow-up kohort tinggi, CC rendah.','',['2.26']],
+[2,'Menurut tabel Gordis, desain observasional dengan probabilitas confounding tinggi tetapi waktu dan biaya rendah adalah...',['Studi ekologi','Kohort','Case-control','Cross-sectional','Kohort retrospektif'],'Ekologi: confounding tinggi, waktu dan biaya rendah. Cross-sectional dan case-control sedang untuk semuanya; kohort waktu dan biaya tinggi.','',['2.27']],
+
+// ===== Bab 3 Ukuran Asosiasi =====
+[3,'Pada tabel 2x2 standar (baris = paparan, kolom = outcome), sel b berisi...',['Terpapar dan tidak sakit','Terpapar dan sakit','Tidak terpapar dan sakit','Tidak terpapar dan tidak sakit','Total kelompok terpapar'],'a = terpapar dan sakit, b = terpapar dan sehat, c = tidak terpapar dan sakit, d = tidak terpapar dan sehat.','',['3.01']],
+[3,'Kesalahan yang terjadi adalah...',['Baris-kolom tertukar sehingga penyebut keliru','Seharusnya memakai OR, bukan menghitung insidensi','Sel a seharusnya berisi kelompok sehat','Total n seharusnya hanya a+b','Insidensi harus dihitung dari sel d'],'Rumus a/(a+b) hanya benar bila baris = paparan dan kolom = outcome. Menukar baris dan kolom atau memakai penyebut keliru adalah salah umum yang disebut bahan.','Seorang mahasiswa menyusun tabel dengan kolom = status paparan dan baris = status outcome, lalu tetap menghitung insidensi terpapar sebagai a/(a+b).',['3.01','3.03']],
+[3,'Insidensi pada kelompok tidak terpapar dihitung sebagai...',['c/(c+d)','a/(a+b)','c/(a+c)','d/(c+d)','a/(a+c)'],'Kelompok tidak terpapar ada di baris kedua (c+d), dan yang sakit adalah c. a/(a+b) adalah insidensi terpapar.','',['3.02']],
+[3,'Rumus risiko relatif (RR) adalah...',['Insidensi terpapar dibagi insidensi tidak terpapar','Odds paparan kasus dibagi odds paparan kontrol','Insidensi terpapar dikurangi insidensi tidak terpapar','Insidensi populasi dikurangi insidensi tidak terpapar','Proporsi kasus dibagi proporsi seluruh populasi'],'RR = [a/(a+b)] / [c/(c+d)]. Selisih insidensi adalah AR; rasio odds adalah OR.','',['3.04']],
+[3,'Nilai RR adalah...',['5,0','4,0','2,5','8,0','0,2'],'Insidensi terpapar 20/200 = 10%; tidak terpapar 5/250 = 2%. RR = 10% / 2% = 5,0. Nilai 0,2 muncul bila pembilang dan penyebut terbalik.','Kohort pekerja: 20 dari 200 pekerja yang terpapar benzena dan 5 dari 250 pekerja yang tidak terpapar mengalami leukemia.',['3.04']],
+[3,'RR = 1 berarti...',['Tidak ada asosiasi','Faktor protektif','Faktor risiko','Hubungan kausal','Asosiasi bermakna'],'RR = 1: insidensi kedua kelompok sama, jadi tidak ada asosiasi. RR < 1 protektif, RR > 1 faktor risiko.','',['3.05']],
+[3,'Bila paparan = rutin minum tablet besi, tafsiran RR yang tepat adalah...',['Protektif, RR sekitar 0,33','Faktor risiko, RR 3,0','Tidak ada asosiasi, RR 1,0','Faktor risiko, RR 0,33','Protektif, RR 3,0'],'RR = 5% / 15% = 0,33. RR < 1 berarti protektif. RR 3,0 muncul bila kelompok terpapar dan tidak terpapar tertukar.','Kohort ibu hamil: insidensi anemia 5% pada ibu yang rutin minum tablet besi dan 15% pada ibu yang tidak.',['3.05']],
+[3,'RR dapat dihitung langsung pada desain...',['Kohort dan eksperimental','Case-control dan ekologi','Cross-sectional dan ekologi','Case-control dan cross-sectional','Laporan kasus dan survei'],'RR memerlukan insidensi tiap kelompok, yang tersedia pada kohort dan eksperimental. Contoh membaca: RR 6 = risiko terpapar 6 kali lipat.','',['3.06']],
+[3,'Odds ratio (OR) didefinisikan sebagai...',['Odds paparan pada kasus dibagi odds pada kontrol','Insidensi terpapar dibagi insidensi tidak terpapar','Proporsi kasus dibagi proporsi kontrol','Odds paparan pada kontrol dibagi odds pada kasus','Prevalensi terpapar dibagi prevalensi tidak terpapar'],'OR = (a x d)/(b x c) = odds paparan pada kasus / odds paparan pada kontrol. Membalik pembilang dan penyebut memberi kebalikan nilainya.','',['3.07']],
+[3,'Nilai OR adalah...',['4,0','2,5','0,25','1,6','5,0'],'a = 50, c = 50 (kasus); b = 20, d = 80 (kontrol). OR = (50 x 80)/(20 x 50) = 4.000/1.000 = 4,0. Nilai 2,5 hanya rasio proporsi 50%/20%.','Case-control kanker hati: riwayat hepatitis B ditemukan pada 50 dari 100 kasus dan 20 dari 100 kontrol.',['3.07']],
+[3,'OR < 1 pada studi case-control berarti...',['Paparan lebih jarang pada kasus (protektif)','Paparan lebih sering pada kasus (risiko)','Odds paparan pada kasus dan kontrol sama','Insidensi pada terpapar lebih tinggi','Jumlah kasus lebih banyak daripada jumlah kontrol'],'OR < 1: paparan lebih jarang pada kasus, sifatnya protektif. OR = 1 odds sama; OR > 1 risiko.','',['3.08']],
+[3,'Selain pada case-control, OR juga dipakai pada...',['Cross-sectional dan regresi logistik','Laporan kasus dan serial kasus klinis','Studi ekologi dan surveilans','Tabel distribusi frekuensi','Perhitungan NNT pada RCT'],'Bahan: OR dipakai pada case-control (insidensi tak dapat dihitung), juga cross-sectional dan regresi logistik.','',['3.09']],
+[3,'OR mendekati nilai RR apabila...',['Penyakitnya jarang','Penyakitnya umum','Sampelnya kecil','IK95%-nya lebar','Desainnya RCT'],'Pada penyakit jarang OR mendekati RR; pada penyakit umum OR menjauh dan melebih-lebihkan RR.','',['3.10']],
+[3,'Tanggapan yang paling tepat terhadap tulisan wartawan itu adalah...',['OR melebih-lebihkan RR karena penyakitnya umum','OR setara RR karena desainnya case-control','OR meremehkan RR karena penyakitnya umum','OR mendekati RR karena penyakitnya umum','OR tidak dapat ditafsirkan pada penyakit umum'],'Pada penyakit umum OR menjauh dari RR ke arah yang lebih besar (melebih-lebihkan), sehingga "risiko 4,5 kali lipat" berlebihan. OR tetap dapat ditafsirkan sebagai rasio odds.','Case-control tentang suatu infeksi yang sangat umum menghasilkan OR 4,5. Seorang wartawan menulis bahwa risiko pada kelompok terpapar 4,5 kali lipat.',['3.10']],
+[3,'Nilai RR adalah...',['3,0','3,9','2,0','0,33','2,1'],'Insidensi terpapar 30/100 = 0,30; tidak terpapar 10/100 = 0,10. RR = 0,30 / 0,10 = 3,0. Nilai 3,9 adalah OR dari tabel yang sama.','Kohort: 30 dari 100 orang terpapar dan 10 dari 100 orang tidak terpapar menjadi sakit.',['3.11']],
+[3,'Dengan data a = 30, b = 70, c = 10, d = 90, nilai OR-nya adalah...',['3,9','3,0','2,7','4,3','0,26'],'OR = (30 x 90)/(70 x 10) = 2.700/700 = 3,9. RR dan PR dari tabel ini 3,0; OR lebih besar karena penyakitnya umum (30%).','',['3.11']],
+[3,'Pada case-control tidak berpasangan (baris = faktor risiko ya/tidak, kolom = kasus/kontrol), odds faktor risiko pada kasus adalah...',['a/c','a/b','b/d','c/d','a/(a+b)'],'Kolom kasus berisi a (FR ya) dan c (FR tidak), jadi odds FR pada kasus = a/c; pada kontrol b/d. OR = (a/c)/(b/d) = ad/bc.','',['3.12']],
+[3,'Pada case-control berpasangan (baris = paparan kasus, kolom = paparan kontrol), OR dihitung sebagai...',['b/c','ad/bc','a/d','c/b','(a+b)/(c+d)'],'Pada desain matched, satuan analisisnya pasangan; bahan merumuskan OR = b/c (b = kasus terpapar dengan kontrol tidak terpapar, c = sebaliknya). ad/bc adalah rumus unmatched.','',['3.13']],
+[3,'Rumus attributable risk (AR) adalah...',['Insidensi terpapar dikurangi insidensi tidak terpapar','Insidensi terpapar dibagi insidensi tidak terpapar','Insidensi populasi dikurangi insidensi tidak terpapar','Selisih insidensi dibagi insidensi terpapar','Insidensi tidak terpapar dikurangi insidensi populasi'],'AR = Ie - Iu (contoh 2,4% - 0,4% = 2,0%). Rasio adalah RR; insidensi populasi dikurangi Iu adalah PAR; selisih dibagi Ie adalah AR%.','',['3.14']],
+[3,'Nilai AR dan maknanya adalah...',['6%; kelebihan 6 kasus per 100 perokok','4%; kelebihan 4 kasus per 100 perokok','75%; kelebihan 75 kasus per 100 perokok','10%; kelebihan 10 kasus per 100 perokok','8%; kelebihan 8 kasus per 100 perokok'],'AR = 8% - 2% = 6%, artinya kelebihan 6 kasus per 100 perokok. Nilai 4 adalah RR (8/2), sedangkan 75% adalah AR%.','Insidensi PPOK dalam 10 tahun 8% pada perokok dan 2% pada bukan perokok.',['3.14']],
+[3,'Nilai AR% adalah...',['60%','40%','2,5%','6%','150%'],'AR = 10% - 4% = 6%; AR% = 6 / 10 x 100% = 60%. Nilai 6% adalah AR, dan 2,5 adalah RR.','Insidensi penyakit 10% pada kelompok terpapar dan 4% pada kelompok tidak terpapar.',['3.15']],
+[3,'AR% 83,3% pada contoh perokok berarti...',['Sekitar 83% kasus pada perokok terkait merokok','Sekitar 83% kasus di populasi akibat merokok','Risiko perokok 83 kali lipat bukan perokok','Sekitar 83% perokok akan menderita kanker paru','Sekitar 83% bukan perokok terlindung dari kanker'],'AR% = AR / insidensi terpapar: proporsi kasus pada kelompok terpapar yang dapat dikaitkan dengan paparan. Dampak pada seluruh populasi dinilai dengan PAR.','',['3.15']],
+[3,'Rumus population attributable risk (PAR) adalah...',['Insidensi populasi dikurangi insidensi tidak terpapar','Insidensi terpapar dikurangi insidensi tidak terpapar','Insidensi populasi dibagi insidensi tidak terpapar','Insidensi tidak terpapar dikurangi insidensi populasi','Insidensi terpapar dibagi insidensi populasi'],'PAR = insidensi populasi - insidensi tidak terpapar (contoh 1,4% - 0,4% = 1,0%), menggambarkan dampak pada seluruh populasi. Ie - Iu adalah AR.','',['3.16']],
+[3,'Ukuran yang menjawab pertanyaan kepala dinas adalah...',['Attributable risk (AR)','Risiko relatif (RR)','Odds ratio (OR)','Prevalence ratio (PR)','Nilai p'],'AR menjawab berapa banyak kasus dapat dicegah bila paparan dihilangkan; RR menjawab seberapa kuat hubungannya.','Kepala dinas bertanya: "Berapa banyak kasus yang bisa dicegah bila paparan dihilangkan dari kelompok terpapar?"',['3.17']],
+[3,'IK95% yang mencakup angka 1 berarti hasilnya...',['Tidak bermakna secara statistik','Bermakna sebagai faktor risiko','Bermakna sebagai faktor protektif','Sangat presisi','Penting secara klinis'],'Bila IK95% RR/OR mencakup 1, kemungkinan tidak ada asosiasi belum dapat disingkirkan, jadi tidak bermakna secara statistik.','',['3.18']],
+[3,'Tafsiran yang paling tepat untuk hasil ini adalah...',['Tidak bermakna karena IK mencakup 1','Risiko 1,8 kali lipat dan bermakna','Protektif karena batas bawah di bawah 1','Bermakna karena RR lebih dari 1','Risiko 3,6 kali lipat pada batas atas'],'IK 0,9-3,6 melintasi 1, sehingga belum bermakna walaupun estimasi titiknya di atas 1.','Studi kohort melaporkan RR 1,8 (IK95% 0,9-3,6) untuk hubungan paparan pestisida dan gangguan saraf.',['3.18']],
+[3,'IK95% yang lebar menunjukkan...',['Kurang presisi (sampel kecil)','Presisi baik (sampel besar)','Efek besar, penting klinis','Hubungan kausal yang kuat','Nilai p sangat kecil'],'IK lebar = kurang presisi, biasanya karena sampel kecil; IK sempit = presisi baik.','',['3.19']],
+[3,'Tafsiran yang paling tepat adalah...',['Bermakna statistik, efek kecil secara klinis','Penting klinis karena nilai p sangat kecil','Tidak bermakna karena efeknya kecil','Tidak bermakna karena sampelnya terlalu besar','Bermakna klinis karena sampelnya besar'],'p < 0,05 tidak sama dengan penting secara klinis; besar efek (0,5 mmHg) juga harus dinilai. Sampel besar membuat efek kecil mudah bermakna statistik.','Studi dengan 50.000 subjek menemukan obat X menurunkan tekanan darah rata-rata 0,5 mmHg dengan p = 0,001.',['3.20']],
+[3,'Tafsiran yang paling tepat untuk hasil ini adalah...',['Protektif dan bermakna','Faktor risiko dan bermakna','Protektif tetapi tidak bermakna','Tidak ada asosiasi','Faktor risiko tetapi tidak bermakna'],'RR < 1 berarti protektif, dan IK 0,4-0,9 seluruhnya di bawah 1 sehingga bermakna.','Vaksinasi: RR 0,6 (IK95% 0,4-0,9) terhadap kejadian infeksi.',['3.21']],
+
+// ===== Bab 4 Latihan Kasus =====
+[4,'Insidensi kanker paru pada kelompok perokok adalah...',['2,4%','0,4%','4,8%','1,2%','24%'],'Insidensi perokok = 48/2.000 = 0,024 = 2,4%. Insidensi bukan perokok 8/2.000 = 0,4%.','Kohort prospektif 10 tahun: 4.000 pria bebas kanker paru di awal studi; 48 dari 2.000 perokok dan 8 dari 2.000 bukan perokok menderita kanker paru.',['4.01']],
+[4,'Ukuran asosiasi yang tepat dan nilainya adalah...',['RR = 6,0','OR = 6,1','RR = 2,0','RR = 0,17','PR = 4,0'],'Kohort, jadi RR = 2,4% / 0,4% = 6,0. OR dari tabel ini sekitar 6,1 (mendekati RR karena penyakitnya jarang) tetapi bukan ukuran yang tepat untuk kohort.','Kohort prospektif 10 tahun: 48 dari 2.000 perokok dan 8 dari 2.000 bukan perokok menderita kanker paru.',['4.01']],
+[4,'Selain IK95% 2,8-12,7 yang bermakna, hal yang tetap perlu diperiksa pada studi ini adalah...',['Confounding (usia, paparan kerja) dan loss to follow-up','Recall bias tentang riwayat merokok pada kasus','Urutan waktu merokok dan kanker yang tidak pasti','Bias seleksi kontrol dari pasien rumah sakit','Penyebut prevalensi yang memakai total kolom'],'Pada kohort urutan waktu jelas, tetapi catatan kritis bahan: cek confounding (usia, paparan kerja) dan loss to follow-up. AR 2,0% dan AR% 83,3%.','Kohort perokok vs bukan perokok: RR 6,0 (IK95% 2,8-12,7; p < 0,001).',['4.02']],
+[4,'Nilai OR obesitas terhadap DM tipe 2 adalah...',['3,5','2,0','1,5','0,29','2,8'],'Odds obesitas pada kasus 90/60 = 1,5; pada kontrol 45/105 = 0,43. OR = (90 x 105)/(45 x 60) = 9.450/2.700 = 3,5. Nilai 2,0 hanya rasio proporsi 60%/30%.','Case-control: 150 pasien DM tipe 2 dan 150 kontrol tanpa DM. Obesitas ditemukan pada 90 kasus dan 45 kontrol.',['4.03']],
+[4,'RR tidak dipakai pada studi ini karena...',['Insidensi tidak dapat dihitung pada case-control','Jumlah kasus dan kontrol sama besar','Penyakit DM tipe 2 tergolong sangat jarang terjadi','Subjek dicocokkan usia dan jenis kelamin','IK95% hasilnya tidak mencakup angka 1'],'Pada case-control jumlah kasus dan kontrol ditetapkan peneliti, sehingga insidensi tidak dapat dihitung dan ukurannya OR.','Case-control obesitas dan DM tipe 2: 150 kasus dan 150 kontrol yang dicocokkan usia dan jenis kelamin; obesitas ditelusuri dari rekam medis.',['4.03']],
+[4,'Catatan kritis yang tepat untuk studi ini adalah...',['Recall bias dan urutan waktu tak pasti','Loss to follow-up selama pengamatan','Mahal karena diikuti bertahun-tahun','Isu etik pemberian intervensi','Generalisasi terbatas karena acak'],'Bahan: rawan recall bias, urutan waktu tidak pasti, dan matching menuntut analisis berpasangan. Loss to follow-up dan biaya tinggi adalah masalah kohort.','Case-control obesitas-DM tipe 2 dengan matching usia dan jenis kelamin: OR 3,5 (IK95% 2,2-5,7).',['4.04']],
+[4,'Nilai prevalence ratio (PR) adalah...',['2,33','3,30','0,43','2,00','1,50'],'Prevalensi tinggi garam 84/200 = 42%; rendah garam 36/200 = 18%. PR = 0,42 / 0,18 = 2,33. Nilai 3,30 adalah OR dari tabel yang sama.','Survei 400 orang dewasa: hipertensi pada 84 dari 200 responden tinggi garam dan 36 dari 200 responden rendah garam; garam dan tekanan darah diukur pada waktu yang sama.',['4.05']],
+[4,'Ukuran asosiasi yang sesuai dengan desain studi ini adalah...',['Prevalence ratio','Risiko relatif','Attributable risk','Number needed to treat','Insidensi kumulatif'],'Paparan dan outcome diukur bersamaan (cross-sectional), sehingga yang dihitung prevalensi dan ukurannya PR.','Survei komunitas acak di wilayah Puskesmas: konsumsi garam diukur dengan food recall dan tekanan darah diukur pada waktu yang sama.',['4.05']],
+[4,'Apakah dapat disimpulkan garam pasti menyebabkan hipertensi?',['Belum, urutan waktunya tidak pasti','Ya, karena IK95% tidak mencakup angka 1','Ya, karena PR lebih dari 2','Belum, sampel kurang dari 1.000','Belum, seharusnya memakai OR'],'Pada cross-sectional paparan dan outcome diukur bersamaan, jadi garam belum tentu mendahului hipertensi. Kemaknaan statistik tidak membuktikan sebab.','Survei cross-sectional: PR hipertensi pada garam tinggi 2,33 (IK95% 1,7-3,3); hipertensi 2,3 kali lebih prevalen pada konsumsi garam tinggi.',['4.06']],
+[4,'Nilai RR dan AR yang benar adalah...',['RR 3,0 dan AR 4,0%','RR 3,0 dan AR 66,7%','RR 4,0 dan AR 3,0%','RR 3,1 dan AR 2,0%','RR 6,0 dan AR 4,0%'],'Insidensi jentik tinggi 18/300 = 6%; jentik rendah 6/300 = 2%. RR = 6/2 = 3,0; AR = 6% - 2% = 4,0%. Nilai 66,7% adalah AR%.','Siswa sekolah dengan indeks jentik tinggi (n = 300) dan rendah (n = 300) diikuti satu semester; DBD terjadi pada 18 dan 6 siswa.',['4.07']],
+[4,'Nilai AR% dan implikasi programnya adalah...',['AR% 66,7%; prioritaskan 3M Plus di sekolah','AR% 33,3%; prioritaskan 3M Plus di sekolah','AR% 66,7%; cukup pengobatan kasus DBD','AR% 4,0%; paparan jentik tidak relevan','AR% 75,0%; prioritaskan fogging rumah'],'AR% = 4 / 6 x 100% = 66,7%: sekitar 2/3 kasus pada kelompok jentik tinggi terkait paparan, sehingga 3M Plus di sekolah diprioritaskan.','Kohort siswa: insidensi DBD 6% pada sekolah jentik tinggi dan 2% pada sekolah jentik rendah (RR 3,0; IK95% 1,2-7,5).',['4.07']],
+
+// ===== Bab 5 Penyajian Hasil =====
+[5,'Isi kolom tabel hasil studi analitik pada contoh bahan adalah...',['Variabel, OR, IK95%, dan nilai p','Variabel, jumlah kasus, dan persentase','Variabel, rerata, dan simpang baku','Variabel, insidensi, dan prevalensi','Variabel, frekuensi, dan grafik batang'],'Contoh tabel: variabel, OR, IK95%, p (misalnya obesitas 3,5; 2,2-5,7; <0,001). Frekuensi dan persentase saja adalah sajian deskriptif.','',['5.01']],
+[5,'Menurut bahan, narasi hasil yang baik harus menyebut...',['Arah, besar efek, dan kemaknaan','Angka tabel apa adanya tanpa tafsiran','Nilai p saja tanpa besar efek','Jumlah subjek tanpa ukuran asosiasi','Kesimpulan kausal tanpa IK95%'],'Narasi menyebut arah, besar efek, dan kemaknaan; jangan sekadar menyalin angka tabel seperti kalimat mahasiswa tersebut.','Seorang mahasiswa menulis bagian hasil: "Obesitas OR 3,5, IK95% 2,2-5,7, p < 0,001." tanpa kalimat tafsiran apa pun.',['5.02']],
+[5,'Yang termasuk prinsip pelaporan STROBE adalah...',['Sajikan hasil mentah dan hasil adjusted','Sajikan hanya hasil yang bermakna','Sebut desain studi hanya di diskusi','Hilangkan Tabel 1 karakteristik subjek penelitian','Laporkan adjusted tanpa hasil mentah'],'STROBE: sebut desain sejak judul/abstrak, laporkan jumlah subjek tiap tahap (diagram alir), sajikan hasil mentah dan adjusted confounding, cantumkan Tabel 1.','',['5.03']],
+[5,'Data insidensi kanker paru 10 tahun (perokok 2,4% vs bukan perokok 0,4%) paling sederhana disajikan sebagai...',['Grafik batang','Kurva Kaplan-Meier','Forest plot','Diagram alir STROBE','Tabel 1 karakteristik'],'Bahan menyajikan perbandingan insidensi dua kelompok ini sebagai grafik batang. Forest plot untuk ukuran asosiasi dengan IK; Kaplan-Meier untuk waktu hingga kejadian.','',['5.04']],
+[5,'Tafsiran yang tepat untuk variabel X adalah...',['Asosiasi X tidak bermakna','X faktor risiko yang bermakna','X faktor protektif yang bermakna','Estimasi X sangat presisi','X menyebabkan outcome'],'Pada forest plot titik = OR dan garis = IK95%; garis IK yang memotong garis vertikal OR = 1 berarti tidak bermakna.','Pada sebuah forest plot (skala logaritmik), garis IK95% variabel X membentang dari 0,7 sampai 2,5 dan memotong garis vertikal di angka 1.',['5.05']],
+[5,'Kurva Kaplan-Meier dari dua kelompok kohort dibandingkan dengan...',['Log-rank test','Odds ratio','Regresi logistik','Forest plot','Prevalence ratio'],'Kaplan-Meier untuk data waktu hingga kejadian; sumbu Y proporsi bertahan, sumbu X waktu; kurva dibandingkan dengan log-rank test dan disertai number at risk.','',['5.06']],
+[5,'Tafsiran yang tepat dari kurva tersebut adalah...',['Probabilitas bertahan lebih rendah pada terpapar','Probabilitas bertahan lebih tinggi pada terpapar','Kejadian lebih sering pada kelompok tidak terpapar','Kedua kelompok memiliki kesintasan yang sama','Sumbu Y menunjukkan jumlah kejadian kumulatif'],'Sumbu Y Kaplan-Meier adalah proporsi bertahan; kurva terpapar yang turun lebih curam (0,6 vs 0,9) berarti lebih banyak kejadian pada terpapar.','Kurva Kaplan-Meier sebuah kohort: pada bulan ke-24 proporsi bertahan kelompok terpapar sekitar 0,6, sedangkan kelompok tidak terpapar sekitar 0,9.',['5.07','5.06']],
+
+// ===== Bab 6 Bias dan Kausalitas =====
+[6,'Pada contoh bahan, minum kopi tampak berhubungan dengan kanker paru karena...',['Merokok berhubungan dengan kopi dan kanker paru','Kopi langsung merusak jaringan paru','Peminum kopi lebih sering diperiksa dokter','Penderita kanker paru lupa kebiasaan minum kopi','Kanker paru membuat orang lebih sering minum kopi'],'Merokok adalah confounder: berhubungan dengan minum kopi sekaligus dengan kanker paru, sehingga kopi hanya tampak berhubungan.','',['6.01']],
+[6,'Penjelasan paling tepat untuk temuan ini adalah...',['Confounding oleh merokok','Recall bias','Bias seleksi','Loss to follow-up','Hubungan kausal langsung'],'Pembawa korek api lebih banyak perokok, dan merokok berhubungan dengan kanker paru. Pola ini sama dengan contoh kopi-merokok di bahan.','Sebuah studi menemukan orang yang sering membawa korek api lebih banyak menderita kanker paru.',['6.01']],
+[6,'Jenis bias yang paling mungkin terjadi adalah...',['Bias seleksi','Recall bias','Confounding','Loss to follow-up','Bias informasi'],'Kasus dan kontrol berasal dari sumber yang sangat berbeda sehingga kelompok tidak setara: bias seleksi. Recall bias adalah bentuk bias informasi.','Pada studi case-control penyakit jantung, kasus diambil dari RS rujukan, sedangkan kontrol direkrut dari anggota klub kebugaran.',['6.02']],
+[6,'Yang dimaksud bias informasi (recall) menurut bahan adalah...',['Data paparan keliru atau tidak lengkap','Kelompok yang dipilih tidak setara','Subjek hilang selama follow-up','Paparan tidak mendahului outcome','Faktor ketiga mengacaukan hubungan paparan'],'Bias informasi/recall: data paparan keliru atau tidak lengkap. Kelompok tidak setara adalah bias seleksi; faktor ketiga adalah confounding.','',['6.03']],
+[6,'Berikut termasuk kriteria Bradford Hill, KECUALI...',['Randomisasi','Konsistensi','Plausibilitas','Koherensi','Analogi'],'Sembilan kriteria: kekuatan, konsistensi, spesifisitas, temporalitas, dosis-respons, plausibilitas, koherensi, eksperimen, analogi. Randomisasi adalah ciri RCT.','',['6.04']],
+[6,'Kriteria Bradford Hill yang paling sesuai dengan temuan ini adalah...',['Dosis-respons','Konsistensi','Spesifisitas','Analogi','Koherensi'],'Makin besar paparan makin besar efek adalah dosis-respons. Konsistensi berarti hasil serupa di berbagai studi.','Makin banyak batang rokok yang diisap per hari, makin tinggi insidensi kanker paru.',['6.04']],
+[6,'Kriteria Bradford Hill yang wajib dipenuhi adalah...',['Temporalitas','Kekuatan','Konsistensi','Spesifisitas','Plausibilitas'],'Bahan menandai temporalitas (paparan mendahului outcome) sebagai kriteria wajib; tanpa itu hubungan sebab tidak mungkin.','',['6.05']],
+[6,'Kriteria wajib yang tidak dapat dipastikan oleh desain ini adalah...',['Temporalitas','Kekuatan','Konsistensi','Plausibilitas','Analogi'],'Cross-sectional mengukur paparan dan outcome bersamaan, jadi tidak dapat memastikan paparan mendahului outcome (temporalitas).','Studi cross-sectional menemukan PR 2,3 antara konsumsi garam tinggi dan hipertensi; peneliti ingin menyatakan garam sebagai penyebab hipertensi.',['6.05']],
+[6,'Kesimpulan yang tepat dari asosiasi bermakna pada studi observasional adalah...',['Belum tentu kausal, cek bias dulu','Kausal bila nilai p di bawah 0,05','Kausal bila RR lebih besar dari 2','Tidak berguna karena bukan RCT','Kausal bila sampel lebih dari 1.000'],'Asosiasi tidak sama dengan kausalitas: periksa bias, confounding, dan kriteria Bradford Hill sebelum menyimpulkan sebab.','',['6.06']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>

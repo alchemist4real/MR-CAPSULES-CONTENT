@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:185;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Measured? - Ukuran-Ukuran Dasar Epidemiologi 1 (Dr. dr. Agung Saprasetya Dwi Laksana, M.Sc.PH)</title>
+<meta name="claude:search" content="Halaman belajar epidemiologi berisi materi per bab dan bank soal pilihan ganda tentang ukuran-ukuran dasar epidemiologi: populasi berisiko, rasio, proporsi, rate, insidensi, prevalensi, dan case fatality. Pengguna membaca ringkasan materi lalu berlatih dalam mode Latihan atau Ujian dengan pembahasan tiap soal. Tampilan bersih bernuansa toska dengan tema terang dan gelap, mirip aplikasi kuis atau flashcard.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Measured?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Ukuran-Ukuran Dasar Epidemiologi 1 · Blok 3.4 · Dr. dr. Agung Saprasetya Dwi Laksana, M.Sc.PH · Departemen Ilmu Kesehatan Masyarakat/Ilmu Kedokteran Komunitas, Fakultas Kedokteran Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Populasi Berisiko</h2>
+<p class="def"><strong>Population at risk</strong> (populasi berisiko) adalah orang-orang yang rentan terhadap penyakit tertentu.</p>
+<p>Beberapa ukuran frekuensi penyakit didasarkan pada konsep <strong>prevalensi</strong> dan <strong>insidensi</strong>. Para ahli epidemiologi belum sepenuhnya sepakat tentang definisi istilahnya; kuliah ini memakai istilah sebagaimana didefinisikan dalam <strong>Kamus Epidemiologi Last</strong>.</p>
+<h3>Mengapa penting</h3>
+<p>Faktor penting dalam menghitung ukuran frekuensi penyakit adalah <strong>perkiraan yang tepat mengenai jumlah orang yang diteliti</strong>. Idealnya angka ini hanya mencakup orang yang <strong>berpotensi rentan</strong> terhadap penyakit yang diteliti.</p>
+<p class="klinis">Laki-laki tidak boleh diikutsertakan dalam penghitungan frekuensi kanker serviks.</p>
+<p>Gambar 2.1 (populasi berisiko pada studi karsinoma serviks) menyaring populasi bertahap:</p>
+<ol class="flow">
+<li>Total populasi<small>semua laki-laki + semua wanita</small></li>
+<li>Semua wanita<small>dibagi kelompok umur 0-24, 25-69, dan 70+ tahun</small></li>
+<li>Population at risk<small>wanita 25-69 tahun</small></li>
+</ol>
+<h3>Dasar penentuan</h3>
+<p>Population at risk dapat ditentukan berdasarkan faktor <strong>demografi, geografis, atau lingkungan</strong>.</p>
+<div class="tw"><table>
+<tr><th>Kejadian</th><th>Mengapa terbatas</th><th>Population at risk</th></tr>
+<tr><td>Kecelakaan kerja</td><td>Hanya terjadi pada pekerja</td><td>Angkatan kerja</td></tr>
+<tr><td>Brucellosis (di beberapa negara)</td><td>Hanya pada orang yang menangani hewan terinfeksi</td><td>Pekerja peternakan dan rumah potong hewan</td></tr>
+</table></div>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Rasio, Proporsi, Rate</h2>
+<p>Untuk mengetahui besarnya suatu masalah kesehatan, baik data morbiditas maupun mortalitas di suatu wilayah, diperlukan berbagai ukuran frekuensi. Yang paling banyak digunakan: <strong>rasio, proporsi, dan rate</strong>.</p>
+<h3>Rasio</h3>
+<p class="def">Rasio adalah angka perbandingan ("dibanding dengan"): perbandingan suatu peristiwa sebagai numerator (x) dengan peristiwa lain yang <strong>tidak berhubungan</strong> sebagai denominator (y).</p>
+<p>Rumus: <strong>Rasio = x/y × k</strong></p>
+<ul>
+<li><strong>x</strong> = banyaknya peristiwa/orang dengan satu atau lebih atribut tertentu.</li>
+<li><strong>y</strong> = banyaknya peristiwa/orang dengan atribut yang <strong>berbeda</strong> dari anggota x.</li>
+<li><strong>k = 1</strong>, sehingga rumus disederhanakan menjadi <strong>Rasio = x/y</strong>.</li>
+</ul>
+<p>Rasio juga dipakai untuk menyatakan besarnya kejadian, contohnya <strong>sex ratio</strong>.</p>
+<p class="klinis">Keracunan makanan di desa X: 100 orang, 25 pria dan 75 wanita. Rasio kasus laki-laki : wanita = 25/75 = 1/3, jadi <strong>1:3</strong>.</p>
+<h3>Proporsi</h3>
+<p class="def">Proporsi adalah bagian dari suatu peristiwa: membandingkan peristiwa sebagai numerator (x) dengan denominator (x+y) yang <strong>mengandung</strong> peristiwa numerator.</p>
+<p>Rumus: <strong>Proporsi = x/(x+y) × k</strong>, dengan <strong>k = 100</strong> (hasil dalam persen).</p>
+<ul>
+<li><strong>x</strong> = peristiwa/orang dalam kategori tertentu atau subkelompok dari kelompok yang lebih besar.</li>
+<li><strong>x+y</strong> = peristiwa/orang dalam semua kategori kelompok data tersebut.</li>
+</ul>
+<p>Proporsi dipakai untuk melihat <strong>komposisi</strong> suatu variabel dalam populasi, misalnya proporsi gizi buruk di antara masalah gizi lainnya.</p>
+<p class="klinis">KLB leptospirosis: 25 penderita laki-laki dan 10 perempuan. Proporsi laki-laki = 25/(25+10) × 100% = <strong>71,43%</strong>.</p>
+<h3>Rate</h3>
+<p class="def">Rate adalah besarnya peristiwa/kejadian yang terjadi pada keseluruhan populasi <strong>dalam waktu tertentu</strong>.</p>
+<p>Rate mengukur kemungkinan kejadian dalam populasi terhadap peristiwa tertentu, misalnya kasus atau kematian karena penyakit infeksi. Rumus: <strong>Rate = x/y × k</strong>.</p>
+<h3>Penggunaan ketiganya</h3>
+<div class="tw wide"><table>
+<tr><th>Indeks</th><th>Rasio</th><th>Proporsi</th><th>Rate</th></tr>
+<tr><th scope="row">Morbiditas</th><td>Risk ratio (relative risk), rate ratio, odds ratio</td><td>Attributable proportion, point prevalence</td><td>Incidence rate, attack rate, secondary attack rate, period prevalence</td></tr>
+<tr><th scope="row">Mortalitas</th><td>Death-to-case ratio, maternal mortality rate, proportionate mortality ratio, postneonatal mortality rate</td><td>Case fatality rate</td><td>Crude, cause specific, age specific, age-adjusted, neonatal, dan infant mortality rate</td></tr>
+<tr><th scope="row">Natalitas</th><td>-</td><td>-</td><td>Crude birth rate, crude fertility rate</td></tr>
+</table></div>
+<p class="awas">Tabel bahan menggolongkan maternal mortality rate dan postneonatal mortality rate sebagai rasio, serta point prevalence sebagai proporsi tetapi period prevalence sebagai rate. Ikuti penggolongan ini.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Insidensi vs Prevalensi</h2>
+<p class="def"><strong>Insidensi</strong> menggambarkan tingkat kemunculan <strong>kasus baru</strong> pada periode tertentu pada populasi tertentu. <strong>Prevalensi</strong> adalah frekuensi <strong>kasus yang ada</strong> pada populasi tertentu pada suatu waktu tertentu.</p>
+<p>Keduanya berbeda dalam mengukur kejadian, dan hubungan antara insidensi dan prevalensi bervariasi antarpenyakit.</p>
+<div class="tw"><table>
+<tr><th>Penyakit</th><th>Insidensi</th><th>Prevalensi</th><th>Alasan</th></tr>
+<tr><td>Diabetes</td><td>Rendah</td><td>Tinggi</td><td>Berlangsung seumur hidup</td></tr>
+<tr><td>Flu biasa (pilek)</td><td>Tinggi</td><td>Rendah</td><td>Lebih sering terjadi, tetapi hanya sebentar</td></tr>
+</table></div>
+<h3>Perbedaan (Tabel 2.2)</h3>
+<div class="tw wide"><table>
+<tr><th></th><th>Insidensi</th><th>Prevalensi</th></tr>
+<tr><th scope="row">Numerator</th><td>Jumlah kasus <strong>baru</strong> selama periode waktu tertentu</td><td>Jumlah kasus yang <strong>ada</strong> pada suatu titik waktu</td></tr>
+<tr><th scope="row">Denominator</th><td>Population at risk</td><td>Population at risk</td></tr>
+<tr><th scope="row">Fokus</th><td>Apakah kejadian merupakan kasus baru; waktu onset penyakit</td><td>Ada atau tidaknya penyakit; periode waktu arbitrer, lebih berupa "snapshot"</td></tr>
+<tr><th scope="row">Kegunaan</th><td>Menyatakan risiko menjadi sakit; ukuran utama penyakit akut (juga dipakai untuk kronis); lebih berguna untuk studi kausasi</td><td>Memperkirakan probabilitas populasi sakit pada periode studi; berguna untuk studi beban penyakit kronis dan implikasinya bagi layanan kesehatan</td></tr>
+</table></div>
+<h3>Hubungan insidensi dan prevalensi</h3>
+<p>Prevalensi merupakan fungsi dari laju insiden dan durasi dari fase klinik sampai fase akhir penyakit:</p>
+<p><strong>P = ID × D</strong> (P = prevalensi, ID = laju insiden, D = rata-rata durasi penyakit)</p>
+<p>Bila kasus insiden tidak sembuh tetapi berlanjut, kasus itu menjadi kasus yang ada (prevalen). Dalam arti ini prevalensi = insidensi × durasi.</p>
+<h3>Kasus, populasi berisiko, dan angka</h3>
+<p>Mengukur prevalensi dan insidensi melibatkan penghitungan kasus pada <strong>populasi berisiko</strong> tertentu. Melaporkan jumlah kasus <strong>tanpa</strong> mengacu pada populasi berisiko tetap dapat memberi gambaran besarnya masalah kesehatan secara keseluruhan atau tren jangka pendek, misalnya selama epidemi.</p>
+<p class="klinis">Catatan Epidemiologi Mingguan WHO berisi data kejadian berupa nomor kasus; meskipun kasar, data ini berguna untuk memantau perkembangan epidemi penyakit menular.</p>
+<p>Data menjadi lebih berguna bila diubah menjadi <strong>angka</strong>: jumlah kasus dibagi jumlah orang dalam populasi berisiko, dinyatakan sebagai kasus per 10<sup>n</sup> orang. Sebagian ahli memakai istilah "rate" hanya untuk kejadian penyakit per satuan waktu (minggu, tahun, dan sebagainya).</p>
+<div class="tw"><table>
+<tr><th>Kolera London, 8 Juli - 26 Agustus 1854 (Tabel 1.1)</th><th>Populasi 1851</th><th>Kematian</th><th>Angka per 1000</th></tr>
+<tr><td>Perusahaan air Southwark</td><td>167.654</td><td>844</td><td>5,0</td></tr>
+<tr><td>Perusahaan air Lambeth</td><td>19.133</td><td>18</td><td>0,9</td></tr>
+</table></div>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Insidensi</h2>
+<p class="def"><strong>Incidence rate</strong> (angka insidensi) adalah ukuran frekuensi kejadian <strong>kasus baru</strong> penyakit dalam suatu populasi tertentu selama suatu periode waktu tertentu; yaitu jumlah kejadian baru dalam kurun waktu tertentu dibagi penduduk yang mempunyai risiko (population at risk) dalam kurun waktu itu, dikalikan konstanta k.</p>
+<p><strong>Incidence rate = jumlah penderita baru pada waktu tertentu / jumlah population at risk waktu tertentu × k</strong></p>
+<h3>Pembilang, penyebut, satuan</h3>
+<ul>
+<li>Insidensi memperhitungkan periode waktu ketika individu <strong>bebas penyakit</strong> dan karena itu "berisiko" terkena penyakit.</li>
+<li><strong>Pembilang</strong>: banyaknya kejadian baru dalam jangka waktu tertentu, dan hanya mengacu pada <strong>kejadian pertama</strong> penyakit.</li>
+<li><strong>Penyebut</strong>: populasi yang berisiko mengalami kejadian itu selama jangka waktu tersebut.</li>
+<li>Satuan angka insidensi harus <strong>selalu menyertakan satuan waktu</strong> (kasus per 10<sup>n</sup> per hari, minggu, bulan, tahun).</li>
+</ul>
+<p class="klinis">Tahun 2021 ada 90 kasus baru TB paru di kota berpenduduk 200.000 orang. Incidence rate = 90/200.000 × 100.000 = <strong>45 per 100.000 penduduk</strong> pada tahun 2021.</p>
+<h3>Person-time incidence rate</h3>
+<p class="def">Person-time incidence rate (angka insidensi orang-waktu) adalah cara <strong>paling akurat</strong> menghitung insidensi: setiap orang menyumbang satu person-year (orang-tahun) ke penyebut untuk setiap tahun (atau hari, minggu, bulan) observasi sebelum penyakit terjadi atau sebelum loss to follow-up.</p>
+<ul>
+<li>Waktu observasi tiap individu = periode ketika ia tetap <strong>bebas penyakit</strong>.</li>
+<li>Penyebut = jumlah seluruh periode bebas penyakit (<em>disease-free person-time</em>) selama pengamatan populasi berisiko.</li>
+<li>Karena periode bebas penyakit tidak mungkin diukur tepat, penyebut sering dihitung kira-kira: <strong>rata-rata ukuran populasi × lama periode penelitian</strong>.</li>
+<li>Perkiraan ini cukup akurat bila populasi <strong>besar dan stabil</strong> serta angka insidensi <strong>rendah</strong>, misalnya stroke.</li>
+</ul>
+<p class="klinis">Studi di Amerika Serikat: 118.539 wanita usia 30-55 tahun yang pada 1976 bebas penyakit jantung koroner, stroke, dan kanker diikuti 8 tahun (908.447 person-years). Ditemukan 274 kasus stroke: angka insidensi keseluruhan <strong>30,2 per 100.000 person-years</strong>.</p>
+<div class="tw"><table>
+<tr><th>Kategori merokok (Tabel 2.4)</th><th>Kasus stroke</th><th>Person-years</th><th>Insidensi per 100.000 person-years</th></tr>
+<tr><td>Tidak pernah merokok</td><td>70</td><td>395.594</td><td>17,7</td></tr>
+<tr><td>Mantan perokok</td><td>65</td><td>232.712</td><td>27,9</td></tr>
+<tr><td>Perokok</td><td>139</td><td>280.141</td><td>49,6</td></tr>
+<tr><td>Total</td><td>274</td><td>908.447</td><td>30,2</td></tr>
+</table></div>
+<p>Angka lebih tinggi pada perokok dibanding bukan perokok; mantan perokok berada di tingkat menengah.</p>
+<h3>Attack rate</h3>
+<p class="def">Attack rate adalah angka insidensi, biasanya dinyatakan dalam <strong>persen</strong>, untuk mengamati kejadian penyakit di populasi pada <strong>waktu yang terbatas</strong>, misalnya selama wabah atau KLB.</p>
+<h3>Insidensi kumulatif</h3>
+<p class="def">Insidensi kumulatif (cumulative incidence) adalah ukuran sederhana terjadinya suatu penyakit atau status kesehatan. Berbeda dengan insidensi, penyebutnya hanya diukur <strong>pada awal penelitian</strong>.</p>
+<p><strong>CI = jumlah orang yang terkena penyakit selama periode tertentu / jumlah orang bebas penyakit dalam populasi berisiko pada awal periode × 10<sup>n</sup></strong></p>
+<ul>
+<li>Sering disajikan sebagai kasus <strong>per 1000</strong> penduduk.</li>
+<li>Jangka waktunya bisa berapa pun, biasanya beberapa tahun atau bahkan seumur hidup.</li>
+<li>Secara statistik, CI adalah <strong>probabilitas</strong> individu dalam populasi tertular penyakit selama periode tertentu.</li>
+</ul>
+<p class="klinis">Pada studi stroke di atas, insidensi kumulatif selama 8 tahun = 274/118.539 = <strong>2,3 per 1000</strong>.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Prevalensi &amp; Fatalitas</h2>
+<p class="def"><strong>Prevalensi</strong> adalah frekuensi penderita <strong>lama dan baru</strong> yang ditemukan pada jangka waktu tertentu di sekelompok masyarakat tertentu.</p>
+<p><strong>P = jumlah orang dengan penyakit atau kondisi pada waktu tertentu / jumlah orang dalam populasi berisiko pada waktu itu × 10<sup>n</sup></strong></p>
+<ul>
+<li>Biasanya dinyatakan dalam % (per 100) atau per 1000 penduduk; P dikalikan faktor yang sesuai, 10<sup>n</sup>.</li>
+<li>Data populasi berisiko tidak selalu tersedia; dalam banyak penelitian jumlah populasi di wilayah studi dipakai sebagai perkiraan.</li>
+</ul>
+<h3>Jenis prevalensi</h3>
+<div class="tw wide"><table>
+<tr><th>Jenis</th><th>Pembilang</th><th>Penyebut</th></tr>
+<tr><th scope="row">Point prevalence rate</th><td>Penderita lama dan baru pada <strong>suatu titik waktu</strong> (data satu titik waktu)</td><td>Penduduk (berisiko) pada saat itu</td></tr>
+<tr><th scope="row">Period prevalence rate</th><td>Penderita lama dan baru (total kasus) selama <strong>suatu jangka waktu</strong></td><td>Penduduk berisiko pada <strong>pertengahan</strong> periode (pertengahan tahun)</td></tr>
+<tr><th scope="row">Lifetime prevalence</th><td>Jumlah total orang yang diketahui mengidap penyakit setidaknya selama sebagian hidup mereka</td><td>-</td></tr>
+</table></div>
+<p>Keduanya (point dan period) dikalikan konstanta k. Period prevalence kadang lebih mudah digunakan.</p>
+<h3>Faktor yang menentukan prevalensi</h3>
+<p>Selain usia, secara khusus:</p>
+<ul>
+<li><strong>Tingkat keparahan</strong>: bila banyak penderita meninggal dalam waktu singkat, prevalensi menurun.</li>
+<li><strong>Durasi penyakit</strong>: penyakit yang singkat memberi prevalensi lebih rendah daripada yang berlangsung lama.</li>
+<li><strong>Jumlah kasus baru</strong>: makin banyak kasus baru, makin tinggi prevalensi.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Menaikkan prevalensi (Gambar 2.2)</th><th>Menurunkan prevalensi</th></tr>
+<tr><td>Durasi penyakit lebih lama</td><td>Durasi penyakit lebih singkat</td></tr>
+<tr><td>Perpanjangan hidup pasien tanpa penyembuhan</td><td>Case-fatality rate tinggi</td></tr>
+<tr><td>Peningkatan kasus baru (insidensi naik)</td><td>Penurunan kasus baru (insidensi turun)</td></tr>
+<tr><td>Imigrasi (masuknya) kasus</td><td>Imigrasi orang sehat</td></tr>
+<tr><td>Emigrasi (keluarnya) orang sehat</td><td>Emigrasi kasus</td></tr>
+<tr><td>Imigrasi orang rentan</td><td>Angka kesembuhan membaik</td></tr>
+<tr><td>Fasilitas diagnostik membaik (pelaporan lebih baik)</td><td></td></tr>
+</table></div>
+<h3>Kegunaan dan batasan</h3>
+<p class="awas">Karena prevalensi dipengaruhi banyak faktor yang tidak berhubungan dengan penyebab penyakit, studi prevalensi biasanya <strong>tidak memberikan bukti kausalitas yang kuat</strong>.</p>
+<p>Namun prevalensi sangat membantu menilai perlunya tindakan pencegahan, layanan kesehatan, dan perencanaan layanan kesehatan. Prevalensi juga berguna untuk kondisi yang timbulnya <strong>bertahap</strong>, seperti diabetes atau artritis reumatoid.</p>
+<p>Prevalensi diabetes tipe 2 telah diukur di berbagai populasi dengan kriteria WHO. Rentangnya yang luas menunjukkan pentingnya <strong>faktor sosial dan lingkungan</strong> dan adanya kebutuhan layanan diabetes yang berbeda antarpopulasi.</p>
+<div class="tw"><table>
+<tr><th>Populasi (Tabel 2.3, usia 30-64 th, disesuaikan umur)</th><th>Pria (%)</th><th>Wanita (%)</th></tr>
+<tr><td>Asal Tionghoa: China</td><td>1,6</td><td>0,8</td></tr>
+<tr><td>Asal Tionghoa: Mauritius</td><td>16,0</td><td>10,3</td></tr>
+<tr><td>Asal Tionghoa: Singapura</td><td>6,9</td><td>7,8</td></tr>
+<tr><td>Asal India: Fiji rural</td><td>23,0</td><td>16,0</td></tr>
+<tr><td>Asal India: Fiji urban</td><td>16,0</td><td>20,0</td></tr>
+<tr><td>Asal India: India Selatan rural</td><td>3,7</td><td>1,7</td></tr>
+<tr><td>Asal India: India Selatan urban</td><td>11,8</td><td>11,2</td></tr>
+<tr><td>Asal India: Singapura</td><td>22,7</td><td>10,4</td></tr>
+<tr><td>Asal India: Sri Lanka</td><td>5,1</td><td>2,4</td></tr>
+</table></div>
+<h3>Case fatality</h3>
+<p class="def">Case fatality adalah ukuran <strong>tingkat keparahan</strong> penyakit: proporsi kasus dengan penyakit atau kondisi tertentu yang meninggal dalam kurun waktu tertentu. Biasanya dinyatakan dalam persentase.</p>
+<p><strong>Case fatality (%) = jumlah kematian dari kasus terdiagnosis dalam suatu periode / jumlah kasus terdiagnosis pada periode yang sama × 100</strong></p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k11a-ukuran-dasar-epidemiologi',bab:['Populasi Berisiko','Rasio, Proporsi, Rate','Insidensi vs Prevalensi','Insidensi','Prevalensi & Fatalitas']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+[1,'Dalam kuliah ini, definisi istilah ukuran frekuensi penyakit mengikuti sumber...',['Kamus Epidemiologi Last','Pedoman Surveilans WHO','Kamus Kedokteran Dorland','Buku Ajar Epidemiologi Gordis','Catatan Epidemiologi Mingguan WHO'],'Karena para ahli belum sepakat penuh soal definisi istilah, kuliah memakai Kamus Epidemiologi Last. Catatan Epidemiologi Mingguan WHO adalah sumber data nomor kasus, bukan acuan istilah.','',['1.01']],
+[1,'Faktor penting dalam menghitung ukuran frekuensi penyakit menurut bahan adalah...',['Perkiraan tepat jumlah orang yang diteliti','Jumlah tenaga kesehatan di wilayah studi','Lama waktu sejak kasus pertama ditemukan','Jumlah fasilitas diagnostik yang tersedia','Besar anggaran program pengendalian'],'Ukuran frekuensi adalah kasus dibagi orang yang diteliti, sehingga penyebut harus diperkirakan tepat dan idealnya hanya berisi orang yang berpotensi rentan.','',['1.02']],
+[1,'Penyebut yang paling tepat untuk menghitung frekuensi penyakit ini adalah...',['Wanita usia 25-69 tahun di kabupaten itu','Seluruh penduduk kabupaten itu','Seluruh wanita semua umur di kabupaten','Wanita dan pria usia 25-69 tahun','Wanita 25-69 tahun yang sudah sakit'],'Seperti Gambar 2.1, laki-laki dikeluarkan lalu wanita disaring ke kelompok umur yang diteliti (25-69 tahun). Wanita yang sudah sakit adalah kasus (pembilang), bukan seluruh populasi berisiko.','Dinas kesehatan kabupaten akan menghitung frekuensi karsinoma serviks. Mengikuti contoh studi karsinoma serviks di bahan, kelompok umur yang diteliti adalah 25-69 tahun.',['1.05']],
+[1,'Orang-orang yang rentan terhadap penyakit tertentu disebut...',['Population at risk','Populasi sumber','Populasi kasus','Populasi target','Populasi terpajan'],'Bahan menyebut kelompok yang rentan terhadap penyakit tertentu sebagai populasi berisiko (population at risk). Populasi kasus hanya berisi orang yang sudah sakit.','',['1.03']],
+[1,'Penyebut yang paling tepat untuk angka ini adalah...',['20.000 laki-laki','40.000 penduduk','20.000 perempuan','Jumlah kasus kanker prostat','40.000 dikurangi jumlah kasus'],'Hanya laki-laki yang berpotensi rentan terhadap kanker prostat, sama seperti laki-laki dikeluarkan pada kanker serviks. Memakai 40.000 penduduk akan mengecilkan angka karena memasukkan orang yang tidak berisiko.','Peneliti ingin menghitung frekuensi kanker prostat di sebuah kecamatan berpenduduk 40.000 orang (20.000 laki-laki dan 20.000 perempuan).',['1.02','1.03']],
+[1,'Contoh dalam bahan bahwa laki-laki tidak boleh diikutsertakan dalam penghitungan berkaitan dengan frekuensi...',['Kanker serviks','Kecelakaan kerja','Brucellosis','Diabetes tipe 2','Stroke'],'Laki-laki tidak rentan terhadap kanker serviks sehingga harus dikeluarkan dari penyebut. Kecelakaan kerja dan brucellosis adalah contoh penentuan populasi berisiko berdasarkan pekerjaan.','',['1.04']],
+[1,'Population at risk dapat ditentukan berdasarkan faktor...',['Demografi, geografis, atau lingkungan','Genetik, imunologis, atau nutrisional','Klinis, radiologis, atau laboratoris','Ekonomi, politik, atau budaya','Agen, pejamu, atau vektor'],'Bahan menyebut tiga dasar penentuan populasi berisiko: demografi, geografis, dan lingkungan. Agen-pejamu-vektor adalah unsur penyebab penyakit, bukan dasar penentuan penyebut.','',['1.06']],
+[1,'Population at risk yang tepat untuk masalah ini adalah...',['Pekerja peternakan dan rumah potong hewan','Seluruh penduduk negara tersebut','Angkatan kerja di semua sektor usaha','Pasien demam di rumah sakit rujukan','Dokter hewan di kota-kota besar saja'],'Bila brucellosis hanya terjadi pada orang yang menangani hewan terinfeksi, populasi berisikonya adalah pekerja peternakan dan rumah potong hewan. Angkatan kerja di semua sektor terlalu luas.','Di sebuah negara, brucellosis hanya ditemukan pada orang yang menangani hewan terinfeksi. Dinas kesehatan ingin menghitung angka kejadiannya.',['1.08']],
+[1,'Kelompok berisiko untuk kecelakaan kerja adalah...',['Angkatan kerja','Seluruh penduduk dewasa','Penduduk usia sekolah','Pengguna jalan raya','Pasien rawat inap'],'Kecelakaan kerja hanya terjadi pada pekerja, jadi penyebutnya angkatan kerja. Seluruh penduduk dewasa memasukkan orang yang tidak bekerja dan tidak berisiko.','',['1.07']],
+
+[2,'Tiga ukuran frekuensi yang banyak digunakan untuk menentukan morbiditas dan mortalitas adalah...',['Rasio, proporsi, dan rate','Mean, median, dan modus','Sensitivitas, spesifisitas, akurasi','Insidensi, durasi, dan letalitas','Odds, risiko, dan hazard'],'Bahan menyebut rasio, proporsi, dan rate sebagai ukuran yang banyak dipakai untuk morbiditas dan mortalitas. Insidensi dan prevalensi sendiri dihitung dengan bentuk-bentuk ukuran tersebut.','',['2.01']],
+[2,'Rasio paling tepat didefinisikan sebagai...',['Perbandingan peristiwa x dengan peristiwa lain yang tidak berhubungan','Bagian peristiwa x dari total yang memuat x itu sendiri','Besarnya peristiwa pada seluruh populasi dalam waktu tertentu','Jumlah kasus baru dibagi populasi berisiko selama periode','Jumlah kasus lama dan baru pada suatu titik waktu'],'Rasio berarti "dibanding dengan": x dan y adalah peristiwa yang berbeda dan penyebut tidak memuat pembilang. Bila penyebut memuat pembilang, ukurannya proporsi.','',['2.02']],
+[2,'Ukuran yang dipakai oleh petugas tersebut adalah...',['Rasio','Proporsi','Rate','Insidensi kumulatif','Prevalensi titik'],'Pembilang (laki-laki) dan penyebut (perempuan) adalah dua kelompok berbeda; penyebut tidak memuat pembilang, jadi ini rasio dengan k = 1. Bila 40 dibagi total 60 kasus, hasilnya baru proporsi.','Petugas puskesmas melaporkan 40 kasus demam berdarah laki-laki dan 20 kasus perempuan, lalu menuliskan perbandingan kasus laki-laki terhadap perempuan sebagai 2:1.',['2.02','2.04']],
+[2,'Contoh rasio yang dipakai untuk menyatakan besarnya kejadian dalam bahan adalah...',['Sex ratio','Attack rate','Case fatality rate','Point prevalence','Attributable proportion'],'Bahan memberi sex ratio sebagai contoh rasio. Case fatality rate dan point prevalence digolongkan sebagai proporsi, sedangkan attack rate sebagai rate.','',['2.03']],
+[2,'Pada rumus rasio x/y x k, nilai k adalah...',['1','10','100','1000','100.000'],'Konstanta rasio k = 1, sehingga rumus disederhanakan menjadi x/y. Nilai k = 100 adalah konstanta proporsi.','',['2.04']],
+[2,'Rasio kasus laki-laki terhadap perempuan adalah...',['1:3','1:4','3:1','1:2','3:4'],'Rasio = 15/45 = 1/3, jadi 1:3. Pilihan 1:4 muncul bila 15 dibagi total 60, padahal itu proporsi (25%), bukan rasio.','Dari 60 kasus keracunan makanan pada sebuah hajatan, 15 laki-laki dan 45 perempuan.',['2.05']],
+[2,'Dalam proporsi, hubungan numerator dan denominator adalah...',['Denominator mengandung numerator (x+y)','Denominator tidak berhubungan dengan x','Denominator berupa jumlah orang-waktu','Denominator hanya diukur di awal studi','Denominator penduduk pertengahan tahun'],'Proporsi membandingkan x dengan x+y, yaitu total yang memuat x. Denominator yang tidak berhubungan dengan numerator adalah ciri rasio.','',['2.06']],
+[2,'Ukuran yang digunakan adalah...',['Proporsi','Rasio','Rate','Attack rate','Insidensi kumulatif'],'Gizi buruk (x) adalah bagian dari seluruh masalah gizi (x+y), sehingga ini proporsi yang menunjukkan komposisi: 50/200 x 100% = 25%. Rasio membandingkan dua kelompok yang terpisah.','Dari 200 balita bermasalah gizi di sebuah kecamatan, 50 di antaranya gizi buruk. Petugas melaporkan "gizi buruk = 25% dari seluruh masalah gizi".',['2.06','2.07']],
+[2,'Proporsi terutama digunakan untuk...',['Melihat komposisi suatu variabel dalam populasi','Mengukur kecepatan munculnya kasus baru','Membandingkan dua kelompok tak berhubungan','Mengukur probabilitas sakit per orang-waktu','Menilai durasi rata-rata suatu penyakit'],'Bahan menyebut proporsi untuk melihat komposisi variabel, misalnya gizi buruk di antara masalah gizi lain. Kecepatan munculnya kasus baru diukur dengan insidensi.','',['2.07']],
+[2,'Rumus proporsi yang benar menurut bahan adalah...',['x/(x+y) x 100','x/y x 1','x/y x 100','(x+y)/x x 100','y/(x+y) x 1'],'Proporsi = x/(x+y) x k dengan k = 100, sehingga hasilnya persen. Rumus x/y x 1 adalah rasio.','',['2.08']],
+[2,'Proporsi penderita laki-laki adalah...',['75%','25%','300%','33%','60%'],'Proporsi = 30/(30+10) x 100% = 30/40 x 100% = 75%. Angka 300% berasal dari 30/10, yaitu rasio 3:1 yang dikali 100, bukan proporsi.','Dalam KLB leptospirosis di sebuah desa ditemukan 30 penderita laki-laki dan 10 penderita perempuan.',['2.09','2.08']],
+[2,'Pada contoh bahan, KLB leptospirosis dengan 25 penderita laki-laki dan 10 perempuan memberi proporsi laki-laki sebesar...',['71,43%','250%','28,57%','40%','35%'],'25/(25+10) x 100% = 25/35 x 100% = 71,43%. Angka 28,57% adalah proporsi perempuan (10/35), dan 250% berasal dari 25/10 yang merupakan rasio.','',['2.09']],
+[2,'Rate didefinisikan sebagai...',['Besarnya peristiwa pada keseluruhan populasi dalam waktu tertentu','Perbandingan antara dua peristiwa berbeda yang tidak berhubungan','Bagian dari peristiwa terhadap total yang memuat peristiwa itu','Jumlah orang yang pernah sakit sepanjang hidupnya','Perbandingan kematian dengan kasus yang terdiagnosis'],'Unsur pembeda rate adalah keseluruhan populasi dan waktu tertentu; rate mengukur kemungkinan kejadian. Pilihan kedua dan ketiga adalah definisi rasio dan proporsi.','',['2.10']],
+[2,'Ukuran yang paling sesuai untuk tujuan ini adalah...',['Rate','Rasio','Proporsi','Sex ratio','Attributable proportion'],'Kemungkinan kejadian pada keseluruhan populasi dalam waktu tertentu diukur dengan rate (x/y x k). Proporsi hanya menunjukkan komposisi tanpa unsur waktu.','Dinas kesehatan ingin mengetahui kemungkinan seorang penduduk kota meninggal karena penyakit infeksi selama tahun 2025, dengan pembilang jumlah kematian dan penyebut seluruh penduduk.',['2.10','2.11']],
+[2,'Menurut tabel penggunaan rasio, proporsi, dan rate untuk morbiditas, yang tergolong proporsi adalah...',['Point prevalence','Period prevalence','Incidence rate','Odds ratio','Secondary attack rate'],'Tabel bahan menempatkan point prevalence (dan attributable proportion) di kolom proporsi, sedangkan period prevalence di kolom rate. Odds ratio berada di kolom rasio.','',['2.12']],
+[2,'Pada indeks mortalitas, ukuran yang ditempatkan bahan di kolom proporsi adalah...',['Case fatality rate','Crude mortality rate','Infant mortality rate','Death-to-case ratio','Neonatal mortality rate'],'Case fatality rate adalah satu-satunya ukuran mortalitas di kolom proporsi karena kematian (x) adalah bagian dari kasus (x+y). Death-to-case ratio berada di kolom rasio.','',['2.13']],
+[2,'Berikut ini tergolong rate pada indeks mortalitas menurut tabel bahan, KECUALI...',['Maternal mortality rate','Crude mortality rate','Cause specific mortality rate','Age-adjusted mortality rate','Neonatal mortality rate'],'Walau namanya "rate", tabel bahan menempatkan maternal mortality rate di kolom rasio bersama death-to-case ratio dan proportionate mortality ratio. Keempat lainnya ada di kolom rate.','',['2.13']],
+[2,'Untuk indeks natalitas, tabel bahan hanya mencantumkan ukuran berjenis...',['Rate','Rasio','Proporsi','Rasio dan proporsi','Proporsi dan rate'],'Natalitas hanya diisi crude birth rate dan crude fertility rate di kolom rate; kolom rasio dan proporsi kosong.','',['2.14']],
+
+[3,'Insidensi suatu penyakit menggambarkan...',['Tingkat kemunculan kasus baru pada periode tertentu','Frekuensi kasus yang ada pada suatu waktu tertentu','Jumlah orang yang pernah sakit sepanjang hidupnya','Proporsi kasus yang meninggal dalam kurun waktu','Perbandingan kasus laki-laki dengan perempuan'],'Insidensi menghitung kasus baru selama suatu periode. Frekuensi kasus yang ada pada suatu waktu adalah prevalensi.','',['3.01']],
+[3,'Angka yang dihitung peneliti tersebut adalah...',['Prevalensi','Insidensi','Attack rate','Insidensi kumulatif','Case fatality'],'Yang dihitung adalah semua kasus yang ada (lama dan baru) pada satu waktu, jadi prevalensi, tepatnya point prevalence: 60/500 = 12%. Insidensi hanya menghitung kasus baru selama periode tertentu.','Pada survei 1 Maret, peneliti memeriksa 500 lansia di sebuah desa dan menemukan 60 orang sedang menderita hipertensi, baik yang sudah lama maupun yang baru terdiagnosis.',['3.01','5.04']],
+[3,'Penyakit yang menurut bahan memiliki insidensi rendah tetapi prevalensi tinggi adalah...',['Diabetes','Flu biasa','Kolera','Stroke','Leptospirosis'],'Diabetes jarang muncul sebagai kasus baru tetapi berlangsung seumur hidup sehingga kasusnya menumpuk. Flu biasa justru sebaliknya: insidensi tinggi, prevalensi rendah.','',['3.02']],
+[3,'Penjelasan yang paling tepat untuk pola ini adalah...',['Pilek berlangsung sebentar sehingga cepat hilang','Pilek jarang muncul sebagai kasus baru','Diabetes punya case fatality sangat tinggi','Diabetes lebih sering muncul sebagai kasus baru','Pilek dihitung tanpa populasi berisiko'],'Pilek sering terjadi (insidensi tinggi) tetapi hanya berlangsung sebentar, sehingga pada satu waktu sedikit orang yang sedang sakit (prevalensi rendah). Diabetes berlangsung seumur hidup sehingga penderitanya menumpuk.','Data puskesmas menunjukkan setiap bulan muncul ratusan kasus pilek baru, tetapi pada survei sehari hanya sedikit warga yang sedang pilek. Sebaliknya kasus baru diabetes sedikit, tetapi penderitanya banyak.',['3.02']],
+[3,'Pada Tabel 2.2, numerator prevalensi adalah...',['Jumlah kasus yang ada pada suatu titik waktu','Jumlah kasus baru selama periode tertentu','Jumlah orang bebas penyakit di awal periode','Jumlah kematian dari kasus terdiagnosis','Jumlah orang-waktu bebas penyakit'],'Prevalensi menghitung kasus yang ada (existing) pada suatu titik waktu. Kasus baru selama periode tertentu adalah numerator insidensi.','',['3.03']],
+[3,'Menurut Tabel 2.2, denominator insidensi dan prevalensi adalah...',['Sama-sama population at risk','Insidensi orang-waktu, prevalensi total kasus','Insidensi kasus lama, prevalensi kasus baru','Insidensi penduduk akhir, prevalensi awal','Sama-sama jumlah kasus yang terdiagnosis'],'Tabel 2.2 menulis population at risk sebagai denominator keduanya; perbedaannya terletak pada numerator. Jumlah kasus terdiagnosis adalah penyebut case fatality.','',['3.03']],
+[3,'Fokus prevalensi menurut Tabel 2.2 adalah...',['Ada atau tidaknya penyakit pada suatu "snapshot"','Apakah kejadian merupakan kasus baru','Waktu onset penyakit pada tiap individu','Lama individu bebas penyakit sebelum sakit','Jumlah kasus yang meninggal selama periode'],'Prevalensi berfokus pada ada atau tidaknya penyakit dengan periode waktu arbitrer, lebih berupa potret sesaat. Kasus baru dan waktu onset adalah fokus insidensi.','',['3.04']],
+[3,'Menurut Tabel 2.2, ukuran yang lebih berguna untuk studi kausasi adalah...',['Insidensi','Prevalensi titik','Prevalensi periode','Prevalensi seumur hidup','Jumlah kasus mentah'],'Insidensi menyatakan risiko menjadi sakit dan lebih berguna untuk studi penyebab. Prevalensi dipengaruhi durasi dan banyak faktor lain sehingga lebih cocok untuk beban penyakit.','',['3.05']],
+[3,'Ukuran yang paling sesuai untuk kebutuhan dinas kesehatan ini adalah...',['Prevalensi','Insidensi','Attack rate','Person-time incidence rate','Rasio jenis kelamin'],'Merencanakan layanan untuk penyakit kronis membutuhkan beban penyakit, yaitu jumlah penderita yang ada: prevalensi. Insidensi lebih berguna untuk menyatakan risiko dan mencari penyebab.','Dinas kesehatan ingin merencanakan jumlah obat dan klinik untuk penderita gagal jantung kronis yang ada di kabupatennya tahun depan.',['3.05','5.10']],
+[3,'Pernyataan yang paling tepat tentang laporan tersebut adalah...',['Tetap berguna untuk melihat tren jangka pendek epidemi','Tidak bermakna karena belum ada penyebutnya','Sudah setara dengan angka insidensi per tahun','Sudah setara dengan angka prevalensi titik','Hanya berguna untuk studi kausasi penyakit'],'Jumlah kasus tanpa populasi berisiko tetap dapat menggambarkan besarnya masalah atau tren jangka pendek selama epidemi, seperti data Catatan Epidemiologi Mingguan WHO. Namun tanpa penyebut, ia belum menjadi angka insidensi atau prevalensi.','Selama wabah campak, sebuah kabupaten hanya melaporkan jumlah kasus per minggu (12, 30, 55, 80) tanpa menyebut jumlah penduduk berisiko.',['3.06','3.07']],
+[3,'Catatan Epidemiologi Mingguan WHO menyajikan data kejadian dalam bentuk...',['Nomor kasus yang kasar tetapi berguna','Insidensi per 100.000 orang-tahun','Prevalensi titik disesuaikan umur','Proporsi kematian menurut penyebab','Insidensi kumulatif per 1000 orang'],'Catatan Epidemiologi Mingguan WHO berisi nomor kasus; meski kasar, data ini berguna untuk memantau perkembangan epidemi penyakit menular.','',['3.07']],
+[3,'Angka kematian kolera di wilayah A adalah...',['5 per 1000','0,5 per 1000','50 per 1000','2 per 1000','20 per 1000'],'Angka = 50/10.000 x 1000 = 5 per 1000 (wilayah B: 2/2.000 x 1000 = 1 per 1000). Mengubah jumlah kasus menjadi angka memungkinkan perbandingan wilayah yang penduduknya berbeda, seperti Southwark dan Lambeth pada Tabel 1.1.','Wilayah A berpenduduk 10.000 orang mencatat 50 kematian kolera; wilayah B berpenduduk 2.000 orang mencatat 2 kematian.',['3.08','3.09']],
+[3,'Pada Tabel 1.1 (kolera London 1854), angka kematian kolera di wilayah perusahaan air Southwark adalah...',['5,0 per 1000','0,9 per 1000','8,4 per 1000','1,7 per 1000','50 per 1000'],'844 kematian dari 167.654 penduduk = 5,0 per 1000, jauh di atas Lambeth (18 dari 19.133 = 0,9 per 1000). Jumlah kematian mentah saja tidak cukup karena penduduk kedua wilayah sangat berbeda.','',['3.08']],
+[3,'Data prevalensi dan insidensi diubah menjadi angka dengan cara...',['Membagi jumlah kasus dengan jumlah orang dalam populasi berisiko','Membagi jumlah kematian dengan jumlah kasus terdiagnosis','Mengalikan jumlah kasus dengan lama periode pengamatan','Membagi jumlah kasus laki-laki dengan kasus perempuan','Mengurangi kasus lama dari jumlah seluruh kasus'],'Angka dihitung dengan membagi jumlah kasus dengan jumlah orang dalam populasi berisiko, lalu dinyatakan per 10^n. Membagi kematian dengan kasus terdiagnosis adalah case fatality.','',['3.09']],
+[3,'Hubungan insidensi dan prevalensi dirumuskan sebagai...',['P = ID x D','P = ID / D','ID = P x D','P = ID + D','D = P x ID'],'Prevalensi adalah fungsi laju insiden (ID) dan rata-rata durasi penyakit (D). Kasus insiden yang belum sembuh menumpuk menjadi kasus prevalen.','',['3.10']],
+[3,'Perkiraan prevalensi penyakit tersebut adalah...',['10 per 1000','0,4 per 1000','7 per 1000','2,5 per 1000','1 per 1000'],'P = ID x D = 2 per 1000 per tahun x 5 tahun = 10 per 1000. Angka 0,4, 7, dan 2,5 muncul bila insidensi dibagi, ditambah, atau membagi durasi, bukan dikalikan.','Suatu penyakit kronis memiliki laju insiden 2 per 1000 penduduk per tahun dengan rata-rata durasi penyakit 5 tahun. Keadaan populasi dianggap stabil.',['3.10']],
+
+[4,'Incidence rate adalah ukuran frekuensi kejadian...',['Kasus baru dalam populasi tertentu selama periode tertentu','Kasus lama dan baru pada suatu titik waktu tertentu','Kematian di antara kasus yang telah terdiagnosis','Kasus seumur hidup pada populasi yang diteliti','Kasus sekunder di antara kontak kasus primer'],'Incidence rate menghitung kasus baru dalam populasi berisiko selama periode tertentu, dikali k. Kasus lama dan baru pada satu titik waktu adalah point prevalence.','',['4.01']],
+[4,'Incidence rate DBD tahun 2024 per 100.000 penduduk adalah...',['60','6','600','30','120'],'IR = 30/50.000 x 100.000 = 60 per 100.000 penduduk per tahun. Angka 6 muncul bila salah memakai k = 10.000; k harus mengikuti satuan yang ditanyakan.','Pada tahun 2024 sebuah kecamatan berpenduduk 50.000 orang melaporkan 30 kasus baru demam berdarah dengue.',['4.01','4.05']],
+[4,'Insidensi memperhitungkan periode waktu ketika individu...',['Bebas penyakit sehingga masih berisiko','Sudah sakit dan sedang dirawat','Sudah sembuh dan kebal permanen','Pindah keluar dari wilayah studi','Meninggal karena penyakit lain'],'Hanya selama bebas penyakit seseorang masih "berisiko" menjadi kasus baru, sehingga periode itulah yang diperhitungkan. Orang yang sudah sakit tidak lagi berisiko menjadi kasus baru.','',['4.02']],
+[4,'Pembilang dalam penghitungan insidensi hanya mengacu pada...',['Kejadian pertama penyakit','Seluruh episode penyakit','Kasus lama yang masih sakit','Kasus yang sudah meninggal','Kasus yang kambuh kembali'],'Bahan menegaskan pembilang insidensi hanya kejadian pertama penyakit. Kasus lama dan kambuh tidak dihitung sebagai kejadian baru.','',['4.03']],
+[4,'Jumlah kasus yang masuk pembilang insidensi tahun ini adalah...',['15','20','35','40','5'],'Pembilang hanya kejadian baru (pertama) selama periode: 15 orang. Penderita lama yang kambuh (5) dan yang kontrol rutin (20) bukan kejadian pertama, sehingga 20, 35, dan 40 salah.','Selama setahun sebuah klinik mencatat 15 orang yang pertama kali terdiagnosis asma, 5 penderita lama yang kambuh, dan 20 penderita lama yang kontrol rutin.',['4.03']],
+[4,'Penulisan hasil angka insidensi yang benar adalah...',['45 per 100.000 penduduk per tahun','45 per 100.000 penduduk berisiko','45 kasus baru per 100.000 orang','45 per 100.000 penduduk per wilayah','45 kasus baru pada populasi kota'],'Satuan angka insidensi harus selalu menyertakan satuan waktu (per 10^n per hari, minggu, bulan, tahun). Pilihan lain menghilangkan unsur waktu.','',['4.04']],
+[4,'Pada contoh bahan, 90 kasus baru TB paru tahun 2021 di kota berpenduduk 200.000 orang memberi incidence rate per 100.000 penduduk sebesar...',['45','90','22,5','4,5','180'],'90/200.000 x 100.000 = 45 per 100.000 penduduk pada tahun 2021. Angka 4,5 muncul bila salah memakai k = 10.000.','',['4.06']],
+[4,'Cara paling akurat untuk menghitung insidensi menurut bahan adalah...',['Person-time incidence rate','Insidensi kumulatif','Attack rate','Period prevalence rate','Jumlah kasus mentah'],'Person-time incidence rate menjumlahkan waktu bebas penyakit tiap orang sehingga paling akurat. Insidensi kumulatif hanya memakai penyebut di awal penelitian.','',['4.07']],
+[4,'Total person-years yang disumbangkan keempat orang ini adalah...',['10 person-years','16 person-years','12 person-years','8 person-years','4 person-years'],'A menyumbang 4, B 2 (sampai sakit), C 1 (sampai loss to follow-up), D 3 (sampai sakit): total 4+2+1+3 = 10. Angka 16 muncul bila semua dianggap diamati penuh 4 tahun.','Empat orang diikuti selama 4 tahun. A tetap sehat sampai akhir; B sakit pada akhir tahun ke-2; C loss to follow-up pada akhir tahun ke-1; D sakit pada akhir tahun ke-3.',['4.07','4.08']],
+[4,'Person-time incidence rate pada kelompok ini adalah...',['20 per 100 person-years','12,5 per 100 person-years','50 per 100 person-years','25 per 100 person-years','10 per 100 person-years'],'IR = 2 kasus / 10 person-years = 0,2 = 20 per 100 person-years. Angka 12,5 muncul bila penyebut salah dianggap 16 (semua diamati penuh).','Sebuah kohort kecil menyumbang total 10 person-years pengamatan bebas penyakit dan menghasilkan 2 kasus baru.',['4.07']],
+[4,'Denominator untuk menghitung insidensi orang-waktu adalah...',['Jumlah seluruh periode orang bebas penyakit','Jumlah penduduk pada pertengahan tahun','Jumlah orang sakit pada awal periode','Jumlah kasus lama dan baru selama periode','Jumlah orang yang meninggal selama periode'],'Waktu observasi tiap orang adalah periode ia tetap bebas penyakit; penyebut adalah jumlah seluruh disease-free person-time. Penduduk pertengahan tahun adalah penyebut period prevalence.','',['4.08']],
+[4,'Penyebut person-years yang diperkirakan adalah...',['100.000 person-years','20.000 person-years','500.000 person-years','25.000 person-years','4.000 person-years'],'Bila waktu bebas penyakit tiap orang tidak dapat diukur tepat, penyebut diperkirakan = rata-rata populasi x lama periode = 20.000 x 5 = 100.000 person-years. Cara ini cukup akurat karena populasi besar, stabil, dan insidensi rendah.','Sebuah kota dengan rata-rata penduduk stabil 20.000 orang diamati 5 tahun untuk kejadian stroke, penyakit dengan insidensi rendah.',['4.09']],
+[4,'Perkiraan penyebut dengan mengalikan rata-rata populasi dengan lama periode cukup akurat bila...',['Populasi besar dan stabil serta insidensi rendah','Populasi kecil dan insidensinya sangat tinggi','Populasi sering berpindah dan insidensi tinggi','Penyakit berlangsung singkat dan sering kambuh','Penyakit sedang mewabah dalam waktu terbatas'],'Bahan menyebut perkiraan ini cukup akurat bila jumlah penduduk besar dan stabil serta angka insidensinya rendah, misalnya stroke. Populasi yang berpindah membuat rata-rata tidak mewakili waktu berisiko.','',['4.09']],
+[4,'Pada studi stroke 118.539 wanita di Amerika Serikat, angka insidensi stroke keseluruhan adalah...',['30,2 per 100.000 person-years','2,3 per 1000 wanita','49,6 per 100.000 person-years','17,7 per 100.000 person-years','27,9 per 100.000 person-years'],'274 kasus dibagi 908.447 person-years = 30,2 per 100.000 person-years. Angka 2,3 per 1000 adalah insidensi kumulatif dari studi yang sama, bukan angka orang-waktu.','',['4.10']],
+[4,'Pada Tabel 2.4, kelompok dengan angka insidensi stroke tertinggi adalah...',['Perokok','Mantan perokok','Tidak pernah merokok','Total kohort','Mantan perokok dan perokok setara'],'Perokok 49,6, mantan perokok 27,9, tidak pernah merokok 17,7 per 100.000 person-years; mantan perokok berada di tingkat menengah, bukan setara dengan perokok.','',['4.11']],
+[4,'Ukuran insidensi yang paling tepat untuk kejadian ini adalah...',['Attack rate','Person-time incidence rate','Point prevalence rate','Lifetime prevalence','Case fatality'],'Attack rate adalah angka insidensi untuk waktu terbatas seperti wabah atau KLB, biasanya dalam persen: 40/200 x 100% = 20%. Case fatality menghitung kematian, bukan kasus sakit.','Dari 200 tamu sebuah pesta pernikahan, 40 orang mengalami diare dalam 24 jam setelah makan. Petugas melaporkan 20% tamu sakit.',['4.12']],
+[4,'Ciri pembeda insidensi kumulatif dibanding insidensi (orang-waktu) adalah...',['Penyebut hanya diukur pada awal penelitian','Pembilang memuat kasus lama dan baru','Penyebut berupa penduduk pertengahan tahun','Hasilnya tanpa memakai populasi berisiko','Hanya dipakai untuk penyakit kronis'],'Insidensi kumulatif hanya mengukur penyebut pada awal penelitian (orang bebas penyakit di awal periode). Penduduk pertengahan tahun adalah penyebut period prevalence.','',['4.13']],
+[4,'Insidensi kumulatif selama 5 tahun adalah...',['25 per 1000','5 per 1000','50 per 1000','2,5 per 1000','250 per 1000'],'CI = 50/2.000 x 1000 = 25 per 1000 selama 5 tahun. Angka 5 per 1000 muncul bila hasil dibagi 5 tahun, padahal CI tidak dibagi waktu; penyebutnya orang bebas penyakit di awal periode.','Pada awal studi, 2.000 orang dewasa bebas diabetes diikuti selama 5 tahun; 50 orang di antaranya terdiagnosis diabetes selama masa itu.',['4.13']],
+[4,'Insidensi kumulatif paling sering disajikan sebagai...',['Kasus per 1000 penduduk','Kasus per 100.000 person-years','Persen kasus per hari','Kasus per kasus terdiagnosis','Kasus per satuan durasi'],'Bahan menyebut CI sering disajikan sebagai kasus per 1000 penduduk, dengan jangka waktu berapa pun (biasanya beberapa tahun atau seumur hidup). Per 100.000 person-years adalah satuan insidensi orang-waktu.','',['4.14']],
+[4,'Pada studi kohort stroke 118.539 wanita, insidensi kumulatif stroke selama 8 tahun adalah...',['2,3 per 1000','30,2 per 1000','0,3 per 1000','23 per 1000','274 per 1000'],'274/118.539 kira-kira 0,0023 = 2,3 per 1000. Penyebutnya jumlah wanita di awal studi, bukan 908.447 person-years.','',['4.15']],
+[4,'Dalam pengertian statistik, insidensi kumulatif adalah...',['Probabilitas individu tertular penyakit selama periode tertentu','Kecepatan munculnya kasus baru per satuan orang-waktu pengamatan','Proporsi penduduk yang sedang sakit pada satu titik waktu','Rata-rata lama penyakit dari onset sampai sembuh atau meninggal','Perbandingan kasus baru dengan kasus lama'],'Secara statistik CI adalah probabilitas seseorang tertular penyakit selama periode tertentu. Kecepatan per orang-waktu adalah makna person-time incidence rate.','',['4.16']],
+
+[5,'Prevalensi menurut bahan adalah frekuensi...',['Penderita lama dan baru pada jangka waktu tertentu','Penderita baru saja selama periode tertentu','Kematian di antara penderita yang terdiagnosis','Orang bebas penyakit pada awal pengamatan','Orang-waktu bebas penyakit selama pengamatan'],'Prevalensi menghitung penderita lama dan baru, dengan penyebut populasi berisiko pada waktu itu, dikali 10^n. Penderita baru saja adalah pembilang insidensi.','',['5.01']],
+[5,'Prevalensi skabies pada saat survei adalah...',['15%','5%','20%','10%','3%'],'P = 60/400 x 100% = 15%. Pembilang prevalensi memuat kasus lama dan baru (60), bukan hanya 20 kasus baru (5%).','Survei satu hari di pesantren berpenghuni 400 santri menemukan 60 santri menderita skabies, 20 di antaranya baru terkena minggu itu.',['5.01','5.04']],
+[5,'Prevalensi biasanya dinyatakan dalam...',['Persen atau per 1000 penduduk','Per 100.000 person-years','Per satuan waktu observasi','Per kasus terdiagnosis','Per kelahiran hidup'],'Prevalensi sering dinyatakan per 100 (persen) atau per 1000 penduduk, dengan P dikalikan 10^n yang sesuai. Person-years adalah satuan insidensi orang-waktu.','',['5.02']],
+[5,'Langkah yang lazim dilakukan menurut bahan dalam keadaan ini adalah...',['Memakai jumlah populasi wilayah studi sebagai perkiraan','Memakai jumlah kasus baru sebagai penyebut pengganti','Mengubah ukuran menjadi attack rate dalam persen','Menunda penghitungan sampai tersedia data kohort','Memakai jumlah fasilitas kesehatan sebagai penyebut'],'Data populasi berisiko tidak selalu tersedia, sehingga banyak penelitian memakai jumlah populasi di wilayah studi sebagai perkiraan penyebut.','Peneliti ingin menghitung prevalensi anemia remaja putri di sebuah kabupaten, tetapi tidak ada data jumlah remaja putri yang berisiko; yang tersedia hanya jumlah penduduk wilayah studi.',['5.03']],
+[5,'Jika data prevalensi dikumpulkan untuk satu titik waktu, P disebut...',['Point prevalence rate','Period prevalence rate','Lifetime prevalence','Cumulative incidence','Attack rate'],'Data satu titik waktu menghasilkan point prevalence rate (angka prevalensi titik). Period prevalence memakai kasus selama suatu jangka waktu.','',['5.04']],
+[5,'Penyebut period prevalence rate menurut bahan adalah...',['Populasi berisiko pada pertengahan periode','Populasi berisiko pada awal periode','Jumlah orang-waktu bebas penyakit','Jumlah kasus terdiagnosis periode itu','Penduduk pada satu titik waktu survei'],'Period prevalence = total kasus lama dan baru selama periode dibagi populasi berisiko pertengahan periode (penduduk pertengahan tahun). Penyebut di awal periode adalah ciri insidensi kumulatif.','',['5.05']],
+[5,'Period prevalence rate TB tahun 2025 adalah...',['5 per 1000','4 per 1000','1 per 1000','4,5 per 1000','5,6 per 1000'],'Period prevalence = (40 lama + 10 baru)/10.000 penduduk pertengahan tahun x 1000 = 5 per 1000. Angka 4,5 dan 5,6 muncul bila memakai penduduk akhir (11.000) atau awal (9.000) tahun.','Selama 2025, sebuah kecamatan memiliki 40 penderita TB lama yang masih berobat dan 10 penderita baru. Penduduk pada 1 Januari 9.000 orang, pada pertengahan tahun 10.000 orang, dan pada 31 Desember 11.000 orang.',['5.05']],
+[5,'Lifetime prevalence adalah jumlah total orang yang...',['Diketahui mengidap penyakit selama sebagian hidupnya','Sedang menderita penyakit pada satu titik waktu','Menjadi kasus baru selama satu tahun pengamatan','Meninggal karena penyakit selama hidupnya','Bebas penyakit sejak lahir sampai akhir studi'],'Lifetime prevalence menghitung semua orang yang diketahui mengidap penyakit setidaknya selama sebagian hidup mereka. Yang sedang sakit pada satu titik waktu adalah point prevalence.','',['5.06']],
+[5,'Menurut bahan, bila banyak penderita suatu penyakit meninggal dalam waktu singkat, prevalensinya akan...',['Menurun','Meningkat','Tetap','Berubah menjadi insidensi','Sama dengan case fatality'],'Keparahan yang tinggi mengeluarkan penderita dari kelompok kasus dengan cepat, sehingga prevalensi menurun. Insidensi tidak terpengaruh langsung oleh kematian kasus.','',['5.07']],
+[5,'Dampak paling mungkin terhadap prevalensi penyakit tersebut adalah...',['Prevalensi meningkat walau insidensi tetap','Prevalensi menurun karena insidensi tetap','Prevalensi tetap karena insidensi tetap','Insidensi meningkat mengikuti prevalensi','Prevalensi menurun karena pasien bertahan'],'Perpanjangan hidup pasien tanpa penyembuhan memperpanjang durasi penyakit, sehingga kasus menumpuk dan prevalensi naik (P = ID x D) meski insidensi tetap.','Obat baru memperpanjang hidup penderita HIV tetapi belum menyembuhkan. Jumlah infeksi baru per tahun tidak berubah.',['5.07','5.08']],
+[5,'Berdasarkan Gambar 2.2, hal yang menurunkan prevalensi adalah...',['Emigrasi kasus','Imigrasi kasus','Emigrasi orang sehat','Imigrasi orang rentan','Fasilitas diagnostik membaik'],'Keluarnya kasus dari wilayah mengurangi pembilang sehingga prevalensi turun. Imigrasi kasus, emigrasi orang sehat, imigrasi orang rentan, dan diagnostik yang membaik justru menaikkan prevalensi.','',['5.09']],
+[5,'Berikut ini meningkatkan prevalensi menurut Gambar 2.2, KECUALI...',['Angka kesembuhan membaik','Fasilitas diagnostik membaik','Imigrasi orang rentan','Emigrasi orang sehat','Perpanjangan hidup tanpa sembuh'],'Angka kesembuhan yang membaik mengeluarkan penderita dari kelompok kasus sehingga prevalensi turun. Keempat lainnya tercantum sebagai penaik prevalensi.','',['5.08','5.09']],
+[5,'Penjelasan yang paling sesuai dengan bahan adalah...',['Diagnosis dan pelaporan kasus menjadi lebih baik','Durasi penyakit memendek karena pengobatan baru','Case-fatality rate penyakit meningkat tajam','Banyak penderita pindah keluar daerah','Banyak orang sehat masuk ke daerah tersebut'],'Gambar 2.2 mencantumkan fasilitas diagnostik yang membaik (pelaporan lebih baik) sebagai penaik prevalensi. Pilihan lainnya justru menurunkan prevalensi.','Setelah puskesmas mendapat alat skrining baru, prevalensi tercatat penyakit X naik dua kali lipat, padahal pola penularan tidak berubah.',['5.08']],
+[5,'Studi prevalensi biasanya tidak memberi bukti kausalitas yang kuat karena...',['Prevalensi dipengaruhi banyak faktor di luar penyebab penyakit','Prevalensi hanya dihitung pada kasus yang sudah meninggal','Prevalensi dihitung tanpa memakai populasi berisiko','Prevalensi hanya mengukur kasus baru per periode','Prevalensi hanya berlaku untuk penyakit akut'],'Prevalensi dipengaruhi durasi, keparahan, migrasi, dan diagnostik yang tidak berhubungan dengan penyebab, sehingga lemah untuk kausalitas. Ia tetap menghitung kasus lama dan baru pada populasi berisiko.','',['5.10']],
+[5,'Kegunaan utama hasil survei ini menurut bahan adalah...',['Menilai perlunya pencegahan dan perencanaan layanan','Membuktikan rokok sebagai penyebab PPOK','Menghitung risiko individu sakit per tahun','Mengukur kecepatan munculnya kasus baru','Menentukan waktu onset penyakit tiap pasien'],'Survei prevalensi membantu menilai perlunya pencegahan, layanan, dan perencanaan kesehatan, tetapi biasanya bukan bukti kausalitas yang kuat. Risiko dan kecepatan kasus baru adalah ranah insidensi.','Survei potong lintang menemukan prevalensi PPOK 8% pada perokok dan 3% pada bukan perokok di sebuah kota.',['5.10']],
+[5,'Menurut bahan, prevalensi sangat berguna untuk kondisi yang timbulnya...',['Bertahap, seperti diabetes atau artritis reumatoid','Mendadak, seperti keracunan makanan pada pesta','Musiman, seperti flu biasa pada musim hujan','Mewabah singkat, seperti KLB leptospirosis','Akut dan cepat sembuh, seperti pilek biasa'],'Prevalensi berguna bila awal penyakit sulit ditentukan karena timbul bertahap, seperti diabetes atau artritis reumatoid. Kejadian mendadak dan singkat lebih tepat diukur dengan insidensi atau attack rate.','',['5.11']],
+[5,'Rentang prevalensi diabetes tipe 2 yang luas antarpopulasi (Tabel 2.3, kriteria WHO) menunjukkan...',['Pentingnya faktor sosial dan lingkungan','Kesalahan kriteria diagnosis WHO','Diabetes adalah penyakit menular','Insidensi diabetes sama di semua populasi','Durasi diabetes berbeda antarnegara'],'Prevalensi berkisar dari 1,6% (pria, China) sampai 23,0% (pria asal India, Fiji rural); rentang ini menunjukkan peran faktor sosial dan lingkungan serta kebutuhan layanan diabetes yang berbeda.','',['5.12']],
+[5,'Case fatality didefinisikan sebagai...',['Proporsi kasus yang meninggal dalam kurun waktu tertentu','Jumlah kematian dibagi seluruh penduduk per tahun','Jumlah kematian bayi per 1000 kelahiran hidup','Perbandingan kematian pria dengan wanita','Jumlah kematian dibagi orang-waktu pengamatan'],'Case fatality adalah ukuran keparahan: proporsi kasus penyakit tertentu yang meninggal dalam kurun waktu tertentu, biasanya persen. Kematian dibagi seluruh penduduk adalah angka mortalitas.','',['5.13']],
+[5,'Case fatality penyakit ini adalah...',['10%','0,005%','5%','1%','20%'],'Case fatality = 20/200 x 100% = 10%. Angka 0,005% muncul bila kematian dibagi seluruh penduduk (20/400.000), yang merupakan angka mortalitas, bukan keparahan penyakit.','Dalam satu bulan wabah, 200 kasus difteri terdiagnosis di sebuah kabupaten berpenduduk 400.000 orang; 20 di antaranya meninggal.',['5.13']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>

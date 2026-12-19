@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:322;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Caused? - Konsep Timbulnya Penyakit (dr. Joko Mulyanto, M.Sc., Ph.D)</title>
+<meta name="claude:search" content="Halaman belajar epidemiologi tentang konsep timbulnya penyakit: necessary, sufficient dan component cause, postulat Koch, triad, model Blum, web dan wheel of causation, serta kriteria Bradford Hill. Pengguna membaca materi per bab lalu mengerjakan bank soal pilihan ganda dalam mode Latihan atau Ujian. Tampilan bersih bernuansa magenta dengan tema terang dan gelap, mirip aplikasi kuis atau flashcard CBT.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Caused?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Konsep Timbulnya Penyakit (Concepts of Disease Causation) · Blok 3.4 · dr. Joko Mulyanto, M.Sc., Ph.D · Departemen Kesehatan Masyarakat dan Kedokteran Komunitas, Fakultas Kedokteran Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Konsep Penyebab</h2>
+<p class="def"><strong>Penyebab penyakit (cause)</strong> adalah suatu peristiwa, kondisi, atau karakteristik (event, condition or characteristic) yang <strong>mendahului</strong> penyakit dan <strong>tanpanya penyakit tidak akan terjadi, atau baru terjadi lebih lambat</strong>. Rumusan mengikuti Rothman (1976) serta Rothman &amp; Greenland, <em>Modern Epidemiology</em>.</p>
+<h3>Necessary, sufficient, dan component cause</h3>
+<table>
+<tr><th>Jenis</th><th>Pengertian</th><th>Contoh pada Budi</th></tr>
+<tr><td><strong>Necessary cause</strong> (sebab perlu)</td><td>Harus ada agar penyakit terjadi.</td><td><em>M. tuberculosis</em>: tanpa bakteri, tidak ada TB.</td></tr>
+<tr><td><strong>Sufficient cause</strong> (sebab cukup)</td><td>Sekumpulan kondisi yang pasti (inevitably) menghasilkan penyakit.</td><td>Bakteri + paparan berat + diabetes + merokok + faktor lain, bersama-sama.</td></tr>
+<tr><td><strong>Component cause</strong> (sebab komponen)</td><td>Satu faktor di dalam sebuah sufficient cause; sendirian tidak cukup.</td><td>Diabetes, merokok, kepadatan hunian (crowding).</td></tr>
+</table>
+<p>Inti yang perlu diingat (causes combine): <strong>necessary cause jarang sekaligus sufficient</strong>; penyakit membutuhkan satu set component cause yang lengkap.</p>
+<h3>Kasus pembuka: dua saudara, satu rumah, satu kasus TB</h3>
+<table>
+<tr><th>Unsur</th><th>Isi kasus</th></tr>
+<tr><td>Paparan</td><td>Ayah mereka menderita TB dan batuk berbulan-bulan sebelum terdiagnosis; Budi dan Agus tinggal di rumah dua kamar yang sama.</td></tr>
+<tr><td>Budi, 48 tahun</td><td>Merokok, diabetes tidak terkontrol, kerja shift panjang dengan kurang tidur. <strong>TB aktif setahun kemudian.</strong></td></tr>
+<tr><td>Agus, 44 tahun</td><td>Tidak merokok, tanpa penyakit kronis. Tes menunjukkan ia <strong>terinfeksi, tetapi tetap sehat</strong>.</td></tr>
+</table>
+<p>Keduanya bertemu bakteri yang sama, tetapi hanya satu yang sakit: <strong>sebab jarang bertindak sendirian</strong>. Agus mengalami <strong>infeksi TB laten</strong> (terinfeksi, tetapi tidak sakit). Ia memiliki necessary cause (bakteri) tetapi tidak memiliki sufficient cause yang lengkap, sehingga tetap sehat.</p>
+<p class="klinis">Menghilangkan <strong>satu</strong> component cause saja, misalnya mengendalikan diabetes, dapat mencegah penyakit walaupun komponen lain tidak dapat dihilangkan.</p>
+<h3>Pengayaan: model sufficient-component cause Rothman (1976)</h3>
+<p>Setiap "pie" (diagram lingkaran) adalah <strong>satu sufficient cause yang lengkap</strong>; tiap irisannya adalah component cause.</p>
+<table>
+<tr><th>Pie</th><th>Komponen</th></tr>
+<tr><td>Sufficient cause 1</td><td>A, B, C</td></tr>
+<tr><td>Sufficient cause 2</td><td>A, B, D</td></tr>
+<tr><td>Sufficient cause 3</td><td>A, E, F, G</td></tr>
+</table>
+<ul>
+<li><strong>A ada di setiap pie</strong>: A adalah <strong>necessary cause</strong>, seperti <em>M. tuberculosis</em>.</li>
+<li><strong>B ada di dua pie</strong>: menghilangkan B mencegah kasus dari pie 1 dan 2 <strong>saja</strong>; kasus lewat pie 3 tetap dapat terjadi.</li>
+<li><strong>Tidak ada pie yang membutuhkan semua faktor</strong>: orang yang berbeda dapat terkena penyakit yang sama melalui kombinasi komponen yang berbeda.</li>
+</ul>
+<p class="awas">Menurut catatan pengajar, model Rothman tidak tercantum di RPS dan dipakai sebagai pengayaan untuk menjelaskan necessary, sufficient, dan component cause; tidak diujikan secara terpisah di MCQ.</p>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Sejarah dan Postulat Koch</h2>
+<p class="def"><strong>Postulat Henle-Koch</strong> (1880-an) adalah <strong>model sebab tunggal</strong> (single-cause model): empat uji untuk membuktikan bahwa suatu mikroba adalah penyebab penyakit.</p>
+<h3>Perkembangan gagasan tentang penyebab penyakit</h3>
+<table>
+<tr><th>Masa</th><th>Gagasan</th><th>Isi</th></tr>
+<tr><td>Zaman kuno</td><td><strong>Supernatural</strong></td><td>Penyakit sebagai hukuman, kutukan, atau ulah roh.</td></tr>
+<tr><td>Hippocrates s.d. 1800-an</td><td><strong>Lingkungan dan miasma</strong></td><td>Udara, air, dan "bad air" dari kotoran menyebabkan penyakit. Melahirkan sanitasi.</td></tr>
+<tr><td>Akhir 1800-an</td><td><strong>Germ theory</strong></td><td>Satu mikroba spesifik menyebabkan satu penyakit spesifik (Pasteur, Koch).</td></tr>
+<tr><td>1950-an dan seterusnya</td><td><strong>Multiple causation</strong></td><td>Banyak faktor berinteraksi; dibutuhkan untuk penyakit kronis seperti penyakit jantung dan kanker.</td></tr>
+</table>
+<p>Tiap gagasan berguna pada masanya. <strong>Teori miasma salah tentang mekanismenya</strong>, tetapi sanitasi yang dibangun di atasnya menyelamatkan banyak nyawa.</p>
+<h3>Empat postulat Koch</h3>
+<ol class="flow">
+<li>Ada di setiap kasus<small>Organisme ditemukan pada semua kasus penyakit, dan tidak pada orang sehat.</small></li>
+<li>Diisolasi dalam biakan murni<small>Dapat diisolasi dari pasien dan ditumbuhkan tersendiri (pure culture).</small></li>
+<li>Menimbulkan penyakit kembali<small>Organisme hasil biakan menimbulkan penyakit yang sama bila diberikan pada host yang rentan.</small></li>
+<li>Ditemukan kembali<small>Organisme yang sama diisolasi ulang dari host yang baru terinfeksi.</small></li>
+</ol>
+<p>Koch memakai kriteria ini dalam karyanya tentang tuberkulosis (1882) dan mempresentasikannya pada 1890. Ini langkah besar: untuk pertama kalinya, suatu sebab harus <strong>dibuktikan</strong>, bukan diasumsikan.</p>
+<h3>Di mana postulat Koch tidak berlaku</h3>
+<table>
+<tr><th>Masalah</th><th>Contoh</th></tr>
+<tr><td><strong>Healthy carrier</strong> (gagal postulat 1)</td><td>TB laten pada Agus; carrier tifoid atau kolera</td></tr>
+<tr><td><strong>Tidak dapat dibiakkan</strong> (gagal postulat 2)</td><td><em>Mycobacterium leprae</em>, <em>Treponema pallidum</em></td></tr>
+<tr><td><strong>Tidak ada model hewan, atau tidak etis pada manusia</strong> (gagal postulat 3)</td><td>Banyak infeksi yang hanya menyerang manusia</td></tr>
+<tr><td><strong>Satu penyakit, beberapa agen</strong></td><td>Pneumonia, diare</td></tr>
+<tr><td><strong>Penyakit tidak menular</strong></td><td>Diabetes, stroke, kanker: tidak ada satu agen untuk diisolasi</td></tr>
+</table>
+<p><strong>Versi modern</strong> memakai gen dan sekuens molekuler sebagai pengganti biakan (Falkow 1988; Fredricks &amp; Relman 1996), tetapi kebutuhan akan model multikausal tetap ada.</p>
+<p class="awas">Keterbatasan inilah yang menjelaskan mengapa epidemiologi beralih ke model multikausal dan ke kriteria untuk menilai bukti dari populasi, seperti kriteria Bradford Hill.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Triad dan Model Blum</h2>
+<p class="def"><strong>Triad epidemiologi (Gordon)</strong>: penyakit merupakan hasil <strong>interaksi agent, host, dan environment</strong>. Dalam diagramnya, ketiga unsur menjadi sudut segitiga dan "Disease" berada di tengahnya.</p>
+<h3>Triad pada TB Budi</h3>
+<table>
+<tr><th>Unsur</th><th>TB Budi</th></tr>
+<tr><td><strong>Agent</strong></td><td><em>M. tuberculosis</em>: dosis dan lama paparan</td></tr>
+<tr><td><strong>Host</strong></td><td>Diabetes, merokok, umur, jenis kelamin, gizi, imunitas</td></tr>
+<tr><td><strong>Environment</strong></td><td>Kamar padat, ventilasi buruk, diagnosis ayahnya yang terlambat</td></tr>
+</table>
+<p>Gagasan Gordon sering digambarkan sebagai <strong>tuas atau timbangan</strong>: agent dan host di kedua sisi, dengan <strong>environment sebagai titik tumpu</strong> (fulcrum). Perubahan pada satu unsur saja, misalnya agen yang lebih virulen, host yang lebih lemah, atau lingkungan yang menguntungkan agen, menggeser keseimbangan ke arah sakit. Ini versi kausal dari konsep keseimbangan dinamis Perkins pada kuliah sebelumnya. Paling cocok untuk penyakit infeksi.</p>
+<h3>Penerapan: merencanakan pengendalian dengue</h3>
+<table>
+<tr><th>Unsur</th><th>Faktor</th><th>Tindakan pengendalian</th></tr>
+<tr><td><strong>Agent</strong></td><td>Virus dengue, empat serotipe; dibawa <em>Aedes aegypti</em></td><td>Pengendalian vektor memutus transmisi agen</td></tr>
+<tr><td><strong>Host</strong></td><td>Imunitas, infeksi sebelumnya dengan serotipe lain, umur</td><td>Vaksinasi bila direkomendasikan; deteksi dini tanda bahaya (warning signs)</td></tr>
+<tr><td><strong>Environment</strong></td><td>Wadah air, musim hujan, perumahan padat, sampah</td><td>3M Plus: menguras, menutup, mendaur ulang wadah, plus upaya lain (larvasida, repelan nyamuk); kerja bakti</td></tr>
+</table>
+<p class="awas">Pada triad klasik, <strong>vektor termasuk bagian environment</strong>; sebagian teks menjadikannya unsur keempat (<strong>tetrad epidemiologi</strong>). Tabel di slide menuliskan Aedes pada baris agent karena nyamuk membawa virus tersebut.</p>
+<table>
+<tr><th>Kekuatan triad</th><th>Keterbatasan triad</th></tr>
+<tr><td>Sederhana dan praktis untuk penyakit infeksi.</td><td>Memperlakukan tiap unsur sebagai satu kotak, sehingga sedikit menjelaskan bagaimana banyak faktor bergabung pada penyakit kronis.</td></tr>
+</table>
+<h3>Model H.L. Blum (1974)</h3>
+<p>Blum memperluas sudut pandang dari satu penyakit ke <strong>status kesehatan (health status) populasi</strong>. Empat kekuatan memengaruhinya:</p>
+<table>
+<tr><th>Urutan</th><th>Kekuatan</th></tr>
+<tr><td>1 (terbesar)</td><td>Environment (lingkungan)</td></tr>
+<tr><td>2</td><td>Behaviour (perilaku)</td></tr>
+<tr><td>3</td><td>Health services (pelayanan kesehatan)</td></tr>
+<tr><td>4 (terkecil)</td><td>Heredity (keturunan)</td></tr>
+</table>
+<p>Environment adalah kekuatan <strong>terbesar</strong> dan heredity yang <strong>terkecil</strong>. Keempat kekuatan saling berinteraksi, dan environment membentuk kekuatan lainnya. Blum termasuk <strong>model multikausal</strong>.</p>
+<ul>
+<li><strong>Yang baru dibanding triad:</strong> pelayanan kesehatan dan perilaku tampil sebagai sebab tersendiri, dan luarannya adalah status kesehatan keseluruhan, bukan satu penyakit.</li>
+<li><strong>Sudah dibahas di kuliah lain:</strong> porsi tiap kekuatan serta perbandingan dengan Dahlgren-Whitehead dan CSDH ada di kuliah Determinan Kesehatan. Persentase yang sering dikutip adalah heuristik pengajaran, bukan nilai yang terukur.</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Web, Wheel, dan Perbandingan</h2>
+<p class="def"><strong>Web of causation</strong> (MacMahon, Pugh &amp; Ipsen, 1960): banyak sebab, terhubung dalam rantai, menuju satu penyakit. Tidak ada sebab tunggal.</p>
+<h3>Web of causation TB</h3>
+<p>Dibaca dari atas ke bawah: faktor <strong>distal</strong> di atas bekerja melalui faktor <strong>antara</strong> menuju faktor <strong>proksimal</strong>.</p>
+<table>
+<tr><th>Lapisan</th><th>Faktor</th><th>Mengarah ke</th></tr>
+<tr><td rowspan="4">Distal (saling terhubung)</td><td>Poverty (kemiskinan)</td><td>Diabetes; undernutrition</td></tr>
+<tr><td>Crowded housing (rumah padat)</td><td>Exposure to <em>M. tb</em> (langsung)</td></tr>
+<tr><td>Low education (pendidikan rendah)</td><td>Smoking; delayed care-seeking</td></tr>
+<tr><td>Informal work (kerja informal)</td><td>Delayed care-seeking</td></tr>
+<tr><td rowspan="4">Antara</td><td>Smoking (merokok)</td><td>Weak immune response</td></tr>
+<tr><td>Diabetes</td><td>Weak immune response</td></tr>
+<tr><td>Undernutrition (kurang gizi)</td><td>Weak immune response</td></tr>
+<tr><td>Delayed care-seeking (terlambat mencari pertolongan)</td><td>Exposure to <em>M. tb</em></td></tr>
+<tr><td rowspan="2">Proksimal</td><td>Exposure to <em>M. tb</em> (paparan)</td><td>Active TB</td></tr>
+<tr><td>Weak immune response (respons imun lemah)</td><td>Active TB</td></tr>
+</table>
+<ul>
+<li>Faktor yang sama dapat berada di beberapa rantai.</li>
+<li><strong>Memotong rantai di titik mana pun</strong> (misalnya kendali diabetes atau diagnosis lebih dini) dapat mencegah sebagian kasus.</li>
+<li><strong>Keterbatasan:</strong> web dapat menjadi terlalu kompleks untuk diuji dan tidak menunjukkan bobot relatif tiap untai.</li>
+<li>Kotak-kotak hulu adalah determinan yang dibahas di kuliah SDOH; di sini hanya dipakai untuk menunjukkan hubungan sebab.</li>
+</ul>
+<h3>Wheel of causation (Mausner &amp; Kramer)</h3>
+<p class="def"><strong>Wheel of causation</strong>: <strong>host</strong> berada di pusat (hub) dengan <strong>genetic core</strong> di intinya, dikelilingi environment <strong>biologis, sosial, dan fisik</strong>.</p>
+<p>Ukuran tiap bagian roda <strong>berubah menurut penyakit</strong>; model ini menunjukkan seberapa besar bobot genetik dan tiap lingkungan.</p>
+<table>
+<tr><th>Penyakit</th><th>Bagian roda yang besar</th></tr>
+<tr><td>Talasemia</td><td>Genetic core</td></tr>
+<tr><td>Campak (measles)</td><td>Imunitas host dan lingkungan biologis</td></tr>
+<tr><td>Leptospirosis setelah banjir</td><td>Lingkungan fisik dan biologis</td></tr>
+</table>
+<ul>
+<li><strong>Berbeda dengan triad:</strong> roda tidak memisahkan agen sebagai unsur tersendiri; agen berada di lingkungan biologis.</li>
+<li><strong>Berbeda dengan web:</strong> roda menunjukkan bobot relatif, bukan rantai.</li>
+</ul>
+<h3>Membandingkan empat model</h3>
+<table>
+<tr><th>Model</th><th>Gagasan inti</th><th>Paling cocok untuk</th><th>Keterbatasan</th></tr>
+<tr><td><strong>Triad</strong></td><td>Agent, host, environment dalam keseimbangan</td><td>Pengendalian penyakit infeksi</td><td>Lemah untuk penyakit kronis multifaktor</td></tr>
+<tr><td><strong>Blum</strong></td><td>Empat kekuatan membentuk status kesehatan</td><td>Perencanaan kesehatan tingkat populasi</td><td>Tidak spesifik penyakit; porsi tidak terukur</td></tr>
+<tr><td><strong>Web</strong></td><td>Rantai banyak sebab yang saling terkait</td><td>Penyakit kronis; mencari titik intervensi</td><td>Kompleks; tanpa bobot</td></tr>
+<tr><td><strong>Wheel</strong></td><td>Host dan genetic core di dalam lingkungan</td><td>Membandingkan bobot genetik dan lingkungan</td><td>Sedikit rincian tentang jalur</td></tr>
+</table>
+<p class="klinis">Strategi ujian dari pengajar: kenali dulu jenis penyakitnya (agen infeksi tunggal, kronis multifaktor, atau sangat genetik), lalu pilih model yang sesuai: <strong>triad untuk infeksi, web untuk penyakit kronis, wheel untuk bobot genetik versus lingkungan, Blum untuk status kesehatan</strong>.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Kriteria Bradford Hill</h2>
+<p class="def"><strong>Viewpoints Bradford Hill</strong> (1965): seperangkat sudut pandang untuk <strong>menilai apakah suatu asosiasi kemungkinan bersifat kausal</strong>, terutama bila eksperimen tidak mungkin dilakukan.</p>
+<h3>Cerita: rokok dan kanker paru, 1950-1965</h3>
+<table>
+<tr><th>Bagian</th><th>Isi</th></tr>
+<tr><td>Teka-teki</td><td>Kematian akibat kanker paru meningkat tajam di Inggris pada awal abad ke-20. Banyak yang menyalahkan polusi udara atau tar jalan.</td></tr>
+<tr><td>Studi</td><td>Doll dan Hill membandingkan pasien dengan dan tanpa kanker paru (1950, studi case-control), lalu mengikuti ribuan dokter Inggris yang merokok dan tidak merokok (British Doctors Study, sejak 1951).</td></tr>
+<tr><td>Masalah</td><td>Tidak mungkin mengacak orang untuk merokok (no trial is possible). Seberapa kuat bukti observasional harus ada untuk menyebut rokok sebagai sebab?</td></tr>
+</table>
+<p>Jawaban Hill (1965) adalah seperangkat <strong>viewpoints</strong> untuk menilai kausalitas suatu asosiasi.</p>
+<h3>Sembilan viewpoint, diterapkan pada rokok dan kanker paru</h3>
+<table>
+<tr><th>Viewpoint</th><th>Pertanyaan</th><th>Rokok dan kanker paru</th></tr>
+<tr><td>1. Strength</td><td>Apakah asosiasinya besar?</td><td>Risiko berlipat-lipat lebih tinggi pada perokok berat</td></tr>
+<tr><td>2. Consistency</td><td>Apakah ditemukan berulang kali?</td><td>Banyak studi, populasi, dan desain</td></tr>
+<tr><td>3. Specificity</td><td>Satu sebab, satu efek?</td><td>Lemah: rokok menyebabkan banyak penyakit</td></tr>
+<tr><td>4. Temporality</td><td>Apakah sebab datang lebih dulu?</td><td>Merokok mendahului kanker puluhan tahun</td></tr>
+<tr><td>5. Biological gradient</td><td>Makin banyak paparan, makin banyak penyakit?</td><td>Risiko naik seiring jumlah batang per hari</td></tr>
+<tr><td>6. Plausibility</td><td>Adakah mekanisme yang mungkin?</td><td>Karsinogen dalam asap tembakau</td></tr>
+<tr><td>7. Coherence</td><td>Apakah sesuai dengan yang sudah diketahui?</td><td>Tren mengikuti konsumsi rokok</td></tr>
+<tr><td>8. Experiment</td><td>Apakah menghilangkannya menurunkan penyakit?</td><td>Risiko turun setelah berhenti merokok</td></tr>
+<tr><td>9. Analogy</td><td>Apakah sebab serupa sudah dikenal?</td><td>Karsinogen hirup lain menyebabkan kanker</td></tr>
+</table>
+<p class="awas"><strong>Hanya temporality yang esensial</strong>: sebab harus mendahului efek. Viewpoint lain menambah bobot tetapi <strong>bukan checklist</strong>, dan gagal pada satu viewpoint (misalnya specificity) tidak menyingkirkan kausalitas. Hill sendiri memperingatkan agar viewpoints tidak dipakai sebagai aturan kaku (judge, do not count).</p>
+<h3>Latihan: apakah asap kayu bakar di dalam rumah menyebabkan pneumonia pada anak?</h3>
+<p>Sebuah studi kabupaten menemukan anak balita di rumah yang memasak dengan kayu bakar di dalam rumah lebih sering mengalami pneumonia daripada anak di rumah yang memakai LPG. Viewpoint yang diperiksa:</p>
+<table>
+<tr><th>Viewpoint</th><th>Bukti yang dicari</th></tr>
+<tr><td>Temporality</td><td>Apakah anak terpapar sebelum pneumonia? Desain <strong>kohort</strong> menunjukkan ini lebih baik daripada survei sekali waktu.</td></tr>
+<tr><td>Gradient dan strength</td><td>Apakah risiko lebih tinggi dengan lebih banyak jam di dekat tungku, atau tanpa cerobong? Seberapa besar perbedaannya?</td></tr>
+<tr><td>Consistency dan experiment</td><td>Apakah studi lain sepakat? Apakah pneumonia turun setelah beralih ke tungku yang lebih bersih?</td></tr>
+</table>
+<p>Bahas juga <strong>perancu (confounding)</strong>: rumah tangga pengguna kayu bakar mungkin juga lebih miskin, lebih padat, dan kurang tervaksinasi. Faktor itu dibahas di kuliah SDOH; di sini pertanyaannya adalah apakah asap itu sendiri merupakan penyebab.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Kausasi dan Determinan</h2>
+<p class="def"><strong>Kausasi penyakit</strong> menanyakan apakah suatu faktor merupakan penyebab dan bagaimana penyakit timbul; <strong>determinan dan SDOH</strong> menanyakan mengapa sebagian kelompok lebih terpapar dan lebih terdampak.</p>
+<h3>Posisi kuliah ini</h3>
+<table>
+<tr><th>Kode</th><th>Kuliah</th><th>Fungsi</th></tr>
+<tr><td>3.4-5</td><td>Sehat dan sakit (health and illness)</td><td>Mendefinisikan keadaan dan pengalaman</td></tr>
+<tr><td>3.4-6</td><td><strong>Kausasi penyakit (kuliah ini)</strong></td><td>Menjelaskan bagaimana penyakit timbul dan bagaimana menyimpulkan sebab</td></tr>
+<tr><td>3.4-7</td><td>Riwayat alamiah (natural history)</td><td>Menggambarkan perjalanan penyakit dari waktu ke waktu</td></tr>
+<tr><td>3.4-8 s.d. 3.4-18</td><td>Determinan dan SDOH</td><td>Menjelaskan mengapa penyakit tidak tersebar merata</td></tr>
+</table>
+<p>Kekhasan kuliah ini adalah <strong>logika kausasi (logic of causation)</strong>: apakah suatu faktor merupakan sebab, bagaimana sebab-sebab bergabung, dan bukti apa yang cukup kuat untuk menyatakannya.</p>
+<h3>Kausasi dan determinan: berkaitan, tetapi bukan pertanyaan yang sama</h3>
+<table>
+<tr><th>Aspek</th><th>Kausasi penyakit</th><th>Determinan dan SDOH</th></tr>
+<tr><td>Pertanyaan utama</td><td>Apakah faktor ini sebab, dan bagaimana penyakit timbul?</td><td>Mengapa sebagian kelompok lebih terpapar dan lebih terdampak?</td></tr>
+<tr><td>Alat khas</td><td>Triad, web, wheel; Koch; Bradford Hill</td><td>Lapisan Dahlgren-Whitehead; kerangka CSDH</td></tr>
+<tr><td>Fokus</td><td>Mekanisme dan inferensi kausal</td><td>Distribusi, ketimpangan (inequity), dan tindakan hulu</td></tr>
+<tr><td>Pada kasus Budi</td><td>Bakteri + diabetes + merokok + kepadatan membentuk sufficient cause</td><td>Kemiskinan dan kerja informal menjelaskan mengapa pria seperti Budi mengelompok di lingkungan tertentu</td></tr>
+</table>
+<p class="klinis">Faktor yang sama, misalnya <strong>rumah padat</strong>, dapat muncul di keduanya: sebagai <strong>component cause</strong> di kuliah ini, dan sebagai <strong>living condition</strong> yang dibentuk masyarakat di kuliah SDOH.</p>
+<p>Kotak-kotak hulu pada web of causation TB (kemiskinan, pendidikan rendah, kerja informal) adalah determinan yang dibahas di kuliah SDOH. Saat menjawab soal, pisahkan kedua pertanyaan ini.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k6-konsep-timbulnya-penyakit',bab:['Konsep Penyebab','Sejarah dan Postulat Koch','Triad dan Model Blum','Web, Wheel, dan Perbandingan','Kriteria Bradford Hill','Kausasi dan Determinan']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// ===== Bab 1 =====
+[1,"Menurut rumusan Rothman, ciri yang membuat suatu faktor disebut penyebab (cause) penyakit adalah...",["Mendahului penyakit, dan tanpanya penyakit tak terjadi atau tertunda","Ditemukan bersamaan dengan penyakit pada sebagian besar kasus","Berkorelasi kuat dengan penyakit dalam studi populasi berskala besar","Muncul sesudah penyakit timbul dan memperberat gejala yang sudah ada","Dapat diisolasi dari pasien dan ditumbuhkan dalam biakan"],"Definisi Rothman menuntut dua hal: faktor itu mendahului penyakit, dan tanpanya penyakit tidak terjadi atau baru terjadi lebih lambat. Korelasi atau kebersamaan saja belum cukup, sedangkan isolasi dalam biakan adalah syarat postulat Koch, bukan definisi sebab.","",["1.01"]],
+[1,"Menurut definisi penyebab dari Rothman, faktor X tersebut...",["Tetap tergolong penyebab penyakit tersebut","Bukan penyebab karena penyakit tetap terjadi","Hanya faktor risiko, belum dapat disebut sebab","Baru disebut penyebab bila juga necessary cause","Baru disebut penyebab bila lolos postulat Koch"],"Definisi Rothman mencakup frasa 'atau baru terjadi lebih lambat'. Faktor yang bila dihilangkan menunda timbulnya penyakit tetap memenuhi definisi sebab, walaupun bukan necessary cause.","Sebuah studi menunjukkan bahwa menghilangkan faktor X tidak mencegah penyakit sepenuhnya, tetapi menunda timbulnya penyakit sekitar sepuluh tahun pada orang yang terpapar.",["1.01"]],
+[1,"Necessary cause adalah...",["Faktor yang harus ada agar penyakit dapat terjadi","Sekumpulan kondisi yang pasti menghasilkan penyakit","Satu faktor dalam sufficient cause, tak cukup sendiri","Faktor yang memperbesar peluang sakit pada host rentan","Faktor lingkungan yang menjadi titik tumpu triad Gordon"],"Necessary cause harus hadir agar penyakit terjadi (tanpa M. tuberculosis tidak ada TB). Sekumpulan kondisi yang pasti menghasilkan penyakit adalah sufficient cause, sedangkan satu faktor di dalamnya adalah component cause.","",["1.02"]],
+[1,"Pada kasus ini, faktor yang berperan sebagai necessary cause TB Budi adalah...",["Mycobacterium tuberculosis","Diabetes yang tidak terkontrol","Kebiasaan merokok setiap hari","Kamar hunian yang padat","Kurang tidur akibat kerja shift"],"Tanpa bakteri tidak ada TB, sehingga M. tuberculosis adalah necessary cause. Diabetes, merokok, dan kepadatan hunian adalah component cause: ikut membentuk sufficient cause tetapi tidak harus ada pada setiap kasus.","Budi (48 tahun) tinggal serumah dengan ayahnya yang batuk berbulan-bulan sebelum didiagnosis TB. Budi merokok, diabetesnya tidak terkontrol, dan ia kerja shift panjang dengan kurang tidur. Setahun kemudian Budi menderita TB aktif.",["1.02"]],
+[1,"Sufficient cause didefinisikan sebagai...",["Sekumpulan kondisi yang pasti menghasilkan penyakit","Faktor tunggal yang harus ada pada setiap kasus penyakit","Satu faktor yang tidak cukup bila berdiri sendiri","Faktor paling kuat dalam suatu web of causation","Faktor yang muncul paling awal sebelum penyakit"],"Sufficient cause adalah satu set kondisi yang secara bersama-sama pasti (inevitably) menimbulkan penyakit. Faktor tunggal yang harus ada adalah necessary cause; faktor yang tak cukup sendiri adalah component cause.","",["1.03"]],
+[1,"Gabungan seluruh faktor tersebut dalam konsep kausasi disebut...",["Sufficient cause","Necessary cause","Component cause","Healthy carrier","Biological gradient"],"Kumpulan lengkap kondisi yang bersama-sama menimbulkan penyakit adalah sufficient cause. Masing-masing faktor di dalamnya (diabetes, merokok) adalah component cause, dan bakteri di antaranya sekaligus necessary cause.","Pada Budi, bakteri M. tuberculosis, paparan berat dari ayahnya, diabetes, merokok, dan beberapa faktor lain bersama-sama akhirnya menimbulkan TB aktif.",["1.03"]],
+[1,"Penjelasan paling tepat mengapa Agus tidak sakit TB adalah...",["Ia memiliki necessary cause tanpa sufficient cause lengkap","Ia tidak pernah terpapar necessary cause penyakit TB","Ia memiliki sufficient cause lengkap tanpa necessary cause","Bakteri TB bukan component cause dari penyakit TB","Paparan di rumah yang sama bukan bagian environment"],"Tes membuktikan Agus terinfeksi, jadi necessary cause (bakteri) ada. Ia tidak memiliki komponen lain seperti diabetes dan merokok, sehingga sufficient cause tidak lengkap dan ia tetap sehat dengan infeksi TB laten.","Agus (44 tahun), adik Budi, tinggal di rumah yang sama dengan ayah mereka yang menderita TB. Ia tidak merokok dan tidak punya penyakit kronis. Tes menunjukkan ia terinfeksi M. tuberculosis, tetapi ia tetap sehat.",["1.06"]],
+[1,"Mengapa diabetes pada Budi digolongkan sebagai component cause?",["Ia bagian dari sufficient cause tetapi tak cukup sendirian","Ia harus ditemukan pada setiap kasus TB yang pernah terjadi","Ia pasti menimbulkan TB walaupun tanpa faktor lain","Ia berada di semua pie sufficient cause penyakit TB","Ia merupakan agen yang dapat dibiakkan dari pasien"],"Component cause adalah satu faktor di dalam sufficient cause; sendirian tidak cukup menimbulkan penyakit. Faktor yang harus ada di setiap kasus atau di semua pie adalah necessary cause.","",["1.04"]],
+[1,"Berdasarkan konsep component cause, langkah mengendalikan diabetes tersebut...",["Dapat mencegah TB walau komponen lain tetap ada","Tidak berguna karena necessary cause masih ada","Hanya berguna bila semua komponen lain ikut dihapus","Mengubah diabetes menjadi necessary cause baru","Hanya menunda diagnosis tanpa mencegah kasus"],"Menghilangkan satu component cause membuat sufficient cause tidak lengkap, sehingga penyakit dapat dicegah meskipun bakteri dan kepadatan hunian tetap ada. Keberadaan necessary cause saja tidak cukup menimbulkan penyakit.","Dokter puskesmas tidak dapat menghilangkan paparan M. tuberculosis dari rumah padat sebuah keluarga, tetapi dapat mengendalikan diabetes salah satu anggota keluarga yang sudah terinfeksi.",["1.04","1.07"]],
+[1,"Pelajaran utama yang ingin ditunjukkan oleh kasus dua saudara ini adalah...",["Sebab penyakit jarang bertindak sendirian","Paparan dalam rumah tidak menularkan TB","Usia yang lebih tua adalah necessary cause","Bakteri TB bukan penyebab penyakit TB","Infeksi laten adalah bentuk ringan TB aktif"],"Keduanya bertemu bakteri yang sama tetapi hanya satu yang sakit; bahan menyimpulkan bahwa sebab jarang merupakan satu hal yang bertindak sendirian. Bakteri tetap penyebab (necessary cause), tetapi butuh komponen lain.","Budi (48) dan Agus (44) tinggal di rumah dua kamar bersama ayah yang menderita TB. Budi merokok dan diabetesnya tidak terkontrol, lalu sakit TB aktif. Agus tidak merokok dan sehat, walaupun terbukti terinfeksi.",["1.05"]],
+[1,"Dalam model sufficient-component cause Rothman, satu pie utuh menggambarkan...",["Satu sufficient cause yang lengkap","Satu necessary cause yang tunggal","Satu component cause yang dominan","Seluruh kasus penyakit di populasi","Satu rantai dalam web of causation"],"Setiap pie adalah satu sufficient cause yang lengkap, dan tiap irisannya adalah component cause. Necessary cause tampak sebagai irisan yang muncul di semua pie.","",["1.08"]],
+[1,"Faktor yang berperan sebagai necessary cause pada model tersebut adalah...",["Faktor A","Faktor B","Faktor C","Faktor E","Faktor G"],"Hanya A yang muncul di ketiga pie, sehingga tidak ada kasus tanpa A: itulah necessary cause, seperti M. tuberculosis pada TB. B hanya ada di dua pie.","Suatu penyakit memiliki tiga sufficient cause menurut model Rothman: pie 1 berisi A, B, C; pie 2 berisi A, B, D; pie 3 berisi A, E, F, G.",["1.09"]],
+[1,"Bila faktor B dihilangkan sepenuhnya dari populasi, akibatnya adalah...",["Kasus lewat pie 1 dan 2 tercegah, pie 3 tetap terjadi","Seluruh kasus tercegah karena B adalah necessary cause","Hanya kasus lewat pie 3 yang tercegah, pie lain tetap","Tidak ada kasus tercegah karena B hanya component","Kasus lewat pie 2 dan 3 tercegah, pie 1 tetap terjadi"],"B ada di pie 1 dan 2, sehingga menghilangkan B membuat kedua sufficient cause itu tidak lengkap. Pie 3 (A, E, F, G) tidak mengandung B, jadi kasus lewat jalur itu tetap dapat terjadi.","Suatu penyakit memiliki tiga sufficient cause menurut model Rothman: pie 1 berisi A, B, C; pie 2 berisi A, B, D; pie 3 berisi A, E, F, G.",["1.10"]],
+[1,"Pesan 'tidak ada pie yang membutuhkan semua faktor' dalam model Rothman berarti...",["Orang berbeda dapat sakit lewat kombinasi berbeda","Setiap kasus membutuhkan seluruh faktor yang ada di pie","Faktor yang paling sering muncul pasti necessary","Penyakit hanya memiliki satu sufficient cause","Component cause tidak dapat dicegah oleh program"],"Karena tiap pie berisi kombinasi komponen yang berbeda, orang yang berbeda dapat terkena penyakit yang sama melalui jalur (kombinasi) yang berbeda. Tidak ada satu kasus pun yang membutuhkan semua faktor.","",["1.11"]],
+// ===== Bab 2 =====
+[2,"Pada zaman kuno, penyakit umumnya dipandang sebagai...",["Hukuman, kutukan, atau ulah roh","Akibat udara busuk dari kotoran","Akibat satu mikroba yang spesifik","Hasil interaksi banyak faktor","Ketidakseimbangan agent dan host"],"Era supernatural memandang penyakit sebagai hukuman, kutukan, atau roh. Udara busuk adalah teori miasma, satu mikroba spesifik adalah germ theory, dan banyak faktor adalah multiple causation.","",["2.01"]],
+[2,"Teori miasma (Hippocrates hingga 1800-an) menganggap penyakit disebabkan oleh...",["Udara, air, dan 'bad air' dari kotoran","Satu mikroba spesifik untuk tiap penyakit","Hukuman dan kutukan dari kekuatan gaib","Interaksi banyak faktor yang berantai","Ketidakseimbangan empat kekuatan Blum"],"Miasma menempatkan sebab pada lingkungan: udara, air, dan 'bad air' dari kotoran. Gagasan ini melahirkan gerakan sanitasi. Satu mikroba spesifik baru muncul pada germ theory akhir 1800-an.","",["2.02"]],
+[2,"Tanggapan yang sesuai dengan bahan kuliah adalah...",["Mekanismenya salah, tetapi sanitasinya menyelamatkan nyawa","Benar, teori miasma tidak menghasilkan tindakan apa pun","Salah, mekanisme miasma justru dibuktikan benar oleh germ theory","Benar, sanitasi baru lahir setelah germ theory diterima","Salah, miasma menjadi dasar postulat Koch tentang mikroba"],"Bahan menekankan bahwa tiap gagasan berguna pada masanya: miasma salah tentang mekanisme, tetapi sanitasi yang didasarkan padanya menyelamatkan banyak nyawa. Sanitasi justru lahir dari teori miasma.","Dalam diskusi kelompok, seorang mahasiswa menyimpulkan bahwa teori miasma sama sekali tidak ada gunanya bagi kesehatan masyarakat karena mekanismenya terbukti salah.",["2.05","2.02"]],
+[2,"Gagasan 'satu mikroba spesifik menyebabkan satu penyakit spesifik' berasal dari...",["Germ theory, akhir 1800-an","Teori miasma, era Hippocrates","Multiple causation, 1950-an","Teori supernatural, zaman kuno","Web of causation, tahun 1960"],"Germ theory (Pasteur, Koch) pada akhir 1800-an memperkenalkan hubungan satu mikroba spesifik dengan satu penyakit spesifik. Multiple causation baru berkembang sejak 1950-an untuk penyakit kronis.","",["2.03"]],
+[2,"Kerangka pemikiran dari sejarah konsep penyebab yang paling sesuai untuk penelitian ini adalah...",["Multiple causation","Germ theory","Teori miasma","Teori supernatural","Postulat Henle-Koch"],"Penyakit jantung adalah contoh penyakit kronis yang membutuhkan konsep multiple causation (sejak 1950-an): banyak faktor berinteraksi. Germ theory dan postulat Koch mencari satu mikroba penyebab.","Seorang peneliti ingin menjelaskan penyakit jantung koroner di kotanya yang berkaitan dengan merokok, pola makan tinggi lemak, hipertensi, dan kurang aktivitas fisik.",["2.04"]],
+[2,"Postulat Henle-Koch (1880-an) digolongkan sebagai...",["Model sebab tunggal untuk penyebab mikroba","Model multikausal untuk penyakit kronis","Kriteria menilai bukti dari data populasi","Model keseimbangan agent, host, environment","Model bobot genetik dan lingkungan"],"Postulat Koch adalah model sebab tunggal (single-cause model) berupa empat uji untuk penyebab mikroba. Koch memakainya pada TB (1882) dan mempresentasikannya pada 1890; untuk pertama kalinya sebab harus dibuktikan, bukan diasumsikan.","",["2.06"]],
+[2,"Urutan empat postulat Koch yang benar adalah...",["Ada di setiap kasus, biakan murni, menimbulkan penyakit, diisolasi ulang","Biakan murni, ada di setiap kasus, menimbulkan penyakit, diisolasi ulang","Ada di setiap kasus, menimbulkan penyakit, biakan murni, diisolasi ulang","Menimbulkan penyakit, ada di setiap kasus, biakan murni, diisolasi ulang","Ada di setiap kasus, biakan murni, diisolasi ulang, menimbulkan penyakit"],"Urutannya logis: organisme ditemukan di setiap kasus (1), diisolasi dalam biakan murni (2), biakan itu menimbulkan penyakit yang sama pada host rentan (3), lalu organisme yang sama diisolasi ulang dari host baru (4).","",["2.07"]],
+[2,"Postulat Koch ketiga menuntut bahwa...",["Biakan menimbulkan penyakit sama pada host rentan","Organisme ada di semua kasus, tidak pada orang sehat","Organisme dapat diisolasi dan ditumbuhkan tersendiri","Organisme yang sama diisolasi ulang dari host baru","Organisme memiliki sekuens gen yang khas dan tetap"],"Postulat 3 menguji apakah organisme hasil biakan menimbulkan penyakit yang sama bila diberikan pada host rentan. Pilihan lain adalah postulat 1, 2, dan 4, serta pendekatan molekuler versi modern.","",["2.07"]],
+[2,"Langkah terakhir, membiakkan kembali bakteri yang sama dari hewan itu, memenuhi postulat Koch yang mana?",["Postulat keempat","Postulat pertama","Postulat kedua","Postulat ketiga","Postulat kelima"],"Postulat 4 (recovered again) menuntut organisme yang sama diisolasi ulang dari host yang baru terinfeksi. Menyuntikkan biakan hingga hewan sakit adalah postulat 3; Koch hanya punya empat postulat.","Seorang peneliti menyuntikkan biakan murni suatu bakteri ke hewan percobaan yang rentan. Hewan itu sakit dengan gejala yang sama seperti pasien, lalu bakteri yang sama berhasil dibiakkan kembali dari hewan tersebut.",["2.07"]],
+[2,"Temuan ini terutama bertentangan dengan postulat Koch yang mana?",["Postulat 1: organisme tidak ada pada orang sehat","Postulat 2: organisme dapat dibiakkan secara murni","Postulat 3: biakan menimbulkan penyakit yang sama","Postulat 4: organisme dapat diisolasi ulang","Versi modern: organisme punya sekuens khas"],"Healthy carrier membawa organisme tanpa sakit, sehingga melanggar bagian postulat 1 yang menuntut organisme tidak ditemukan pada orang sehat. Bahan memberi contoh carrier tifoid, kolera, dan TB laten.","Pemeriksaan rutin pada seorang penjamah makanan kantin menemukan Salmonella Typhi dalam tinjanya, padahal ia sehat dan tidak pernah bergejala.",["2.08"]],
+[2,"Mycobacterium leprae dan Treponema pallidum menjadi contoh keterbatasan postulat Koch karena...",["Tidak dapat dibiakkan, sehingga gagal postulat 2","Ada healthy carrier, sehingga gagal postulat 1","Tak ada model hewan, sehingga gagal postulat 3","Satu penyakit banyak agen, sehingga gagal postulat 4","Penyakitnya tidak menular dan tanpa agen"],"Kedua organisme tidak dapat dibiakkan secara murni, sehingga postulat 2 tidak dapat dipenuhi. Healthy carrier menggagalkan postulat 1, sedangkan ketiadaan model hewan menggagalkan postulat 3.","",["2.09"]],
+[2,"Keterbatasan 'tidak ada model hewan, atau tidak etis diuji pada manusia' menggagalkan postulat Koch yang ke...",["Tiga, menimbulkan penyakit pada host rentan","Satu, ditemukan pada setiap kasus penyakit","Dua, diisolasi dalam biakan yang murni","Empat, diisolasi ulang dari host yang baru","Satu dan dua, ada di setiap kasus dan dapat dibiakkan"],"Postulat 3 menuntut biakan diberikan pada host rentan hingga menimbulkan penyakit. Bila tidak ada model hewan dan tidak etis pada manusia (banyak infeksi khusus manusia), uji ini tidak dapat dilakukan.","",["2.10"]],
+[2,"Berikut ini adalah keterbatasan postulat Koch yang disebut di bahan, KECUALI...",["Organisme mudah tumbuh di laboratorium","Adanya healthy carrier yang tidak sakit","Organisme yang tidak dapat dibiakkan","Satu penyakit dengan beberapa agen","Penyakit tidak menular tanpa agen tunggal"],"Bahan menyebut lima keterbatasan: healthy carrier, tidak dapat dibiakkan, tidak ada model hewan atau tidak etis, satu penyakit beberapa agen (pneumonia, diare), dan penyakit tidak menular. Mudah dibiakkan justru memudahkan postulat 2.","",["2.11"]],
+[2,"Kendala utama penerapan postulat Koch pada penyakit ini adalah...",["Tidak ada satu agen yang dapat diisolasi","Agennya tidak dapat dibiakkan secara murni","Agennya memiliki banyak healthy carrier","Agennya hanya dapat menginfeksi manusia","Agennya terdiri dari empat serotipe"],"Stroke, diabetes, dan kanker adalah penyakit tidak menular: tidak ada satu agen untuk diisolasi, sehingga kerangka Koch tidak dapat dipakai. Pilihan lain adalah keterbatasan yang khas untuk penyakit infeksi.","Seorang mahasiswa ingin membuktikan penyebab stroke pada pasien di bangsal saraf dengan menerapkan keempat postulat Koch.",["2.12"]],
+[2,"Versi modern postulat Koch (Falkow 1988; Fredricks & Relman 1996) berbeda karena...",["Memakai gen dan sekuens molekuler pengganti biakan","Memakai viewpoints Bradford Hill sebagai pengganti biakan","Menghapus syarat organisme ada di setiap kasus","Memakai model hewan pengganti uji pada manusia","Memakai pie Rothman sebagai pengganti biakan"],"Versi modern mengganti biakan dengan bukti gen dan sekuens molekuler. Meski demikian, bahan menegaskan bahwa kebutuhan akan model multikausal tetap ada.","",["2.13"]],
+[2,"Keterbatasan postulat Koch mendorong epidemiologi untuk...",["Beralih ke model multikausal dan kriteria bukti populasi","Kembali ke teori miasma dan perbaikan sanitasi lingkungan saja","Menambah postulat kelima tentang uji pada hewan","Membatasi kajian kausasi pada penyakit infeksi saja","Menghapus konsep necessary cause dari epidemiologi"],"Karena postulat Koch gagal untuk carrier, agen yang tak dapat dibiakkan, dan penyakit kronis, epidemiologi beralih ke model multikausal dan ke kriteria untuk menilai bukti dari populasi, seperti Bradford Hill.","",["2.14"]],
+// ===== Bab 3 =====
+[3,"Menurut triad epidemiologi Gordon, penyakit merupakan hasil dari...",["Interaksi agent, host, dan environment","Rantai faktor distal menuju proksimal","Empat kekuatan pembentuk status kesehatan","Host dan genetic core di dalam lingkungan","Satu mikroba spesifik pada setiap kasus"],"Triad Gordon menempatkan penyakit di tengah segitiga agent, host, dan environment: penyakit timbul dari interaksi ketiganya. Rantai distal-proksimal adalah web, empat kekuatan adalah Blum, dan genetic core adalah wheel.","",["3.01"]],
+[3,"Dalam triad epidemiologi, faktor-faktor tersebut termasuk unsur...",["Environment","Host","Agent","Genetic core","Behaviour"],"Kamar padat, ventilasi buruk, dan keterlambatan diagnosis sumber penularan adalah kondisi di luar tubuh Budi dan di luar bakteri, sehingga termasuk environment dalam triad TB Budi.","Pada TB Budi, kamar tidur sempit yang padat, ventilasi rumah yang buruk, dan diagnosis TB ayahnya yang terlambat ikut berperan.",["3.01","3.02"]],
+[3,"Pada triad TB Budi, diabetes, merokok, umur, jenis kelamin, dan gizi digolongkan sebagai faktor...",["Host","Agent","Environment","Vektor","Distal"],"Faktor yang melekat pada diri Budi (diabetes, merokok, umur, jenis kelamin, gizi, imunitas) adalah faktor host. Agent adalah M. tuberculosis beserta dosis dan lama paparannya.","",["3.02"]],
+[3,"Dalam gambaran triad Gordon sebagai tuas atau timbangan, environment berperan sebagai...",["Titik tumpu di antara agent dan host","Beban di satu sisi berhadapan dengan host","Inti genetik di pusat roda penyebab","Faktor distal di puncak jaring sebab","Luaran yang menggantikan penyakit"],"Agent dan host diletakkan di kedua sisi tuas, sedangkan environment menjadi titik tumpu (fulcrum). Gambaran ini adalah versi kausal konsep keseimbangan dinamis Perkins.","",["3.03"]],
+[3,"Menurut konsep keseimbangan triad Gordon, keadaan ini menyebabkan...",["Keseimbangan bergeser ke arah sakit","Keseimbangan tetap karena host tak berubah","Penyakit timbul hanya bila agen berubah","Keseimbangan bergeser ke arah sehat","Environment tidak ikut dalam keseimbangan"],"Perubahan pada satu unsur saja, termasuk lingkungan yang menguntungkan agen, cukup untuk menggeser keseimbangan ke arah sakit. Agen dan host tidak perlu ikut berubah.","Musim hujan yang panjang membuat lingkungan di sebuah desa sangat mendukung perkembangbiakan agen penyakit, sementara karakteristik agen dan kekebalan penduduk tidak berubah.",["3.03"]],
+[3,"Pada penerapan triad untuk dengue, yang termasuk faktor agent adalah...",["Virus dengue dengan empat serotipe","Infeksi sebelumnya dengan serotipe lain","Wadah air yang terbuka saat musim hujan","Imunitas dan umur orang yang terpapar","Perumahan padat dan sampah berserakan"],"Faktor agent dengue adalah virus dengue dengan empat serotipe (dibawa Aedes aegypti). Riwayat infeksi serotipe lain, imunitas, dan umur adalah faktor host; wadah air, perumahan padat, dan sampah adalah faktor environment.","",["3.04"]],
+[3,"Kedua tindakan tersebut terutama menyasar unsur triad yang mana?",["Host","Agent","Environment","Vektor","Agent dan environment"],"Vaksinasi bila direkomendasikan dan deteksi dini tanda bahaya adalah tindakan pada unsur host. Pengendalian vektor ditujukan memutus transmisi agen, sedangkan 3M Plus menyasar environment.","Di kabupaten endemis dengue, dinas kesehatan memberikan vaksin dengue sesuai rekomendasi dan melatih kader serta orang tua mengenali tanda bahaya (warning signs) sejak dini.",["3.05"]],
+[3,"Program tersebut dikenal sebagai apa, dan menyasar unsur triad yang mana?",["3M Plus, menyasar unsur environment","3M Plus, menyasar unsur host","Vaksinasi, menyasar unsur environment","Deteksi dini, menyasar unsur agent","Kerja bakti, menyasar unsur host"],"Menguras, menutup, dan mendaur ulang wadah plus larvasida dan repelan adalah 3M Plus, yang dalam tabel triad dengue menjadi tindakan pada unsur environment (wadah air, sampah).","Kader mengajak warga menguras dan menutup tempat penampungan air, mendaur ulang barang bekas, serta menaburkan larvasida dan memakai repelan nyamuk.",["3.06"]],
+[3,"Pada triad epidemiologi klasik, vektor seperti Aedes aegypti digolongkan sebagai bagian dari...",["Environment","Host","Agent","Genetic core","Behaviour"],"Catatan pengajar menyebut vektor sebagai bagian environment pada triad klasik; sebagian teks menjadikannya unsur keempat (tetrad epidemiologi). Pada tabel dengue di slide, Aedes ditulis menyertai agent karena membawa virus.","",["3.07"]],
+[3,"Keterbatasan utama triad epidemiologi menurut bahan adalah...",["Tiap unsur satu kotak, kurang menjelaskan penyakit kronis","Terlalu kompleks untuk diuji dan tidak memberi bobot tiap untai","Tidak spesifik penyakit dan porsinya tidak terukur","Sedikit rincian tentang jalur dari sebab ke penyakit","Hanya berlaku pada penyakit yang sangat genetik"],"Triad sederhana dan praktis untuk infeksi, tetapi memperlakukan tiap unsur sebagai satu kotak sehingga sedikit menjelaskan kombinasi banyak faktor pada penyakit kronis. Pilihan lain adalah keterbatasan web, Blum, dan wheel.","",["3.08"]],
+[3,"Dalam model H.L. Blum (1974), kekuatan terbesar yang memengaruhi status kesehatan populasi adalah...",["Environment","Behaviour","Health services","Heredity","Agent"],"Blum menyebut empat kekuatan: environment (terbesar), behaviour, health services, dan heredity (terkecil). Agent bukan salah satu kekuatan Blum; ia unsur triad.","",["3.09"]],
+[3,"Pernyataan yang sesuai dengan model Blum adalah...",["Heredity terkecil, dan environment membentuk kekuatan lain","Health services terbesar, dan heredity menjadi kekuatan terkecil","Behaviour terbesar, dan environment yang terkecil","Keempat kekuatan berdiri sendiri tanpa saling berinteraksi","Heredity terbesar, dan behaviour yang terkecil"],"Pada Blum, environment adalah kekuatan terbesar dan heredity terkecil; keempat kekuatan saling berinteraksi dan environment membentuk kekuatan lainnya.","Seorang kepala dinas kesehatan memakai model Blum untuk menganalisis status kesehatan penduduk kabupatennya sebelum menyusun rencana lima tahunan.",["3.09"]],
+[3,"Hal baru pada model Blum dibandingkan triad epidemiologi adalah...",["Pelayanan kesehatan dan perilaku jadi sebab tersendiri","Agen dimasukkan ke dalam lingkungan biologis","Sebab disusun berantai dari faktor distal ke faktor proksimal","Genetic core diletakkan di pusat host","Temporality dijadikan syarat yang esensial"],"Blum memperlakukan pelayanan kesehatan dan perilaku sebagai sebab tersendiri, dan luarannya adalah status kesehatan keseluruhan, bukan satu penyakit. Agen di lingkungan biologis dan genetic core adalah ciri wheel.","",["3.10"]],
+[3,"Persentase porsi tiap kekuatan Blum yang sering dikutip sebaiknya dipahami sebagai...",["Heuristik pengajaran, bukan nilai terukur","Hasil pengukuran langsung di banyak negara","Nilai tetap yang berlaku untuk semua penyakit","Bobot hasil analisis web of causation","Proporsi kasus menurut postulat Koch"],"Catatan pengajar menegaskan persentase porsi Blum adalah heuristik pengajaran, bukan nilai terukur; itulah sebabnya tabel perbandingan menyebut 'porsi tidak terukur' sebagai keterbatasan Blum. Rinciannya dibahas di kuliah Determinan Kesehatan.","",["3.11"]],
+// ===== Bab 4 =====
+[4,"Web of causation (MacMahon, Pugh & Ipsen, 1960) menggambarkan penyakit sebagai...",["Akibat banyak sebab yang terhubung dalam rantai","Ketidakseimbangan antara agent, host, dan environment","Akibat empat kekuatan pada status kesehatan","Host dengan genetic core di dalam lingkungan","Akibat satu mikroba spesifik yang terisolasi"],"Web of causation menunjukkan banyak sebab yang saling terhubung dalam rantai menuju satu penyakit; tidak ada sebab tunggal. Pilihan lain menggambarkan triad, Blum, wheel, dan germ theory.","",["4.01"]],
+[4,"Cara membaca web of causation yang benar adalah dari...",["Faktor distal, lewat faktor antara, ke proksimal","Faktor proksimal, lewat faktor antara, ke distal","Genetic core ke lingkungan terluar roda","Agent ke host melalui titik tumpu environment","Pie terkecil ke pie sufficient cause terbesar"],"Web dibaca dari atas ke bawah: faktor distal (misalnya kemiskinan) bekerja melalui faktor antara (misalnya diabetes) menuju faktor proksimal (paparan dan respons imun lemah) lalu penyakit.","",["4.01"]],
+[4,"Pada web of causation TB di bahan, faktor yang berada di lapisan distal adalah...",["Kemiskinan dan pendidikan rendah","Merokok dan diabetes","Paparan M. tb dan imun lemah","Kurang gizi dan terlambat berobat","Diabetes dan kurang gizi"],"Lapisan distal (paling atas) berisi kemiskinan, rumah padat, pendidikan rendah, dan kerja informal. Merokok, diabetes, kurang gizi, dan terlambat mencari pertolongan adalah faktor antara.","",["4.02"]],
+[4,"Pada web TB di bahan, faktor antara yang mengarah ke 'respons imun lemah' adalah...",["Merokok, diabetes, dan kurang gizi","Merokok, diabetes, dan terlambat berobat","Rumah padat, kurang gizi, dan diabetes","Kemiskinan, merokok, dan kerja informal","Terlambat berobat, rumah padat, dan merokok"],"Merokok, diabetes, dan kurang gizi melemahkan respons imun. Terlambat mencari pertolongan dan rumah padat justru mengarah ke paparan M. tb.","",["4.03"]],
+[4,"Faktor yang langsung mengarah ke 'paparan M. tb' tanpa melalui faktor antara adalah...",["Rumah padat","Kemiskinan","Pendidikan rendah","Kerja informal","Kurang gizi"],"Dalam diagram, garis dari rumah padat turun langsung ke paparan M. tb. Kemiskinan, pendidikan rendah, dan kerja informal bekerja melalui faktor antara.","",["4.03"]],
+[4,"Pada web TB di bahan, faktor 'terlambat mencari pertolongan' memengaruhi TB aktif melalui...",["Meningkatnya paparan terhadap M. tb","Melemahnya respons imun penderita","Timbulnya diabetes pada penderita","Timbulnya kurang gizi pada keluarga","Meningkatnya kemiskinan rumah tangga"],"Terlambat mencari pertolongan memperpanjang masa penularan sehingga meningkatkan paparan M. tb pada orang sekitar. Faktor yang melemahkan respons imun adalah merokok, diabetes, dan kurang gizi.","",["4.03"]],
+[4,"Pada web TB di bahan, faktor distal yang langsung mengarah ke diabetes dan kurang gizi adalah...",["Kemiskinan","Rumah padat","Pendidikan rendah","Kerja informal","Merokok"],"Garis dari kemiskinan mengarah ke diabetes dan kurang gizi. Pendidikan rendah mengarah ke merokok dan terlambat mencari pertolongan, sedangkan kerja informal ke terlambat mencari pertolongan.","",["4.04"]],
+[4,"Pada web TB di bahan, pendidikan rendah mengarah ke...",["Merokok dan terlambat mencari pertolongan","Diabetes dan kurang gizi pada anggota keluarga","Paparan M. tb secara langsung saja","Respons imun lemah secara langsung","Kurang gizi dan respons imun lemah"],"Garis dari pendidikan rendah menuju merokok dan terlambat mencari pertolongan. Diabetes dan kurang gizi berasal dari kemiskinan, sedangkan paparan langsung berasal dari rumah padat.","",["4.04"]],
+[4,"Menurut konsep web of causation, langkah puskesmas tersebut...",["Memotong satu rantai sehingga sebagian kasus tercegah","Tidak bermakna karena sebab distal seperti kemiskinan tetap ada","Mencegah seluruh kasus karena memutus semua rantai","Hanya bermakna bila kemiskinan dihapus lebih dulu","Mengubah web menjadi model sebab tunggal"],"Bahan menyatakan memotong rantai di titik mana pun, misalnya diagnosis lebih dini atau kendali diabetes, dapat mencegah sebagian kasus. Karena ada banyak rantai, satu potongan tidak mencegah seluruh kasus.","Puskesmas di permukiman padat tidak dapat mengubah kemiskinan warganya, tetapi memperkuat skrining dan diagnosis dini TB agar penderita cepat diobati.",["4.05"]],
+[4,"Keterbatasan web of causation menurut bahan adalah...",["Terlalu kompleks diuji dan tanpa bobot relatif","Tiap unsur satu kotak, lemah untuk penyakit kronis","Tidak spesifik penyakit, porsi kekuatan tak terukur","Hanya berlaku bagi penyakit dengan sebab tunggal","Sedikit menunjukkan faktor sosial di bagian hulu"],"Web dapat menjadi terlalu kompleks untuk diuji dan tidak menunjukkan bobot relatif tiap untai. Satu kotak per unsur adalah keterbatasan triad, dan porsi tak terukur adalah keterbatasan Blum.","",["4.06"]],
+[4,"Pada wheel of causation (Mausner & Kramer), bagian yang berada di pusat adalah...",["Host dengan genetic core di intinya","Agent dengan virulensi di intinya","Lingkungan fisik dengan iklim di intinya","Penyakit dengan faktor proksimal di intinya","Pelayanan kesehatan dengan akses di intinya"],"Wheel menempatkan host di pusat (hub) dengan genetic core di intinya, dikelilingi environment biologis, sosial, dan fisik. Agen tidak menjadi unsur tersendiri.","",["4.07"]],
+[4,"Tiga sektor lingkungan yang mengelilingi host pada wheel of causation adalah...",["Biologis, sosial, dan fisik","Agent, vektor, dan fisik","Perilaku, pelayanan, dan herediter","Distal, antara, dan proksimal","Biologis, perilaku, dan genetik"],"Cincin luar wheel terbagi menjadi lingkungan biologis, sosial, dan fisik. Perilaku, pelayanan, dan herediter adalah kekuatan Blum; distal-antara-proksimal adalah lapisan web.","",["4.07"]],
+[4,"Pada wheel of causation, bagian yang paling besar untuk penyakit anak ini adalah...",["Genetic core","Lingkungan sosial","Lingkungan fisik","Lingkungan biologis","Imunitas host"],"Talasemia adalah contoh bahan untuk penyakit dengan genetic core yang besar. Penyakit yang diturunkan dari kedua orang tua pembawa sifat menonjolkan bobot genetik dibanding lingkungan.","Seorang anak didiagnosis talasemia mayor; kedua orang tuanya diketahui sebagai pembawa sifat (carrier). Keluarga tinggal di lingkungan yang bersih dan berkecukupan.",["4.07","4.09"]],
+[4,"Ciri khas wheel of causation adalah...",["Ukuran tiap bagian berubah menurut penyakit","Sebab disusun berantai dari distal ke proksimal","Agent dan host seimbang di atas titik tumpu","Empat kekuatan membentuk status kesehatan","Setiap pie menggambarkan satu sufficient cause"],"Pada wheel, ukuran tiap bagian berubah sesuai penyakit, sehingga model menunjukkan seberapa besar bobot genetik dan tiap lingkungan. Pilihan lain adalah ciri web, triad, Blum, dan Rothman.","",["4.08"]],
+[4,"Pada wheel of causation, bagian yang besar untuk kejadian ini adalah...",["Lingkungan fisik dan biologis","Genetic core dan imunitas host","Lingkungan sosial dan genetic core","Imunitas host dan lingkungan sosial","Genetic core dan lingkungan fisik"],"Bahan memberi contoh leptospirosis setelah banjir dengan bagian besar pada lingkungan fisik (banjir) dan biologis (bakteri dan hewan penular).","Setelah banjir besar melanda sebuah kecamatan, puluhan warga yang membersihkan rumah dan selokan terkena leptospirosis.",["4.09"]],
+[4,"Pada wheel of causation, bagian yang besar untuk wabah ini adalah...",["Imunitas host dan lingkungan biologis","Genetic core dan lingkungan fisik","Lingkungan fisik dan lingkungan sosial","Genetic core dan imunitas host","Lingkungan sosial dan genetic core"],"Bahan mencontohkan campak dengan bagian besar pada imunitas host dan lingkungan biologis. Cakupan imunisasi yang rendah menonjolkan peran imunitas host.","Wabah campak terjadi di sebuah desa dengan cakupan imunisasi balita yang rendah.",["4.09"]],
+[4,"Perbedaan wheel of causation dengan triad epidemiologi adalah...",["Agen tidak dipisah, tetapi berada di lingkungan biologis","Host tidak dimasukkan sebagai unsur yang berdiri tersendiri","Wheel menyusun sebab dalam rantai yang panjang","Wheel hanya berlaku untuk penyakit infeksi akut","Environment menjadi titik tumpu agent dan host"],"Berbeda dengan triad, wheel tidak memisahkan agen sebagai unsur tersendiri; agen berada di lingkungan biologis. Host justru menjadi pusat roda, dan titik tumpu adalah gambaran triad.","",["4.10"]],
+[4,"Dibandingkan web of causation, wheel of causation lebih menonjolkan...",["Bobot relatif bagian, bukan rantai sebab","Rantai sebab, bukan bobot relatif bagian","Urutan postulat untuk membuktikan agen","Keseimbangan agent dan host pada tuas","Temporality antara paparan dan penyakit"],"Wheel menunjukkan bobot relatif, bukan rantai; sebaliknya web menunjukkan rantai tetapi tanpa bobot. Itulah sebabnya keterbatasan wheel adalah sedikit rincian tentang jalur.","",["4.10"]],
+[4,"Model yang paling cocok untuk perencanaan kesehatan tingkat populasi, tetapi tidak spesifik penyakit, adalah...",["Model Blum","Triad","Web of causation","Wheel of causation","Pie Rothman"],"Blum menilai empat kekuatan pada status kesehatan populasi, sehingga cocok untuk perencanaan kesehatan, tetapi tidak spesifik penyakit dan porsinya tidak terukur.","",["4.11"]],
+[4,"Pasangan model dan keterbatasannya yang benar adalah...",["Wheel: sedikit rincian tentang jalur","Web: lemah untuk penyakit kronis multifaktor","Triad: kompleks dan tanpa bobot","Blum: sedikit rincian tentang jalur","Wheel: porsi kekuatan tak terukur"],"Keterbatasan wheel adalah sedikit rincian tentang jalur. Lemah untuk penyakit kronis adalah keterbatasan triad, kompleks tanpa bobot adalah web, dan porsi tak terukur adalah Blum.","",["4.11"]],
+[4,"Model penyebab yang paling sesuai untuk tujuan ini adalah...",["Web of causation","Triad epidemiologi","Wheel of causation","Postulat Koch","Model Blum"],"Diabetes tipe 2 adalah penyakit kronis multifaktor, dan tujuannya mencari titik intervensi: keduanya adalah kekuatan web of causation. Triad lemah untuk penyakit kronis.","Dinas kesehatan ingin mencari titik intervensi untuk menurunkan diabetes tipe 2 yang berkaitan dengan pola makan, obesitas, kurang aktivitas, dan pendapatan rendah.",["4.12","4.11"]],
+[4,"Model penyebab yang paling praktis untuk merancang pengendaliannya adalah...",["Triad epidemiologi","Web of causation","Wheel of causation","Model Blum","Pie Rothman"],"Untuk penyakit infeksi dengan satu agen, bahan menganjurkan triad: sederhana dan praktis untuk pengendalian infeksi. Web lebih cocok untuk penyakit kronis multifaktor.","Tim surveilans menyelidiki KLB kolera di sebuah asrama dan perlu segera merancang langkah pengendalian berdasarkan agen, penghuni asrama, dan sumber air.",["4.12"]],
+[4,"Model yang paling sesuai untuk keperluan tersebut adalah...",["Wheel of causation","Web of causation","Triad epidemiologi","Model Blum","Postulat Koch"],"Wheel dirancang untuk membandingkan bobot genetik dan lingkungan; ukuran tiap bagian berubah menurut penyakit. Web tidak memberi bobot, dan Blum tidak spesifik penyakit.","Seorang dosen ingin membandingkan seberapa besar peran faktor genetik dibanding lingkungan pada talasemia, campak, dan leptospirosis dalam satu kerangka.",["4.12"]],
+// ===== Bab 5 =====
+[5,"Sebelum studi Doll dan Hill, banyak pihak menyalahkan kenaikan kematian kanker paru di Inggris pada...",["Polusi udara atau tar jalan","Infeksi bakteri saluran napas","Faktor keturunan dalam keluarga","Asap kayu bakar di dalam rumah","Debu tambang batu bara"],"Bahan menyebut kematian kanker paru meningkat tajam di Inggris awal abad ke-20, dan banyak yang menyalahkan polusi udara atau tar jalan sebelum rokok terbukti berperan.","",["5.01"]],
+[5,"Dua desain studi Doll dan Hill tentang rokok dan kanker paru adalah...",["Case-control (1950), lalu kohort dokter Inggris","Uji acak (1950), lalu kohort dokter Inggris","Potong lintang, lalu uji acak pada dokter","Kohort dokter (1950), lalu case-control pada pasien","Studi ekologis, lalu uji acak pada perokok"],"Doll dan Hill membandingkan pasien dengan dan tanpa kanker paru (case-control, 1950), lalu mengikuti ribuan dokter Inggris perokok dan bukan perokok (British Doctors Study sejak 1951). Uji acak tidak mungkin dilakukan.","",["5.02"]],
+[5,"Mengapa kausalitas rokok dan kanker paru harus dinilai dari bukti observasional?",["Orang tidak dapat diacak untuk merokok","Kanker paru terlalu jarang untuk diteliti","Rokok gagal memenuhi syarat temporality","Postulat Koch sudah membuktikannya","Data kematian di Inggris tidak tersedia"],"Tidak mungkin mengacak orang untuk merokok, sehingga uji eksperimental tidak dapat dilakukan. Jawaban Hill (1965) adalah seperangkat viewpoints untuk menilai apakah asosiasi observasional kemungkinan kausal.","",["5.03"]],
+[5,"Temuan 'risiko berlipat-lipat lebih tinggi pada perokok berat' dalam tabel Bradford Hill dipakai untuk viewpoint...",["Strength","Consistency","Coherence","Specificity","Analogy"],"Strength menanyakan apakah asosiasinya besar; risiko yang berlipat-lipat pada perokok berat menunjukkan asosiasi kuat. Biological gradient menilai kenaikan risiko bertahap seiring jumlah batang per hari.","",["5.04"]],
+[5,"Viewpoint Bradford Hill yang paling didukung oleh temuan ini adalah...",["Consistency","Strength","Coherence","Specificity","Analogy"],"Consistency menanyakan apakah asosiasi ditemukan berulang; bukti dari banyak studi, populasi, dan desain berbeda adalah contoh langsungnya.","Hubungan rokok dengan kanker paru ditemukan pada studi case-control dan kohort, pada pria dan wanita, serta di berbagai negara dengan peneliti yang berbeda.",["5.04"]],
+[5,"Untuk rokok dan kanker paru, viewpoint specificity dinilai lemah karena...",["Rokok menyebabkan banyak penyakit lain","Kanker paru muncul puluhan tahun kemudian","Risiko turun setelah berhenti merokok","Karsinogen dalam asap belum dikenal","Risiko naik dengan jumlah batang per hari"],"Specificity menanyakan 'satu sebab, satu efek?'. Rokok menyebabkan banyak penyakit, sehingga viewpoint ini lemah. Jeda puluhan tahun justru mendukung temporality.","",["5.05"]],
+[5,"Tanggapan yang tepat terhadap alasan peneliti tersebut adalah...",["Gagal specificity tidak menyingkirkan kausalitas","Benar, specificity adalah syarat yang esensial","Benar, satu sebab hanya boleh memiliki satu efek saja","Salah, karena specificity sama dengan strength","Salah, karena harus diuji dengan postulat Koch"],"Viewpoints bukan checklist; gagal pada satu viewpoint seperti specificity tidak menyingkirkan kausalitas. Rokok pun menyebabkan banyak penyakit tetapi tetap diakui sebagai penyebab kanker paru.","Seorang peneliti menolak hubungan kausal antara polusi udara dan penyakit paru dengan alasan polusi udara juga berkaitan dengan penyakit jantung, sehingga hubungannya tidak spesifik.",["5.05","5.10"]],
+[5,"Satu-satunya viewpoint Bradford Hill yang bersifat esensial adalah...",["Temporality","Strength","Consistency","Biological gradient","Plausibility"],"Hanya temporality yang esensial: sebab harus mendahului efek. Viewpoint lain menambah bobot bukti, tetapi ketiadaannya tidak otomatis menyingkirkan kausalitas.","",["5.06"]],
+[5,"Viewpoint Bradford Hill yang paling tidak dapat dinilai dari desain ini adalah...",["Temporality","Strength","Specificity","Analogy","Plausibility"],"Survei sekali waktu tidak menunjukkan mana yang terjadi lebih dulu, sehingga temporality, satu-satunya viewpoint esensial, tidak dapat dipastikan. Bahan menyebut desain kohort lebih baik untuk menunjukkan temporality.","Sebuah survei potong lintang menemukan bahwa pekerja yang sering lembur lebih banyak mengalami gangguan tidur. Data paparan dan penyakit diambil pada waktu yang sama sehingga tidak diketahui mana yang terjadi lebih dulu.",["5.06"]],
+[5,"Temuan 'risiko naik seiring jumlah batang rokok per hari' menunjukkan viewpoint...",["Biological gradient","Strength","Consistency","Experiment","Coherence"],"Biological gradient menanyakan apakah makin banyak paparan makin banyak penyakit; kenaikan risiko seiring jumlah batang per hari adalah contohnya.","",["5.07"]],
+[5,"Adanya karsinogen dalam asap tembakau mendukung viewpoint...",["Plausibility","Coherence","Analogy","Experiment","Specificity"],"Plausibility menanyakan apakah ada mekanisme yang mungkin; karsinogen dalam asap tembakau menyediakan mekanisme itu. Analogy merujuk pada sebab serupa yang sudah dikenal.","",["5.08"]],
+[5,"Tren kanker paru di populasi yang mengikuti tren konsumsi rokok mendukung viewpoint...",["Coherence","Plausibility","Consistency","Temporality","Strength"],"Coherence menanyakan apakah temuan sesuai dengan yang sudah diketahui; tren kanker paru yang mengikuti konsumsi rokok adalah contoh di tabel bahan.","",["5.08"]],
+[5,"Bukti bahwa risiko kanker paru turun setelah berhenti merokok mendukung viewpoint...",["Experiment","Analogy","Biological gradient","Temporality","Coherence"],"Experiment menanyakan apakah menghilangkan paparan menurunkan penyakit; risiko yang turun setelah berhenti merokok adalah buktinya.","",["5.09"]],
+[5,"Pengetahuan bahwa karsinogen hirup lain juga menyebabkan kanker mendukung viewpoint...",["Analogy","Plausibility","Coherence","Consistency","Experiment"],"Analogy menanyakan apakah sebab serupa sudah dikenal. Plausibility berbeda: menanyakan mekanisme rokok itu sendiri (karsinogen dalam asap tembakau).","",["5.09"]],
+[5,"Cara memakai viewpoints Bradford Hill yang sesuai dengan pesan Hill sendiri adalah...",["Sebagai penuntun penilaian, bukan daftar centang","Sebagai checklist yang harus dipenuhi seluruhnya","Dijumlah, dan kausal bila minimal lima terpenuhi","Sebagai pengganti postulat Koch untuk mikroba","Sebagai aturan kaku untuk studi eksperimental"],"Hill memperingatkan agar viewpoints tidak dipakai sebagai aturan kaku: viewpoints menuntun penilaian (judge, do not count). Hanya temporality yang esensial; viewpoint lain tidak dijumlahkan.","",["5.10"]],
+[5,"Untuk menilai temporality pada studi ini, desain yang lebih tepat adalah...",["Kohort yang mengikuti anak sejak sebelum sakit","Survei sekali waktu pada anak yang sedang sakit","Uji acak yang sengaja memaparkan anak pada asap","Studi ekologis yang membandingkan antarkabupaten","Laporan kasus anak dengan pneumonia yang berat"],"Temporality menuntut paparan terjadi sebelum pneumonia. Bahan menyebut desain kohort menunjukkan hal ini lebih baik daripada survei sekali waktu; memaparkan anak dengan sengaja tidak etis.","Sebuah studi kabupaten menemukan balita di rumah yang memasak dengan kayu bakar di dalam rumah lebih sering mengalami pneumonia daripada balita di rumah yang memakai LPG.",["5.11"]],
+[5,"Viewpoint yang terutama dinilai dengan analisis ini adalah...",["Biological gradient","Temporality","Consistency","Analogy","Specificity"],"Membandingkan risiko menurut jumlah jam dekat tungku dan ada tidaknya cerobong menilai apakah makin besar paparan makin besar risiko, yaitu biological gradient.","Peneliti studi asap kayu bakar membandingkan risiko pneumonia balita menurut jumlah jam per hari anak berada di dekat tungku dan menurut ada tidaknya cerobong asap.",["5.12"]],
+[5,"Temuan ini paling mendukung viewpoint...",["Experiment","Coherence","Temporality","Plausibility","Analogy"],"Pertanyaan 'apakah pneumonia turun setelah beralih ke tungku yang lebih bersih?' adalah viewpoint experiment: menghilangkan paparan menurunkan penyakit.","Setelah program penggantian tungku kayu bakar dengan tungku yang lebih bersih di sebuah kabupaten, insidens pneumonia balita di daerah itu menurun.",["5.13"]],
+[5,"Masalah yang paling perlu dipertimbangkan dari temuan ini adalah...",["Perancu yang dapat menjelaskan sebagian asosiasi","Bukti bahwa temporality sudah terpenuhi dengan baik","Bukti biological gradient yang kuat","Tanda bahwa specificity sudah terpenuhi","Bukti analogy dengan karsinogen hirup lain"],"Kemiskinan, kepadatan, dan vaksinasi yang rendah dapat ikut menyebabkan pneumonia, sehingga menjadi perancu (confounding). Pertanyaan kausasi adalah apakah asap itu sendiri merupakan penyebab.","Pada studi asap kayu bakar dan pneumonia balita, peneliti menemukan rumah tangga pengguna kayu bakar juga lebih miskin, lebih padat, dan cakupan imunisasi anaknya lebih rendah.",["5.14"]],
+// ===== Bab 6 =====
+[6,"Dalam urutan kuliah Blok 3.4, kuliah yang menggambarkan bagaimana penyakit berkembang dari waktu ke waktu adalah...",["Riwayat alamiah (3.4-7)","Sehat dan sakit (3.4-5)","Kausasi penyakit (3.4-6)","Determinan dan SDOH (3.4-8)","Sejarah epidemiologi (3.4-2)"],"Riwayat alamiah (3.4-7) menggambarkan perjalanan penyakit dari waktu ke waktu. Sehat dan sakit mendefinisikan keadaan dan pengalaman, kausasi menjelaskan bagaimana penyakit timbul, dan determinan menjelaskan ketidakmerataan.","",["6.01"]],
+[6,"Kekhasan kuliah kausasi penyakit dibanding kuliah lain di blok ini adalah...",["Logika kausasi: apakah suatu faktor merupakan sebab","Definisi keadaan sehat dan pengalaman sakit seseorang","Perjalanan penyakit dari waktu ke waktu","Alasan penyakit tidak tersebar secara merata di populasi","Sejarah tokoh-tokoh penting epidemiologi"],"Kekhasan kuliah ini adalah logika kausasi: apakah faktor merupakan sebab, bagaimana sebab bergabung, dan bukti apa yang cukup kuat. Pilihan lain adalah fokus kuliah 3.4-5, 3.4-7, 3.4-8, dan 3.4-2.","",["6.02"]],
+[6,"Pertanyaan utama kajian determinan dan SDOH adalah...",["Mengapa sebagian kelompok lebih terpapar dan terdampak","Apakah faktor ini sebab, dan bagaimana penyakit timbul","Bagaimana penyakit berkembang dari waktu ke waktu","Organisme apa yang ditemukan pada setiap kasus","Seberapa besar asosiasi antara paparan dan penyakit"],"Determinan dan SDOH bertanya mengapa sebagian kelompok lebih terpapar dan lebih terdampak. Pertanyaan 'apakah faktor ini sebab dan bagaimana penyakit timbul' adalah milik kajian kausasi.","",["6.03"]],
+[6,"Pernyataan yang tepat tentang kedua pertanyaan tersebut adalah...",["A bertanya kausasi, B bertanya determinan dan SDOH","A bertanya determinan dan SDOH, B bertanya kausasi","Keduanya sama-sama bertanya tentang kausasi","Keduanya sama-sama bertanya determinan dan SDOH","A bertanya riwayat alamiah, B bertanya kausasi"],"Apakah diabetes ikut menyebabkan TB aktif adalah pertanyaan kausasi (apakah faktor ini sebab). Mengapa TB menumpuk pada kelompok tertentu adalah pertanyaan determinan dan SDOH (mengapa sebagian kelompok lebih terpapar).","Dua mahasiswa membahas TB di permukiman padat. Mahasiswa A bertanya apakah diabetes ikut menyebabkan TB aktif. Mahasiswa B bertanya mengapa TB menumpuk pada kelompok pekerja informal yang miskin.",["6.03"]],
+[6,"Alat khas kajian kausasi penyakit menurut bahan adalah...",["Triad, web, wheel, Koch, dan Bradford Hill","Lapisan Dahlgren-Whitehead dan kerangka CSDH","Triad, Dahlgren-Whitehead, dan kerangka CSDH","Koch, kerangka CSDH, dan Dahlgren-Whitehead","Web, wheel, CSDH, dan Dahlgren-Whitehead"],"Kajian kausasi memakai triad, web, wheel, postulat Koch, dan Bradford Hill. Lapisan Dahlgren-Whitehead dan kerangka CSDH adalah alat khas kajian determinan dan SDOH.","",["6.04"]],
+[6,"Fokus kajian determinan dan SDOH adalah...",["Distribusi, ketimpangan, dan tindakan hulu","Mekanisme dan inferensi kausal suatu penyakit","Isolasi agen dalam biakan yang murni","Bobot genetik dibanding bobot lingkungan","Perjalanan penyakit dari waktu ke waktu"],"Determinan dan SDOH berfokus pada distribusi, ketimpangan (inequity), dan tindakan hulu. Mekanisme dan inferensi kausal adalah fokus kajian kausasi.","",["6.05"]],
+[6,"Penjelasan kasus Budi dari sudut determinan dan SDOH adalah...",["Kemiskinan dan kerja informal membuat pria seperti Budi mengelompok","Bakteri, diabetes, merokok, dan kepadatan membentuk sufficient cause","M. tuberculosis adalah necessary cause dari TB yang diderita Budi","Diabetes Budi yang tidak terkontrol melemahkan respons imunnya","Paparan dari ayahnya terjadi lebih dulu sebelum Budi jatuh sakit"],"Sudut SDOH menjelaskan mengapa pria seperti Budi mengelompok di lingkungan tertentu: kemiskinan dan kerja informal. Sufficient cause, necessary cause, mekanisme imun, dan temporality adalah penjelasan dari sudut kausasi.","Seorang dosen meminta mahasiswa menganalisis TB Budi (48 tahun, perokok, diabetes tidak terkontrol, pekerja shift dengan upah rendah) dari dua sudut pandang yang berbeda.",["6.06"]],
+[6,"Jawaban yang tepat tentang peran rumah padat di kedua kuliah adalah...",["Component cause di kausasi, living condition di SDOH","Necessary cause di kausasi, living condition di SDOH","Living condition di kausasi, component cause di SDOH","Component cause di kausasi, necessary cause di SDOH","Sufficient cause di kausasi, perancu di kuliah SDOH"],"Faktor yang sama dapat muncul di keduanya: rumah padat adalah component cause dalam kajian kausasi, dan living condition yang dibentuk masyarakat dalam kajian SDOH. Rumah padat bukan necessary cause TB.","Dalam ujian, mahasiswa diminta menjelaskan peran rumah padat pada TB, pertama dari sudut kuliah kausasi penyakit, lalu dari sudut kuliah SDOH.",["6.07"]],
+[6,"Kotak-kotak hulu pada web of causation TB, seperti kemiskinan dan kerja informal, di kuliah ini dipakai untuk...",["Menunjukkan hubungan sebab; rinciannya di kuliah SDOH","Mengukur porsi tiap determinan secara kuantitatif","Membuktikan kemiskinan sebagai necessary cause penyakit TB","Menggantikan peran M. tb sebagai agen penyakit TB","Menilai temporality antara paparan dan penyakit"],"Catatan pengajar menjelaskan kotak hulu adalah determinan yang dibahas di kuliah SDOH; di kuliah kausasi kotak itu hanya dipakai untuk menunjukkan bagaimana sebab-sebab terhubung.","",["6.08"]],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>

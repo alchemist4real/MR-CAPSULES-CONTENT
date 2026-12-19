@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id" style="--h:25;--bl:26%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Am I Well? - Konsep Sehat Sakit (dr. Joko Mulyanto, M.Sc., Ph.D)</title>
+<meta name="claude:search" content="Halaman belajar interaktif tentang konsep sehat dan sakit: definisi sehat WHO dan undang-undang Indonesia, disease, illness, sickness, paradigma sehat, model Perkins, spektrum kesehatan, tahap sakit Suchman, dan peran sakit Parsons. Pembaca membaca materi per bab lalu mengerjakan bank soal pilihan ganda dalam mode Latihan atau Ujian. Tampilan bersih bernuansa jingga dengan tab Materi dan Latihan, mirip aplikasi kuis atau flashcard kedokteran.">
+<style>
+:root{
+  --h:189;--bl:26%;
+  --bg:hsl(var(--h) 14% 96%);--surface:#fff;--sunk:hsl(var(--h) 12% 92%);--ink:hsl(var(--h) 35% 12%);--ink2:hsl(var(--h) 18% 27%);--mute:hsl(var(--h) 10% 39%);--line:hsl(var(--h) 12% 85%);
+  --brand:hsl(var(--h) 80% var(--bl));--brand-ink:#fff;--brand-soft:hsl(var(--h) 45% 92%);
+  --ok:#17723f;--ok-soft:#e2f3e8;--bad:#b0322c;--bad-soft:#fae6e4;--warn:#7d5200;--warn-soft:#fbefd4;
+  --r:12px;--head:56px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}}
+:root[data-theme=dark]{
+  --bg:hsl(var(--h) 30% 8%);--surface:hsl(var(--h) 26% 13%);--sunk:hsl(var(--h) 30% 10%);--ink:hsl(var(--h) 15% 93%);--ink2:hsl(var(--h) 12% 78%);--mute:hsl(var(--h) 10% 64%);--line:hsl(var(--h) 18% 22%);
+  --brand:hsl(var(--h) 60% 68%);--brand-ink:hsl(var(--h) 70% 9%);--brand-soft:hsl(var(--h) 42% 18%);
+  --ok:#63d394;--ok-soft:#143325;--bad:#ff8f86;--bad-soft:#3a1c1a;--warn:#f1c466;--warn-soft:#3a2e12;
+  color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;height:var(--head);padding:0 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.brand span{color:var(--brand)}
+.tabs{display:flex;gap:4px;background:var(--sunk);border-radius:10px;padding:4px;margin-left:auto}
+.tabs button{border:0;background:none;padding:0 16px;min-height:36px;border-radius:7px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.icon{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:10px;font-size:17px;line-height:1;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* materi */
+.materi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.materi>*{min-width:0}
+.chnav{position:sticky;top:var(--head);z-index:10;background:var(--bg);margin:0 -16px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chnav::-webkit-scrollbar{display:none}
+.chnav button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:22px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chnav .no{width:26px;height:26px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.chnav .pc{font-weight:500;font-size:12px;color:var(--mute);display:none}
+.chnav button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chnav button.on .no{background:rgba(255,255,255,.25);color:inherit}
+.ch{display:none;max-width:70ch;padding:22px 0 8px}
+.ch.on{display:block}
+.ch h2{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.ch h3{font-size:19px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.ch p,.ch ul,.ch ol{margin:0 0 12px;color:var(--ink2)}
+.ch ul,.ch ol:not(.flow){padding-left:22px}
+.ch li{margin-bottom:6px}
+.ch li ul{margin-top:6px}
+.ch strong{color:var(--ink)}
+.def,.awas,.klinis{border-left:4px solid var(--brand);background:var(--surface);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;color:var(--ink)!important}
+.def::before,.awas::before,.klinis::before{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def::before{content:"Definisi";color:var(--brand)}
+.awas{border-color:var(--bad);background:var(--bad-soft)}
+.awas::before{content:"Perhatian";color:var(--bad)}
+.klinis{border-color:var(--ok);background:var(--ok-soft)}
+.klinis::before{content:"Contoh";color:var(--ok)}
+.ch figure{margin:0 0 14px}.ch figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}.ch figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+td[rowspan]{border-right:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--sunk)}
+th[scope=row]{background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.tw.wide table{min-width:620px}
+.flow{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:22px}
+.flow li{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--ink);text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flow li+li::before{content:"↓";position:absolute;left:50%;top:-22px;height:22px;line-height:22px;transform:translateX(-50%);color:var(--brand);font-weight:700}
+.flow.rank{flex-direction:row;gap:26px;flex-wrap:nowrap}
+.flow.rank li{flex:1;padding:10px 4px;font-size:14px}
+.flow.rank li+li::before{content:">";left:-18px;top:50%;transform:translateY(-50%);width:10px}
+.chfoot{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* tombol */
+.btn{min-height:48px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.link{white-space:nowrap;border:0;background:none;padding:6px 4px;min-height:36px;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chfoot .btn{flex:1 1 220px}
+
+/* quiz umum */
+.quiz{max-width:720px;margin:0 auto;padding-top:20px}
+.quiz h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .25s}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{padding:0;margin:0 0 8px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;width:100%}
+legend .sp{margin-left:auto;display:flex;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-color:var(--brand);margin-bottom:20px}
+.resume p{margin:0;flex:1 1 200px}
+.overall{margin-bottom:22px}
+.overall .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick b{display:block}
+.pick small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.pick.on{border-color:var(--brand);background:var(--brand-soft)}
+.pick:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chips .pick{padding:10px 12px 10px 44px;min-height:56px}
+.chips .pick::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);background:var(--surface)}
+.chips .pick.on::before{content:"✓";border-color:var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:15px;display:grid;place-items:center}
+.seg{display:flex;gap:8px}
+.seg .pick{flex:1;text-align:center;padding:10px 4px;font-weight:700}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.actbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.actbar .btn{flex:1}
+.actbar .btn.fit{flex:none}
+.actbar .hint{flex:1;color:var(--mute);font-size:14px;text-align:center}
+
+/* soal */
+.runhead{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;margin-bottom:14px}
+.runhead .bar{grid-column:1/-1}
+#rpos{font-size:16px}
+#rinfo{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:600}
+#rinfo.low{color:var(--bad)}
+.qcard{margin-bottom:12px}
+.scen{margin:0 0 10px;padding:12px 14px;background:var(--sunk);border-radius:10px;color:var(--ink2);font-size:15.5px}
+.scen::before{content:"Kasus";display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.qtext{font-size:18px!important;line-height:1.45;font-weight:650;margin:0!important;letter-spacing:0!important}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:16px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink2)}
+.opt .otx{flex:1;padding-top:2px}
+.opt .mk{flex:none;font-weight:800;padding-top:2px}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel .key{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .key{background:var(--ok);color:var(--surface)}
+.opt.ok .mk{color:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.no .key{background:var(--bad);color:var(--surface)}
+.opt.no .mk{color:var(--bad)}
+.opt.dim{opacity:.62}
+.fb{margin-top:12px;padding:14px;border-radius:var(--r);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.fb p{margin:4px 0 8px}
+.fb .src{font-size:13px;color:var(--mute)}
+.grid{margin-top:14px}
+.grid summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;color:var(--ink2)}
+#rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:6px 0}
+#rgrid button{position:relative;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+#rgrid .done{background:var(--brand-soft);border-color:var(--brand)}
+#rgrid .cur{outline:3px solid var(--ink);outline-offset:1px}
+#rgrid .flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#flagbtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* hasil */
+.score{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+.ring{--p:0;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:88px;height:88px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px;font-variant-numeric:tabular-nums}
+.score h2{margin:0 0 4px}
+.score p{margin:0;color:var(--ink2)}
+.quiz h3{font-size:17px;margin:28px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz h3 .sp{margin-left:auto;display:flex;gap:6px}
+.chrow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chrow .bar{grid-column:1/-1}
+.chrow .nm{font-weight:600}
+.chrow .ct{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.chrow .bar i.low{background:var(--bad)}
+.chrow .more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.rv.no{border-left-color:var(--bad)}
+.rv summary{cursor:pointer;display:flex;gap:10px;padding:12px 14px;list-style:none;min-height:48px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .mk{flex:none;font-weight:800;color:var(--ok)}
+.rv.no .mk{color:var(--bad)}
+.rv .body{padding:0 14px 14px}
+.rv ol{list-style:upper-alpha;padding-left:24px;margin:8px 0;color:var(--ink2)}
+.rv li.ok{color:var(--ok);font-weight:600}
+.rv li.no{color:var(--bad);text-decoration:line-through}
+.rv li .you{font-size:13px;font-weight:600;text-decoration:none;display:inline-block;margin-left:6px}
+.rv p{margin:8px 0 0}
+.tog{border:1px solid var(--line);background:var(--surface);min-height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 18px;font-size:16px}
+dialog .row{display:flex;gap:10px}
+dialog .btn{flex:1}
+
+/* lebar */
+@media (min-width:560px){
+  .flow{flex-direction:row;gap:28px;align-items:stretch}
+  .flow li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .flow li+li::before{content:"→";left:-28px;top:50%;width:28px;height:auto;line-height:1;transform:translateY(-50%);text-align:center}
+}
+@media (max-width:559px){
+  .tabs button{padding:0 12px}
+  .modes{grid-template-columns:1fr}
+  .ring{width:92px;height:92px}.ring b{width:72px;height:72px;font-size:23px}
+}
+@media (min-width:960px){
+  .materi{grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+  .chnav{top:calc(var(--head) + 20px);margin:22px 0 0;padding:0;flex-direction:column;gap:4px;overflow:visible;border:0;background:none}
+  .chnav button{border-color:transparent;background:none;border-radius:10px;justify-content:flex-start;white-space:normal;text-align:left;padding:6px 10px 6px 8px}
+  .chnav button:not(.on):hover{background:var(--sunk)}
+  .chnav .nm{flex:1}
+  .chnav .pc{display:block}
+  .chnav button.on .pc{color:inherit;opacity:.85}
+  .actbar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .opt:hover:not(:disabled){background:var(--brand-soft)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,.chnav,.chfoot,#v-quiz,.credit{display:none!important}
+  #v-materi{display:block!important}
+  .materi{display:block}
+  .ch{display:block!important;max-width:none;page-break-after:always}
+  body{background:#fff;font-size:11pt}
+  .tw{overflow:visible;border:0}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1 class="brand">Am I <span>Well?</span></h1>
+  <div class="tabs" role="tablist" aria-label="Bagian">
+    <button role="tab" id="tab-materi" aria-selected="true" aria-controls="v-materi">Materi</button>
+    <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="v-quiz">Latihan</button>
+  </div>
+  <button class="icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">◐</button>
+</div></header>
+
+<main class="wrap">
+<div id="v-materi" role="tabpanel" aria-labelledby="tab-materi">
+  <p class="credit">Konsep Sehat Sakit · Blok 3.4 (SubCPB 3.4-5) · dr. Joko Mulyanto, M.Sc., Ph.D · Departemen Ilmu Kesehatan Masyarakat dan Kedokteran Komunitas, Fakultas Kedokteran Universitas Jenderal Soedirman</p>
+  <div class="materi">
+    <nav class="chnav" id="chnav" role="tablist" aria-label="Bab materi"></nav>
+    <div>
+<section class="ch" data-ch="1">
+<h2>Definisi dan Ciri Sehat</h2>
+<p class="def"><strong>WHO (1948):</strong> sehat adalah keadaan sejahtera sempurna fisik, mental, dan sosial, bukan sekadar tidak adanya penyakit atau kelemahan. <em>"Health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity."</em></p>
+<p>Definisi ini berasal dari Konstitusi WHO yang <strong>diadopsi 1946</strong> dan <strong>berlaku 1948</strong>.</p>
+<div class="tw"><table>
+<tr><th>Kekuatan (strengths)</th><th>Kritik (criticisms)</th></tr>
+<tr><td>Positif: sehat lebih dari sekadar bebas penyakit</td><td>Sejahtera "sempurna" (complete) jarang tercapai, sehingga hampir semua orang menjadi tidak sehat</td></tr>
+<tr><td>Multidimensi: tubuh, pikiran, dan kehidupan sosial</td><td>Kurang cocok untuk penyakit kronis dan penuaan</td></tr>
+<tr><td>Menetapkan aspirasi bagi sistem kesehatan</td><td>Statis: menggambarkan keadaan, bukan kapasitas</td></tr>
+</table></div>
+<p>Kritik tersebut dirangkum dari Huber dkk. (BMJ 2011), yang mengusulkan sehat dirumuskan ulang sebagai kemampuan beradaptasi.</p>
+
+<h3>Definisi menurut hukum Indonesia</h3>
+<div class="tw"><table>
+<tr><th></th><th>UU No. 36/2009 (dicabut)</th><th>UU No. 17/2023 (berlaku)</th></tr>
+<tr><th scope="row">Dimensi</th><td>Fisik, mental, <strong>spiritual</strong>, dan sosial</td><td>Fisik, <strong>jiwa</strong> (mental), dan sosial</td></tr>
+<tr><th scope="row">Bebas penyakit</th><td>Tidak dinyatakan eksplisit</td><td>Sehat <strong>bukan sekadar</strong> terbebas dari penyakit</td></tr>
+<tr><th scope="row">Tujuan</th><td>Hidup produktif secara sosial dan ekonomis</td><td>Memungkinkan seseorang hidup produktif</td></tr>
+</table></div>
+<p class="awas">UU 17/2023 <strong>tidak lagi memuat dimensi spiritual</strong>. Dimensi itu ada di UU 36/2009, yang dicabut oleh UU 17/2023.</p>
+<p>UU 17/2023 Pasal 1 angka 1: "Kesehatan adalah keadaan sehat seseorang, baik secara fisik, jiwa, maupun sosial dan bukan sekadar terbebas dari penyakit untuk memungkinkannya hidup produktif."</p>
+<ul>
+<li><strong>Kesamaan dengan WHO:</strong> multidimensi dan positif.</li>
+<li><strong>Tambahan hukum Indonesia:</strong> tujuan fungsional, yaitu sehat memungkinkan hidup <strong>produktif</strong>.</li>
+</ul>
+
+<h3>Perspektif yang lebih baru</h3>
+<p>Arah perkembangannya: dari keadaan sempurna menuju kapasitas untuk beradaptasi.</p>
+<div class="tw"><table>
+<tr><th>Sumber</th><th>Gagasan</th><th>Isi</th></tr>
+<tr><td>Piagam Ottawa (Ottawa Charter), 1986</td><td>Sehat sebagai sumber daya (health as a resource)</td><td>Sehat adalah sumber daya bagi kehidupan sehari-hari, bukan tujuan hidup</td></tr>
+<tr><td>Huber dkk., 2011</td><td>Sehat sebagai adaptasi (health as adaptation)</td><td>Kemampuan beradaptasi dan mengelola diri (self-manage) menghadapi tantangan sosial, fisik, dan emosional</td></tr>
+</table></div>
+<p class="klinis"><strong>Health with a condition:</strong> penderita diabetes yang terkontrol baik, tetap bekerja, tidur nyenyak, dan mampu mengelola hidup sehari-hari dapat dianggap sehat dalam pengertian ini. Bagi pasien kronis, tujuan perawatan sering berupa fungsi dan pengelolaan diri, bukan kesembuhan.</p>
+
+<h3>Ciri orang sehat</h3>
+<div class="tw"><table>
+<tr><th>Fisik</th><th>Mental</th><th>Sosial</th></tr>
+<tr><td>Tanpa keluhan atau tanda penyakit</td><td>Berpikir jernih dan mampu mengambil keputusan</td><td>Menjaga hubungan</td></tr>
+<tr><td>Organ berfungsi normal sesuai usia</td><td>Mengelola emosi dan mengatasi stres</td><td>Menjalankan peran di keluarga, pekerjaan, dan komunitas</td></tr>
+<tr><td>Energi cukup untuk aktivitas sehari-hari</td><td>Pandangan realistis terhadap diri dan orang lain</td><td>Ikut serta dalam kehidupan masyarakat</td></tr>
+</table></div>
+<p class="def"><strong>Produktif (UU 17/2023):</strong> mampu bekerja atau melakukan kegiatan sehari-hari yang bernilai sosial atau ekonomi, sesuai usia dan kemampuan.</p>
+<p>Ciri-ciri di atas dinilai menurut usia dan kemampuan: lansia atau penyandang disabilitas dapat memenuhinya dengan caranya sendiri.</p>
+
+<h3>Kasus pembuka: apakah Pak Ahmad sehat?</h3>
+<p>Pak Ahmad, 45 tahun, pengemudi ojek, merokok sekitar satu bungkus kretek sehari, pencari nafkah utama keluarga lima orang. Ia batuk berdahak tiga bulan dengan berat badan agak turun, dan datang ke Puskesmas karena didesak istrinya. Katanya: "Saya sehat, Dok. Saya masih kerja tiap hari. Kalau sakit, saya pasti terbaring di kasur."</p>
+<ul>
+<li>Definisi sehat Pak Ahmad bersifat <strong>fungsional</strong>: selama bisa bekerja, ia merasa sehat. Pandangan ini umum pada pekerja informal yang kehilangan pendapatan bila berhenti bekerja.</li>
+<li>Menurut definisi WHO ia <strong>tidak sehat</strong>: ada masalah fisik, dan kesejahteraan sosialnya pun dapat terancam.</li>
+</ul>
+</section>
+
+<section class="ch" data-ch="2">
+<h2>Disease, Illness, Sickness</h2>
+<p>Tiga kata untuk "tidak sehat" ini tidak sama artinya. Rumusan klasiknya berasal dari Marinker (J Med Ethics 1975, "Why make people patients?"), juga Twaddle.</p>
+<div class="tw"><table>
+<tr><th></th><th>Disease</th><th>Illness</th><th>Sickness</th></tr>
+<tr><th scope="row">Inti</th><td>Apa yang <strong>ditemukan</strong> dokter</td><td>Apa yang <strong>dirasakan</strong> orang itu</td><td>Apa yang <strong>diakui</strong> masyarakat</td></tr>
+<tr><th scope="row">Definisi</th><td>Kelainan biologis struktur atau fungsi, diidentifikasi lewat tanda, tes, dan diagnosis</td><td>Pengalaman subjektif merasa tidak sehat: gejala, kekhawatiran, dan makna yang ia berikan</td><td>Status sosial sebagai orang sakit: dibebaskan dari kerja atau sekolah, diberi surat sakit, dirawat orang lain</td></tr>
+<tr><th scope="row">Perspektif</th><td>Profesional</td><td>Personal</td><td>Sosial</td></tr>
+</table></div>
+<p>Illness sering diukur dengan <strong>self-rated health</strong> ("Bagaimana Anda menilai kesehatan Anda?"), yang memprediksi mortalitas secara independen dari penyakit yang terdiagnosis (Idler dan Benyamini, 1997).</p>
+
+<h3>Ketiganya dapat muncul dalam kombinasi apa pun</h3>
+<div class="tw"><table>
+<tr><th>Kombinasi</th><th>Contoh</th></tr>
+<tr><td>Disease tanpa illness</td><td>Hipertensi yang belum terdiagnosis atau diabetes dini; orangnya merasa sehat</td></tr>
+<tr><td>Illness tanpa disease</td><td>Lelah atau nyeri menetap tanpa kelainan pada pemeriksaan</td></tr>
+<tr><td>Disease dan illness tanpa sickness</td><td>Buruh demam yang tetap bekerja karena tak ada yang menggantikan gilirannya</td></tr>
+<tr><td>Sickness tanpa disease atau illness</td><td>Surat sakit untuk ketidakhadiran yang alasannya lain</td></tr>
+<tr><td>Ketiganya</td><td>Anak dengan DBD: tes positif, merasa sangat sakit, dirumahkan dan dirawat</td></tr>
+</table></div>
+
+<h3>Penerapan pada Pak Ahmad</h3>
+<p>Pak Ahmad, istrinya, majikannya, dan dokternya masing-masing akan menjawab "apakah ia sehat?" secara berbeda, karena masing-masing memakai sudut pandang yang berbeda.</p>
+<ul>
+<li><strong>Disease:</strong> kemungkinan ada (batuk kronis pada perokok: TB atau PPOK harus disingkirkan).</li>
+<li><strong>Illness:</strong> sedikit (ia merasa baik-baik saja).</li>
+<li><strong>Sickness:</strong> tidak ada (ia tetap bekerja).</li>
+</ul>
+<p class="klinis">Tugas dokter adalah menutup kesenjangan ini agar Pak Ahmad mau diperiksa. Langkah berikutnya: pemeriksaan sputum (TCM/GeneXpert) dan konseling.</p>
+</section>
+
+<section class="ch" data-ch="3">
+<h2>Paradigma Sehat</h2>
+<p>Paradigma sehat memindahkan fokus dari mengobati orang sakit ke menjaga orang tetap sehat.</p>
+<div class="tw"><table>
+<tr><th></th><th>Paradigma sakit (illness paradigm)</th><th>Paradigma sehat (health paradigm)</th></tr>
+<tr><th scope="row">Titik awal</th><td>Orang yang sudah sakit</td><td>Seluruh populasi, termasuk orang yang sehat</td></tr>
+<tr><th scope="row">Upaya utama</th><td>Kuratif dan rehabilitatif</td><td>Promotif dan preventif, kuratif tetap tersedia</td></tr>
+<tr><th scope="row">Tempat</th><td>Rumah sakit dan klinik</td><td>Keluarga, komunitas, sekolah, tempat kerja, Puskesmas</td></tr>
+<tr><th scope="row">Pelaku</th><td>Tenaga kesehatan</td><td>Tenaga kesehatan bersama masyarakat dan sektor lain</td></tr>
+<tr><th scope="row">Ukuran keberhasilan</th><td>Pasien diobati, tempat tidur terisi</td><td>Orang sehat dan perilaku sehat yang terjaga</td></tr>
+</table></div>
+<p class="awas">Paradigma sehat <strong>tidak menolak</strong> pelayanan kuratif; ia mengubah keseimbangan upaya.</p>
+<p>Dalam paradigma sehat, Pak Ahmad akan terjangkau lebih awal, sebelum batuk tiga bulan, misalnya melalui skrining di tempat kerja atau komunitas dan program berhenti merokok.</p>
+
+<h3>Penerapan di Indonesia</h3>
+<div class="tw"><table>
+<tr><th>Waktu</th><th>Tonggak</th><th>Isi</th></tr>
+<tr><td>Akhir 1990-an</td><td>Paradigma Sehat</td><td>Diadopsi sebagai dasar pembangunan kesehatan nasional, dengan visi "Indonesia Sehat 2010" (diumumkan 1999)</td></tr>
+<tr><td>2016</td><td>PIS-PK</td><td>Program Indonesia Sehat dengan Pendekatan Keluarga: petugas Puskesmas mengunjungi setiap keluarga dan memantau 12 indikator kesehatan keluarga (Permenkes 39/2016)</td></tr>
+<tr><td>2022 dan seterusnya</td><td>Transformasi kesehatan</td><td>Transformasi layanan primer sebagai pilar pertama: layanan siklus hidup, skrining, dan Posyandu terintegrasi sampai desa</td></tr>
+</table></div>
+<p>Ketiganya memindahkan upaya <strong>ke hulu (upstream)</strong>, ke keluarga dan komunitas, tempat sebagian besar kesehatan dijaga dan sebagian besar penyakit bermula.</p>
+</section>
+
+<section class="ch" data-ch="4">
+<h2>Perkins dan Spektrum</h2>
+<h3>Model klasik 1: Perkins, keseimbangan dinamis</h3>
+<p class="def"><strong>Perkins:</strong> sehat adalah keseimbangan relatif (relative equilibrium) bentuk dan fungsi tubuh, yang dijaga oleh penyesuaian terus-menerus terhadap kekuatan yang mengganggunya.</p>
+<p>Definisi ini dikutip dalam Park's Textbook of Preventive and Social Medicine. Bahan menggambarkannya sebagai timbangan:</p>
+<div class="tw"><table>
+<tr><th>Sisi timbangan</th><th>Contoh</th></tr>
+<tr><td>Kekuatan pengganggu (disturbing forces)</td><td>Infeksi, cedera, stres</td></tr>
+<tr><td>Kapasitas adaptif (adaptive capacity)</td><td>Imunitas, nutrisi, dukungan</td></tr>
+</table></div>
+<ul>
+<li>Timbangan <strong>seimbang</strong> berarti sehat; timbangan <strong>miring</strong> berarti penyakit.</li>
+<li>Sehat tidak tetap: orang yang sama keluar-masuk keseimbangan, dan perawatan bertujuan memulihkannya.</li>
+</ul>
+
+<h3>Model klasik 2: spektrum kesehatan</h3>
+<p>Sehat dan sakit terletak pada satu <strong>kontinum</strong>, bukan dua kotak terpisah (diadaptasi dari Park). Urutannya dari kiri ke kanan:</p>
+<ol>
+<li>Positive health</li>
+<li>Better health</li>
+<li>Freedom from sickness</li>
+<li>Unrecognised sickness</li>
+<li>Mild sickness</li>
+<li>Severe sickness</li>
+<li>Death</li>
+</ol>
+<div class="tw"><table>
+<tr><th>Prinsip</th><th>Isi</th></tr>
+<tr><td>Titik yang bergerak</td><td>Posisi seseorang berubah dari hari ke hari dan tahun ke tahun, dalam dua arah</td></tr>
+<tr><td>Zona tersembunyi</td><td>"Unrecognised sickness" adalah tempat skrining menemukan orang seperti Pak Ahmad atau penderita hipertensi tanpa gejala</td></tr>
+<tr><td>Setiap titik punya tugas</td><td>Promosi kesehatan di kiri, deteksi dini di tengah, terapi dan rehabilitasi di kanan</td></tr>
+</table></div>
+<p>Riwayat alamiah penyakit (SubCPB 3.4-7) menggambarkan bagaimana suatu penyakit memindahkan seseorang sepanjang spektrum ini.</p>
+</section>
+
+<section class="ch" data-ch="5">
+<h2>Tahap Sakit Suchman</h2>
+<p class="def"><strong>Suchman (1965):</strong> menjadi pasien adalah serangkaian keputusan yang melewati lima tahap sakit (stages of illness).</p>
+<div class="tw wide"><table>
+<tr><th>Tahap</th><th>Orang itu memutuskan</th><th>Contoh: Bu Sari, 38, pedagang pasar</th></tr>
+<tr><td>1. Pengalaman gejala (symptom experience)</td><td>Ada sesuatu yang salah</td><td>Hari 1: demam tinggi dan pegal; mengira flu</td></tr>
+<tr><td>2. Menerima peran sakit (assumption of the sick role)</td><td>Saya sakit dan perlu mengubah rutinitas</td><td>Hari 2: minum parasetamol, tetangga mengingatkan DBD, ia menutup lapaknya</td></tr>
+<tr><td>3. Kontak pelayanan medis (medical care contact)</td><td>Saya perlu nasihat profesional</td><td>Hari 3: ke Puskesmas; tes dengue positif, dirujuk</td></tr>
+<tr><td>4. Peran pasien bergantung (dependent-patient role)</td><td>Saya menerima pengobatan dan mengikutinya</td><td>Dirawat inap; mengikuti terapi cairan dan pemantauan</td></tr>
+<tr><td>5. Pulih atau rehabilitasi (recovery or rehabilitation)</td><td>Saya melepas peran pasien</td><td>Pulang; kembali ke pasar setelah seminggu</td></tr>
+</table></div>
+<p class="awas">Seseorang dapat keluar dari urutan di tahap mana pun, misalnya dengan menyangkal gejala (tahap 1) atau mengobati diri sendiri tanpa mencari pertolongan (tahap 2).</p>
+<p>Pak Ahmad tertahan di <strong>tahap 1-2</strong>: ia menyadari gejalanya, tetapi tidak menerima peran sakit.</p>
+</section>
+
+<section class="ch" data-ch="6">
+<h2>Peran Sakit dan Model</h2>
+<h3>Peran sakit Parsons (1951)</h3>
+<p class="def"><strong>Peran sakit (sick role):</strong> seperangkat dua hak dan dua kewajiban yang melekat pada orang sakit. Peran sakit menjelaskan <strong>sickness</strong>, konsep sosial dari tidak sehat.</p>
+<div class="tw"><table>
+<tr><th>Jenis</th><th>Komponen</th><th>Isi</th></tr>
+<tr><td>Hak</td><td>1. Dibebaskan dari tugas normal</td><td>Dibebaskan dari kerja, sekolah, atau tugas rumah tangga, sebanding dengan beratnya sakit</td></tr>
+<tr><td>Hak</td><td>2. Tidak dianggap bertanggung jawab</td><td>Tidak disalahkan karena sakit dan diharapkan membutuhkan perawatan</td></tr>
+<tr><td>Kewajiban</td><td>3. Harus ingin sembuh</td><td>Sakit dipandang sebagai hal yang tidak diinginkan dan sementara</td></tr>
+<tr><td>Kewajiban</td><td>4. Harus mencari pertolongan kompeten</td><td>Berkonsultasi dengan tenaga kesehatan dan bekerja sama dengan pengobatan</td></tr>
+</table></div>
+<p class="awas"><strong>Keterbatasan:</strong> cocok untuk penyakit akut, tetapi kurang cocok untuk penyakit kronis dan disabilitas, karena "sembuh" mungkin tidak tercapai.</p>
+<p>Pak Ahmad tidak mampu menanggung hak pertama, yaitu bebas dari kerja. Hal ini membantu menjelaskan mengapa ia tidak mengambil peran sakit.</p>
+
+<h3>Model biomedis dan biopsikososial</h3>
+<div class="tw"><table>
+<tr><th>Model biomedis</th><th>Model biopsikososial (Engel, 1977)</th></tr>
+<tr><td>Penyakit = penyimpangan dari norma biologis</td><td>Faktor biologis, psikologis, dan sosial saling berinteraksi</td></tr>
+<tr><td>Menjelaskan illness melalui patologi</td><td>Berguna untuk kondisi akut maupun kronis</td></tr>
+<tr><td>Sangat efektif untuk diagnosis dan terapi</td><td>Menjelaskan perilaku sakit (illness behaviour) dan kepatuhan</td></tr>
+<tr><td>Dapat melewatkan mengapa pasien menunda perawatan atau berhenti berobat</td><td>Dasar kedokteran berpusat pada pasien (person-centred) dan kedokteran keluarga</td></tr>
+</table></div>
+<p class="awas">Model biopsikososial <strong>menambah</strong> model biomedis, <strong>tidak menggantikannya</strong>. Pak Ahmad tetap perlu tes sputum.</p>
+<p>Ketiga komponen biopsikososial tidak sesederhana "disease = biologis, illness = psikologis, sickness = sosial"; setiap komponen dapat memengaruhi ketiga konsep tersebut.</p>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<div id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="quiz">
+  <div id="setup"></div>
+
+  <div id="run" hidden>
+    <div class="runhead">
+      <strong id="rpos"></strong><span id="rinfo" aria-live="off"></span>
+      <button class="btn sm" id="endbtn">Akhiri</button>
+      <div class="bar" id="rbarwrap" role="progressbar" aria-valuemin="0" aria-label="Soal terjawab"><i id="rbar"></i></div>
+    </div>
+    <div class="qcard">
+      <p class="scen" id="rscen" hidden></p>
+      <h2 class="qtext" id="rq" tabindex="-1"></h2>
+    </div>
+    <div class="opts" id="ropts" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="fb" id="rfb" role="status" aria-live="polite" hidden></div>
+    <details class="grid" id="rgridwrap" hidden><summary>Daftar soal (titik kuning = ragu)</summary><div id="rgrid"></div></details>
+    <div class="actbar">
+      <button class="btn fit" id="prevbtn" aria-label="Soal sebelumnya">←</button>
+      <button class="btn fit" id="flagbtn" aria-pressed="false">Ragu</button>
+      <span class="hint" id="rhint">Pilih satu jawaban</span>
+      <button class="btn pri" id="nextbtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="result" hidden></div>
+ </div>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgmsg"><p id="dlgmsg"></p><div class="row"><button class="btn" value="no">Batal</button><button class="btn pri" value="yes" id="dlgok">Ya</button></div></dialog>
+
+<script>
+const META={id:'k5-konsep-sehat-sakit',bab:['Definisi dan Ciri Sehat','Disease, Illness, Sickness','Paradigma Sehat','Perkins dan Spektrum','Tahap Sakit Suchman','Peran Sakit dan Model']};
+// [bab, pertanyaan, [BENAR, pengecoh x4], pembahasan, skenario atau '', [id butir]]
+const QRAW=[
+// Bab 1
+[1,'Menurut definisi WHO (1948), sehat adalah keadaan sejahtera sempurna pada dimensi...',['Fisik, mental, dan sosial','Fisik, mental, dan spiritual','Fisik, jiwa, spiritual, dan sosial','Fisik dan mental','Fisik, sosial, dan ekonomi'],'Definisi WHO memuat tiga dimensi: physical, mental and social well-being. Dimensi spiritual tercantum di UU 36/2009, bukan pada definisi WHO.','',['1.01']],
+[1,'Koreksi yang paling tepat terhadap pendapat mahasiswa tersebut adalah...',['WHO menyatakan sehat bukan sekadar tidak ada penyakit','WHO hanya menilai ada atau tidaknya penyakit dan kelemahan','WHO menilai sehat dari kemampuan untuk hidup produktif','WHO menilai sehat dari kemampuan beradaptasi dan mengelola diri','WHO menilai sehat dari posisi seseorang pada spektrum'],'Definisi WHO berbunyi "not merely the absence of disease or infirmity", jadi bebas penyakit belum cukup. Tujuan hidup produktif adalah tambahan hukum Indonesia, sedangkan kemampuan beradaptasi adalah rumusan Huber dkk. 2011.','Seorang mahasiswa berpendapat bahwa orang yang tidak memiliki penyakit apa pun otomatis tergolong sehat menurut definisi WHO.',['1.01']],
+[1,'Konstitusi WHO yang memuat definisi sehat diadopsi dan mulai berlaku pada tahun...',['Diadopsi 1946, berlaku 1948','Diadopsi 1948, berlaku 1950','Diadopsi 1945, berlaku 1946','Diadopsi 1946, berlaku 1986','Diadopsi 1951, berlaku 1965'],'Konstitusi WHO diadopsi 1946 dan berlaku 1948, sehingga definisinya sering disebut "WHO 1948". Tahun 1986 adalah Piagam Ottawa.','',['1.02']],
+[1,'Salah satu kekuatan definisi sehat WHO adalah...',['Menetapkan aspirasi bagi sistem kesehatan','Menekankan kapasitas untuk beradaptasi','Menambahkan tujuan hidup produktif','Cocok untuk penyakit kronis dan penuaan','Memuat dimensi spiritual secara eksplisit'],'Kekuatan WHO: positif, multidimensi, dan menetapkan aspirasi bagi sistem kesehatan. Ketidakcocokan dengan penyakit kronis dan penuaan justru termasuk kritiknya.','',['1.03']],
+[1,'Kritik terhadap definisi WHO yang paling tepat menggambarkan kasus ini adalah...',['Kurang cocok untuk penyakit kronis dan penuaan','Terlalu menekankan tujuan hidup yang produktif','Tidak memasukkan dimensi mental dalam definisi','Hanya cocok untuk penyakit akut dan infeksi','Menyamakan sehat dengan sumber daya harian'],'Bila "complete well-being" diterapkan harfiah, lansia dengan penyakit kronis akan selalu tergolong tidak sehat; inilah kritik bahwa definisi WHO kurang cocok untuk penyakit kronis dan penuaan. Keterbatasan "cocok untuk akut" adalah kritik terhadap peran sakit Parsons.','Seorang nenek 78 tahun dengan osteoartritis lutut masih aktif mengasuh cucu dan rutin ikut pengajian. Bila definisi WHO diterapkan secara harfiah, ia tergolong tidak sehat.',['1.04']],
+[1,'Kritik bahwa hampir semua orang menjadi "tidak sehat" menurut WHO bersumber dari kata...',['"Sempurna" (complete)','"Sosial" (social)','"Kelemahan" (infirmity)','"Keadaan" (state)','"Mental" (mental)'],'Sejahtera yang "sempurna" jarang tercapai, sehingga hampir semua orang gagal memenuhinya. Kata "state" melandasi kritik lain, yaitu definisi WHO statis.','',['1.04']],
+[1,'Dimensi sehat menurut UU No. 17/2023 yang berlaku saat ini adalah...',['Fisik, jiwa, dan sosial','Fisik, mental, spiritual, dan sosial','Fisik, jiwa, spiritual, dan sosial','Fisik, mental, dan spiritual','Fisik, sosial, dan ekonomi'],'UU 17/2023 Pasal 1 angka 1 menyebut fisik, jiwa, maupun sosial. Empat dimensi dengan spiritual adalah rumusan UU 36/2009 yang sudah dicabut.','',['1.05']],
+[1,'Tanggapan yang paling tepat terhadap tulisan mahasiswa tersebut adalah...',['Spiritual ada di UU 36/2009 yang sudah dicabut','Benar, spiritual ada di UU 17/2023 yang berlaku','Spiritual hanya terdapat pada definisi WHO','Spiritual berasal dari Piagam Ottawa 1986','Spiritual ada di UU 36/2009 yang masih berlaku'],'Dimensi spiritual tercantum di UU 36/2009, yang dicabut oleh UU 17/2023; UU yang berlaku hanya memuat fisik, jiwa, dan sosial. Definisi WHO juga tidak memuat spiritual.','Dalam diskusi kelompok, seorang mahasiswa menulis bahwa UU Kesehatan yang berlaku saat ini mendefinisikan sehat dengan dimensi fisik, mental, spiritual, dan sosial.',['1.05','1.06']],
+[1,'Pernyataan "bukan sekadar terbebas dari penyakit" dalam hukum Indonesia...',['Tercantum di UU 17/2023, tidak eksplisit di UU 36/2009','Tercantum di UU 36/2009, tidak ada di UU 17/2023','Tercantum secara eksplisit di kedua undang-undang','Tidak tercantum di kedua undang-undang tersebut','Hanya tercantum dalam Permenkes 39/2016'],'Tabel perbandingan menyebut UU 36/2009 "not stated explicitly", sedangkan UU 17/2023 menyatakan sehat bukan sekadar terbebas dari penyakit. Ini menyamakan UU 17/2023 dengan rumusan WHO.','',['1.06']],
+[1,'Unsur yang ditambahkan hukum Indonesia dibandingkan definisi WHO adalah...',['Tujuan fungsional: hidup produktif','Sifat multidimensi definisi sehat','Sifat positif definisi sehat','Kemampuan beradaptasi dan mengelola diri','Sehat sebagai sumber daya sehari-hari'],'Kesamaan dengan WHO adalah sifat multidimensi dan positif; yang ditambahkan hukum Indonesia adalah tujuan fungsional agar seseorang dapat hidup produktif.','',['1.07']],
+[1,'Piagam Ottawa (1986) memandang sehat sebagai...',['Sumber daya bagi kehidupan sehari-hari','Tujuan utama dari kehidupan manusia','Kemampuan beradaptasi dan mengelola diri','Keadaan sejahtera fisik, mental, sosial','Keseimbangan relatif bentuk dan fungsi'],'Ottawa Charter: health is a resource for everyday life, not the objective of living. Kemampuan beradaptasi adalah rumusan Huber dkk. 2011.','',['1.08']],
+[1,'Huber dkk. (2011) merumuskan sehat sebagai...',['Kemampuan beradaptasi dan mengelola diri','Sumber daya bagi kehidupan sehari-hari','Keadaan sejahtera fisik, mental, sosial','Keseimbangan relatif bentuk dan fungsi','Kemampuan hidup produktif secara ekonomi'],'Huber dkk. memandang sehat sebagai "the ability to adapt and to self-manage" menghadapi tantangan sosial, fisik, dan emosional. Keseimbangan bentuk dan fungsi adalah rumusan Perkins.','',['1.09']],
+[1,'Menurut perspektif yang lebih baru (health with a condition), Pak Budi...',['Dapat dianggap sehat karena mampu beradaptasi','Tidak sehat karena masih memiliki penyakit','Sehat hanya bila diabetesnya sudah sembuh','Berada pada tahap peran pasien bergantung','Berada di zona unrecognised sickness'],'Bahan memberi contoh penderita diabetes terkontrol yang bekerja, tidur baik, dan mengelola hidup sehari-hari sebagai sehat dalam arti adaptasi; tujuan pada penyakit kronis adalah fungsi dan pengelolaan diri, bukan kesembuhan.','Pak Budi, 50 tahun, penderita diabetes dengan gula darah terkontrol baik. Ia bekerja penuh, tidur nyenyak, serta mengatur obat dan pola makannya sendiri.',['1.10']],
+[1,'Yang termasuk ciri sehat dimensi fisik adalah...',['Organ berfungsi normal sesuai usia','Mengelola emosi dan mengatasi stres','Menjalankan peran di keluarga','Pandangan realistis terhadap diri','Ikut serta dalam kehidupan masyarakat'],'Ciri fisik: tanpa keluhan atau tanda penyakit, organ berfungsi normal sesuai usia, dan energi cukup. Mengelola emosi termasuk ciri mental, sedangkan menjalankan peran termasuk ciri sosial.','',['1.11']],
+[1,'Yang termasuk ciri sehat dimensi mental adalah...',['Pandangan realistis terhadap diri dan orang lain','Energi cukup untuk aktivitas sehari-hari','Menjaga hubungan dengan orang di sekitarnya','Tanpa keluhan atau tanda-tanda penyakit','Menjalankan peran di keluarga dan pekerjaan'],'Ciri mental: berpikir jernih dan mengambil keputusan, mengelola emosi dan stres, serta pandangan realistis terhadap diri dan orang lain. Menjaga hubungan adalah ciri sosial.','',['1.12']],
+[1,'Dimensi ciri sehat yang tidak terpenuhi pada Bu Rina adalah...',['Sosial','Fisik','Mental','Spiritual','Ekonomi'],'Menjaga hubungan, menjalankan peran di keluarga, dan ikut serta dalam kehidupan masyarakat adalah ciri sehat sosial. Ciri fisik dan mental Bu Rina disebut masih terpenuhi.','Bu Rina, 40 tahun, tidak memiliki keluhan fisik dan berpikir jernih. Namun sejak setahun terakhir ia menarik diri, berhenti datang ke kegiatan RT, dan tidak lagi menjalankan perannya di keluarga.',['1.13']],
+[1,'Menurut UU 17/2023, produktif berarti mampu bekerja atau beraktivitas yang bernilai sosial atau ekonomi...',['Sesuai usia dan kemampuan','Setara orang dewasa sehat','Sesuai standar upah minimum','Tanpa bantuan orang lain','Sesuai tingkat pendidikan'],'Produktif dinilai menurut usia dan kemampuan, sehingga lansia atau penyandang disabilitas dapat memenuhinya dengan caranya sendiri.','',['1.14']],
+[1,'Definisi sehat yang dipakai Pak Ahmad paling tepat disebut...',['Fungsional: sehat berarti masih bisa bekerja','Positif: sejahtera fisik, mental, sosial','Adaptif: mampu mengelola diri sendiri','Biomedis: tidak ada kelainan patologi','Sumber daya: bekal hidup sehari-hari'],'Pak Ahmad menilai sehat dari kemampuannya bekerja, pandangan fungsional yang umum pada pekerja informal yang kehilangan pendapatan bila berhenti. Menurut WHO ia justru tidak sehat karena ada masalah fisik.','Pak Ahmad, 45 tahun, pengemudi ojek dan perokok kretek, batuk berdahak selama tiga bulan dengan berat badan agak turun. Ia berkata, "Saya sehat, Dok. Saya masih kerja tiap hari. Kalau sakit, saya pasti terbaring di kasur."',['1.15']],
+// Bab 2
+[2,'Disease didefinisikan sebagai...',['Kelainan biologis struktur atau fungsi tubuh','Pengalaman subjektif merasa tidak sehat','Status sosial sebagai orang yang sakit','Penyimpangan perilaku dari norma sosial','Penurunan kemampuan untuk hidup produktif'],'Disease adalah kelainan biologis struktur atau fungsi yang diidentifikasi lewat tanda, tes, dan diagnosis (perspektif profesional). Pengalaman subjektif adalah illness, status sosial adalah sickness.','',['2.01']],
+[2,'Konsep yang ada pada Pak Dedi adalah...',['Disease saja','Illness saja','Sickness saja','Disease dan illness','Disease dan sickness'],'Tekanan darah tinggi yang terukur adalah temuan dokter (disease), tetapi Pak Dedi merasa bugar (tanpa illness) dan tetap bekerja (tanpa sickness). Bahan mencontohkan hipertensi tak terdiagnosis sebagai disease tanpa illness.','Pada skrining di kantor, Pak Dedi (42 tahun) didapati tekanan darah 160/100 mmHg pada tiga kali pengukuran. Ia merasa bugar dan tetap bekerja seperti biasa.',['2.01','2.06']],
+[2,'Perspektif yang melekat pada konsep illness adalah...',['Personal','Profesional','Sosial','Biomedis','Populasi'],'Illness adalah apa yang dirasakan orang itu, jadi perspektifnya personal. Perspektif profesional milik disease, perspektif sosial milik sickness.','',['2.02']],
+[2,'Kombinasi konsep yang paling tepat untuk mahasiswi ini adalah...',['Illness tanpa disease','Disease tanpa illness','Sickness tanpa illness','Disease dan illness','Ketiganya sekaligus'],'Ia merasakan gejala (illness), tetapi pemeriksaan tidak menemukan kelainan (tanpa disease); ia juga tidak mengambil status sakit. Bahan mencontohkan lelah atau nyeri menetap tanpa kelainan sebagai illness tanpa disease.','Seorang mahasiswi mengeluh lelah dan nyeri kepala menetap selama dua bulan. Pemeriksaan fisik dan laboratorium lengkap tidak menemukan kelainan. Ia tetap kuliah seperti biasa.',['2.02','2.07']],
+[2,'Sickness ditandai oleh...',['Pengakuan masyarakat atas status sakit seseorang','Temuan dokter melalui tanda, tes, dan diagnosis','Gejala dan kekhawatiran yang dirasakan pasien','Penyimpangan hasil laboratorium dari nilai normal','Makna pribadi yang diberikan pasien pada gejala'],'Sickness adalah status sosial: dibebaskan dari kerja atau sekolah, diberi surat sakit, dirawat orang lain. Temuan dokter adalah disease, sedangkan gejala dan maknanya adalah illness.','',['2.03']],
+[2,'Konsep yang ada pada karyawan ini adalah...',['Sickness tanpa disease atau illness','Illness tanpa disease atau sickness','Disease tanpa illness atau sickness','Disease dan illness tanpa sickness','Illness dan sickness tanpa disease'],'Surat sakit memberi status sosial sakit (sickness), padahal tidak ada kelainan (disease) maupun keluhan (illness). Bahan memakai contoh yang sama: surat sakit untuk absen dengan alasan lain.','Seorang karyawan meminta surat keterangan sakit agar diizinkan tidak masuk kerja, padahal ia hendak menghadiri acara keluarga. Ia tidak merasakan keluhan apa pun dan pemeriksaannya normal.',['2.03','2.09']],
+[2,'Contoh dalam bahan untuk kombinasi "disease dan illness tanpa sickness" adalah...',['Buruh demam yang tetap bekerja karena tak ada pengganti','Anak DBD yang dirumahkan dan dirawat keluarganya','Hipertensi tak terdiagnosis pada orang yang merasa sehat','Surat sakit untuk ketidakhadiran dengan alasan lain','Nyeri menetap tanpa kelainan pada pemeriksaan'],'Buruh itu sakit secara biologis dan merasakannya, tetapi tidak mendapat status sakit karena tak ada yang menggantikan gilirannya. Anak DBD yang dirumahkan memenuhi ketiga konsep sekaligus.','',['2.08']],
+[2,'Raka menggambarkan kombinasi...',['Disease, illness, dan sickness sekaligus','Disease dan illness tanpa sickness','Disease dan sickness tanpa illness','Illness dan sickness tanpa disease','Disease saja tanpa illness dan sickness'],'Tes positif menunjukkan disease, rasa sangat sakit menunjukkan illness, dan dirumahkan serta dirawat menunjukkan sickness. Bahan memakai anak dengan DBD sebagai contoh ketiganya.','Raka, 7 tahun, demam tinggi hari ketiga dan tampak sangat lemas. Tes NS1 dengue positif. Orang tuanya mengizinkannya tidak sekolah dan merawatnya di rumah.',['2.10']],
+[2,'Rumusan klasik pembedaan disease, illness, dan sickness dikaitkan dengan...',['Marinker (1975)','Suchman (1965)','Parsons (1951)','Engel (1977)','Huber (2011)'],'Catatan bahan menyebut rumusan klasiknya dari Marinker, J Med Ethics 1975 ("Why make people patients?"), juga Twaddle. Suchman merumuskan tahap sakit, Parsons peran sakit, Engel model biopsikososial.','',['2.04']],
+[2,'Self-rated health, ukuran yang sering dipakai untuk illness, menurut bahan...',['Memprediksi mortalitas independen dari diagnosis','Hanya bermakna bila disertai hasil laboratorium','Sama dengan pengukuran disease oleh dokter','Memprediksi mortalitas hanya pada penyakit akut','Mengukur status sickness di tempat kerja'],'Idler dan Benyamini (1997) menunjukkan self-rated health memprediksi mortalitas secara independen dari penyakit yang terdiagnosis. Ukuran ini menilai pengalaman subjektif (illness), bukan temuan dokter.','',['2.05']],
+[2,'Analisis disease, illness, dan sickness pada Pak Ahmad menurut bahan adalah...',['Kemungkinan disease, sedikit illness, tanpa sickness','Tanpa disease, banyak illness, ada sickness','Ada disease, banyak illness, ada sickness','Tanpa disease, sedikit illness, tanpa sickness','Kemungkinan disease, banyak illness, tanpa sickness'],'Batuk kronis pada perokok berarti kemungkinan disease (TB atau PPOK harus disingkirkan); ia merasa baik (sedikit illness) dan tetap bekerja (tanpa sickness).','',['2.11']],
+[2,'Langkah dokter yang paling sesuai dengan bahan adalah...',['Menutup kesenjangan agar ia mau diperiksa sputum','Menunggu sampai ia merasa sakit lalu memeriksa','Memberi surat sakit agar ia beristirahat dulu','Langsung merujuk ke rumah sakit untuk rawat inap','Menganggap ia sehat karena masih produktif'],'Bahan menyebut tugas dokter adalah menutup kesenjangan antara disease dan illness agar Pak Ahmad menerima pemeriksaan, yaitu sputum (TCM/GeneXpert) disertai konseling. Menunggu illness muncul berarti membiarkan penyakit berkembang.','Pak Ahmad (45), perokok, batuk berdahak tiga bulan dengan berat badan turun. Ia merasa sehat dan tetap mengojek setiap hari; istrinya yang memaksanya datang ke Puskesmas.',['2.11']],
+[2,'Pak Ahmad, istrinya, majikannya, dan dokternya akan menjawab "apakah ia sehat?" secara berbeda. Hal ini terjadi karena...',['Tiap pihak memakai sudut pandang yang berbeda','Hanya dokter yang berhak menentukan sehat','Definisi WHO tidak berlaku di Puskesmas','Pak Ahmad sudah berada di tahap kontak medis','Sehat hanya dinilai dari hasil laboratorium'],'Kasus pembuka menunjukkan bahwa sehat dinilai dari sudut pandang berbeda: profesional (disease), personal (illness), dan sosial (sickness). Kuliah ini memberi istilah untuk menjelaskan perbedaan itu.','',['2.12']],
+// Bab 3
+[3,'Titik awal paradigma sehat adalah...',['Seluruh populasi, termasuk orang sehat','Orang yang sudah sakit dan berobat','Pasien rawat inap di rumah sakit','Kelompok risiko tinggi penyakit kronis','Pasien yang dirujuk dari Puskesmas'],'Paradigma sehat dimulai dari seluruh populasi, termasuk orang yang sehat. Orang yang sudah sakit adalah titik awal paradigma sakit.','',['3.01']],
+[3,'Keputusan ini paling mencerminkan unsur paradigma sehat, yaitu...',['Titik awal pada seluruh populasi','Titik awal pada orang yang sudah sakit','Upaya utama kuratif dan rehabilitatif','Keberhasilan diukur dari tempat tidur terisi','Pelaku utama hanya tenaga kesehatan'],'Menjangkau warga yang belum sakit berarti memulai dari seluruh populasi. Pilihan lain adalah ciri paradigma sakit.','Seorang kepala Puskesmas menyusun program tahun depan. Ia memutuskan anggaran tidak hanya untuk pasien yang datang berobat, tetapi juga untuk menjangkau warga yang belum sakit di sekolah dan tempat kerja.',['3.01','3.03']],
+[3,'Upaya utama dalam paradigma sehat adalah...',['Promotif dan preventif, kuratif tetap tersedia','Kuratif dan rehabilitatif di rumah sakit','Promotif dan preventif, kuratif dihapuskan','Kuratif saja, preventif oleh sektor lain','Rehabilitatif dan paliatif di komunitas'],'Paradigma sehat mengutamakan promotif dan preventif dengan kuratif tetap tersedia. Kuratif dan rehabilitatif adalah upaya utama paradigma sakit.','',['3.02']],
+[3,'Tanggapan yang paling tepat terhadap pernyataan mahasiswa tersebut adalah...',['Kuratif tetap ada, tetapi keseimbangan upaya bergeser','Benar, kuratif dihapus dan diganti seluruhnya preventif','Kuratif tetap menjadi upaya utama di Puskesmas','Kuratif hanya diberikan oleh sektor non-kesehatan','Kuratif dan preventif diberi porsi persis sama'],'Catatan bahan menegaskan paradigma sehat tidak menolak pelayanan kuratif; yang berubah adalah keseimbangannya ke arah promotif dan preventif.','Seorang mahasiswa berkata, "Kalau Indonesia memakai paradigma sehat, rumah sakit dan pengobatan tidak diperlukan lagi."',['3.02']],
+[3,'Tempat pelayanan yang khas pada paradigma sakit adalah...',['Rumah sakit dan klinik','Keluarga dan komunitas','Sekolah dan tempat kerja','Posyandu dan Puskesmas','Rumah warga saat kunjungan'],'Paradigma sakit berpusat di rumah sakit dan klinik. Keluarga, komunitas, sekolah, tempat kerja, dan Puskesmas adalah tempat paradigma sehat.','',['3.03']],
+[3,'Pelaku dalam paradigma sehat adalah...',['Tenaga kesehatan bersama masyarakat dan sektor lain','Tenaga kesehatan saja di fasilitas kesehatan','Masyarakat saja tanpa tenaga kesehatan','Dokter spesialis di rumah sakit rujukan','Pemerintah pusat melalui kementerian kesehatan'],'Pada paradigma sehat, tenaga kesehatan bekerja bersama masyarakat dan sektor lain. Tenaga kesehatan saja adalah pelaku paradigma sakit.','',['3.04']],
+[3,'Keberhasilan dalam paradigma sakit diukur dari...',['Jumlah pasien diobati dan tempat tidur terisi','Jumlah orang sehat dan perilaku sehat terjaga','Jumlah keluarga yang dikunjungi petugas','Cakupan skrining di tempat kerja','Jumlah Posyandu terintegrasi di desa'],'Paradigma sakit mengukur keberhasilan dari pasien yang diobati dan tempat tidur yang terisi; paradigma sehat mengukurnya dari orang sehat dan perilaku sehat yang terjaga.','',['3.05']],
+[3,'Yang BUKAN ciri paradigma sehat adalah...',['Keberhasilan diukur dari tempat tidur terisi','Titik awal pada seluruh populasi','Upaya utama promotif dan preventif','Dilaksanakan di sekolah dan tempat kerja','Melibatkan masyarakat dan sektor lain'],'Tempat tidur terisi adalah ukuran keberhasilan paradigma sakit. Keempat pilihan lain tercantum sebagai ciri paradigma sehat.','',['3.05','3.04']],
+[3,'Paradigma Sehat diadopsi sebagai dasar pembangunan kesehatan nasional pada...',['Akhir 1990-an, visi Indonesia Sehat 2010','Akhir 1990-an, visi Indonesia Sehat 2025','Tahun 2016, visi Indonesia Sehat 2010','Tahun 2016, visi Pendekatan Keluarga','Tahun 2022, visi transformasi layanan'],'Paradigma Sehat diadopsi akhir 1990-an dengan visi Indonesia Sehat 2010 (diumumkan 1999). Tahun 2016 adalah PIS-PK dan 2022 adalah transformasi kesehatan.','',['3.06']],
+[3,'Dalam PIS-PK (Permenkes 39/2016), petugas Puskesmas mengunjungi setiap keluarga dan memantau...',['12 indikator kesehatan keluarga','10 indikator kesehatan keluarga','15 indikator kesehatan keluarga','12 indikator kesehatan individu','8 indikator kesehatan keluarga'],'PIS-PK (Program Indonesia Sehat dengan Pendekatan Keluarga) memantau 12 indikator kesehatan keluarga. Unit pemantauannya keluarga, bukan individu.','',['3.07']],
+[3,'Kebijakan yang paling melandasi perubahan ini adalah...',['Transformasi layanan primer sebagai pilar pertama','Visi Indonesia Sehat 2010 pada akhir 1990-an','PIS-PK dengan kunjungan ke setiap keluarga','UU 36/2009 tentang Kesehatan','Piagam Ottawa tentang promosi kesehatan'],'Sejak 2022, transformasi kesehatan menjadikan layanan primer pilar pertama: layanan siklus hidup, skrining, dan Posyandu terintegrasi sampai desa. PIS-PK (2016) berfokus pada kunjungan keluarga.','Sejak 2022, sebuah desa di Banyumas memiliki Posyandu yang melayani bayi hingga lansia, termasuk skrining penyakit tidak menular, dan terhubung dengan Puskesmas.',['3.08']],
+[3,'Ketiga tonggak penerapan paradigma sehat di Indonesia sama-sama memindahkan upaya ke...',['Hulu: keluarga dan komunitas','Hilir: rumah sakit rujukan','Hulu: rumah sakit dan klinik','Hilir: keluarga dan komunitas','Pusat: kementerian kesehatan'],'Bahan menyebut ketiganya memindahkan upaya ke hulu (upstream), ke keluarga dan komunitas, tempat sebagian besar kesehatan dijaga dan sebagian besar penyakit bermula.','',['3.09']],
+[3,'Menurut bahan, dalam paradigma sehat Pak Ahmad kemungkinan terjangkau lebih awal melalui...',['Skrining di tempat kerja atau komunitas','Rawat inap segera di rumah sakit rujukan','Pemberian surat sakit agar ia beristirahat','Pengobatan antibiotik empiris di klinik','Penambahan tempat tidur di rumah sakit'],'Catatan bahan menyebut paradigma sehat akan menjangkau Pak Ahmad lewat skrining di tempat kerja atau komunitas dan program berhenti merokok, sebelum batuk tiga bulan. Pilihan lain bertumpu pada paradigma sakit.','Pak Ahmad baru datang ke Puskesmas setelah batuk tiga bulan, itu pun karena dipaksa istrinya.',['3.10']],
+// Bab 4
+[4,'Perkins mendefinisikan sehat sebagai...',['Keseimbangan relatif bentuk dan fungsi tubuh','Keadaan sejahtera fisik, mental, dan sosial','Sumber daya bagi kehidupan sehari-hari','Kemampuan hidup produktif secara ekonomi','Ketiadaan kelainan biologis pada tubuh'],'Perkins (dikutip dalam Park) memandang sehat sebagai keseimbangan relatif bentuk dan fungsi tubuh yang dijaga dengan penyesuaian terus-menerus terhadap kekuatan pengganggu. Sejahtera fisik, mental, dan sosial adalah definisi WHO.','',['4.01']],
+[4,'Menurut model Perkins, kejadian ini paling tepat dijelaskan sebagai...',['Keseimbangan terganggu lalu dipulihkan kembali','Pergeseran permanen dari sehat menjadi sakit','Bukti bahwa sehat adalah keadaan yang tetap','Perpindahan dari illness menuju sickness','Tahap pengalaman gejala menurut Suchman'],'Model Perkins menekankan sehat tidak tetap: orang yang sama keluar-masuk keseimbangan, dan perawatan bertujuan memulihkannya. Kejadian ini tidak permanen karena atlet pulih.','Seorang atlet yang sehat terkena flu berat setelah kurang tidur selama masa ujian, lalu pulih dalam seminggu dengan istirahat dan makan bergizi.',['4.01','4.05']],
+[4,'Dalam diagram timbangan Perkins, yang termasuk kekuatan pengganggu (disturbing forces) adalah...',['Infeksi, cedera, stres','Imunitas, nutrisi, dukungan','Infeksi, nutrisi, dukungan','Imunitas, cedera, stres','Skrining, terapi, rehabilitasi'],'Sisi kekuatan pengganggu berisi infeksi, cedera, dan stres; sisi kapasitas adaptif berisi imunitas, nutrisi, dan dukungan.','',['4.02']],
+[4,'Dalam diagram Perkins, faktor yang lemah pada Bu Wati berada di sisi...',['Kapasitas adaptif: nutrisi dan dukungan','Kekuatan pengganggu: nutrisi dan dukungan','Kekuatan pengganggu: infeksi dan cedera','Kapasitas adaptif: infeksi dan stres','Spektrum: unrecognised sickness'],'Nutrisi dan dukungan termasuk kapasitas adaptif (bersama imunitas). Makan tidak teratur dan kurang dukungan keluarga melemahkan sisi ini sehingga timbangan mudah miring.','Bu Wati, 60 tahun, tinggal sendiri, makannya tidak teratur, dan jarang dikunjungi keluarga. Setiap musim hujan ia mudah jatuh sakit.',['4.03']],
+[4,'Dalam diagram Perkins, keadaan penyakit digambarkan sebagai...',['Timbangan yang miring','Timbangan yang seimbang','Kapasitas adaptif yang besar','Kekuatan pengganggu yang hilang','Timbangan tanpa penumpu'],'Keterangan diagram: seimbang berarti sehat, miring berarti penyakit.','',['4.04']],
+[4,'Urutan tiga posisi pertama spektrum kesehatan, dari sisi paling positif, adalah...',['Positive health, better health, freedom from sickness','Better health, positive health, freedom from sickness','Freedom from sickness, positive health, better health','Positive health, freedom from sickness, better health','Better health, freedom from sickness, positive health'],'Spektrum dimulai dari positive health, lalu better health, freedom from sickness, unrecognised sickness, mild sickness, severe sickness, dan death.','',['4.06']],
+[4,'Pada spektrum kesehatan, posisi yang terletak tepat setelah unrecognised sickness (ke arah kanan) adalah...',['Mild sickness','Better health','Severe sickness','Positive health','Death'],'Urutan bagian kanan spektrum: unrecognised sickness, mild sickness, severe sickness, death. Freedom from sickness terletak sebelum unrecognised sickness.','',['4.06']],
+[4,'Pada spektrum kesehatan, pengemudi ini berada di zona...',['Unrecognised sickness','Freedom from sickness','Mild sickness','Better health','Severe sickness'],'Unrecognised sickness adalah zona tersembunyi tempat skrining menemukan orang seperti Pak Ahmad atau penderita hipertensi tanpa gejala. Freedom from sickness tidak tepat karena kelainannya sudah ada.','Dalam skrining di pangkalan ojek, petugas menemukan seorang pengemudi dengan tekanan darah tinggi yang tidak pernah merasakan keluhan apa pun.',['4.08']],
+[4,'Tugas utama tenaga kesehatan pada sisi kiri spektrum kesehatan adalah...',['Promosi kesehatan','Deteksi dini','Terapi','Rehabilitasi','Skrining penyakit'],'Setiap titik punya tugas: promosi kesehatan di kiri, deteksi dini di tengah, terapi dan rehabilitasi di kanan.','',['4.09']],
+[4,'Menurut bahan, posisi seseorang pada spektrum kesehatan...',['Berubah dari waktu ke waktu dalam dua arah','Tetap sepanjang hidup setelah dewasa','Hanya bergerak ke arah kanan seiring usia','Hanya berubah bila ada penyakit akut','Ditentukan sekali saat skrining pertama'],'Spektrum adalah titik yang bergerak: posisi seseorang berubah dari hari ke hari dan tahun ke tahun, dalam dua arah. Karena itu orang dapat bergerak kembali ke kiri setelah sakit.','',['4.07']],
+[4,'Topik kuliah yang menjelaskan bagaimana penyakit memindahkan seseorang sepanjang spektrum kesehatan adalah...',['Riwayat alamiah penyakit','Determinan sosial kesehatan','Demografi kesehatan','Ukuran frekuensi penyakit','Paradigma sehat Indonesia'],'Catatan bahan menyebut riwayat alamiah penyakit (SubCPB 3.4-7) menggambarkan pergerakan seseorang sepanjang spektrum. Determinan sosial menjelaskan mengapa kelompok tertentu lebih terdampak.','',['4.10']],
+// Bab 5
+[5,'Urutan tahap sakit Suchman (1965) yang benar adalah...',['Gejala, peran sakit, kontak medis, pasien bergantung, pulih','Gejala, kontak medis, peran sakit, pasien bergantung, pulih','Peran sakit, gejala, kontak medis, pasien bergantung, pulih','Gejala, peran sakit, pasien bergantung, kontak medis, pulih','Kontak medis, gejala, peran sakit, pasien bergantung, pulih'],'Urutan Suchman: symptom experience, assumption of the sick role, medical care contact, dependent-patient role, recovery or rehabilitation. Orang menerima dirinya sakit dulu sebelum mencari pertolongan profesional.','',['5.01']],
+[5,'Tahap Suchman yang langsung mendahului dependent-patient role adalah...',['Medical care contact','Assumption of the sick role','Symptom experience','Recovery or rehabilitation','Unrecognised sickness'],'Medical care contact (tahap 3) mendahului dependent-patient role (tahap 4). Unrecognised sickness adalah posisi pada spektrum kesehatan, bukan tahap Suchman.','',['5.01']],
+[5,'Mas Dimas berada pada tahap Suchman...',['1, pengalaman gejala','2, menerima peran sakit','3, kontak pelayanan medis','4, peran pasien bergantung','5, pulih atau rehabilitasi'],'Pada tahap symptom experience orang memutuskan "ada sesuatu yang salah". Mas Dimas belum mengubah rutinitas, jadi belum masuk tahap menerima peran sakit.','Mas Dimas, 30 tahun, bangun dengan demam dan nyeri otot. Ia merasa ada yang tidak beres, tetapi belum mengubah kegiatan apa pun dan tetap berangkat kerja.',['5.02']],
+[5,'Keputusan yang khas pada hari kedua menurut tahap Suchman adalah...',['Saya sakit dan perlu mengubah rutinitas','Ada sesuatu yang salah dengan tubuh saya','Saya perlu nasihat tenaga profesional','Saya menerima dan mengikuti pengobatan','Saya siap melepas peran sebagai pasien'],'Minum obat sendiri dan menutup lapak menandakan assumption of the sick role: ia mengakui sakit dan mengubah rutinitas. Ia belum mencari nasihat profesional.','Bu Sari, 38 tahun, pedagang pasar. Hari pertama ia demam tinggi dan pegal, mengira flu. Hari kedua ia minum parasetamol, tetangganya mengingatkan kemungkinan DBD, dan ia menutup lapaknya.',['5.03']],
+[5,'Tahap dependent-patient role ditandai keputusan...',['Menerima pengobatan dan mengikutinya','Mencari nasihat tenaga profesional','Mengakui sakit dan mengubah rutinitas','Melepas peran pasien setelah pulang','Menyadari ada sesuatu yang salah'],'Pada tahap 4 orang menerima dan mengikuti pengobatan, seperti Bu Sari yang dirawat inap dan mengikuti terapi cairan serta pemantauan. Mencari nasihat profesional adalah tahap 3.','',['5.05']],
+[5,'Keputusan inti pada tahap medical care contact adalah...',['Saya perlu nasihat profesional','Saya sakit dan perlu berhenti bekerja','Saya menerima pengobatan yang diberikan','Saya melepas peran sebagai pasien','Ada sesuatu yang salah pada tubuh'],'Pada tahap 3 orang memutuskan butuh nasihat profesional; Bu Sari pergi ke Puskesmas pada hari ketiga, tes dengue positif, lalu dirujuk.','',['5.04']],
+[5,'Bu Sari kini berada pada tahap Suchman...',['Recovery or rehabilitation','Dependent-patient role','Medical care contact','Assumption of the sick role','Symptom experience'],'Pulang dan kembali bekerja berarti Bu Sari melepas peran pasien, ciri tahap 5. Tahap 4 berakhir saat ia keluar dari perawatan.','Setelah dirawat inap karena DBD, Bu Sari pulang dan seminggu kemudian kembali berjualan di pasar.',['5.06']],
+[5,'Menurut catatan bahan, seseorang dapat keluar dari urutan tahap Suchman...',['Di tahap mana pun, misalnya menyangkal gejala','Hanya setelah mencapai tahap kontak medis','Hanya pada tahap pulih atau rehabilitasi','Bila dokter belum menegakkan diagnosis','Setelah menerima surat keterangan sakit'],'Urutan Suchman bukan jalur wajib: seseorang dapat berhenti di tahap mana pun, misalnya menyangkal gejala (tahap 1) atau mengobati sendiri (tahap 2).','',['5.07']],
+[5,'Menurut Suchman, Bu Lina keluar dari urutan pada tahap...',['2, dengan mengobati diri sendiri','1, dengan menyangkal gejalanya','3, setelah kontak pelayanan medis','4, dengan menolak rawat inap','5, setelah pulih sepenuhnya'],'Bu Lina sudah mengakui sakit dan mengubah rutinitas (tahap 2), tetapi berhenti di situ dengan mengobati diri sendiri tanpa mencari pertolongan, contoh yang disebut bahan.','Bu Lina demam dan batuk. Ia merasa sakit, membeli obat di warung, dan berhenti berjualan beberapa hari, tetapi tidak pernah pergi ke fasilitas kesehatan.',['5.07']],
+[5,'Pak Ahmad tertahan pada tahap Suchman...',['1-2: sadar gejala, belum menerima peran sakit','3: sudah kontak medis, menolak pemeriksaan','4: menjalani pengobatan, tetapi tidak patuh','5: sudah pulih dan melepas peran pasien','2-3: menerima peran sakit, menunda ke dokter'],'Catatan bahan: Pak Ahmad tertahan di tahap 1-2, ia menyadari gejala tetapi tidak menerima peran sakit karena tetap bekerja. Ia tidak menerima peran sakit, jadi pilihan 2-3 keliru.','Pak Ahmad menyadari batuknya sudah tiga bulan, tetapi tetap mengojek setiap hari dan berkata, "Kalau sakit, saya pasti terbaring di kasur."',['5.08']],
+// Bab 6
+[6,'Peran sakit (sick role) menurut Parsons (1951) terdiri atas...',['Dua hak dan dua kewajiban','Tiga hak dan satu kewajiban','Satu hak dan tiga kewajiban','Lima tahap keputusan','Dua hak dan tiga kewajiban'],'Parsons merumuskan dua hak (bebas dari tugas normal, tidak disalahkan) dan dua kewajiban (ingin sembuh, mencari pertolongan kompeten). Lima tahap keputusan adalah model Suchman.','',['6.01']],
+[6,'Di antara disease, illness, dan sickness, peran sakit Parsons terutama menjelaskan...',['Sickness, konsep sosial','Disease, konsep profesional','Illness, konsep personal','Disease, konsep biologis','Illness, konsep psikologis'],'Catatan bahan menyebut peran sakit menjelaskan sickness, yaitu status sosial sebagai orang sakit.','',['6.01']],
+[6,'Komponen peran sakit yang paling tampak pada kasus ini adalah...',['Hak dibebaskan dari tugas normal','Hak tidak dianggap bertanggung jawab','Kewajiban ingin segera sembuh','Kewajiban mencari pertolongan kompeten','Hak memilih pengobatan sendiri'],'Surat istirahat dan guru pengganti menunjukkan hak pertama: dibebaskan dari kerja sebanding dengan beratnya sakit.','Seorang guru dengan demam tifoid diberi surat istirahat lima hari, dan kepala sekolah mengatur guru pengganti untuk kelasnya.',['6.02']],
+[6,'Hak kedua dalam peran sakit Parsons adalah...',['Tidak disalahkan atas sakitnya','Dibebaskan dari tugas normal','Harus ingin segera sembuh','Mencari pertolongan kompeten','Mendapat pengobatan gratis'],'Hak kedua: orang sakit tidak dianggap bertanggung jawab atas sakitnya dan diharapkan membutuhkan perawatan. Dibebaskan dari tugas normal adalah hak pertama.','',['6.03']],
+[6,'Kewajiban "harus ingin sembuh" berlandaskan pandangan bahwa sakit...',['Tidak diinginkan dan bersifat sementara','Merupakan kesalahan orang yang sakit','Merupakan hak setiap pekerja','Bersifat menetap dan perlu diterima','Hanya diakui bila ada diagnosis'],'Dalam peran sakit, sakit dipandang tidak diinginkan dan sementara, sehingga orang sakit wajib berusaha sembuh. Pandangan "sakit sebagai kesalahan" bertentangan dengan hak kedua.','',['6.04']],
+[6,'Perilaku pasien ini memenuhi komponen peran sakit...',['Kewajiban mencari pertolongan kompeten','Hak dibebaskan dari tugas normal','Hak tidak dianggap bertanggung jawab','Tahap recovery or rehabilitation','Hak mendapat perawatan dari keluarga'],'Kewajiban keempat: berkonsultasi dengan tenaga kesehatan dan bekerja sama dengan pengobatan. Kontrol rutin dan minum obat sesuai jadwal memenuhi kewajiban ini.','Seorang pasien TB rutin kontrol ke Puskesmas dan meminum obatnya sesuai jadwal yang ditetapkan dokter.',['6.05']],
+[6,'Keterbatasan utama konsep peran sakit Parsons adalah...',['Kurang cocok untuk penyakit kronis dan disabilitas','Kurang cocok untuk penyakit akut dan infeksi','Hanya menjelaskan disease, bukan sickness','Mengabaikan peran tenaga kesehatan','Tidak memuat hak apa pun bagi orang sakit'],'Peran sakit cocok untuk penyakit akut, tetapi kurang cocok untuk penyakit kronis dan disabilitas karena "sembuh" mungkin tidak tercapai.','',['6.06']],
+[6,'Penilaian keluarga ini menunjukkan keterbatasan peran sakit, yaitu...',['"Sembuh" mungkin tidak tercapai pada disabilitas','Peran sakit hanya berlaku pada penyakit kronis','Hak bebas tugas tidak berlaku pada lansia','Kewajiban mencari pertolongan hanya untuk akut','Peran sakit tidak menjelaskan aspek sosial'],'Kewajiban "ingin sembuh" sulit dipenuhi pada disabilitas menetap, sehingga pasien dapat dinilai tidak berusaha. Inilah keterbatasan peran sakit pada kondisi kronis dan disabilitas.','Pak Hasan, 55 tahun, mengalami stroke dengan kelumpuhan sisi kanan yang menetap. Setelah setahun, keluarganya merasa ia "tidak berusaha sembuh" karena kondisinya tidak membaik.',['6.06']],
+[6,'Menurut bahan, Pak Ahmad tidak mengambil peran sakit antara lain karena...',['Ia tidak mampu menanggung hak bebas dari kerja','Ia sudah menjalani rawat inap di rumah sakit','Ia tidak memiliki kemungkinan disease','Dokter menolak memberinya surat sakit','Ia berada pada tahap pulih atau rehabilitasi'],'Catatan bahan: Pak Ahmad tidak mampu memakai hak pertama (bebas dari kerja) karena ia pencari nafkah utama, sehingga ia tidak mengambil peran sakit. Ia justru kemungkinan memiliki disease.','',['6.07']],
+[6,'Ciri model biomedis adalah...',['Menjelaskan illness melalui patologi','Menjelaskan perilaku sakit dan kepatuhan','Menjadi dasar kedokteran keluarga','Faktor psikologis dan sosial berinteraksi','Berguna memahami alasan penundaan berobat'],'Model biomedis memandang penyakit sebagai penyimpangan norma biologis dan menjelaskan illness lewat patologi. Perilaku sakit, kepatuhan, dan kedokteran keluarga adalah ciri model biopsikososial.','',['6.08']],
+[6,'Keterbatasan model yang dipakai dokter tersebut adalah...',['Biomedis: dapat melewatkan alasan berhenti berobat','Biomedis: tidak efektif untuk diagnosis dan terapi','Biopsikososial: mengabaikan faktor biologis','Biopsikososial: hanya berguna untuk penyakit akut','Peran sakit: hanya cocok untuk penyakit kronis'],'Dokter hanya melihat tekanan darah (sudut biomedis) dan tidak menggali alasan pasien berhenti berobat. Model biomedis tetap sangat efektif untuk diagnosis dan terapi, jadi pilihan kedua keliru.','Seorang pasien hipertensi berhenti minum obat setelah dua bulan karena merasa sudah sehat dan ongkos ke Puskesmas mahal. Dokternya hanya mencatat bahwa tekanan darahnya naik lagi.',['6.09']],
+[6,'Model biopsikososial diperkenalkan oleh...',['Engel (1977)','Parsons (1951)','Suchman (1965)','Marinker (1975)','Huber (2011)'],'Engel (Science 1977) mengusulkan model biopsikososial sebagai model medis baru. Parsons merumuskan peran sakit dan Suchman tahap sakit.','',['6.10']],
+[6,'Kegunaan model biopsikososial menurut bahan adalah...',['Menjelaskan perilaku sakit dan kepatuhan','Menggantikan diagnosis berbasis patologi','Hanya berguna untuk kondisi akut','Mengukur penyakit dari norma biologis','Menentukan hak dan kewajiban orang sakit'],'Model biopsikososial menjelaskan perilaku sakit dan kepatuhan, berguna untuk kondisi akut maupun kronis, dan menjadi dasar kedokteran berpusat pada pasien. Model ini tidak menggantikan diagnosis biomedis.','',['6.10']],
+[6,'Jawaban yang sesuai dengan bahan adalah...',['Perlu, biopsikososial menambah bukan mengganti biomedis','Tidak perlu, cukup konseling untuk faktor sosialnya','Tidak perlu, karena ia belum mengalami illness','Perlu, karena biomedis menggantikan biopsikososial','Perlu hanya bila ia sudah menerima peran sakit'],'Bahan menegaskan model biopsikososial menambah model biomedis, tidak menggantikannya; Pak Ahmad tetap perlu tes sputum.','Seorang dokter muda memahami bahwa Pak Ahmad menunda berobat karena takut kehilangan penghasilan. Ia lalu bertanya apakah pemeriksaan sputum masih perlu dilakukan.',['6.11']],
+[6,'Pernyataan yang benar tentang hubungan komponen biopsikososial dengan disease, illness, dan sickness adalah...',['Setiap komponen dapat memengaruhi ketiga konsep','Biologis memengaruhi disease saja, bukan illness','Psikologis memengaruhi illness saja, bukan disease','Sosial memengaruhi sickness saja, bukan disease','Ketiga komponen tidak berkaitan dengan konsep itu'],'Catatan bahan mengoreksi anggapan "disease = biologis, illness = psikologis, sickness = sosial": setiap komponen dapat memengaruhi ketiga konsep.','',['6.12']],
+];
+
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={
+  get(k,d){try{const v=localStorage.getItem(META.id+'.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(META.id+'.'+k,JSON.stringify(v));}catch(e){}},
+  del(k){try{localStorage.removeItem(META.id+'.'+k);}catch(e){}}
+};
+const CH=META.bab.map((n,i)=>({id:i+1,n}));
+const KEYS='ABCDE', SEC_PER_Q=60;
+const Q=[],QB={},cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;const q={id:r[0]+'-'+cnt[r[0]],c:r[0],q:r[1],o:r[2],e:r[3],s:r[4]||''};Q.push(q);QB[q.id]=q;});
+let M=store.get('m',{});            // id -> 1 benar / 0 salah (jawaban terakhir)
+let cfg=Object.assign({mode:'latihan',n:20,ch:CH.map(c=>c.id),kasus:false},store.get('cfg',{}));
+let S=null, R=null, timer=null, rvFilter='salah';
+const chName=c=>CH.find(x=>x.id===c).n;
+const chStat=c=>{const qs=Q.filter(q=>q.c===c);return{n:qs.length,ok:qs.filter(q=>M[q.id]===1).length};};
+const wrongIds=()=>Q.filter(q=>M[q.id]===0).map(q=>q.id);
+
+/* tema */
+const root=document.documentElement;
+{const t=store.get('theme','');if(t)root.dataset.theme=t;}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme);};
+
+/* dialog konfirmasi */
+function ask(msg,ok){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(msg));return;}
+  $('#dlgmsg').textContent=msg;$('#dlgok').textContent=ok;d.returnValue='no';d.onclose=()=>res(d.returnValue==='yes');d.showModal();});}
+$$('#dlg button').forEach(b=>b.onclick=()=>$('#dlg').close(b.value));
+
+/* tab utama */
+function go(v){['materi','quiz'].forEach(x=>{$('#v-'+x).hidden=x!==v;$('#tab-'+x).setAttribute('aria-selected',x===v);});
+  if(v==='quiz'&&!S&&!R)renderSetup();window.scrollTo(0,0);}
+$('#tab-materi').onclick=()=>go('materi');
+$('#tab-quiz').onclick=()=>go('quiz');
+
+/* materi */
+$$('.ch table').forEach(t=>{const w=document.createElement('div');w.className='tw'+(t.rows[0].cells.length>=5?' wide':'');t.replaceWith(w);w.appendChild(t);});
+function buildNav(){$('#chnav').innerHTML=CH.map(c=>{const s=chStat(c.id);return `<button role="tab" data-ch="${c.id}"><span class="no">${c.id}</span><span class="nm">${esc(c.n)}</span><span class="pc">${s.ok}/${s.n}</span></button>`;}).join('');}
+function openCh(c,scroll){
+  if(!CH.some(x=>x.id===c))c=1;
+  $$('.ch').forEach(s=>s.classList.toggle('on',+s.dataset.ch===c));
+  $$('#chnav button').forEach(b=>{const on=+b.dataset.ch===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+    if(on){const n=$('#chnav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;}});
+  store.set('ch',c);if(scroll)window.scrollTo(0,0);
+}
+$('#chnav').onclick=e=>{const b=e.target.closest('button');if(b)openCh(+b.dataset.ch,true);};
+$$('.ch').forEach(s=>{const c=+s.dataset.ch,nx=CH.find(x=>x.id===c+1),f=document.createElement('div');f.className='chfoot';
+  f.innerHTML=`<button class="btn pri" data-quiz="${c}">Latihan bab ini · ${chStat(c).n} soal</button>`+(nx?`<button class="btn" data-next="${nx.id}">Lanjut: ${esc(nx.n)} →</button>`:`<button class="btn" data-quiz="0">Latihan semua bab →</button>`);
+  s.appendChild(f);});
+$('#v-materi').addEventListener('click',e=>{const b=e.target.closest('[data-next],[data-quiz]');if(!b)return;
+  if(b.dataset.next){openCh(+b.dataset.next,true);return;}
+  const c=+b.dataset.quiz;cfg.ch=c?[c]:CH.map(x=>x.id);cfg.kasus=false;store.set('cfg',cfg);
+  if(S){go('quiz');return;}R=null;go('quiz');renderSetup();});
+
+/* layar quiz */
+function screen(n){['setup','run','result'].forEach(x=>$('#'+x).hidden=x!==n);}
+
+function pool(){return Q.filter(q=>cfg.ch.includes(q.c)&&(!cfg.kasus||q.s));}
+function renderSetup(){
+  clearInterval(timer);screen('setup');
+  const saved=S||store.get('s',null), tot=Q.length, ok=Q.filter(q=>M[q.id]===1).length, wr=wrongIds().length;
+  const nk=Q.filter(q=>q.s).length;
+  $('#setup').innerHTML=
+  (saved&&saved.items?`<div class="card resume"><p><strong>Ada sesi yang belum selesai.</strong><br>${saved.mode==='ujian'?'Ujian':'Latihan'} · soal ${Math.min(saved.i+1,saved.items.length)} dari ${saved.items.length}</p><button class="btn pri sm" id="resume">Lanjutkan</button><button class="btn sm" id="discard">Buang</button></div>`:'')+
+  `<h2>Latihan soal</h2><p class="lead">${tot} soal, ${nk} di antaranya berbasis kasus. Soal yang belum pernah muncul dan yang pernah salah didahulukan.</p>
+  <div class="overall"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${ok}" aria-label="Soal dikuasai"><i style="width:${ok/tot*100}%"></i></div>
+    <div class="row"><span><strong>${ok}</strong> dari ${tot} soal dikuasai</span>${Object.keys(M).length?'<button class="link" id="reset">Reset progres</button>':''}</div></div>
+  <fieldset><legend>Mode</legend><div class="modes">
+    <label class="pick"><input type="radio" name="mode" value="latihan"><b>Latihan</b><small>Pembahasan muncul setelah tiap jawaban.</small></label>
+    <label class="pick"><input type="radio" name="mode" value="ujian"><b>Ujian</b><small>Berwaktu 1 menit per soal. Pembahasan di akhir.</small></label></div></fieldset>
+  <fieldset><legend>Bab <span class="sp"><button type="button" class="link" id="all">Semua</button><button type="button" class="link" id="none">Kosongkan</button></span></legend>
+    <div class="chips">${CH.map(c=>{const s=chStat(c.id);return `<label class="pick"><input type="checkbox" name="ch" value="${c.id}"><b>${esc(c.n)}</b><small>${s.ok}/${s.n} dikuasai</small></label>`;}).join('')}</div></fieldset>
+  <fieldset><legend>Jumlah soal</legend><div class="seg">${[10,20,40,0].map(n=>`<label class="pick"><input type="radio" name="n" value="${n}">${n||'Semua'}</label>`).join('')}</div></fieldset>
+  <label class="check"><input type="checkbox" id="kasus"> Hanya soal berbasis kasus</label>
+  <div class="actbar">${wr?`<button class="btn fit" id="redo">Ulangi ${wr} yang salah</button>`:''}<button class="btn pri" id="start"></button></div>`;
+  $$('#setup input[name=mode]').forEach(i=>i.checked=i.value===cfg.mode);
+  $$('#setup input[name=ch]').forEach(i=>i.checked=cfg.ch.includes(+i.value));
+  $$('#setup input[name=n]').forEach(i=>i.checked=+i.value===cfg.n);
+  $('#kasus').checked=cfg.kasus;
+  syncSetup();
+}
+function syncSetup(){
+  const m=$('#setup input[name=mode]:checked'),n=$('#setup input[name=n]:checked');
+  cfg.mode=m?m.value:'latihan';cfg.n=n?+n.value:20;
+  cfg.ch=$$('#setup input[name=ch]:checked').map(i=>+i.value);cfg.kasus=$('#kasus').checked;store.set('cfg',cfg);
+  $$('#setup .pick').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+  const av=pool().length,k=cfg.n?Math.min(cfg.n,av):av,b=$('#start');
+  b.disabled=!k;b.textContent=!cfg.ch.length?'Pilih minimal satu bab':!k?'Tidak ada soal yang cocok':`Mulai ${cfg.mode==='ujian'?'ujian':'latihan'} · ${k} soal`;
+}
+$('#setup').addEventListener('change',syncSetup);
+$('#setup').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='all'||id==='none'){$$('#setup input[name=ch]').forEach(i=>i.checked=id==='all');syncSetup();}
+  else if(id==='start'){const p=pool(),rank=q=>M[q.id]===undefined?0:M[q.id]===0?1:2;
+    const pick=shuf(p).sort((a,b)=>rank(a)-rank(b)).slice(0,cfg.n||p.length);begin(shuf(pick).map(q=>q.id),cfg.mode);}
+  else if(id==='redo')begin(shuf(wrongIds()),'latihan');
+  else if(id==='resume'){S=S||store.get('s',null);startRun();}
+  else if(id==='discard'){S=null;store.del('s');renderSetup();}
+  else if(id==='reset'&&await ask('Hapus seluruh catatan soal yang dikuasai dan yang salah?','Hapus')){M={};store.set('m',M);buildNav();openCh(store.get('ch',1));renderSetup();}
+});
+
+/* sesi */
+function begin(ids,mode){S={mode,items:ids.map(id=>({id,ord:shuf([0,1,2,3,4]),pick:null,flag:false})),i:0,left:ids.length*SEC_PER_Q,total:ids.length*SEC_PER_Q};R=null;save();startRun();}
+function save(){if(S)store.set('s',S);}
+function startRun(){
+  if(!S||!S.items||!S.items.every(it=>QB[it.id])){S=null;store.del('s');renderSetup();return;}
+  screen('run');clearInterval(timer);
+  if(S.mode==='ujian')timer=setInterval(()=>{S.left--;drawInfo();if(S.left%5===0)save();if(S.left<=0)finish();},1000);
+  renderRun();window.scrollTo(0,0);
+}
+const answered=()=>S.items.filter(it=>it.pick!==null).length;
+function drawInfo(){const el=$('#rinfo');
+  if(S.mode==='ujian'){const t=Math.max(0,S.left);el.textContent='⏱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');el.classList.toggle('low',t<=60);}
+  else{el.classList.remove('low');el.textContent=S.items.filter(it=>it.pick===0).length+' benar';}}
+function renderRun(){
+  const it=S.items[S.i],q=QB[it.id],ex=S.mode==='ujian',ans=it.pick!==null,rev=!ex&&ans,last=S.i===S.items.length-1,n=S.items.length;
+  $('#rpos').textContent=`Soal ${S.i+1} dari ${n}`;drawInfo();
+  $('#rbar').style.width=answered()/n*100+'%';$('#rbarwrap').setAttribute('aria-valuenow',answered());$('#rbarwrap').setAttribute('aria-valuemax',n);
+  $('#rscen').hidden=!q.s;$('#rscen').textContent=q.s;$('#rq').textContent=q.q;
+  $('#ropts').innerHTML=it.ord.map((oi,k)=>{let c='',mk='';
+    if(rev){if(oi===0){c=' ok';mk='✓';}else if(oi===it.pick){c=' no';mk='✗';}else c=' dim';}else if(oi===it.pick)c=' sel';
+    return `<button class="opt${c}" data-k="${k}"${rev?' disabled':''}${ex?` aria-pressed="${oi===it.pick}"`:''}><span class="key">${KEYS[k]}</span><span class="otx">${esc(q.o[oi])}</span><span class="mk" aria-hidden="true">${mk}</span></button>`;}).join('');
+  const fb=$('#rfb');fb.hidden=!rev;
+  if(rev){const ok=it.pick===0;fb.className='fb'+(ok?'':' no');
+    fb.innerHTML=`<b>${ok?'✓ Benar':'✗ Belum tepat'}</b>${ok?'':`<p>Jawaban: <strong>${KEYS[it.ord.indexOf(0)]}. ${esc(q.o[0])}</strong></p>`}<p>${esc(q.e)}</p><span class="src">Bab ${q.c} · ${esc(chName(q.c))}</span>`;}
+  $('#prevbtn').hidden=!ex;$('#prevbtn').disabled=S.i===0;
+  $('#flagbtn').hidden=!ex;$('#flagbtn').setAttribute('aria-pressed',it.flag);
+  const nb=$('#nextbtn');nb.hidden=!ex&&!ans;nb.textContent=last?(ex?'Kumpulkan':'Lihat hasil'):'Berikutnya →';nb.classList.toggle('pri',!ex||last||ans);
+  $('#rhint').hidden=ex||ans;
+  $('#endbtn').textContent=ex?'Kumpulkan':'Akhiri';
+  $('#rgridwrap').hidden=!ex;
+  if(ex)$('#rgrid').innerHTML=S.items.map((x,k)=>`<button data-go="${k}" class="${x.pick!==null?'done':''}${k===S.i?' cur':''}${x.flag?' flag':''}" aria-label="Soal ${k+1}${x.pick!==null?', terjawab':''}${x.flag?', ragu':''}">${k+1}</button>`).join('');
+}
+function choose(k){const it=S.items[S.i];if(!it||k>4)return;
+  if(S.mode==='latihan'){if(it.pick!==null)return;it.pick=it.ord[k];M[it.id]=it.pick===0?1:0;store.set('m',M);save();renderRun();
+    const fb=$('#rfb');if(fb.getBoundingClientRect().bottom>innerHeight-80)fb.scrollIntoView({block:'center',behavior:'smooth'});$('#nextbtn').focus({preventScroll:true});}
+  else{it.pick=it.pick===it.ord[k]?null:it.ord[k];save();renderRun();const b=$(`#ropts [data-k="${k}"]`);if(b)b.focus({preventScroll:true});}
+}
+function move(d){const j=S.i+d;if(j<0)return;if(j>=S.items.length){S.mode==='ujian'?tryEnd():finish();return;}S.i=j;save();renderRun();window.scrollTo(0,0);$('#rq').focus({preventScroll:true});}
+async function tryEnd(){const n=S.items.length,a=answered();
+  const msg=S.mode==='ujian'?(a<n?`${n-a} soal belum dijawab dan akan dihitung salah. Kumpulkan sekarang?`:'Semua soal sudah dijawab. Kumpulkan sekarang?')
+    :(a?`Akhiri sesi? ${a} dari ${n} soal sudah dijawab; sisanya tidak dihitung.`:'Akhiri sesi? Belum ada soal yang dijawab.');
+  if(await ask(msg,S.mode==='ujian'?'Kumpulkan':'Akhiri'))finish();}
+function finish(){
+  if(!S)return;
+  clearInterval(timer);if($('#dlg').open)$('#dlg').close('no');
+  const ex=S.mode==='ujian',items=ex?S.items:S.items.filter(it=>it.pick!==null);
+  if(ex){items.forEach(it=>{if(it.pick!==null)M[it.id]=it.pick===0?1:0;});store.set('m',M);}
+  store.del('s');const used=ex?S.total-Math.max(0,S.left):0;const mode=S.mode;S=null;buildNav();openCh(store.get('ch',1));
+  if(!items.length){renderSetup();return;}
+  R={mode,items,used};rvFilter=items.some(it=>it.pick!==0)?'salah':'semua';renderResult();window.scrollTo(0,0);
+}
+$('#ropts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.k);};
+$('#nextbtn').onclick=()=>move(1);$('#prevbtn').onclick=()=>move(-1);$('#endbtn').onclick=tryEnd;
+$('#flagbtn').onclick=()=>{const it=S.items[S.i];it.flag=!it.flag;save();renderRun();};
+$('#rgrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){S.i=+b.dataset.go;save();renderRun();window.scrollTo(0,0);}};
+document.addEventListener('keydown',e=>{
+  if(!S||$('#run').hidden||$('#v-quiz').hidden||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),i='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
+  if(k.length===1&&i>=0){e.preventDefault();choose(i);return;}
+  const onBtn=e.target.tagName==='BUTTON'||e.target.tagName==='SUMMARY';
+  if((k==='enter'&&!onBtn)||k==='arrowright'){if(!$('#nextbtn').hidden){e.preventDefault();move(1);}}
+  else if(k==='arrowleft'&&S.mode==='ujian'){e.preventDefault();move(-1);}
+  else if(k==='r'&&S.mode==='ujian'){e.preventDefault();$('#flagbtn').click();}
+});
+
+/* hasil */
+function renderResult(){
+  screen('result');
+  const it=R.items,n=it.length,ok=it.filter(x=>x.pick===0).length,pct=Math.round(ok/n*100),wrong=it.filter(x=>x.pick!==0);
+  const by={};it.forEach(x=>{const c=QB[x.id].c;by[c]=by[c]||{n:0,ok:0};by[c].n++;if(x.pick===0)by[c].ok++;});
+  const rows=Object.keys(by).map(c=>({c:+c,n:by[c].n,ok:by[c].ok,p:by[c].ok/by[c].n})).sort((a,b)=>a.c-b.c);
+  const weak=rows.filter(r=>r.p<1).sort((a,b)=>a.p-b.p||b.n-a.n)[0];
+  const verdict=pct>=85?(R.mode==='ujian'?'Kuat. Pertahankan dengan mengulang soal kasus secara berkala.':'Kuat. Naikkan tantangan: coba mode Ujian atau hanya soal berbasis kasus.')
+    :pct>=65?'Sudah di jalur. Tinjau soal yang salah di bawah, lalu ulangi.'
+    :`Belum aman. Baca ulang bab ${weak?esc(chName(weak.c)):''} dahulu, lalu ulangi soal yang salah.`;
+  const tm=R.mode==='ujian'?` · waktu ${Math.floor(R.used/60)} mnt ${R.used%60} dtk`:'';
+  const list=rvFilter==='salah'?wrong:it;
+  $('#result').innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}" role="img" aria-label="Skor ${pct} persen"><b>${pct}%</b></div>
+    <div><h2 tabindex="-1" id="rtitle">${ok} dari ${n} benar</h2><p>${verdict}</p><p class="lead" style="margin:4px 0 0">${R.mode==='ujian'?'Ujian':'Latihan'}${tm}</p></div></div>
+  <h3>Per bab</h3>
+  ${rows.map(r=>`<div class="chrow"><span class="nm">${esc(chName(r.c))}</span><span class="ct">${r.ok}/${r.n}</span>
+    <div class="bar"><i class="${r.p<.65?'low':''}" style="width:${r.p*100}%"></i></div>
+    ${r.p<1||r.n<3?`<div class="more"><span>${r.n<3?'Sampel kecil, belum cukup untuk menilai bab ini.':''}</span>${r.p<1?`<button class="link" data-read="${r.c}">Baca bab</button>`:''}</div>`:''}</div>`).join('')}
+  <h3>Tinjau jawaban <span class="sp">${wrong.length?`<button class="tog" data-f="salah" aria-pressed="${rvFilter==='salah'}">Salah (${wrong.length})</button>`:''}<button class="tog" data-f="semua" aria-pressed="${rvFilter==='semua'}">Semua (${n})</button></span></h3>
+  ${list.map(x=>{const q=QB[x.id],good=x.pick===0;return `<details class="rv${good?'':' no'}"${good?'':' open'}><summary><span class="mk">${good?'✓':'✗'}</span><span>${q.s?esc(q.s)+' ':''}<strong>${esc(q.q)}</strong></span></summary>
+    <div class="body"><ol>${x.ord.map(oi=>`<li class="${oi===0?'ok':oi===x.pick?'no':''}">${esc(q.o[oi])}${oi===x.pick?`<span class="you">← jawabanmu</span>`:''}</li>`).join('')}</ol>
+    ${x.pick===null?'<p><em>Tidak dijawab.</em></p>':''}<p>${esc(q.e)}</p></div></details>`;}).join('')}
+  <div class="actbar">${wrong.length?`<button class="btn pri" id="again">Ulangi ${wrong.length} yang salah</button>`:''}<button class="btn${wrong.length?'':' pri'}" id="fresh">Sesi baru</button></div>`;
+}
+$('#result').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.f){rvFilter=t.dataset.f;renderResult();}
+  else if(t.dataset.read){openCh(+t.dataset.read);go('materi');}
+  else if(t.id==='again')begin(shuf(R.items.filter(x=>x.pick!==0).map(x=>x.id)),'latihan');
+  else if(t.id==='fresh'){R=null;renderSetup();window.scrollTo(0,0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* mulai */
+buildNav();openCh(store.get('ch',1));
+})();
+
+</script>
+</body>
+</html>
