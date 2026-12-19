@@ -1,0 +1,95 @@
+name: Purge CDN & Notify Content Update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'cover/**'
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Notification message'
+        required: false
+        default: 'New or updated modules are ready.'
+
+concurrency:
+  group: content-notify
+  cancel-in-progress: false
+
+jobs:
+  purge-and-notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Purge jsDelivr cache for changed files
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, urllib.parse, urllib.request
+
+          repo = os.environ.get("GITHUB_REPOSITORY", "alchemist4real/MR-CAPSULES-CONTENT")
+          event = os.environ.get("GITHUB_EVENT_NAME", "")
+          if event == "push":
+              out = subprocess.check_output(
+                  ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+                  text=True
+              )
+              paths = [p.strip() for p in out.splitlines() if p.strip().startswith(("content/", "cover/"))]
+          else:
+              paths = []
+
+          if not paths:
+              print("No content/cover paths to purge.")
+          for rel in paths[:50]:
+              encoded = "/".join(urllib.parse.quote(seg, safe="") for seg in rel.split("/"))
+              url = f"https://purge.jsdelivr.net/gh/{repo}@main/{encoded}"
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "mr-capsules-ci"})
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      print(f"Purged ({resp.status}): {rel}")
+              except Exception as exc:
+                  print(f"Purge skipped ({rel}): {exc}")
+          PY
+
+      - name: Send Web Push notification to subscribers
+        env:
+          PUSH_BROADCAST_SECRET: ${{ secrets.PUSH_BROADCAST_SECRET }}
+          CUSTOM_MESSAGE: ${{ inputs.message }}
+        run: |
+          if [ -z "$PUSH_BROADCAST_SECRET" ]; then
+            echo "::warning::PUSH_BROADCAST_SECRET is not set; skipping Web Push broadcast."
+            exit 0
+          fi
+
+          if [ -n "${CUSTOM_MESSAGE:-}" ]; then
+            MSG="$CUSTOM_MESSAGE"
+          else
+            MSG=$(git log -1 --pretty=%s)
+          fi
+
+          BODY=$(jq -n \
+            --arg title "Content updated" \
+            --arg body "$MSG" \
+            --arg url "/app" \
+            --arg tag "mrc-content-update" \
+            '{title: $title, body: $body, url: $url, tag: $tag}')
+
+          RESP=$(curl -sS -w "\n%{http_code}" \
+            -X POST "https://mr-capsules.vercel.app/api/push/broadcast" \
+            -H "Authorization: Bearer ${PUSH_BROADCAST_SECRET}" \
+            -H "Content-Type: application/json" \
+            --data "$BODY" \
+            --max-time 60)
+
+          HTTP_CODE=$(echo "$RESP" | tail -n1)
+          RESP_BODY=$(echo "$RESP" | sed '$d')
+          echo "Broadcast HTTP $HTTP_CODE: $RESP_BODY"
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            exit 1
+          fi
