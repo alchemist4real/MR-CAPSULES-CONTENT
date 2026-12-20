@@ -72,13 +72,15 @@ jobs:
           else
             MSG=$(git log -1 --pretty=%s)
           fi
+          SHA=$(git rev-parse --short HEAD)
 
           BODY=$(jq -n \
             --arg title "Content updated" \
             --arg body "$MSG" \
             --arg url "/app" \
-            --arg tag "mrc-content-update" \
-            '{title: $title, body: $body, url: $url, tag: $tag}')
+            --arg tag "mrc-content-${SHA}" \
+            --arg sha "$SHA" \
+            '{title: $title, body: $body, url: $url, tag: $tag, sha: $sha}')
 
           RESP=$(curl -sS -w "\n%{http_code}" \
             -X POST "https://mr-capsules.vercel.app/api/push/broadcast" \
